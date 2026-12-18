@@ -26,21 +26,22 @@
       ]
     },
     {
+      "id": "call_out",
+      "label": "Call out",
+      "forbids": ["has_key"],
+      "text": [
+        "\"Hello?\"",
+        "The sound comes straight back off the walls. Whatever this place is, it's small.",
+        "Nobody answers."
+      ]
+    },
+    {
       "id": "stand_up",
       "label": "Stand up",
       "sets": ["standing"],
       "text": [
         "You get your feet under you and rise slowly.",
         "Your head brushes the edge of something hard. A shelf, close above you."
-      ]
-    },
-    {
-      "id": "call_out",
-      "label": "Call out",
-      "text": [
-        "\"Hello?\"",
-        "The sound comes straight back off the walls. Whatever this place is, it's small.",
-        "Nobody answers."
       ]
     },
     {
