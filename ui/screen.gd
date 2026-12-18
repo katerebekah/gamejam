@@ -1,74 +1,172 @@
 extends ScreenContract
-## PLACEHOLDER screen. The screen and UI stream owns ui/ and replaces this with
-## the real text box, menu, portrait, candle meter, lamp icon, and page screens.
-## Keep the ScreenContract methods (core/screen_contract.gd); everything else is yours.
+## The screen around each room, drawn at 320x180: background under the light
+## mask, minigame layer, candle meter and lamp icon, portrait, typewriter text
+## box, action menu, title screen, and the storybook page and end card.
+## Art comes from the manifest by id; while a file is missing, a drawn stand-in
+## labeled with its id takes its place.
 
 const SIZE := Vector2(320, 180)
-const LIGHT_CENTER := Vector2(160, 66)
-const DARK := Color(0.02, 0.03, 0.08)
+## Where the light circle rests: left of the menu, above the text box.
+const LIGHT_REST := Vector2(108, 60)
+const CANDLE_MIN := 12.0
+const CANDLE_MAX := 48.0
+const LAMP_RADIUS := 104.0
+const LIT_RADIUS := 1000.0
+const CANDLE_TINT := Color(1.0, 0.62, 0.25, 0.12)
+const LAMP_TINT := Color(1.0, 0.95, 0.82, 0.05)
+## Letters per second the typewriter shows.
+const CPS := 45.0
+const TEXT := Color("e8dcc0")
+const DIM := Color("9a8f7a")
+const AMBER := Color("ffb347")
+const PANEL := Color(0.035, 0.045, 0.09, 0.93)
+const BORDER := Color("8a6a3a")
+const MENU_RIGHT := 316.0
+const MENU_BOTTOM := 116.0
+const MENU_WIDTH := 112.0
+
+const CandleMeter := preload("res://ui/candle_meter.gd")
+const LampIcon := preload("res://ui/lamp_icon.gd")
+const StoryPage := preload("res://ui/story_page.gd")
 
 signal _advanced
 signal _picked(index: int)
+
+var _body_font: Font = preload("res://ui/fonts/Tiny5-Regular.ttf")
+var _story_font: Font = preload("res://ui/fonts/Jacquard12-Regular.ttf")
 
 var _background_fill: ColorRect
 var _background: TextureRect
 var _background_missing: Label
 var _mask: ColorRect
 var _minigames: Control
-var _candle: Label
-var _lamp: Label
-var _portrait: TextureRect
-var _speaker: Label
+var _candle: Control
+var _lamp: Control
+var _portrait: Panel
+var _portrait_art: TextureRect
+var _portrait_missing: Label
+var _name_tab: PanelContainer
+var _name: Label
+var _textbox: Panel
 var _text: Label
-var _menu: VBoxContainer
-var _overlay: ColorRect
-var _overlay_art: TextureRect
-var _overlay_text: Label
-var _waiting := false
+var _more: Label
+var _menu: PanelContainer
+var _rows: VBoxContainer
+var _title: Control
+var _title_label: Label
+var _title_prompt: Label
+var _page: Control
+
+var _phase := "lit"
 var _radius := 0.0
+var _radius_tween: Tween
+var _waiting := false
+var _typing := false
+var _typed := 0.0
+var _speaker := ""
+var _shown_frame := -1
+var _blink := 0.0
+var _menu_open := false
+var _selected := 0
 
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	set_anchors_preset(PRESET_FULL_RECT)
 	theme = Theme.new()
+	theme.default_font = _body_font
 	theme.default_font_size = 8
+	theme.set_color("font_color", "Label", TEXT)
+	theme.set_constant("line_spacing", "Label", 0)
 
-	# Stands in for missing background art, so the light circle shows.
+	# Stands in for missing background art, so the light circle shows something.
 	_background_fill = _add(ColorRect.new(), Vector2.ZERO, SIZE)
 	_background_fill.color = Color(0.42, 0.33, 0.22)
 	_background = _add(TextureRect.new(), Vector2.ZERO, SIZE)
-	_background_missing = _add(_label(HORIZONTAL_ALIGNMENT_CENTER), Vector2(0, 40), Vector2(320, 12))
+	_background_missing = _add(_label(HORIZONTAL_ALIGNMENT_CENTER), LIGHT_REST - Vector2(60, 4), Vector2(120, 9))
 	_mask = _add(ColorRect.new(), Vector2.ZERO, SIZE)
 	_mask.material = ShaderMaterial.new()
 	_mask.material.shader = load("res://shaders/light_mask.gdshader")
-	_mask.material.set_shader_parameter("center", LIGHT_CENTER)
+	_mask.material.set_shader_parameter("rect_size", SIZE)
 	_minigames = _add(Control.new(), Vector2.ZERO, SIZE)
-	_candle = _add(_label(), Vector2(4, 2), Vector2(80, 10))
-	_lamp = _add(_label(), Vector2(88, 2), Vector2(40, 10))
-	_lamp.text = "[lamp]"
+
+	# Candle meter and lamp icon, top left. The row closes up when the candle hides.
+	var hud: HBoxContainer = _add(HBoxContainer.new(), Vector2(4, 4), Vector2(40, 48))
+	hud.add_theme_constant_override("separation", 2)
+	hud.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_candle = CandleMeter.new()
+	_candle.size_flags_vertical = SIZE_SHRINK_BEGIN
+	hud.add_child(_candle)
+	_lamp = LampIcon.new()
+	_lamp.size_flags_vertical = SIZE_SHRINK_BEGIN
+	hud.add_child(_lamp)
+	_candle.set_units(0, 0)
 	_lamp.hide()
-	_portrait = _add(TextureRect.new(), Vector2(4, 54), Vector2(64, 64))
-	_speaker = _add(_label(), Vector2(6, 110), Vector2(150, 10))
-	var box := _add(ColorRect.new(), Vector2(4, 120), Vector2(312, 56))
-	box.color = Color(0, 0, 0, 0.85)
-	_text = _add(_label(), Vector2(8, 122), Vector2(304, 52))
+
+	# Portrait, sitting on the text box's top left.
+	_portrait = _add(Panel.new(), Vector2(6, 52), Vector2(64, 64))
+	_portrait.add_theme_stylebox_override("panel", _flat_box(Color(0.08, 0.07, 0.1)))
+	_portrait_art = _add(TextureRect.new(), Vector2.ZERO, Vector2(64, 64), _portrait)
+	_portrait_missing = _add(_label(HORIZONTAL_ALIGNMENT_CENTER), Vector2(2, 2), Vector2(60, 60), _portrait)
+	_portrait_missing.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_portrait_missing.add_theme_color_override("font_color", DIM)
+	_portrait.hide()
+
+	# Text box with the typewriter and a blinking "more" arrow.
+	_textbox = _add(Panel.new(), Vector2(4, 120), Vector2(312, 56))
+	_textbox.add_theme_stylebox_override("panel", _frame_style("ui_textbox", 0))
+	_text = _add(_label(), Vector2(9, 6), Vector2(294, 45), _textbox)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_menu = _add(VBoxContainer.new(), Vector2(206, 46), Vector2(110, 72))
-	_menu.alignment = BoxContainer.ALIGNMENT_END
-	_menu.add_theme_constant_override("separation", 0)
-	_overlay = _add(ColorRect.new(), Vector2.ZERO, SIZE)
-	_overlay.color = DARK
-	_overlay_art = _add(TextureRect.new(), Vector2(96, 8), Vector2(128, 96), _overlay)
-	_overlay_text = _add(_label(HORIZONTAL_ALIGNMENT_CENTER), Vector2(16, 108), Vector2(288, 68), _overlay)
-	_overlay_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_overlay.hide()
+	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	_more = _add(_arrow(true), Vector2(301, 47), Vector2(5, 3), _textbox)
+	_textbox.hide()
+
+	# Speaker's name tab on the text box's top edge.
+	_name_tab = _add(PanelContainer.new(), Vector2(10, 112), Vector2(0, 0))
+	_name_tab.add_theme_stylebox_override("panel", _flat_box(PANEL, 4, 1))
+	_name = _label()
+	_name.add_theme_color_override("font_color", AMBER)
+	_name_tab.add_child(_name)
+	_name_tab.hide()
+
+	# Action menu, right of the light circle and above the text box.
+	_menu = _add(PanelContainer.new(), Vector2(MENU_RIGHT - MENU_WIDTH, 20), Vector2(MENU_WIDTH, 0))
+	_menu.add_theme_stylebox_override("panel", _frame_style("ui_menu", 6))
+	_rows = VBoxContainer.new()
+	_rows.add_theme_constant_override("separation", 2)
+	_menu.add_child(_rows)
 	_menu.hide()
+
+	# Title screen: the title over bg_title, and a blinking prompt.
+	_title = _add(Control.new(), Vector2.ZERO, SIZE)
+	_title_label = _add(_label(HORIZONTAL_ALIGNMENT_CENTER), Vector2(0, 68), Vector2(320, 42), _title)
+	_title_label.add_theme_font_override("font", _story_font)
+	_title_label.add_theme_font_size_override("font_size", 42)
+	_title_label.add_theme_color_override("font_color", Color("ffe2a8"))
+	_title_label.add_theme_color_override("font_shadow_color", Color(0.02, 0.03, 0.06))
+	_title_label.add_theme_constant_override("shadow_offset_x", 2)
+	_title_label.add_theme_constant_override("shadow_offset_y", 2)
+	_title_prompt = _add(_label(HORIZONTAL_ALIGNMENT_CENTER), Vector2(0, 140), Vector2(320, 9), _title)
+	_title_prompt.text = "Click or press Enter to begin"
+	_title_prompt.add_theme_color_override("font_shadow_color", Color(0.02, 0.03, 0.06))
+	_title_prompt.add_theme_constant_override("shadow_offset_x", 1)
+	_title_prompt.add_theme_constant_override("shadow_offset_y", 1)
+	_title.hide()
+
+	_page = StoryPage.new()
+	add_child(_page)
+	_page.setup(_body_font, _story_font)
+
+	Events.minigame_finished.connect(func(_type, _success): set_light_center(LIGHT_REST))
+	set_light_center(LIGHT_REST)
 	set_light("lit", 1.0)
 
 
 func show_title(title: String) -> void:
-	await _show_overlay("", "%s\n\n(placeholder title)\nClick or press Enter to begin" % title)
+	_title_label.text = title
+	_title.show()
+	await _wait_for_advance()
+	_title.hide()
 
 
 func show_background(asset_id: String) -> void:
@@ -76,41 +174,52 @@ func show_background(asset_id: String) -> void:
 	_background_fill.visible = not asset_id.is_empty() and _background.texture == null
 	_background_missing.text = "[%s]" % asset_id if _background_fill.visible else ""
 	_text.text = ""
-	_speaker.text = ""
-	_portrait.texture = null
-	_menu.hide()
+	_textbox.hide()
+	_name_tab.hide()
+	_portrait.hide()
+	_close_menu()
+	set_light_center(LIGHT_REST)
 
 
 func show_text(text: String, speaker: String, portrait: String) -> void:
-	_menu.hide()
-	_speaker.text = Content.character(speaker).name
-	_portrait.texture = Assets.texture(portrait)
+	_close_menu()
+	var speaker_name: String = Content.character(speaker).name if not speaker.is_empty() else ""
+	_set_portrait(portrait)
+	_name.text = speaker_name
+	_name_tab.visible = not speaker_name.is_empty()
+	_name_tab.reset_size()
+	_name_tab.position.x = 74.0 if _portrait.visible else 10.0
+	_textbox.show()
 	_text.text = text
-	Audio.play_blip(speaker)
+	_text.visible_characters = 0
+	_speaker = speaker
+	_typed = 0.0
+	_typing = true
+	_more.hide()
+	_shown_frame = Engine.get_process_frames()
 	await _wait_for_advance()
 
 
 func choose_action(labels: Array[String]) -> int:
-	for child in _menu.get_children():
-		_menu.remove_child(child)
+	for child in _rows.get_children():
+		_rows.remove_child(child)
 		child.queue_free()
 	for i in labels.size():
-		var button := Button.new()
-		button.text = "%d %s" % [i + 1, labels[i]]
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.add_theme_constant_override("h_separation", 0)
-		button.pressed.connect(func(): _picked.emit(i))
-		_menu.add_child(button)
+		_rows.add_child(_menu_row(i, labels[i]))
+	_menu.size = Vector2(MENU_WIDTH, 0)
+	_menu.reset_size()
+	_menu.position.y = MENU_BOTTOM - _menu.size.y
+	_more.hide()
 	_menu.show()
-	_menu.get_child(0).grab_focus()
+	_menu_open = true
+	_select(0)
 	var index: int = await _picked
-	_menu.hide()
+	_close_menu()
 	return index
 
 
 func set_candle(units: int, max_units: int) -> void:
-	_candle.visible = max_units > 0
-	_candle.text = "candle %d/%d" % [units, max_units]
+	_candle.set_units(units, max_units)
 
 
 func set_lamp(has_lamp: bool) -> void:
@@ -118,59 +227,238 @@ func set_lamp(has_lamp: bool) -> void:
 
 
 func set_light(phase: String, candle_fraction: float) -> void:
+	_phase = phase
 	_mask.visible = phase != "lit"
+	var target := 0.0
+	var flicker := 0.0
+	var tint := CANDLE_TINT
 	match phase:
-		"dark": _set_radius(0.0)
-		"candle": _set_radius(lerpf(16.0, 56.0, candle_fraction))
-		"lamp": _set_radius(110.0)
+		"candle":
+			target = lerpf(CANDLE_MIN, CANDLE_MAX, clampf(candle_fraction, 0.0, 1.0))
+			flicker = 1.5
+		"lamp":
+			target = LAMP_RADIUS
+			flicker = 0.4
+			tint = LAMP_TINT
+		"lit":
+			target = LIT_RADIUS
+	_mask.material.set_shader_parameter("flicker", flicker)
+	_mask.material.set_shader_parameter("tint", tint)
+	if phase == "lit":
+		_tween_radius(target, 0.0)
+	else:
+		# Coming out of "lit", start from just past the screen's corner.
+		_tween_radius(target, 0.6, minf(_radius, 200.0))
 
 
 func play_candle_out() -> void:
-	var tween := create_tween()
-	tween.tween_method(_set_radius, _radius, 0.0, 0.8)
-	await tween.finished
+	_mask.material.set_shader_parameter("flicker", 3.0)
+	_tween_radius(0.0, 1.2)
+	await _radius_tween.finished
 
 
 func show_page(page: Dictionary) -> void:
-	await _show_overlay(page.art, "Page %d\n%s" % [page.number, page.text])
+	_page.show_page(page)
+	await _wait_for_advance()
+	_page.hide()
 
 
 func show_end() -> void:
-	await _show_overlay("", "The End\n\n(placeholder end card)")
+	_textbox.hide()
+	_name_tab.hide()
+	_portrait.hide()
+	_page.show_end()
+	await _wait_for_advance()
+	_page.hide()
 
 
 func minigame_layer() -> Control:
 	return _minigames
 
 
+func set_light_center(position: Vector2) -> void:
+	_mask.material.set_shader_parameter("center", position)
+
+
+func light_radius() -> float:
+	return LIT_RADIUS if _phase == "lit" else _radius
+
+
+func _process(delta: float) -> void:
+	_blink += delta
+	var blink_on := int(_blink * 2.5) % 2 == 0
+	_title_prompt.visible = blink_on
+	if _typing:
+		_typed += delta * CPS
+		var total := _text.get_total_character_count()
+		var shown := mini(int(_typed), total)
+		var blip := false
+		for i in range(_text.visible_characters, shown):
+			if i % 2 == 0 and _text.text[i] != " ":
+				blip = true
+		_text.visible_characters = shown
+		if blip:
+			Audio.play_blip(_speaker)
+		if shown >= total:
+			_finish_typing()
+	elif _waiting and _textbox.visible and not _page.visible:
+		_more.visible = blink_on
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if _waiting and (event.is_action_pressed("confirm") or event.is_action_pressed("click")):
-		get_viewport().set_input_as_handled()
-		_advanced.emit()
-	elif _menu.visible:
-		for i in _menu.get_child_count():
-			if event.is_action_pressed("choose_%d" % (i + 1)):
-				get_viewport().set_input_as_handled()
-				_picked.emit(i)
+	if event is InputEventKey and event.is_echo():
+		return
+	if _waiting:
+		if _is_advance(event):
+			get_viewport().set_input_as_handled()
+			# Ignore the same press that picked the action that showed this line.
+			if Engine.get_process_frames() == _shown_frame:
+				return
+			if _typing:
+				_finish_typing()
+			else:
+				_advanced.emit()
+	elif _menu_open:
+		var count := _rows.get_child_count()
+		if event.is_action_pressed("menu_up") or event.is_action_pressed("ui_up"):
+			get_viewport().set_input_as_handled()
+			_select(posmod(_selected - 1, count))
+		elif event.is_action_pressed("menu_down") or event.is_action_pressed("ui_down"):
+			get_viewport().set_input_as_handled()
+			_select(posmod(_selected + 1, count))
+		elif event.is_action_pressed("confirm") or event.is_action_pressed("ui_accept"):
+			get_viewport().set_input_as_handled()
+			_pick(_selected)
+		else:
+			for i in mini(count, 9):
+				if event.is_action_pressed("choose_%d" % (i + 1)):
+					get_viewport().set_input_as_handled()
+					_pick(i)
+					return
+
+
+func _is_advance(event: InputEvent) -> bool:
+	if event.is_action_pressed("confirm") or event.is_action_pressed("click") or event.is_action_pressed("ui_accept"):
+		return true
+	for i in 9:
+		if event.is_action_pressed("choose_%d" % (i + 1)):
+			return true
+	return false
 
 
 func _wait_for_advance() -> void:
 	_waiting = true
 	await _advanced
 	_waiting = false
+	_more.hide()
 
 
-func _show_overlay(art_id: String, text: String) -> void:
-	_overlay_art.texture = Assets.texture(art_id)
-	_overlay_text.text = text if _overlay_art.texture or art_id.is_empty() else "[%s]\n%s" % [art_id, text]
-	_overlay.show()
-	await _wait_for_advance()
-	_overlay.hide()
+func _finish_typing() -> void:
+	_typing = false
+	_text.visible_characters = -1
+	_blink = 0.0
+
+
+func _set_portrait(asset_id: String) -> void:
+	_portrait.visible = not asset_id.is_empty()
+	_portrait_art.texture = Assets.texture(asset_id)
+	_portrait_missing.text = "" if _portrait_art.texture else "[%s]" % asset_id.replace("_", "_\n")
+
+
+func _menu_row(index: int, text: String) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 1)
+	row.mouse_filter = MOUSE_FILTER_STOP
+	var cursor := _arrow(false)
+	cursor.custom_minimum_size = Vector2(6, 9)
+	row.add_child(cursor)
+	var label := _label()
+	label.text = "%d %s" % [index + 1, text] if index < 9 else text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size = Vector2(MENU_WIDTH - 12 - 7, 0)
+	label.mouse_filter = MOUSE_FILTER_IGNORE
+	row.add_child(label)
+	row.mouse_entered.connect(func(): _select(index))
+	row.gui_input.connect(func(event: InputEvent):
+		if event.is_action_pressed("click"):
+			row.accept_event()
+			_pick(index))
+	return row
+
+
+func _select(index: int) -> void:
+	_selected = index
+	for i in _rows.get_child_count():
+		var row := _rows.get_child(i)
+		row.get_child(0).modulate.a = 1.0 if i == index else 0.0
+		row.get_child(1).add_theme_color_override("font_color", AMBER if i == index else TEXT)
+
+
+func _pick(index: int) -> void:
+	if _menu_open:
+		_menu_open = false
+		_picked.emit(index)
+
+
+func _close_menu() -> void:
+	_menu_open = false
+	_menu.hide()
+
+
+func _tween_radius(target: float, duration: float, from := -1.0) -> void:
+	if _radius_tween:
+		_radius_tween.kill()
+	if from >= 0.0:
+		_set_radius(from)
+	if duration <= 0.0:
+		_set_radius(target)
+		_radius_tween = create_tween()
+		_radius_tween.tween_interval(0.0)
+		return
+	_radius_tween = create_tween()
+	_radius_tween.tween_method(_set_radius, _radius, target, duration).set_trans(Tween.TRANS_SINE)
 
 
 func _set_radius(radius: float) -> void:
 	_radius = radius
 	_mask.material.set_shader_parameter("radius", radius)
+
+
+## The frame art for a panel, or a flat stand-in in the same palette.
+func _frame_style(asset_id: String, padding: int) -> StyleBox:
+	var texture := Assets.texture(asset_id)
+	if texture == null:
+		return _flat_box(PANEL, padding, padding - 1)
+	var style := StyleBoxTexture.new()
+	style.texture = texture
+	style.set_texture_margin_all(6)
+	style.set_content_margin_all(padding)
+	return style
+
+
+func _flat_box(color: Color, pad_x := 0, pad_y := 0) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.border_color = BORDER
+	style.set_border_width_all(1)
+	style.content_margin_left = pad_x
+	style.content_margin_right = pad_x
+	style.content_margin_top = pad_y
+	style.content_margin_bottom = pad_y
+	return style
+
+
+## A small amber pixel triangle: pointing down (the "more" arrow) or right (the menu cursor).
+func _arrow(down: bool) -> Control:
+	var arrow := Control.new()
+	arrow.mouse_filter = MOUSE_FILTER_IGNORE
+	arrow.draw.connect(func():
+		for i in 3:
+			if down:
+				arrow.draw_rect(Rect2(i, i, 5 - 2 * i, 1), AMBER)
+			else:
+				arrow.draw_rect(Rect2(i, 2 + i, 1, 5 - 2 * i), AMBER))
+	return arrow
 
 
 func _label(align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
@@ -179,9 +467,9 @@ func _label(align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	return label
 
 
-func _add(node: Control, pos: Vector2, size: Vector2, parent: Node = self) -> Control:
+func _add(node: Control, pos: Vector2, node_size: Vector2, parent: Node = self) -> Control:
 	node.mouse_filter = MOUSE_FILTER_IGNORE
 	parent.add_child(node)
 	node.position = pos
-	node.size = size
+	node.size = node_size
 	return node
