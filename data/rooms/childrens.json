@@ -50,6 +50,7 @@
           ],
           "layout": ["Grimm's Fairy Tales", "Aesop's Fables", "The Velveteen Rabbit", "Mother Goose", "Thumbelina"],
           "screens": [[5, 109, 22, 13], [29, 106, 20, 17], [61, 105, 11, 18], [82, 102, 10, 19], [93, 104, 11, 18]],
+          "mask": "ov_childrens_books_scattered",
           "closeup": "spine",
           "shelf": true,
           "prompt": "Shelve them A to Z by title.",
