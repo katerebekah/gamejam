@@ -6,7 +6,9 @@
   "exit_flag": "power_on",
   "actions": [
     {
-      "id": "plug_in", "label": "Plug in the cords", "cost": 0,
+      "id": "plug_in",
+      "label": "Plug in the cords",
+      "cost": 0,
       "minigame": {
         "type": "plug_cords",
         "settings": {
@@ -14,16 +16,86 @@
           "prompt": "Four sockets. More cords than that.",
           "wrong_cost": 1,
           "cords": [
-            {"name": "A monitor", "rect": [21, 50, 34, 26], "needed": true},
-            {"name": "The printer", "rect": [230, 65, 38, 18], "text": "The printer clatters awake, prints nothing, and sulks. You pull the plug."},
-            {"name": "A monitor", "rect": [64, 50, 34, 26], "needed": true},
-            {"name": "The desk lamp", "rect": [163, 36, 18, 14], "text": "The lamp flickers, buzzes, and dies. Not this one."},
-            {"name": "A monitor", "rect": [106, 50, 34, 26], "needed": true},
-            {"name": "The globe", "rect": [222, 26, 18, 24], "text": "The globe lights up from inside. Pretty, but useless. You unplug it."},
-            {"name": "A monitor", "rect": [149, 50, 34, 26], "needed": true}
+            {
+              "name": "A monitor",
+              "rect": [
+                21,
+                50,
+                34,
+                26
+              ],
+              "needed": true,
+              "lit": "ov_computer_bank_lit_monitor1"
+            },
+            {
+              "name": "The printer",
+              "rect": [
+                230,
+                65,
+                38,
+                18
+              ],
+              "text": "The printer clatters awake, prints nothing, and sulks. You pull the plug.",
+              "lit": "ov_computer_bank_lit_printer"
+            },
+            {
+              "name": "A monitor",
+              "rect": [
+                64,
+                50,
+                34,
+                26
+              ],
+              "needed": true,
+              "lit": "ov_computer_bank_lit_monitor2"
+            },
+            {
+              "name": "A cord behind the bookshelf",
+              "rect": [
+                0,
+                12,
+                16,
+                110
+              ],
+              "text": "You plug it in. Nothing hums, nothing lights. Whatever it fed is long gone. You pull it back out."
+            },
+            {
+              "name": "A monitor",
+              "rect": [
+                106,
+                50,
+                34,
+                26
+              ],
+              "needed": true,
+              "lit": "ov_computer_bank_lit_monitor3"
+            },
+            {
+              "name": "The globe",
+              "rect": [
+                222,
+                26,
+                18,
+                24
+              ],
+              "text": "The globe lights up from inside. Pretty, but useless. You unplug it."
+            },
+            {
+              "name": "A monitor",
+              "rect": [
+                149,
+                50,
+                34,
+                26
+              ],
+              "needed": true,
+              "lit": "ov_computer_bank_lit_monitor4"
+            }
           ]
         },
-        "sets": ["power_on"],
+        "sets": [
+          "power_on"
+        ],
         "text": "Four screens hum. Somewhere a fan spins up."
       }
     }
