@@ -9,8 +9,14 @@
     "The door you came through clicks shut. The one across the room doesn't budge."
   ],
   "overlays": [
-    {"art": "ov_gallery_door_open", "requires": ["gallery_open"]},
-    {"art": "ov_gallery_frame_open", "requires": ["gallery_open"]}
+    {
+      "art": "ov_gallery_door_open",
+      "requires": ["gallery_open"]
+    },
+    {
+      "art": "ov_gallery_frame_open",
+      "requires": ["gallery_open"]
+    }
   ],
   "exit_flag": "took_page",
   "page": 5,
@@ -51,7 +57,10 @@
       "hotspot": [104, 15, 112, 39],
       "label": "Look at the picture",
       "forbids": ["gallery_open"],
-      "text": "A pond, some tree stumps, a path that ends in nothing. Pale shapes, waiting for something to fill them in."
+      "text": [
+        "Three painted arches, side by side: a pond under an empty sky, three stumps, a gate with nothing behind it.",
+        "A brass plate on the frame reads: THREE WINDOWS ON ONE NIGHT. THE MOON, THE WOOD, THE COTTAGE."
+      ]
     },
     {
       "id": "play_exhibits",
@@ -63,59 +72,40 @@
         "type": "shadow_cast",
         "settings": {
           "picture": "gallery_picture",
-          "picture_rect": [
-            104,
-            15,
-            112,
-            39
-          ],
+          "picture_rect": [80, 6, 160, 96],
           "finished": "gallery_finished",
-          "prompt": "Slide each lamp until its shadow fits the picture.",
+          "prompt": "Slide each lamp until its shadow fills an arch.",
           "cases": [
             {
               "name": "The saucer",
               "label": "SAUCER, PORCELAIN. A chipped rim.",
               "silhouette": "sil_moon",
-              "rect": [
-                75,
-                67,
-                43,
-                36
-              ],
-              "shadow_rects": [[185, 15, 9, 13], [150, 15, 9, 13], [116, 15, 9, 13]],
-              "answer": 2
+              "shadow_rects": [[202, 21, 17, 21], [150, 21, 17, 21], [99, 21, 17, 21]],
+              "answer": 2,
+              "start": 0
             },
             {
               "name": "The comb",
               "label": "COMB, HORN. Most of its teeth.",
               "silhouette": "sil_forest",
-              "rect": [
-                139,
-                67,
-                43,
-                36
-              ],
-              "shadow_rects": [[172, 15, 44, 32], [141, 15, 44, 32], [104, 15, 44, 32]],
-              "answer": 1
+              "shadow_rects": [[188, 20, 47, 45], [136, 20, 47, 45], [85, 20, 47, 45]],
+              "answer": 1,
+              "start": 2
             },
             {
               "name": "The key",
               "label": "KEY, BRASS. An ordinary door key.",
               "silhouette": "sil_cottage",
-              "rect": [
-                203,
-                67,
-                43,
-                36
-              ],
-              "shadow_rects": [[190, 21, 20, 23], [155, 21, 20, 23], [120, 21, 20, 23]],
-              "answer": 0
+              "shadow_rects": [[190, 14, 43, 51], [138, 14, 43, 51], [86, 14, 43, 51]],
+              "answer": 0,
+              "start": 1
             }
-          ]
+          ],
+          "closeup": true
         },
         "sets": ["gallery_open"],
         "text": [
-          "A moon in the pond. A forest on the stumps. A cottage at the end of the path.",
+          "A moon over the pond. Pines on the stumps. A cottage behind the gate.",
           "The shadows fill with fine dark lines. Smoke curls from the chimney. The cottage door swings open, and across the room, so does yours.",
           "The frame swings out from the wall on a hinge."
         ]
