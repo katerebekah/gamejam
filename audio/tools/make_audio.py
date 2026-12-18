@@ -249,6 +249,155 @@ def window_close():
 	return normalize(mix((0, rain), (0, slide_down), (0.28, thud), (0.28, knock), (0.3, rattle)), -3)
 
 
+# Story overlay moments.
+
+def librarian_steps():
+	# Three soft footsteps on a wooden floor as she appears.
+	parts = []
+	for i, off in enumerate([0.0, 0.36, 0.72]):
+		step = lowpass(voice("noise", 300, envelope(0.004, 0.03, 0.12), vol=0.8 - i * 0.1), 500)
+		heel = lowpass(voice("noise", 1500, envelope(0.0, 0.006, 0.03), vol=0.2), 2500)
+		parts += [(off, step), (off + 0.05, heel)]
+	return normalize(mix(*parts), -8)
+
+
+def lights_up():
+	# A warm swell as the lamps come on: a slow major chord with a rising hum.
+	n = secs(1.8)
+	env = envelope(0.9, 0.3, 0.6)
+	chord = sum(voice("sine", hz(m), env, vol=v) for m, v in [(57, 0.5), (61, 0.35), (64, 0.35), (69, 0.25)])
+	glow = voice("tri", vibrato(np.full(n, hz(81)), 0.003, 5), env, vol=0.06)
+	hum = lowpass(voice("square", slide(60, 120, 100, 0.5), envelope(0.6, 0.6, 0.6), duty=0.5, vol=0.06), 600)
+	return normalize(mix((0, chord), (0, glow), (0, hum)), -5)
+
+
+def book_fall():
+	# A book drops and thumps open on the floor, its pages flapping.
+	thump = lowpass(voice("noise", 250, envelope(0.002, 0.04, 0.14, punch=0.8)), 450)
+	body = voice("sine", slide(110, 60, 100), envelope(0.0, 0.03, 0.1), vol=0.5)
+	flap = highpass(voice("noise", slide(1800, 900, 100), envelope(0.02, 0.05, 0.12), vol=0.4), 900)
+	return normalize(mix((0, thump), (0, body), (0.06, flap)), -3)
+
+
+def crumbs():
+	# A tiny crunch.
+	parts = [(off, highpass(voice("noise", 5000, envelope(0.0, 0.004, 0.02), vol=rng.uniform(0.4, 1)), 2000))
+		for off in [0.0, 0.025, 0.045, 0.08, 0.11]]
+	return normalize(mix(*parts), -10)
+
+
+def door_unlock():
+	# A big old lock: the key grinds round, then a heavy bolt clunks back.
+	grind = lowpass(highpass(voice("noise", 1200, envelope(0.02, 0.15, 0.05), vol=0.3), 500), 2500)
+	click = mix((0, voice("square", slide(1400, 900, 100), envelope(0.0, 0.004, 0.03), duty=0.2, vol=0.5)),
+		(0, highpass(voice("noise", 5000, envelope(0.0, 0.003, 0.02)), 2500)))
+	clunk = lowpass(voice("noise", 250, envelope(0.0, 0.02, 0.12)), 500)
+	thud = voice("sine", slide(140, 70, 100), envelope(0.0, 0.03, 0.12), vol=0.6)
+	return normalize(mix((0, grind), (0.2, click), (0.24, clunk), (0.24, thud)), -3)
+
+
+def box_open():
+	# Two cardboard flaps folded back.
+	parts = []
+	for off in [0.0, 0.22]:
+		flap = lowpass(highpass(voice("noise", 900, envelope(0.01, 0.04, 0.1)), 250), 1600)
+		parts += [(off, flap), (off, voice("sine", slide(160, 100, 100), envelope(0.0, 0.02, 0.06), vol=0.3))]
+	return normalize(mix(*parts), -5)
+
+
+def bucket():
+	# A tin bucket scraped across the floor and set upright with a clank.
+	scrape = highpass(lowpass(voice("noise", 1500, envelope(0.03, 0.1, 0.04), vol=0.3), 3000), 600)
+	clank = ding(430, 0.6, 0.6, ((1, 1.0), (2.32, 0.6), (3.9, 0.35), (5.6, 0.15)), "sine")
+	thud = lowpass(voice("noise", 300, envelope(0.0, 0.015, 0.06), vol=0.5), 500)
+	return normalize(mix((0, scrape), (0.16, clank), (0.16, thud)), -5)
+
+
+def straw_rustle():
+	# Dry straw crackling as something moves through it.
+	parts = [(rng.uniform(0, 0.5), highpass(lowpass(
+		voice("noise", 3000, envelope(0.003, 0.01, rng.uniform(0.02, 0.06)), vol=rng.uniform(0.3, 1)), 6000), 1200))
+		for _ in range(18)]
+	bed = highpass(lowpass(voice("noise", 2000, envelope(0.1, 0.25, 0.2), vol=0.12), 4000), 800)
+	return normalize(mix((0, bed), *parts), -7)
+
+
+def key_toss():
+	# A key lands on the floor and clinks to rest.
+	parts = [(off, ding(2900, 0.25, vol, ((1, 1.0), (2.7, 0.4), (5.1, 0.2)), "sine"))
+		for off, vol in [(0.0, 1.0), (0.13, 0.6), (0.22, 0.4), (0.28, 0.25)]]
+	return normalize(mix(*parts), -8)
+
+
+def cabinet_open():
+	# A metal drawer rolls out on its runners and stops with a clank.
+	roll = lowpass(voice("noise", 400, envelope(0.03, 0.35, 0.05), vol=0.5), 900)
+	ticks = [(0.03 + i * 0.045, highpass(voice("noise", 4000, envelope(0.0, 0.003, 0.01), vol=0.25), 2000))
+		for i in range(8)]
+	clank = ding(620, 0.35, 0.5, ((1, 1.0), (2.6, 0.5), (4.3, 0.2)), "sine")
+	return normalize(mix((0, roll), *ticks, (0.42, clank)), -5)
+
+
+def keypad_beep():
+	# A cheerful two-tone accept beep.
+	beep = lambda f: voice("square", f, envelope(0.002, 0.07, 0.03), duty=0.5, vol=0.5)
+	return normalize(lowpass(mix((0, beep(hz(84))), (0.11, beep(hz(91)))), 5000), -9)
+
+
+def dial_lock():
+	# Tumblers clicking into place, then the shackle springs open.
+	tick = lambda f: mix((0, voice("square", f, envelope(0.0, 0.003, 0.015), duty=0.2, vol=0.5)),
+		(0, highpass(voice("noise", 6000, envelope(0.0, 0.002, 0.01), vol=0.4), 3000)))
+	parts = [(i * 0.08, tick(1800 + i * 150)) for i in range(4)]
+	spring = ding(1500, 0.25, 0.3, ((1, 1.0), (2.4, 0.4)), "sine")
+	clack = lowpass(voice("noise", 600, envelope(0.0, 0.01, 0.05), vol=0.6), 1200)
+	return normalize(mix(*parts, (0.38, clack), (0.38, spring)), -5)
+
+
+def folio_open():
+	# A heavy folio: the old spine creaks, the cover turns over softly, and it lands flat.
+	n = secs(0.4)
+	creak_freq = slide(170, 120, n) * (1 + 0.25 * (np.sin(2 * np.pi * 31 * np.arange(n) / SR) > 0))
+	creak = lowpass(voice("square", creak_freq, envelope(0.04, 0.26, 0.1), duty=0.15, vol=0.35), 900)
+	turn = lowpass(highpass(voice("noise", 800, envelope(0.12, 0.08, 0.12), vol=0.18), 300), 1200)
+	land = lowpass(voice("noise", 200, envelope(0.0, 0.05, 0.2, punch=0.6)), 400)
+	body = voice("sine", slide(90, 50, 100), envelope(0.0, 0.05, 0.15), vol=0.5)
+	return normalize(mix((0, creak), (0.3, turn), (0.6, land), (0.6, body)), -3)
+
+
+def door_buzz():
+	# A short, flat denial buzz.
+	n = secs(0.35)
+	buzz = voice("square", 110, envelope(0.003, 0.3, 0.04), duty=0.5) + voice("saw", 116, envelope(0.003, 0.3, 0.04), vol=0.5)
+	return normalize(lowpass(buzz, 1800), -10)
+
+
+def plug_in():
+	# A plug pushed home: a short rub of prongs, a solid click, and a faint low hum.
+	rub = lowpass(highpass(voice("noise", 1200, envelope(0.03, 0.06, 0.02), vol=0.35), 600), 2000)
+	click = mix((0, lowpass(voice("square", slide(900, 600, 100), envelope(0.0, 0.004, 0.03), duty=0.3, vol=0.5), 2500)),
+		(0, lowpass(voice("noise", 500, envelope(0.0, 0.01, 0.04), vol=0.6), 900)))
+	hum = lowpass(voice("square", 60, envelope(0.03, 0.3, 0.2), vol=0.25), 400)
+	return normalize(mix((0, rub), (0.11, click), (0.13, hum)), -6)
+
+
+def books_shelve():
+	# Two books eased onto a shelf: a soft slide of paper on wood, then a gentle knock.
+	parts = []
+	for off in [0.0, 0.5]:
+		slide_in = lowpass(lowpass(highpass(voice("noise", 600, envelope(0.12, 0.16, 0.06), vol=0.5), 200), 900), 1200)
+		knock = lowpass(voice("noise", 200, envelope(0.003, 0.012, 0.06), vol=0.6), 400)
+		parts += [(off, slide_in), (off + 0.32, knock)]
+	return normalize(mix(*parts), -7)
+
+
+OVERLAY_EFFECTS = [
+	"librarian_steps", "lights_up", "book_fall", "crumbs", "door_unlock", "box_open", "bucket",
+	"straw_rustle", "key_toss", "cabinet_open", "keypad_beep", "dial_lock", "folio_open",
+	"door_buzz", "plug_in", "books_shelve",
+]
+
+
 def blip():
 	# One text blip at pitch 1.0; the game pitches it per character with blip_pitch.
 	return normalize(voice("square", 520, envelope(0.002, 0.018, 0.025), duty=0.25), -8)
@@ -259,6 +408,7 @@ EFFECTS = {
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
 	"wind_gust": wind_gust, "window_close": window_close,
+	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS},
 }
 
 
