@@ -97,7 +97,6 @@
     },
     {
       "id": "search_for_key",
-      "hotspot": [42, 8, 218, 108],
       "label": "Search by candlelight",
       "requires": ["candle_lit"],
       "forbids": ["candle_out"],
