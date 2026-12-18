@@ -1,7 +1,9 @@
 extends Minigame
-## Slide shelves: a top-down plan of compact shelving on rails. Select a bank
-## or the cart (click it, or press its number), then move it one cell along its
-## track (arrow keys, the direction buttons, or click the free cell next to it).
+## Slide shelves: a top-down plan of compact shelving on rails. Press a bank or
+## the cart and drag it along its track: it moves one notch, with a clunk, each
+## time the pointer passes a notch, stops at anything in its way, and snaps on
+## release. By keyboard: pick a piece with Tab, its number, or an arrow, then
+## move it with the arrows. A locked piece shows locked_line instead of moving.
 ## Walls and other pieces block it. When open floor joins `start` to `exit`,
 ## light traces the walkway back to the entrance and the minigame succeeds.
 ## Undo and Reset; no move limit and no wrong moves.
@@ -32,7 +34,13 @@ var _selected := -1
 var _origin := Vector2.ZERO
 var _board: Control
 var _status: Label
-var _dir_buttons: Array[Button] = []
+var _hover := -1
+## While dragging: the piece, where the press was, its offset then, and the
+## offsets before the drag (for Undo, pushed once the piece has moved).
+var _drag := -1
+var _drag_from := Vector2.ZERO
+var _drag_offset := Vector2i.ZERO
+var _drag_before: Array = []
 var _trace: Array[Vector2i] = []
 var _tracing := false
 
@@ -60,12 +68,7 @@ func begin() -> void:
 	_board.draw.connect(_draw_board)
 	add_child(_board)
 	MinigameUI.label(self, settings.get("prompt", "Clear a walkway to the door."), Vector2(40, 2), Vector2(240, 10))
-	_status = MinigameUI.label(self, "", Vector2(4, 104), Vector2(90, 12), HORIZONTAL_ALIGNMENT_LEFT)
-	var bx := _origin.x + _w * CELL + 6
-	for d in [[Vector2i.UP, "Up"], [Vector2i.LEFT, "Left"], [Vector2i.RIGHT, "Right"], [Vector2i.DOWN, "Down"]]:
-		var b := MinigameUI.button(self, d[1], Vector2(bx, 30 + _dir_buttons.size() * 18), Vector2(36, 16), _move_selected.bind(d[0]))
-		b.focus_mode = FOCUS_NONE
-		_dir_buttons.append(b)
+	_status = MinigameUI.label(self, "", Vector2(4, 104), Vector2(_origin.x - 8, 12), HORIZONTAL_ALIGNMENT_LEFT)
 	for b in [MinigameUI.button(self, "Undo", Vector2(_origin.x, 104), Vector2(36, 14), _undo), MinigameUI.button(self, "Reset", Vector2(_origin.x + 40, 104), Vector2(40, 14), _reset)]:
 		b.focus_mode = FOCUS_NONE
 	MinigameUI.back_button(self)
@@ -126,7 +129,9 @@ func move(i: int, dir: Vector2i) -> bool:
 
 
 func _move_selected(dir: Vector2i) -> void:
-	if _selected >= 0:
+	if _selected < 0:
+		_select(0)  # The first arrow picks a piece; the next ones move it.
+	else:
 		move(_selected, dir)
 
 
@@ -148,17 +153,29 @@ func _reset() -> void:
 func _select(i: int) -> void:
 	_selected = i
 	_refresh()
+	if _locked(i):
+		_say(settings.get("locked_line", "The brake is on."))
+
+
+## Shows a line; the plan ignores input meanwhile, so the screen can advance it.
+func _say(text: String) -> void:
+	if not screen or _tracing:
+		return
+	_tracing = true
+	_drag = -1
+	_board.mouse_filter = MOUSE_FILTER_IGNORE
+	await screen.show_text(text, "", "")
+	_board.mouse_filter = MOUSE_FILTER_STOP
+	_tracing = false
+	if not is_done():
+		screen.clear_text()
 
 
 func _refresh() -> void:
 	var text := ""
 	if _selected >= 0:
-		text = settings.get("locked_line", "The brake is on.") if _locked(_selected) else ("Slides left and right." if _pieces[_selected].axis == "x" else "Slides up and down.")
+		text = "Won't budge." if _locked(_selected) else ("Drag it left or right." if _pieces[_selected].axis == "x" else "Drag it up or down.")
 	_status.text = text
-	for b in _dir_buttons:
-		var dir: Vector2i = [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN][_dir_buttons.find(b)]
-		b.visible = _selected >= 0 and (dir.x != 0) == (_pieces[_selected].axis == "x")
-		b.disabled = _selected < 0 or not _can_move(_selected, dir)
 	_board.queue_redraw()
 
 
@@ -199,21 +216,69 @@ func _celebrate(path: Array[Vector2i]) -> void:
 	finish(true)
 
 
-func _board_input(event: InputEvent) -> void:
-	if _tracing or is_done() or not event.is_action_pressed("click"):
-		return
-	_board.accept_event()
-	var c := Vector2i((event.position / CELL).floor())
+func _piece_at(pos: Vector2) -> int:
+	var c := Vector2i((pos / CELL).floor())
 	for i in _pieces.size():
 		if c in _cells_of(i):
-			_select(i)
+			return i
+	return -1
+
+
+func _board_input(event: InputEvent) -> void:
+	if _tracing or is_done():
+		return
+	if event is InputEventMouseMotion:
+		if _drag >= 0:
+			_drag_to(event.position)
+		var over := _piece_at(event.position)
+		if over != _hover:
+			_hover = over
+			_board.mouse_default_cursor_shape = CURSOR_DRAG if over >= 0 else CURSOR_ARROW
+			_board.queue_redraw()
+		return
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	_board.accept_event()
+	if not event.pressed:
+		_end_drag()
+		return
+	var i := _piece_at(event.position)
+	if i < 0:
+		return
+	_select(i)
+	if not _locked(i):
+		_drag = i
+		_drag_from = event.position
+		_drag_offset = _offsets[i]
+		_drag_before = _offsets.duplicate()
+
+
+## Moves the dragged piece a notch at a time toward the pointer, stopping at
+## the first thing in its way.
+func _drag_to(pos: Vector2) -> void:
+	var axis_x: bool = _pieces[_drag].axis == "x"
+	var along := (pos - _drag_from).x if axis_x else (pos - _drag_from).y
+	var want := roundi(along / CELL)
+	var now := (_offsets[_drag] - _drag_offset).x if axis_x else (_offsets[_drag] - _drag_offset).y
+	while now != want and not _tracing:
+		var dir := (Vector2i.RIGHT if axis_x else Vector2i.DOWN) * signi(want - now)
+		if not _can_move(_drag, dir):
 			return
-	# A free cell beside the selected piece, along its track, moves it there.
-	if _selected >= 0:
-		for dir in [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]:
-			if c in _cells_at(_selected, _offsets[_selected] + dir) and not c in _cells_of(_selected):
-				move(_selected, dir)
-				return
+		if _offsets == _drag_before:
+			_history.append(_drag_before.duplicate())
+		_offsets[_drag] += dir
+		now += signi(want - now)
+		Audio.play_sfx("lock_click")  # The heavy clunk of a bank settling.
+		_refresh()
+		var path := _walkway()
+		if not path.is_empty():
+			_drag = -1
+			_celebrate(path)
+
+
+func _end_drag() -> void:
+	_drag = -1
+	_refresh()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -230,6 +295,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_move_selected(Vector2i.UP)
 	elif event.is_action_pressed("menu_down") or event.is_action_pressed("ui_down"):
 		_move_selected(Vector2i.DOWN)
+	elif event.is_action_pressed("ui_focus_next") or event.is_action_pressed("ui_focus_prev"):
+		var step := -1 if event.is_action_pressed("ui_focus_prev") else 1
+		_select(posmod(_selected + step, _pieces.size()) if _selected >= 0 else 0)
 	elif event is InputEventKey and event.pressed and event.keycode == KEY_BACKSPACE:
 		_undo()
 	else:
@@ -291,4 +359,6 @@ func _draw_board() -> void:
 			b.draw_rect(box, Color(0.25, 0.27, 0.3), false)
 		if i == _selected:
 			b.draw_rect(box.grow(1), AMBER, false)
+		elif i == _hover:
+			b.draw_rect(box.grow(1), Color(AMBER, 0.45), false)
 		b.draw_string(get_theme_default_font(), box.position + Vector2(1, 7), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.8))
