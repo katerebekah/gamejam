@@ -159,7 +159,7 @@
         },
         "sets": ["has_key"],
         "text": [
-          {"speaker": "rumpelstiltskin", "mood": "furious", "text": "His face goes red, then purple. He stamps so hard the shelves rattle."},
+          {"speaker": "rumpelstiltskin", "mood": "furious", "text": "His face goes red, then purple. He stamps so hard the shelves rattle.", "shake": true},
           {"speaker": "rumpelstiltskin", "mood": "stomp", "text": "He flings the key at your feet and stomps back into his book. It slams shut behind him."}
         ]
       }
