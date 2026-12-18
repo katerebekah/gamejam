@@ -9,7 +9,9 @@
     "bg_steps_dawn": {"path": "res://assets/art/backgrounds/bg_steps_dawn.png", "size": [320, 180], "note": "Ending, the library's front steps at dawn, full daylight palette"},
     "bg_conference": {"path": "res://assets/art/backgrounds/bg_conference.png", "size": [320, 180], "note": "Conference room (stretch)"},
     "bg_fiction": {"path": "res://assets/art/backgrounds/bg_fiction.png", "size": [320, 180], "note": "Fiction room (stretch)"},
-    "bg_nonfiction": {"path": "res://assets/art/backgrounds/bg_nonfiction.png", "size": [320, 180], "note": "Non-fiction room (stretch), folio closed"}
+    "bg_nonfiction": {"path": "res://assets/art/backgrounds/bg_nonfiction.png", "size": [320, 180], "note": "Non-fiction room (stretch), folio closed"},
+    "bg_gallery": {"path": "res://assets/art/backgrounds/bg_gallery.png", "size": [320, 180], "note": "Exhibition gallery: three cases, the framed picture left plain at [104,15,112,39], drawn fully lit"},
+    "bg_archives": {"path": "res://assets/art/backgrounds/bg_archives.png", "size": [320, 180], "note": "Archives: compact shelving, one bank slid across the aisle, drawn fully lit"}
   },
   "portraits": {
     "portrait_librarian": {"path": "res://assets/art/portraits/portrait_librarian.png", "size": [64, 64], "note": "The Librarian, neutral"},
@@ -58,7 +60,19 @@
     "ov_conference_keypad_green": {"path": "res://assets/art/overlays/ov_conference_keypad_green.png", "size": [320, 180], "note": "Conference: keypad display lit green (flash), on a transparent 320x180 layer that lines up with bg_conference"},
     "ov_fiction_lock_open": {"path": "res://assets/art/overlays/ov_fiction_lock_open.png", "size": [320, 180], "note": "Fiction: letter lock lit green, bolt drawn (flash), on a transparent 320x180 layer that lines up with bg_fiction"},
     "ov_nonfiction_lock_open": {"path": "res://assets/art/overlays/ov_nonfiction_lock_open.png", "size": [320, 180], "note": "Non-fiction: number lock lit green, bolt drawn (flash), on a transparent 320x180 layer that lines up with bg_nonfiction"},
-    "ov_nonfiction_folio_heron": {"path": "res://assets/art/overlays/ov_nonfiction_folio_heron.png", "size": [320, 180], "note": "Non-fiction: Birds of America open to the heron, on a transparent 320x180 layer that lines up with bg_nonfiction"}
+    "ov_nonfiction_folio_heron": {"path": "res://assets/art/overlays/ov_nonfiction_folio_heron.png", "size": [320, 180], "note": "Non-fiction: Birds of America open to the heron, on a transparent 320x180 layer that lines up with bg_nonfiction"},
+    "ov_gallery_door_open": {"path": "res://assets/art/overlays/ov_gallery_door_open.png", "size": [320, 180], "note": "Gallery: the door swung open onto dark, on a transparent 320x180 layer that lines up with bg_gallery"},
+    "ov_gallery_frame_open": {"path": "res://assets/art/overlays/ov_gallery_frame_open.png", "size": [320, 180], "note": "Gallery: the picture frame hinged open, the page behind, on a transparent 320x180 layer that lines up with bg_gallery"},
+    "ov_archives_aisle_open": {"path": "res://assets/art/overlays/ov_archives_aisle_open.png", "size": [320, 180], "note": "Archives: the aisle cleared, light along the floor, the manuscript box by the exit, on a transparent 320x180 layer that lines up with bg_archives"},
+    "ov_computer_bank_mouse_leap": {"path": "res://assets/art/overlays/ov_computer_bank_mouse_leap.png", "size": [320, 180], "note": "Computer bank: the mouse mid-leap out of the drawer, motion lines and flying paper (flash), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_lit_monitor1": {"path": "res://assets/art/overlays/ov_computer_bank_lit_monitor1.png", "size": [320, 180], "note": "Computer bank: monitor 1 (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_lit_monitor2": {"path": "res://assets/art/overlays/ov_computer_bank_lit_monitor2.png", "size": [320, 180], "note": "Computer bank: monitor 2 (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_lit_monitor3": {"path": "res://assets/art/overlays/ov_computer_bank_lit_monitor3.png", "size": [320, 180], "note": "Computer bank: monitor 3 (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_lit_monitor4": {"path": "res://assets/art/overlays/ov_computer_bank_lit_monitor4.png", "size": [320, 180], "note": "Computer bank: monitor 4 (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_lit_monitor5": {"path": "res://assets/art/overlays/ov_computer_bank_lit_monitor5.png", "size": [320, 180], "note": "Computer bank: monitor 5 (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_lit_printer": {"path": "res://assets/art/overlays/ov_computer_bank_lit_printer.png", "size": [320, 180], "note": "Computer bank: the printer (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_lit_radio": {"path": "res://assets/art/overlays/ov_computer_bank_lit_radio.png", "size": [320, 180], "note": "Computer bank: the radio on the shelf (decoy) (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_lit_fan": {"path": "res://assets/art/overlays/ov_computer_bank_lit_fan.png", "size": [320, 180], "note": "Computer bank: the desk fan on the shelf (decoy) (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"}
   },
   "pages": {
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
@@ -141,5 +155,12 @@
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
+  },
+  "gallery": {
+    "gallery_picture": {"path": "res://assets/art/gallery/gallery_picture.png", "size": [112, 39], "note": "Gallery picture, pale: pond with the moon's reflection, tree stumps, a path ending at nothing. Fills the frame rect [104,15,112,39]"},
+    "gallery_finished": {"path": "res://assets/art/gallery/gallery_finished.png", "size": [112, 39], "note": "Gallery picture finished, woodcut detail: moon over the pond, pines on the stumps, cottage with chimney smoke"},
+    "sil_moon": {"path": "res://assets/art/gallery/sil_moon.png", "size": [9, 13], "note": "Shadow of the saucer: a crescent moon"},
+    "sil_forest": {"path": "res://assets/art/gallery/sil_forest.png", "size": [44, 32], "note": "Shadow of the comb: a pine forest"},
+    "sil_cottage": {"path": "res://assets/art/gallery/sil_cottage.png", "size": [20, 23], "note": "Shadow of the key: a cottage with chimney smoke"}
   }
 }
