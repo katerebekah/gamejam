@@ -6,6 +6,7 @@
   "opening": [
     "Everything here is shorter than you. Low shelves. Tiny chairs. The smell of crayons.",
     "Your candle finds rows of spines, a rug printed with flowers and stars, a sign in round paint: STORY TIME.",
+    "One low shelf stands half empty. Its books lie scattered across the rug, face down and splayed, as if story time stopped in the middle of a sentence.",
     "Books. Shelves and shelves of them, all the way into the dark.",
     "Behind you the door locks itself. The flame keeps shrinking."
   ],
@@ -13,7 +14,42 @@
   "page": 3,
   "actions": [
     {
+      "id": "shelve_books",
+      "hotspot": [2, 93, 84, 27],
+      "label": "Shelve the books",
+      "cost": 0,
+      "forbids": [
+        "shelved"
+      ],
+      "text": "You kneel on the rug. A shelf like this goes in order, A to Z by title.",
+      "minigame": {
+        "type": "sequence",
+        "settings": {
+          "items": [
+            "Aesop's Fables",
+            "Grimm's Fairy Tales",
+            "Mother Goose",
+            "Peter Rabbit",
+            "The Velveteen Rabbit"
+          ],
+          "layout": ["Aesop's Fables", "Grimm's Fairy Tales", "Mother Goose", "Peter Rabbit", "The Velveteen Rabbit"],
+          "screens": [[2, 93, 16, 9], [11, 104, 16, 9], [29, 111, 16, 9], [49, 110, 16, 9], [70, 106, 16, 9]],
+          "closeup": "spine",
+          "prompt": "Shelve them A to Z by title.",
+          "wrong_cost": 1
+        },
+        "sets": [
+          "shelved"
+        ],
+        "text": [
+          "Aesop. Grimm. Mother Goose. Peter Rabbit. The Velveteen Rabbit.",
+          "The last book slides home. Along the shelf, a few other spines shiver, as if something inside them just woke up."
+        ]
+      }
+    },
+    {
       "id": "open_gretel",
+      "requires": ["shelved"],
       "cost": 0,
       "label": "Open Hansel and Gretel",
       "sets": ["met_gretel"],
@@ -26,6 +62,7 @@
     },
     {
       "id": "open_rumpel",
+      "requires": ["shelved"],
       "cost": 0,
       "label": "Open the straw book",
       "sets": ["met_rumpel"],
@@ -38,6 +75,7 @@
     },
     {
       "id": "open_nancy",
+      "requires": ["shelved"],
       "cost": 0,
       "label": "Open Nancy Drew",
       "sfx": "book_open",
