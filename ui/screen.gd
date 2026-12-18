@@ -16,6 +16,9 @@ const CANDLE_MIN := 12.0
 const CANDLE_MAX := 48.0
 const LAMP_RADIUS := 104.0
 const LIT_RADIUS := 1000.0
+## Room transition: the iris's open radius (past the screen's corners) and its time each way.
+const IRIS_OPEN := 196.0
+const IRIS_TIME := 0.8
 ## Wash style: how dark the room gets with a full candle and just before it runs out.
 const WASH_FULL := 0.08
 const WASH_LOW := 0.7
@@ -95,6 +98,11 @@ var _spots: Control
 var _spot_tag: PanelContainer
 var _spot_label: Label
 var _sound: Control
+## Room transition: an iris to black over everything but the sound icon.
+var _curtain: ColorRect
+var _curtain_tween: Tween
+var _covered := false
+var _shake_tween: Tween
 var _sound_on := true
 ## On the web, sound starts off and the first click or key turns it on, unless
 ## the player used the sound icon first.
@@ -202,6 +210,16 @@ func _ready() -> void:
 	_spot_tag.hide()
 
 	# Sound icon, top left and above everything, so it works on every screen.
+	_curtain = _add(ColorRect.new(), Vector2.ZERO, SIZE)
+	_curtain.material = ShaderMaterial.new()
+	_curtain.material.shader = load("res://shaders/iris.gdshader")
+	_curtain.material.set_shader_parameter("rect_size", SIZE)
+	_curtain.gui_input.connect(func(event: InputEvent):
+		if _curtain_tween and event.is_action_pressed("click"):
+			_curtain.accept_event()
+			_curtain_tween.custom_step(IRIS_TIME))
+	_curtain.hide()
+
 	_sound = _sound_icon()
 	add_child(_sound)
 	_sound.position = Vector2(4, 4)
@@ -367,6 +385,51 @@ func set_overlays(asset_ids: Array) -> void:
 			_add(TextureRect.new(), Vector2.ZERO, SIZE, _overlays).texture = texture
 
 
+## Jolts the whole screen for 0.3 s: whole-pixel jitter that dies away. Returns at once.
+func shake() -> void:
+	if _shake_tween:
+		_shake_tween.kill()
+	_shake_tween = create_tween()
+	_shake_tween.tween_method(func(t: float):
+		var amount := 3.0 * (1.0 - t)
+		position = Vector2(randf_range(-amount, amount), randf_range(-amount, amount)).round(),
+		0.0, 1.0, 0.3)
+	_shake_tween.tween_callback(func(): position = Vector2.ZERO)
+
+
+## Coroutine. Closes an iris to black from the screen's edge to its middle,
+## with a candle-like flicker as it nears the end.
+func cover_room() -> void:
+	_covered = true
+	_curtain.show()
+	_curtain.mouse_filter = MOUSE_FILTER_STOP
+	await _iris(IRIS_OPEN, 0.0)
+
+
+## Coroutine. Opens the iris on the new room. Returns at once when nothing is covered.
+func reveal_room() -> void:
+	if not _covered:
+		return
+	await _iris(0.0, IRIS_OPEN)
+	_covered = false
+	_curtain.hide()
+	_curtain.mouse_filter = MOUSE_FILTER_IGNORE
+
+
+func _iris(from: float, to: float) -> void:
+	if _curtain_tween:
+		_curtain_tween.kill()
+	_curtain_tween = create_tween()
+	_curtain_tween.tween_method(func(r: float):
+		# Stepped 12 times a second with a small wobble, like a guttering flame.
+		var t := floorf(Time.get_ticks_msec() / 83.0)
+		var wobble := 3.0 * sin(t * 1.7) if r > 4.0 and r < IRIS_OPEN - 8.0 else 0.0
+		_curtain.material.set_shader_parameter("radius", maxf(r + wobble, 0.0)),
+		from, to, IRIS_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await _curtain_tween.finished
+	_curtain_tween = null
+
+
 func minigame_layer() -> Control:
 	return _minigames
 
@@ -433,6 +496,11 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_echo():
+		return
+	# A click or Enter during a room transition skips to its end.
+	if _curtain_tween and _is_advance(event):
+		get_viewport().set_input_as_handled()
+		_curtain_tween.custom_step(IRIS_TIME)
 		return
 	if _waiting:
 		if _is_advance(event):
@@ -642,7 +710,8 @@ func _tween_light(setter: Callable, from: float, target: float, duration: float)
 	if _radius_tween:
 		_radius_tween.kill()
 	_radius_tween = create_tween()
-	if duration <= 0.0:
+	# Behind the room transition nobody sees the light change, so it snaps.
+	if duration <= 0.0 or _covered:
 		setter.call(target)
 		_radius_tween.tween_interval(0.0)
 		return
