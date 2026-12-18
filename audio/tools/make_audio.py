@@ -7,7 +7,7 @@ Effects and the blip come from a small sfxr-style retro sound generator (wave
 type, envelope with punch, frequency slide, vibrato, low- and high-pass filter),
 defined in the "Generator" section. The theme is written note by note in the
 "Theme" section and rendered as four stems that play in sync and build with the
-light: dark (a faint drone), candle (+ the melody on one pulse voice), lamp
+light: dark (a quiet, muffled lo-fi tune), candle (+ the melody on one pulse voice), lamp
 (+ bass and broken chords), lit (+ harmony, sparkle, and drums).
 
 Rain source: "Rain" by ezwa, pdsounds.org record 682, released into the public
@@ -303,13 +303,33 @@ class Track:
 
 
 def stem_dark():
-	# Near silence: a low drone on each bar's root, and a faint high note now and then.
+	# A quiet lo-fi tune heard through a wall: soft keys on each bar's chord, a
+	# slow bass, a muffled thump on beats 1 and 3, and a sparse low counter-line.
+	# It follows the same chords, so the candle melody sits on top of it.
 	tr = Track()
 	for bar in range(len(CHORDS)):
-		tr.note("tri", midi(CHORDS[bar][0]) - 12, bar * BAR, BAR, 0.16, attack=0.8, decay=9, sustain=1, release=0.8)
-		if bar % 4 == 3:
-			tr.note("tri", chord_notes(bar, 6)[0], bar * BAR + 4, 2, 0.05, decay=0.4, sustain=0, release=0.6)
-	return tr.buf
+		pos = bar * BAR
+		root = midi(CHORDS[bar][0])
+		tr.note("tri", root - 12, pos, 7.5, 0.30, attack=0.02, decay=0.9, sustain=0.5, release=0.3)
+		tones = chord_notes(bar, 3)
+		# Keys: the chord rolled gently on beat 1, then two soft stabs.
+		for k, m in enumerate(tones):
+			tr.note("sine", m, pos + k * 0.25, 3.5, 0.10, attack=0.01, decay=0.6, sustain=0.3, release=0.4, vib=0.004)
+			tr.note("tri", m + 12, pos + k * 0.25, 3.5, 0.03, attack=0.01, decay=0.4, sustain=0.2, release=0.4)
+		for step in (5, 6.5):
+			for m in tones[1:]:
+				tr.note("sine", m, pos + step, 1.0, 0.06, attack=0.01, decay=0.3, sustain=0.2, release=0.2)
+		if bar % 2 == 1:
+			tr.note("tri", chord_notes(bar, 4)[bar // 2 % 3], pos + 3, 2, 0.06, decay=0.5, sustain=0.3, release=0.4)
+	buf = tr.buf
+	for beat in range(0, len(CHORDS) * 4, 2):
+		thump = voice("sine", slide(110, 50, 100, 0.5), envelope(0.002, 0.02, 0.14), vol=0.22)
+		start = secs(beat * 2 * EIGHTH)
+		buf[start:start + len(thump)] += thump
+	# Muffle it as if through a wall. Filter two loops and keep the second, so
+	# the filter is already settled where the loop wraps.
+	n = len(buf)
+	return lowpass(lowpass(np.tile(buf, 2), 650), 900)[n:]
 
 
 def stem_candle():
@@ -372,17 +392,17 @@ MUSIC_GAIN = 0.8  # Headroom so all four stems together stay under full scale.
 # ---------------------------------------------------------------- Rain
 
 def rain(source):
-	# 34 seconds of steady rain, behind glass: muffled, quiet, and looped with a crossfade.
+	# 34 seconds of steady rain, behind glass: a faint, muffled patter with the
+	# hiss cut by steep low-pass filters, looped with a crossfade.
 	raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(source), "-ac", "1", "-ar", str(SR),
-		"-f", "f32le", "-"], capture_output=True, check=True).stdout
+		"-af", "lowpass=f=600,lowpass=f=600,lowpass=f=900,highpass=f=90", "-f", "f32le", "-"],
+		capture_output=True, check=True).stdout
 	x = np.frombuffer(raw, dtype=np.float32).astype(float)[secs(3):secs(37)]
-	x = lowpass(lowpass(x, 1100), 1600)
-	x = highpass(x, 80)
 	fade = secs(2)
 	ramp = np.linspace(0, 1, fade)
 	loop = x[fade:].copy()
 	loop[-fade:] = x[-fade:] * np.sqrt(1 - ramp) + x[:fade] * np.sqrt(ramp)
-	return loop / np.sqrt(np.mean(loop ** 2)) * 10 ** (-24 / 20)
+	return loop / np.sqrt(np.mean(loop ** 2)) * 10 ** (-30 / 20)
 
 
 def main():

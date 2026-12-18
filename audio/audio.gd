@@ -13,7 +13,7 @@ extends Node
 const LAYERS: Array[String] = ["dark", "candle", "lamp", "lit"]
 ## Seconds a music layer takes to fade in or out.
 const FADE := 2.0
-const RAIN_VOLUME := 0.6
+const RAIN_VOLUME := 0.5
 ## Effects that can sound at once, so a candle tick doesn't cut off a thud.
 const SFX_VOICES := 4
 ## Shortest gap between text blips, so a fast typewriter doesn't buzz.
