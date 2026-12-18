@@ -2,7 +2,12 @@
   "name": "Supply closet",
   "background": "bg_closet",
   "light": "dark",
-  "candle": 0,
+  "candle": 4,
+  "candle_out": "dark",
+  "candle_out_text": [
+    "The flame shrinks to a bead and drowns in its own wax.",
+    "Dark again. But your fingers remember the bundle on the shelf."
+  ],
   "opening": [
     "Cold floor. Total dark.",
     "You don't remember lying down. You don't remember anything at all.",
@@ -67,7 +72,7 @@
       "sets": ["has_candle"],
       "text": [
         "Bottles. A stack of something papery. A pile of tiny bent wires that slide through your fingers.",
-        "Then a smooth, waxy stick with a stiff thread at one end. A candle, never lit."
+        "Then a bundle of smooth, waxy sticks tied with string, each with a stiff thread at one end. Five candles, never lit."
       ]
     },
     {
@@ -76,10 +81,11 @@
       "requires": ["has_candle", "has_match"],
       "sets": ["candle_lit"],
       "light": "candle",
+      "cost": 0,
       "sfx": "match_strike",
       "text": [
         "The match scratches, sputters, and flares.",
-        "The wick takes the flame. A small amber circle opens around you.",
+        "You slip one candle from the bundle. The wick takes the flame. A small amber circle opens around you.",
         "Cluttered shelves: boxes, bottles, stacked papers, a spill of paper clips, a squat wooden cabinet of little drawers. A door with a brass lock. Somewhere in all this, there has to be a key."
       ]
     },
@@ -87,20 +93,20 @@
       "id": "search_for_key",
       "label": "Search by candlelight",
       "requires": ["candle_lit"],
+      "forbids": ["candle_out"],
       "text": "You raise the candle and sweep its light along the shelves.",
       "minigame": {
         "type": "light_search",
         "settings": {
-          "target": "small_box",
           "wrong_cost": 0,
           "spots": [
-            {"id": "small_box", "rect": [122, 61, 25, 18], "text": "A small tin box, dented at one corner. Something inside rattles."},
-            {"id": "large_box", "rect": [58, 50, 34, 29], "text": "A big cardboard box. Rubber bands and a dead flashlight. No key."},
-            {"id": "medium_box", "rect": [93, 55, 28, 24], "text": "A shoebox full of pencil stubs. Nothing else."},
-            {"id": "card_catalog", "rect": [182, 14, 63, 28], "text": "A wooden cabinet of little drawers. Each one holds a row of yellowed cards, and nothing else."},
-            {"id": "papers", "rect": [186, 52, 53, 27], "text": "Folders and loose papers, soft with damp. You leaf through them. Nothing hidden here."},
-            {"id": "bottles", "rect": [77, 85, 60, 25], "text": "Two spray bottles and a jug. They slosh. Just cleaner."},
-            {"id": "paper_clips", "rect": [190, 97, 46, 13], "text": "A heap of paper clips. You stir them with a finger. Only clips."}
+            {"name": "the small box", "rect": [122, 61, 25, 18], "target": true},
+            {"name": "the large box", "rect": [58, 50, 34, 29], "text": "A big cardboard box. Rubber bands and a dead flashlight. No key."},
+            {"name": "the medium box", "rect": [93, 55, 28, 24], "text": "A shoebox full of pencil stubs. Nothing else."},
+            {"name": "the card catalog", "rect": [182, 14, 63, 28], "text": "A wooden cabinet of little drawers. Each one holds a row of yellowed cards, and nothing else."},
+            {"name": "the stack of papers", "rect": [186, 52, 53, 27], "text": "Folders and loose papers, soft with damp. You leaf through them. Nothing hidden here."},
+            {"name": "the bottles", "rect": [77, 85, 60, 25], "text": "Two spray bottles and a jug. They slosh. Just cleaner."},
+            {"name": "the paper clips", "rect": [190, 97, 46, 13], "text": "A heap of paper clips. You stir them with a finger. Only clips."}
           ]
         },
         "sets": ["has_key"],
@@ -110,6 +116,21 @@
           "A small brass key."
         ]
       }
+    },
+    {
+      "id": "light_another",
+      "label": "Light another candle",
+      "requires": ["candle_out"],
+      "retires": ["candle_out"],
+      "repeatable": true,
+      "refill": true,
+      "light": "candle",
+      "cost": 0,
+      "sfx": "match_strike",
+      "text": [
+        "You pull another candle from the bundle and strike a match.",
+        "The amber circle opens again."
+      ]
     },
     {
       "id": "unlock_door",
