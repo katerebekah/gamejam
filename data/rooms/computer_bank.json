@@ -70,7 +70,7 @@
           "cords": [
             {
               "name": "the radio",
-              "rect": [241, 33, 20, 19],
+              "rect": [241, 37, 21, 15],
               "needed": false,
               "text": "The little radio by the door crackles to life: static, then a dance band from very far away. Not what the door wants. You pull the plug back out.",
               "lit": "ov_computer_bank_lit_radio"
@@ -89,7 +89,7 @@
             },
             {
               "name": "the desk fan",
-              "rect": [196, 36, 14, 17],
+              "rect": [196, 30, 16, 22],
               "needed": false,
               "text": "The desk fan on the shelf stutters and spins, and the sticky notes flutter. Not what the door wants. You unplug it.",
               "lit": "ov_computer_bank_lit_fan"
