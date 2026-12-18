@@ -1,22 +1,23 @@
-// Light mask: blue-black darkness everywhere except a circle of light.
-// The edge is ordered-dithered in screen pixels so it reads as pixel art, the
-// circle darkens in bands toward its edge, and the inside takes a faint tint
-// (amber for the candle, warm white for the lamp). ui/screen.gd sets every uniform.
+// Light mask: full light within `radius` of the center, fading over `softness`
+// pixels down to the `ambient` floor (0 is black). The fade is stepped and
+// ordered-dithered in screen pixels so it reads as pixel art, and the light
+// takes a faint tint (amber for the candle, warm white for the lamp).
+// ui/screen.gd sets every uniform.
 shader_type canvas_item;
 render_mode unshaded;
 
-// Circle center and radius in pixels of the masked rect (the 320x180 screen).
+// Light center, and the radius of full light, in pixels of the 320x180 screen.
 uniform vec2 center = vec2(156.0, 62.0);
 uniform float radius = 0.0;
 uniform vec2 rect_size = vec2(320.0, 180.0);
-// Width in pixels of the dithered edge.
+// Width in pixels of the fade from full light to the ambient floor.
 uniform float softness = 8.0;
 // Pixels the radius wobbles by, for a candle flame. 0 is steady.
 uniform float flicker = 0.0;
 // Wash style: no circle. The whole room shows under an even dim that is a
 // little darker toward the right edge. 0 is clear, 1 is fully dark.
 uniform bool wash_mode = false;
-// Circle style: how much of the room shows outside the circle, 0 (black) to 1.
+// Circle style: how much of the room shows past the fade, 0 (black) to 1.
 uniform float ambient = 0.0;
 uniform float wash_dark = 0.0;
 uniform vec4 dark_color : source_color = vec4(0.02, 0.03, 0.06, 1.0);
@@ -43,15 +44,11 @@ void fragment() {
 			r = max(r + flicker * (0.6 * sin(t * 13.0) + 0.4 * sin(t * 7.3 + 1.7)), 0.0);
 		}
 		float d = distance(px + 0.5, center);
-		// 0 well inside the circle, 1 past its edge.
-		float edge = r <= 0.0 ? 1.0 : clamp((d - (r - softness)) / softness, 0.0, 1.0);
-		if (edge > threshold) {
-			COLOR = vec4(dark_color.rgb, 1.0 - ambient);
-		} else {
-			// Darken in three bands from the middle third outward.
-			float shade = clamp((d - r * 0.35) / max(r * 0.65, 1.0), 0.0, 1.0);
-			shade = floor(shade * 3.0) / 3.0 * 0.45;
-			COLOR = vec4(mix(tint.rgb, dark_color.rgb, shade / 0.45), mix(tint.a, 1.0, shade));
-		}
+		// 0 in full light, 1 past the fade.
+		float fade = r <= 0.0 ? 1.0 : clamp((d - r) / max(softness, 1.0), 0.0, 1.0);
+		// Eight dithered steps between full light and the floor.
+		float q = fade * 8.0;
+		float a = (floor(q) + (fract(q) > threshold ? 1.0 : 0.0)) / 8.0 * (1.0 - ambient);
+		COLOR = vec4(mix(tint.rgb, dark_color.rgb, min(fade * 3.0, 1.0)), max(a, tint.a * (1.0 - fade)));
 	}
 }
