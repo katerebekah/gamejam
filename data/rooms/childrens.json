@@ -14,7 +14,7 @@
     "Near the shelf, one book already lies open. A young woman with a magnifying glass leans out of it, as if she'd been waiting for you.",
     {"speaker": "nancy_drew", "text": "Finally. I'm Nancy. Nancy Drew. Don't mind the magnifying glass."},
     {"speaker": "nancy_drew", "text": "The characters in this room can't step out of a book that's lost. Every story has to be home on its shelf before any of them will wake."},
-    {"speaker": "nancy_drew", "text": "That storytime shelf goes in order, A to Z by title. Start there."}
+    {"speaker": "nancy_drew", "text": "So start with anything that isn't where it belongs."}
   ],
   "overlays": [
     {"art": "ov_childrens_nancy_open"},
@@ -65,7 +65,7 @@
           "Aesop. Grimm. Mother Goose. Thumbelina. The Velveteen Rabbit.",
           "The last book slides home. Along the shelf, a few other spines shiver, as if something inside them just woke up.",
           {"speaker": "nancy_drew", "text": "That's better. Now look around. Something's been waking up."},
-          {"speaker": "nancy_drew", "text": "That big book leaning on the door looks like it wants to be opened."}
+          {"speaker": "nancy_drew", "text": "Some of these stories look ready to be opened."}
         ]
       }
     },
@@ -81,7 +81,7 @@
         "You open the book. A girl steps out of the oven's glow, brushing ash from her apron.",
         {"speaker": "gretel", "text": "You're lost too? Then do what we did. Follow the crumbs. They always lead somewhere."},
         {"speaker": "gretel", "text": "There's a trail across the floor. Somebody's been eating gingerbread in the dark."},
-        {"speaker": "nancy_drew", "text": "Crumbs. Bring your candle down low to the floor and see where they go."}
+        {"speaker": "nancy_drew", "text": "Small things hide in the dark. Keep your candle close and look carefully."}
       ]
     },
     {
@@ -96,7 +96,7 @@
         "Straw spills from the pages. A little man hops out, no taller than the chairs, and jingles a key at you.",
         {"speaker": "rumpelstiltskin", "text": "Want this, do you? It's the door key. I'll trade it."},
         {"speaker": "rumpelstiltskin", "text": "Tell me my name, and it's yours. Guess all night if you like. Nobody ever does."},
-        {"speaker": "nancy_drew", "text": "He won't give that key up easily. Somebody in here must have seen him around. The girl in the gingerbread book, maybe?"}
+        {"speaker": "nancy_drew", "text": "He won't give that key up easily. Maybe someone else in here has been watching him."}
       ]
     },
     {
@@ -163,7 +163,7 @@
         "text": [
           {"speaker": "rumpelstiltskin", "mood": "furious", "text": "His face goes red, then purple. He stamps so hard the shelves rattle.", "shake": true, "sfx": "shelf_rattle"},
           {"speaker": "rumpelstiltskin", "mood": "stomp", "text": "He flings the key at your feet and stomps back into his book. It slams shut behind him."},
-          {"speaker": "nancy_drew", "text": "A little key for a little door. I wonder which one."}
+          {"speaker": "nancy_drew", "text": "Now, what would a key like that open? Have a look around."}
         ]
       }
     },
