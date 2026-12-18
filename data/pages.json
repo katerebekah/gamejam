@@ -1,0 +1,8 @@
+{
+  "pages": [
+    {"number": 1, "title": "The Book of Lamps", "art": "page_1", "text": "Once, this place kept a book unlike the others. Its pages held light, and each night the Librarian read one aloud, and every lamp woke."},
+    {"number": 2, "title": "The Book of Lamps", "art": "page_2", "text": "A library lends what it keeps. One evening the book was lent, and its due date came and went."},
+    {"number": 3, "title": "The Book of Lamps", "art": "page_3", "text": "Without it the lamps dimmed a little every year. The Librarian wrote the story down from memory and hid the pages among the others, so it could never be lost."},
+    {"number": 4, "title": "The Book of Lamps", "art": "page_4", "text": "Tonight the last lamp went out. The doors locked and the building waited for someone who could tell the story whole."}
+  ]
+}

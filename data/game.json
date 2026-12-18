@@ -1,0 +1,14 @@
+{
+  "title": "Illustro",
+  "rooms": ["placeholder"],
+  "candle_out_text": "The flame drowns. You feel your way back to where you came in.",
+  "ending": {
+    "background": "bg_steps_dawn",
+    "light": "lit",
+    "text": [
+      "PLACEHOLDER ENDING. The lights come up, the doors open, and you step into daylight.",
+      "You wake on the front steps at dawn. The Librarian is unlocking the door.",
+      "In your returns stack: a thin old book you don't remember borrowing. The Book of Lamps. Due 1926."
+    ]
+  }
+}
