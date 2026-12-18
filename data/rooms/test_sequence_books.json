@@ -2,23 +2,67 @@
   "name": "Test: sequence as a bookshelf",
   "background": "bg_childrens",
   "light": "lamp",
-  "opening": "TEST ROOM. Shelve the books in A to Z title order. Point at a book to read its spine.",
+  "opening": "TEST ROOM. Shelve the books in A to Z title order. Point at a book to read its spine. The shelf is checked once it's full.",
   "exit_flag": "shelved",
   "actions": [
     {
-      "id": "shelve", "label": "Shelve the books", "cost": 0,
+      "id": "shelve",
+      "label": "Shelve the books",
+      "cost": 0,
       "minigame": {
         "type": "sequence",
         "settings": {
-          "items": ["Aladdin", "Cinderella", "Hansel and Gretel", "Rumpelstiltskin"],
-          "layout": ["Hansel and Gretel", "Aladdin", "Rumpelstiltskin", "Cinderella"],
-          "screens": [[60, 96, 22, 12], [110, 100, 22, 12], [170, 94, 22, 12], [230, 100, 22, 12]],
+          "items": [
+            "Aesop's Fables",
+            "Grimm's Fairy Tales",
+            "Treasure Island",
+            "The Velveteen Rabbit"
+          ],
+          "layout": [
+            "Treasure Island",
+            "Aesop's Fables",
+            "The Velveteen Rabbit",
+            "Grimm's Fairy Tales"
+          ],
+          "screens": [
+            [
+              60,
+              96,
+              22,
+              12
+            ],
+            [
+              110,
+              100,
+              22,
+              12
+            ],
+            [
+              170,
+              94,
+              22,
+              12
+            ],
+            [
+              230,
+              100,
+              22,
+              12
+            ]
+          ],
           "closeup": "spine",
           "shelf": true,
           "prompt": "Shelve them A to Z.",
-          "wrong_cost": 0
+          "wrong_cost": 0,
+          "wrong_line": "Not quite. Try A to Z again.",
+          "wrong_lines_by_item": {
+            "The Velveteen Rabbit": "Remember, we skip words like A, An and The."
+          },
+          "speaker": "nancy_drew"
         },
-        "sets": ["shelved"],
+        "sets": [
+          "shelved"
+        ],
         "text": "The last book slides into place."
       }
     }
