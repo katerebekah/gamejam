@@ -12,7 +12,7 @@
     {"art": "ov_archives_aisle_open", "requires": ["aisle_open"]}
   ],
   "exit_flag": "door_open",
-  "page": 5,
+  "page": 6,
   "actions": [
     {
       "id": "try_crank",

@@ -28,7 +28,7 @@ Which streams use which files:
 | Stream | Interface files it uses |
 | --- | --- |
 | Screen and UI | `core/screen_contract.gd`, `core/events.gd`, `core/game_state.gd` (read), `core/assets.gd` + `core/asset_manifest.json`, `core/content.gd` (character names), `audio/audio.gd` (`play_blip`), input map in `project.godot` |
-| Minigames | `core/minigame.gd`, `core/screen_contract.gd` (`show_text`, `clear_text`, `minigame_layer`), `core/game_state.gd` (read), `core/assets.gd`, `audio/audio.gd` (`play_sfx`), [Minigame settings](#minigame-settings), input map |
+| Minigames | `core/minigame.gd`, `core/screen_contract.gd` (`show_text`, `minigame_layer`), `core/game_state.gd` (read), `core/assets.gd`, `audio/audio.gd` (`play_sfx`), [Minigame settings](#minigame-settings), input map |
 | Rooms and story | [Data files](#data-files), `core/content.gd`, `core/room_logic.gd`, [Minigame settings](#minigame-settings), asset and sound ids in `core/asset_manifest.json`, `core/tools/check_data.gd`, `core/tools/playtest.gd` |
 | Art | `core/asset_manifest.json` (ids, paths, sizes), [Art and audio](#art-and-audio) style notes |
 | Audio | `audio/audio.gd`, `core/asset_manifest.json` (audio ids and paths), `core/events.gd`, `blip_pitch` in `data/characters.json` |
@@ -115,7 +115,7 @@ Illustro is a retro 2D visual-novel escape game. You wake in total darkness with
 | 3 | Children's section | Without it the lamps dimmed a little every year. The Librarian wrote the story down from memory and hid the pages among the others, so it could never be lost. |
 | 4 | Reference desk (before the retelling) | Tonight the last lamp went out. The doors locked and the building waited for someone who could tell the story whole. |
 
-The rooms after the children's section add pages between page 3 and the last page: the pictures she remembered (gallery, page 4), everything she kept (archives, page 5), the overdue notices she sent year after year (conference, page 6), the characters who tried to light the lamps their own way (fiction, page 7), and what a library is for (non-fiction, page 8). The last page, 9, lies on the reference desk. Pages 4 and 5 have temporary text; their woodcuts are `page_gallery` and `page_archives`.
+The rooms after the children's section add pages between page 3 and the last page: the model library she lit by hand, and her warm-only ink (office, page 4), the pictures she remembered (gallery, page 5), everything she kept (archives, page 6), the overdue notices she sent year after year (conference, page 7), the characters who tried to light the lamps their own way (fiction, page 8), and what a library is for (non-fiction, page 9). The last page, 10, lies on the reference desk. Pages 4 to 6 have temporary text; pages 4, 5 and 6 use `page_office`, `page_gallery` and `page_archives`.
 
 **The frame.** You came after closing to drop your returns in the book slot. You sat on the front steps to wait out the rain and fell asleep. The game is the dream.
 
@@ -150,7 +150,7 @@ The rooms after the children's section add pages between page 3 and the last pag
 
 ### Rooms
 
-The order in `data/game.json` is the supply closet, computer bank, children's section, exhibition gallery, archives, conference room, fiction, non-fiction, then the reference desk. The room design brief adds the Librarian's office before the gallery once its art and minigame land. Whether the conference room, fiction and non-fiction stay is still open with Kate.
+The order in `data/game.json` is the supply closet, computer bank, children's section, Librarian's office, exhibition gallery, archives, conference room, fiction, non-fiction, then the reference desk: ten rooms, each with a real puzzle.
 
 **1. Supply closet (core).** Light: dark. Teaches: the action menu, unlocking actions, light search. Opens: "Cold floor. Total dark. You don't remember lying down." Goal: find the candle and a match by touch. Then sweep the candlelight over the cluttered shelves to find the key. Page 1 is folded around the key. The first puzzle has two halves: the candle is on the shelf, and the match is on a top shelf you can only reach from the bucket.
 
@@ -166,7 +166,7 @@ The order in `data/game.json` is the supply closet, computer bank, children's se
 | Fiction | Character dialogue, with harder logic. Characters give conflicting clues, and you work out who to trust. | The characters who tried to light the lamps their own way |
 | Non-fiction | Real authors speak from their own books, and facts from their books form the lock combination. | What a library is for |
 
-**7. Reference desk (core finale).** Light: lamp. Opens: "A ceiling too high for your lamp to find. A long desk. A bell." Goal: ring the bell, and the Librarian appears in person for the first time. You recognize her voice from the computer bank. The last page (page 9) is lying on the desk. She has lost the story and asks you to help her tell it. Minigame (correct the story): she retells each page with one wrong detail. You say "That's not right" and choose the correct detail from three options. A wrong pick costs nothing; she just says "Hm, no..." and goes on. Exit: the story is whole, so the lights come up, the doors open and you walk out into the waking scene. The retelling only opens once you've rung the bell and read the last page, so the player has the whole story fresh before she gets it wrong.
+**7. Reference desk (core finale).** Light: lamp. Opens: "A ceiling too high for your lamp to find. A long desk. A bell." Goal: ring the bell, and the Librarian appears in person for the first time. You recognize her voice from the computer bank. The last page (page 10) is lying on the desk. She has lost the story and asks you to help her tell it. Minigame (correct the story): she retells each page with one wrong detail. You say "That's not right" and choose the correct detail from three options. A wrong pick costs nothing; she just says "Hm, no..." and goes on. Exit: the story is whole, so the lights come up, the doors open and you walk out into the waking scene. The retelling only opens once you've rung the bell and read the last page, so the player has the whole story fresh before she gets it wrong.
 
 | Page | She says | Correct detail |
 | --- | --- | --- |
@@ -280,7 +280,7 @@ Nancy Drew is the room's guide. Her book lies open from the start, and she speak
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Shelve the books (minigame `sequence`, `shelf`, wrong moves cost 1) | forbids `shelved` | on success `shelved` | shelve all five, then the shelf is checked; wrong order costs 1 and every book goes back to the floor. Correct order Aesop's Fables, Grimm's Fairy Tales, Mother Goose, Thumbelina, The Velveteen Rabbit (articles skipped). Nancy speaks the wrong lines: the article reminder whenever The Velveteen Rabbit is out of its slot, a general line otherwise. Then: look around, the big book by the door |
+| Shelve the books (minigame `sequence`, `shelf`, wrong moves cost 1) | forbids `shelved` | on success `shelved` | five floor books A to Z by title; Nancy: look around, the big book by the door |
 | Open Hansel and Gretel | `shelved` | `met_gretel`; sound `book_open` | Gretel: follow the crumbs (speaker `gretel`); Nancy: candle low to the floor |
 | Open the straw book | `shelved` | `met_rumpel`; sound `straw_rustle` | the key, for his name (speaker `rumpelstiltskin`); Nancy: the gingerbread girl may have seen him |
 | Follow the crumbs (minigame `light_search`, wrong moves cost 1) | `met_gretel` | on success `heard_name` | hear him sing his name; Nancy: go see if he's still waiting |
@@ -291,7 +291,7 @@ Nancy Drew is the room's guide. Her book lies open from the start, and she speak
 
 ### Room 4: Conference room
 
-Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and that date is the door code. Page 6.
+Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and that date is the door code. Page 7.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -307,7 +307,7 @@ Room id `conference`. Lamp, no candle cost. The corkboard holds a century of ove
 
 ### Room 5: Fiction
 
-Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Each book gives one kind of clue, and none is the whole answer: Jo says it begins with F, Holmes says the second dial is worn to L, Anne says it ends with an E, Quixote says it rhymes with FAME, Silver says FIRE (a word that means nearly the same, one letter short), and Dracula says it's what his kind fears most. The answer is FLAME. Page 7. Set the lamp down is offered only right after Dracula asks for it: opening Dracula sets `at_dracula`, and every other action in the room retires it.
+Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Each book gives one kind of clue, and none is the whole answer: Jo says it begins with F, Holmes says the second dial is worn to L, Anne says it ends with an E, Quixote says it rhymes with FAME, Silver says FIRE (a word that means nearly the same, one letter short), and Dracula says it's what his kind fears most. The answer is FLAME. Page 8. Set the lamp down is offered only right after Dracula asks for it: opening Dracula sets `at_dracula`, and every other action in the room retires it.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -322,9 +322,23 @@ Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player w
 | Turn the dials (minigame `code_lock`, letters, answer FLAME, wrong moves cost 0) | `met_holmes`, `met_jo`, `met_anne`, `met_silver`; forbids `lamp_down` | on success `door_open` (exit flag); sound `lock_click` | five letters |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
+### Librarian's office
+
+Room id `office`. Lamp, no candle cost. Temporary story text. One logic puzzle: a scale model of the library on the office table, solved as a 5×5 Akari (see the Akari puzzle brief). Solving it opens the model's drawer, which holds the blank sheet; a short `develop_ink` reveal turns it into the room's story page (page 4).
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Look at the model (minigame `akari`, the brief's board, lid rules as `rules`, the first hint in `hints`) | forbids `model_open` | on success `model_open` | the drawer catches; light every aisle; the drawer opens on a blank sheet |
+| Hold your lamp over the sheet (minigame `develop_ink`, three regions) | `model_open`; forbids `sheet_developed` | on success `sheet_developed` | ink develops where the glow rests |
+| Read the page | `sheet_developed` | `read_page`; action `page`: 4 | read it once |
+| Lift the sheet | `read_page` | `lifted_sheet` | a flat brass key in a cutout in the blotter |
+| Take the key | `lifted_sheet` | `has_key` | |
+| Unlock the door (exit) | `has_key` | `door_open` (exit flag); sound `door_unlock` | |
+| Try the door (repeatable) | forbids `has_key` | | locked; a narrow keyhole |
+
 ### Gallery
 
-Room id `gallery`. Lamp, no candle cost. Temporary story text. Page 4.
+Room id `gallery`. Lamp, no candle cost. Temporary story text. Page 5.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -337,7 +351,7 @@ Room id `gallery`. Lamp, no candle cost. Temporary story text. Page 4.
 
 ### Archives
 
-Room id `archives`. Lamp, no candle cost. Temporary story text. Page 5.
+Room id `archives`. Lamp, no candle cost. Temporary story text. Page 6.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -351,7 +365,7 @@ Room id `archives`. Lamp, no candle cost. Temporary story text. Page 5.
 
 ### Room 6: Non-fiction
 
-Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 8. The three books, Ask Franklin and the specimen case are repeatable, so a player can reread a clue; each book ends with a line that ties its number to the nameplates' "how long, and how many".
+Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 9. The three books, Ask Franklin and the specimen case are repeatable, so a player can reread a clue; each book ends with a line that ties its number to the nameplates' "how long, and how many".
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -375,7 +389,7 @@ Opening: "A long desk, a bell": the ceiling is out of sight.
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Ring the bell | | `rang_bell`; sound `desk_bell` | the Librarian appears (speaker `librarian`) |
-| Look at the desk | | `read_page_4`; action `page`: 9 | the last page lies there |
+| Look at the desk | | `read_page_4`; action `page`: 10 | the last page lies there |
 | Read the sign (flavor) | | | RETURNS |
 | Talk to the Librarian | `rang_bell`, `read_page_4` | `asked_to_help` | she has lost the story |
 | Correct the story (minigame `correct_story`, wrong picks cost 0) | `asked_to_help` | on success `story_whole` (exit flag) | one wrong detail per page |
@@ -521,7 +535,6 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `show_title(title)` coroutine | Title screen; returns when the player starts |
 | `show_background(asset_id)` | Shows a background under the light mask; clears text, menu, and portrait |
 | `show_text(text, speaker, portrait)` coroutine | One text box line, with the speaker's name and portrait asset; returns when the player advances (click, Enter). Plays `Audio.play_blip(speaker)` as letters appear |
-| `clear_text()` | Hides the text box, name tab and portrait. A minigame calls it after its own lines so nothing covers its play area; the next `show_text` brings them back |
 | `shake()` | Jolts the whole screen briefly; returns at once |
 | `cover_room()` coroutine | Covers the screen between rooms: after a room's page, and before the ending |
 | `reveal_room()` coroutine | Uncovers the room once its background, light and overlays are set. Called as every room starts, so it returns at once when nothing is covered |

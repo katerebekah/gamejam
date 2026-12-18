@@ -1,0 +1,132 @@
+{
+  "name": "Librarian's office",
+  "background": "bg_office",
+  "light": "lamp",
+  "candle": 0,
+  "opening": [
+    "A small room, crowded and lived in. Pigeonholes stuffed with paper climb the wall behind a sloping writing desk.",
+    "On a table by the desk stands a model of a library, no bigger than a dollhouse. Tiny bookcases, tiny lamps, every one of them dark.",
+    "The door behind you closes. The one ahead has a narrow keyhole and no key."
+  ],
+  "overlays": [
+    {"art": "ov_office_model_open", "requires": ["model_open"]},
+    {"art": "ov_office_sheet", "requires": ["model_open"], "forbids": ["lifted_sheet"]},
+    {"art": "ov_office_key", "requires": ["lifted_sheet"], "forbids": ["has_key"]},
+    {"art": "ov_office_door_open", "requires": ["door_open"]}
+  ],
+  "exit_flag": "door_open",
+  "page": 0,
+  "actions": [
+    {
+      "id": "solve_model",
+      "hotspot": [204, 94, 46, 22],
+      "label": "Look at the model",
+      "forbids": ["model_open"],
+      "text": [
+        "You kneel by the model. A drawer is set into its wooden base. You pull. It catches, as if something inside is holding it shut.",
+        "The lid is hinged. Inside it, in small careful letters, someone has written the rules."
+      ],
+      "minigame": {
+        "type": "akari",
+        "settings": {
+            "board": [
+              "2....",
+              "...1.",
+              ".....",
+              ".1...",
+              "..#.0"
+            ],
+            "rules": "Light every square of floor. Lamps shine straight along the aisles until a bookcase stops them. No two lamps may shine on each other. Each brass number tells you exactly how many lamps belong beside that bookcase. Diagonals don't count.",
+            "hints": [
+              "How many sides of the corner bookcase marked 2 can you reach?",
+              "The little aisle at the bottom left is boxed in. What has to light it?"
+            ],
+            "prompt": "Light every aisle of the model.",
+            "frame_art": "akari_frame",
+            "tile_art": "akari_tile",
+            "lit_art": "akari_tile_lit",
+            "case_art": "akari_case",
+            "plate_art": "akari_plate_",
+            "lamp_art": "akari_lamp",
+            "cross_art": "akari_cross",
+            "conflict_art": "akari_conflict",
+            "check_art": "akari_check"
+          },
+        "sets": ["model_open"],
+        "text": [
+          "The last aisle lights. Every tiny lamp glows, and under the model something gives a small, satisfied click.",
+          "The drawer in its base slides open. Inside lies a single sheet of good paper, perfectly blank. You set it on the desk."
+        ]
+      }
+    },
+    {
+      "id": "develop_sheet",
+      "hotspot": [145, 90, 30, 23],
+      "label": "Hold your lamp over the sheet",
+      "requires": ["model_open"],
+      "forbids": ["sheet_developed"],
+      "text": "Blank, except for a faint brown stain in one corner. You bring your lamp down close.",
+      "minigame": {
+        "type": "develop_ink",
+        "settings": {
+          "blank": "office_sheet_blank",
+          "full": "office_sheet_full",
+          "sheet_rect": [80, 16, 160, 100],
+          "regions": [[90, 18, 140, 20], [84, 46, 92, 58], [176, 40, 58, 66]],
+          "hint_curl": [[228, 20], [174, 50], [178, 42]],
+          "dwell": 1.0,
+          "prompt": "Hold the lamp over the sheet."
+        },
+        "sets": ["sheet_developed"],
+        "text": [
+          "Wherever the glow rests, brown letters rise out of nothing. A heading, a few lines, a little picture of a lamp.",
+          "Ink that only shows when it's warmed. It's her handwriting."
+        ]
+      }
+    },
+    {
+      "id": "read_page",
+      "hotspot": [145, 90, 30, 23],
+      "label": "Read the page",
+      "requires": ["sheet_developed"],
+      "forbids": ["read_page"],
+      "sets": ["read_page"],
+      "page": 4,
+      "text": "You read it once, all the way through."
+    },
+    {
+      "id": "lift_sheet",
+      "hotspot": [145, 90, 30, 23],
+      "label": "Lift the sheet",
+      "requires": ["read_page"],
+      "forbids": ["lifted_sheet"],
+      "sets": ["lifted_sheet"],
+      "text": "You lift the page. Under it, a shape has been cut into the blotter, and in the cutout lies a flat brass key."
+    },
+    {
+      "id": "take_key",
+      "hotspot": [150, 98, 20, 9],
+      "label": "Take the key",
+      "requires": ["lifted_sheet"],
+      "sets": ["has_key"],
+      "text": "It's thin and plain and warm from the lamp. You tuck the page under your arm."
+    },
+    {
+      "id": "unlock_door",
+      "hotspot": [280, 18, 32, 102],
+      "label": "Unlock the door",
+      "requires": ["has_key"],
+      "sets": ["door_open"],
+      "sfx": "door_unlock",
+      "text": "The flat key fits. The lock turns over, and the door swings open."
+    },
+    {
+      "id": "try_door",
+      "hotspot": [280, 18, 32, 102],
+      "label": "Try the door",
+      "forbids": ["has_key"],
+      "repeatable": true,
+      "text": "Locked. The keyhole is narrow, as if the key were flat."
+    }
+  ]
+}
