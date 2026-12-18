@@ -309,13 +309,13 @@ Room id `conference`. Lamp, no candle cost. The corkboard holds a century of ove
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Read the corkboard | | `read_board` | notices a century deep; some stamped THE BOOK OF LAMPS |
-| The yellowed notice | `read_board` | `read_yellow` | red stamp: sent 1951, due October 1926 |
-| The plain notice (flavor) | `read_board` | | a bird guide, due 1963 |
-| The cream notice | `read_board` | `read_cream` | red stamp: sent 1987, due 1926 |
-| The torn notice (flavor) | `read_board` | | Treasure Island, due 2002 |
-| The white notice | `read_board` | `read_white` | red stamp: sent 2019, due 1926, |
-| Open the filing cabinet (flavor) | | | carbon copies of every notice |
-| Use the keypad (minigame `code_lock`, digits, answer 1926, wrong moves cost 0) | `read_yellow`, `read_cream`, `read_white` | on success `door_open` (exit flag); sound `lock_click` | "When was it due?" |
+| The yellowed notice (repeatable) | `read_board` | | red stamp: sent 1951, due October 1926 |
+| The plain notice (repeatable, flavor) | `read_board` | | a bird guide, due 1963 |
+| The cream notice (repeatable) | `read_board` | | red stamp: sent 1987, due 1926 |
+| The torn notice (repeatable, flavor) | `read_board` | | Treasure Island, due 2002 |
+| The white notice (repeatable) | `read_board` | | red stamp: sent 2019, due 1926 |
+| Open the filing cabinet (flavor) | | `cabinet_open` (shows the open drawer); sound `cabinet_open` | carbon copies of every notice |
+| Use the keypad (minigame `code_lock`, digits, answer 1926, wrong moves cost 0) | | on success `door_open` (exit flag); sound `keypad_beep`; flashes the keypad green | "When was it due?"; the page was pinned under the newest notice |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
 ### Room 5: Fiction
