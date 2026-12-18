@@ -27,6 +27,7 @@
     },
     {
       "id": "notice_yellow",
+      "repeatable": true,
       "hotspot": [90, 40, 28, 35],
       "sets": ["read_yellow"],
       "label": "The yellowed notice",
@@ -38,6 +39,7 @@
     },
     {
       "id": "notice_bird",
+      "repeatable": true,
       "hotspot": [121, 40, 26, 35],
       "label": "The plain notice",
       "requires": ["read_board"],
@@ -45,6 +47,7 @@
     },
     {
       "id": "notice_cream",
+      "repeatable": true,
       "hotspot": [152, 40, 27, 35],
       "sets": ["read_cream"],
       "label": "The cream notice",
@@ -57,6 +60,7 @@
     },
     {
       "id": "notice_pirate",
+      "repeatable": true,
       "hotspot": [183, 40, 26, 35],
       "label": "The torn notice",
       "requires": ["read_board"],
@@ -64,6 +68,7 @@
     },
     {
       "id": "notice_white",
+      "repeatable": true,
       "hotspot": [214, 40, 27, 35],
       "sets": ["read_white"],
       "label": "The white notice",
@@ -89,7 +94,6 @@
       "id": "use_keypad",
       "hotspot": [251, 48, 13, 24],
       "label": "Use the keypad",
-      "requires": ["read_yellow", "read_cream", "read_white"],
       "text": "Four keys, worn smooth. A small card above them reads: WHEN WAS IT DUE?",
       "minigame": {
         "flash": "ov_conference_keypad_green",
