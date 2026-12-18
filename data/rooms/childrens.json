@@ -49,7 +49,7 @@
             "The Velveteen Rabbit"
           ],
           "layout": ["Grimm's Fairy Tales", "Aesop's Fables", "The Velveteen Rabbit", "Mother Goose", "Thumbelina"],
-          "screens": [[5, 109, 22, 13], [29, 106, 20, 17], [61, 105, 11, 18], [82, 102, 10, 19], [93, 104, 11, 18]],
+          "screens": [[5, 105, 22, 13], [29, 102, 20, 17], [61, 101, 11, 18], [82, 98, 10, 19], [93, 100, 11, 18]],
           "mask": "ov_childrens_books_scattered",
           "closeup": "spine",
           "shelf": true,
@@ -102,7 +102,6 @@
     },
     {
       "id": "follow_crumbs",
-      "hotspot": [225, 84, 39, 30],
       "cost": 0,
       "label": "Follow the crumbs",
       "requires": ["met_gretel"],
@@ -116,7 +115,7 @@
           "spots": [
             {"name": "the toy chest", "rect": [28, 89, 42, 26]},
             {"name": "the puppet theater", "rect": [81, 83, 36, 32]},
-            {"name": "the beanbag", "rect": [126, 87, 43, 12]},
+            {"name": "the beanbag", "rect": [126, 86, 44, 29]},
             {"name": "the low book shelf", "rect": [179, 89, 47, 26], "target": true, "text": "You look under the low book shelf. Crumbs, in a trail toward the back shelves."},
             {"name": "the rug", "rect": [232, 94, 60, 21]}
           ]
