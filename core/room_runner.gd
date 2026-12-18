@@ -45,6 +45,7 @@ func play(room_data: Dictionary) -> void:
 
 func _enter() -> void:
 	screen.set_light_style(room.light_style)
+	screen.set_light_ambient(room.light_ambient)
 	GameState.enter_room(room)
 	screen.show_background(room.background)
 	_refresh_overlays()
