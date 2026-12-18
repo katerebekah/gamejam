@@ -293,6 +293,9 @@ func clear_text() -> void:
 
 func choose_action(labels: Array[String]) -> int:
 	_clear_choices()
+	# The last speaker steps aside so they never cover the room's spots or menu.
+	_portrait.hide()
+	_name_tab.hide()
 	for i in labels.size():
 		var rect: Rect2 = _hotspots[i] if i < _hotspots.size() else Rect2()
 		var item: Control
