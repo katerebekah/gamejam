@@ -103,9 +103,9 @@
             {"name": "the small box", "rect": [122, 61, 25, 18], "target": true},
             {"name": "the large box", "rect": [58, 50, 34, 29], "text": "A big cardboard box. Rubber bands and a dead flashlight. No key."},
             {"name": "the medium box", "rect": [93, 55, 28, 24], "text": "A shoebox full of pencil stubs. Nothing else."},
-            {"name": "the card catalog", "rect": [182, 14, 63, 28], "text": "A wooden cabinet of little drawers. Each one holds a row of yellowed cards, and nothing else."},
+            {"name": "the card catalog", "rect": [182, 14, 64, 29], "text": "A wooden cabinet of little drawers. Each one holds a row of yellowed cards, and nothing else."},
             {"name": "the stack of papers", "rect": [186, 52, 53, 27], "text": "Folders and loose papers, soft with damp. You leaf through them. Nothing hidden here."},
-            {"name": "the bottles", "rect": [77, 85, 60, 25], "text": "Two spray bottles and a jug. They slosh. Just cleaner."},
+            {"name": "the bottles", "rect": [77, 85, 60, 26], "text": "Two spray bottles and a jug. They slosh. Just cleaner."},
             {"name": "the paper clips", "rect": [190, 97, 46, 13], "text": "A heap of paper clips. You stir them with a finger. Only clips."}
           ]
         },
