@@ -19,6 +19,13 @@ extends Minigame
 ## book slides back to the floor, and a line shows. wrong_line: that line.
 ## wrong_lines_by_item: {item: line}, used instead when that item is the one
 ## fix: moving just it to its slot would put the whole shelf in order. speaker and mood: who says it.
+## Shelved books stand upright as narrow spines with the title running down
+## them. Clicking a shelved book, or picking its floor spot again, slides it
+## back to the floor (no wrong move); the books to its right close the gap.
+## mask: optional art id, screen-sized, whose opaque pixels inside each screens
+## rect give that item's shape. The item then glows along its outline (brighter
+## on hover and focus), only the shape is clickable, and a shelved spine takes
+## the book's cover color.
 
 const DEFAULT_ITEMS := ["Once", "upon", "a", "time", "there"]
 const GAP := 4.0
@@ -27,8 +34,11 @@ const NOTE := 4.0
 const GLOW := Color(0.55, 0.95, 0.85, 0.5)
 const GLOW_EDGE := Color(0.8, 1.0, 0.92, 0.9)
 const NOTE_SIZE := Vector2(56, 28)
-const SHELF_Y := 14.0
-const SHELF_H := 42.0
+const SHELF_Y := 16.0
+const SHELF_H := 88.0
+const SPINE_W := 10.0
+const SPINE_COLORS := [Color(0.45, 0.13, 0.12), Color(0.15, 0.3, 0.45), Color(0.2, 0.38, 0.2), Color(0.5, 0.35, 0.12), Color(0.38, 0.2, 0.4)]
+const OUTLINE := Color(1.0, 0.85, 0.5)
 const HOLD := 0.9
 const TAKEN := Color(0, 0, 0, 0.55)
 
@@ -49,7 +59,23 @@ var _slots: Array[Rect2] = []
 var _busy := false
 ## The floor slots of the books on the shelf, left to right, and their copies.
 var _shelved: Array[int] = []
-var _books: Array[Label] = []
+var _books: Array[Control] = []
+## Per screen: the outline pixels around its mask shape as [offset, distance],
+## and its cover color.
+var _rings: Array = []
+var _covers: Array[Color] = []
+
+
+## A button that only takes clicks on its shape.
+class MaskButton extends Button:
+	var hit := PackedByteArray()  # size.x * size.y, 1 on the shape and 1 px around it
+
+	func _has_point(p: Vector2) -> bool:
+		var x := int(p.x)
+		var y := int(p.y)
+		if x < 0 or y < 0 or x >= int(size.x) or y >= int(size.y):
+			return false
+		return hit.is_empty() or hit[y * int(size.x) + x] != 0
 
 
 func begin() -> void:
@@ -93,6 +119,8 @@ func begin() -> void:
 	_shelf = settings.get("shelf", false)
 	if _shelf:
 		_make_shelf(count)
+		if screen:
+			screen.clear_text()  # The floor books reach down into the text box.
 	_darken_all()
 	_buttons[0].grab_focus()
 	MinigameUI.back_button(self)
@@ -117,10 +145,17 @@ func _make_screens(screens: Array) -> void:
 	_hover_box.set_border_width_all(1)
 	_lit_box.draw_center = false
 	_lit_box.set_border_width_all(0)
+	var mask: Image = null
+	var mask_tex := Assets.texture(settings.get("mask", ""))
+	if mask_tex:
+		mask = mask_tex.get_image()
+		if mask.is_compressed():
+			mask.decompress()
 	for slot in screens.size():
 		var r: Array = screens[slot]
-		var b := MinigameUI.button(self, "", Vector2(r[0], r[1]), Vector2(r[2], r[3]), _press.bind(slot))
-		b.draw.connect(_draw_glow.bind(b))
+		var b := MinigameUI.button(self, "", Vector2(r[0], r[1]), Vector2(r[2], r[3]), _press.bind(slot), MaskButton.new())
+		_trace(b, mask)
+		b.draw.connect(_draw_glow.bind(b, slot))
 		b.mouse_entered.connect(b.grab_focus)  # Hover and keyboard focus show the same note.
 		b.focus_entered.connect(_show_note.bind(slot))
 		_buttons.append(b)
@@ -144,6 +179,54 @@ func _make_screens(screens: Array) -> void:
 	paper.shadow_offset = Vector2(2, 2)
 	_note.add_theme_stylebox_override("normal", paper)
 	_note.hide()
+
+
+## Reads the button's shape from the mask: its hit area, its outline ring
+## (up to 2 px outside the shape) and the average color of its colorful pixels.
+func _trace(b: MaskButton, mask: Image) -> void:
+	_covers.append(SPINE_COLORS[_rings.size() % SPINE_COLORS.size()])
+	_rings.append([])
+	if mask == null:
+		return
+	var origin := Vector2i(b.position)
+	var w := int(b.size.x)
+	var h := int(b.size.y)
+	var inside := func(x: int, y: int) -> bool:
+		if x < 0 or y < 0 or x >= w or y >= h:
+			return false
+		var p := origin + Vector2i(x, y)
+		if p.x < 0 or p.y < 0 or p.x >= mask.get_width() or p.y >= mask.get_height():
+			return false
+		return mask.get_pixelv(p).a > 0.5
+	b.hit.resize(w * h)
+	var sum := Color(0, 0, 0)
+	var n := 0
+	var ring := []
+	for y in range(-2, h + 2):
+		for x in range(-2, w + 2):
+			if inside.call(x, y):
+				var c := mask.get_pixelv(origin + Vector2i(x, y))
+				if c.s > 0.35 and c.v > 0.2:
+					sum += c
+					n += 1
+				continue
+			var d := 3
+			for dy in range(-2, 3):
+				for dx in range(-2, 3):
+					if inside.call(x + dx, y + dy):
+						d = mini(d, maxi(absi(dx), absi(dy)))
+			if d <= 2:
+				ring.append([Vector2(x, y), d])
+	for y in h:
+		for x in w:
+			var near := false
+			for dy in range(-1, 2):
+				for dx in range(-1, 2):
+					near = near or inside.call(x + dx, y + dy)
+			b.hit[y * w + x] = 1 if near else 0
+	_rings[-1] = ring
+	if n > 0:
+		_covers[-1] = Color(sum.r / n, sum.g / n, sum.b / n).darkened(0.15)
 
 
 ## Cloth book spine with gilt bands at either end.
@@ -172,17 +255,15 @@ func _make_shelf(count: int) -> void:
 	wood.shadow_color = Color(0, 0, 0, 0.55)
 	wood.shadow_size = 1
 	wood.shadow_offset = Vector2(2, 2)
-	_panel(Rect2(8, SHELF_Y, MinigameUI.SCREEN.x - 16, SHELF_H), wood)
+	# Just wide enough for the books and a little air, at the right.
+	var width := count * (SPINE_W + 1.0) - 1.0 + 24.0
+	var shelf := Rect2(MinigameUI.SCREEN.x - 8 - width, SHELF_Y, width, SHELF_H)
+	_panel(shelf, wood)
 	var gap := StyleBoxFlat.new()
 	gap.bg_color = Color(0.1, 0.06, 0.04)
-	gap.border_color = Color(0.3, 0.19, 0.1)
-	gap.set_border_width_all(1)
-	var w := minf(60.0, (MinigameUI.SCREEN.x - 28.0 - GAP * (count - 1)) / count)
-	var x := (MinigameUI.SCREEN.x - (w * count + GAP * (count - 1))) / 2.0
+	_panel(Rect2(shelf.position + Vector2(4, 4), shelf.size - Vector2(8, 9)), gap)
 	for i in count:
-		var r := Rect2(x + i * (w + GAP), SHELF_Y + 4, w, SHELF_H - 11)
-		_slots.append(r)
-		_panel(r, gap)
+		_slots.append(Rect2(shelf.position.x + 12 + i * (SPINE_W + 1.0), SHELF_Y + 5, SPINE_W, SHELF_H - 10))
 
 
 func _panel(r: Rect2, box: StyleBox) -> void:
@@ -194,24 +275,38 @@ func _panel(r: Rect2, box: StyleBox) -> void:
 	add_child(p)
 
 
-## A copy of the floor book in `slot`, spine out, ready to fly.
-func _book(slot: int) -> Label:
+## An upright spine for the floor book in `slot`, starting over the floor
+## book, ready to fly. Clicking it on the shelf takes it back down.
+func _book(slot: int) -> Control:
 	var b := _buttons[slot]
-	var book := Label.new()
-	book.text = _items[_slot_item[slot]]
-	book.clip_text = true
-	book.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	book.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	book.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	book.add_theme_stylebox_override("normal", _spine_box(3))
-	book.add_theme_color_override("font_color", Color(0.98, 0.85, 0.5))
-	book.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(book)
-	book.add_theme_font_size_override("font_size", 8)
+	var book := Control.new()
 	book.position = b.position
 	book.size = b.size
-	book.pivot_offset = b.size / 2.0
+	book.z_index = 5
+	book.draw.connect(_draw_spine.bind(book, slot))
+	book.gui_input.connect(func(e: InputEvent):
+		if e.is_action_pressed("click"):
+			book.accept_event()
+			_press(slot))
+	add_child(book)
 	return book
+
+
+## The cloth spine with gilt bands and the title running top to bottom.
+func _draw_spine(book: Control, slot: int) -> void:
+	var r := Rect2(Vector2.ZERO, book.size)
+	book.draw_rect(r, _covers[slot])
+	book.draw_rect(Rect2(0, 2, r.size.x, 1), Color(0.85, 0.66, 0.3))
+	book.draw_rect(Rect2(0, r.size.y - 3, r.size.x, 1), Color(0.85, 0.66, 0.3))
+	book.draw_rect(r, Color(0, 0, 0, 0.5), false, 1.0)
+	if r.size.x > SPINE_W + 2:
+		return  # Still in the air, lying flat.
+	var font := get_theme_default_font()
+	var title: String = _items[_slot_item[slot]]
+	var length := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	book.draw_set_transform(Vector2(3, maxf(1, (r.size.y - length) / 2.0)), PI / 2.0)
+	book.draw_string(font, Vector2.ZERO, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.98, 0.88, 0.6))
+	book.draw_set_transform(Vector2.ZERO)
 
 
 ## Lifts the floor book in `slot` and slides it into the next empty slot.
@@ -223,11 +318,13 @@ func _shelve(slot: int) -> void:
 	var target := _slots[_shelved.size()]
 	_shelved.append(slot)
 	_books.append(book)
+	_buttons[slot].queue_redraw()
 	var t := create_tween()
 	t.tween_property(book, "position:y", book.position.y - 8, 0.15).set_ease(Tween.EASE_OUT)
 	t.tween_property(book, "position", target.position, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.parallel().tween_property(book, "size", target.size, 0.4).set_trans(Tween.TRANS_SINE)
 	await t.finished
+	book.queue_redraw()
 	Audio.play_sfx("books_shelve")
 	if _shelved.size() < _items.size():
 		_busy = false
@@ -249,6 +346,30 @@ func _shelve(slot: int) -> void:
 	_busy = false
 	if not is_done():
 		_buttons[0].grab_focus()
+
+
+## Slides the shelved book from floor `slot` back to the floor; the books to
+## its right close the gap. Not a wrong move.
+func _take_down(slot: int) -> void:
+	_busy = true
+	_note.hide()
+	var i := _shelved.find(slot)
+	var book := _books[i]
+	_shelved.remove_at(i)
+	_books.remove_at(i)
+	var b := _buttons[slot]
+	var t := create_tween().set_parallel()
+	t.tween_property(book, "position", b.position, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(book, "size", b.size, 0.4).set_trans(Tween.TRANS_SINE)
+	for k in range(i, _books.size()):
+		t.tween_property(_books[k], "position", _slots[k].position, 0.25).set_delay(0.1)
+	Audio.play_sfx("books_shelve")
+	await t.finished
+	book.queue_free()
+	b.queue_redraw()
+	_busy = false
+	if not is_done():
+		b.grab_focus()
 
 
 ## null when the shelf is in order. Otherwise the line to show: the
@@ -286,7 +407,8 @@ func _unshelve() -> void:
 		book.queue_free()
 	_books.clear()
 	_shelved.clear()
-	_darken_all()
+	for b in _buttons:
+		b.queue_redraw()
 
 
 ## Shows the sticky note of the screen in `slot`, large, above the monitor.
@@ -301,11 +423,25 @@ func _show_note(slot: int) -> void:
 
 
 ## A woken screen's glow, notched at the top right so the sticky note shows.
-func _draw_glow(b: Button) -> void:
-	if not b.disabled:
+func _draw_glow(b: Button, slot: int) -> void:
+	var ring: Array = _rings[slot]
+	var taken := _shelf and _shelved.has(slot)
+	if not ring.is_empty() and not taken and not b.disabled:
+		# A soft glow hugging the item's shape.
+		var strength := 1.0 if b.is_hovered() or b.has_focus() else 0.35
+		for px in ring:
+			b.draw_rect(Rect2(px[0], Vector2.ONE), Color(OUTLINE, strength * (0.9 if px[1] == 1 else 0.4)))
+	if taken:
+		# The book has left the floor.
+		if ring.is_empty():
+			b.draw_rect(Rect2(Vector2.ZERO, b.size), TAKEN)
+		else:
+			var hit: PackedByteArray = (b as MaskButton).hit
+			for i in hit.size():
+				if hit[i]:
+					b.draw_rect(Rect2(i % int(b.size.x), i / int(b.size.x), 1, 1), TAKEN)
 		return
-	if _shelf:
-		b.draw_rect(Rect2(Vector2.ZERO, b.size), TAKEN)  # The book has left the floor.
+	if not b.disabled:
 		return
 	var w := b.size.x
 	var h := b.size.y
@@ -332,10 +468,10 @@ func _press(slot: int) -> void:
 	if is_done() or b.disabled or _busy:
 		return
 	if _shelf:
-		b.disabled = true
-		for style in ["normal", "hover", "pressed", "focus", "disabled"]:
-			b.add_theme_stylebox_override(style, _lit_box)
-		_shelve(slot)
+		if _shelved.has(slot):
+			_take_down(slot)
+		else:
+			_shelve(slot)
 		return
 	# Compare words, so a repeated word ("a ... a") may wake either screen.
 	if _items[_slot_item[slot]] == _items[_next]:
@@ -357,6 +493,8 @@ func _press(slot: int) -> void:
 
 func _darken_all() -> void:
 	var outline := _hover_box if not settings.get("screens", []).is_empty() else _dark_box
+	if settings.has("mask"):
+		outline = _dark_box  # The glow along the shape shows hover and focus.
 	for b in _buttons:
 		b.disabled = false
 		for style in ["normal", "pressed", "disabled"]:
@@ -366,7 +504,8 @@ func _darken_all() -> void:
 
 
 func _focus_next_dark() -> void:
-	for b in _buttons:
-		if not b.disabled:
+	for slot in _buttons.size():
+		var b := _buttons[slot]
+		if not b.disabled and not _shelved.has(slot):
 			b.grab_focus()
 			return
