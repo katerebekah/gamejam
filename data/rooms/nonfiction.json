@@ -12,7 +12,7 @@
     {"art": "ov_nonfiction_folio_heron", "requires": ["met_audubon"]}
   ],
   "exit_flag": "door_open",
-  "page": 8,
+  "page": 9,
   "actions": [
     {
       "id": "read_plates",
