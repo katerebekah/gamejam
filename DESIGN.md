@@ -483,7 +483,7 @@ Each action:
 | `hotspot` | `[]` | `[x, y, width, height]` in screen pixels (320×180). The action becomes a clickable spot on the picture instead of a menu row, shown and hidden by its flags like any action. Leave it empty for actions with nothing to point at, such as talking |
 | `minigame` | `null` | `{type, settings, sets, text, sfx, flash}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets`, plays `sfx`, shows `text` with `flash` on top |
 
-A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood", "light", "sfx", "shake"}` for one line by someone else. Each item is one text box the player advances. A line's optional `light` (`dark`, `candle`, `lamp`, or `lit`) changes the light as that line appears, so a room can go dark or light up partway through an action's text. A line's `sfx` plays a sound id and `shake: true` jolts the screen as that line appears, for moments inside an action's or minigame's text.
+A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood", "light", "sfx", "shake", "light_at", "light_free"}` for one line by someone else. Each item is one text box the player advances. A line's optional `light` (`dark`, `candle`, `lamp`, or `lit`) changes the light as that line appears, so a room can go dark or light up partway through an action's text. A line's `sfx` plays a sound id and `shake: true` jolts the screen as that line appears, for moments inside an action's or minigame's text. A line's `light_at: [x, y]` holds the light circle on that spot, so the mouse stops moving it, for light that comes from something in the room; a later line with `light_free: true` lets the mouse move it again, and every room starts free.
 
 ```json
 "text": [
@@ -545,6 +545,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `set_lamp(has_lamp)` | Lamp icon |
 | `set_light(phase, candle_fraction)` | Light circle: none in `dark`, a small circle shrinking with `candle_fraction` in `candle`, wide in `lamp`, no mask in `lit` |
 | `set_overlays(asset_ids)` | Draws these transparent full-screen layers over the background and under the light mask, in order, replacing the last set; `show_background` clears them |
+| `pin_light(position)` / `free_light()` | Holds the light circle on a spot so the mouse doesn't move it, then lets it go; every room starts free |
 | `set_light_ambient(amount)` | How much of the room shows outside the light, 0 to 1; called with `set_light_style` when a room starts |
 | `set_light_style(style)` | `"circle"` or `"wash"`, from the room's `light_style`; called as each room starts, before `set_light` |
 | `set_light_center(position)` | Moves the light circle's center, in screen pixels; the light search sweeps it. The screen puts it back at rest on `Events.minigame_finished` and `show_background` |

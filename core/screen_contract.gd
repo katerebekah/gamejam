@@ -114,6 +114,19 @@ func set_light_center(_position: Vector2) -> void:
 	pass
 
 
+## Holds the light circle on `position` in screen pixels, so the mouse no
+## longer moves it, until free_light. For light that comes from something in
+## the room, such as a book glowing on the floor.
+func pin_light(_position: Vector2) -> void:
+	pass
+
+
+## Lets the mouse move the light circle again after pin_light. Also called as
+## every room starts.
+func free_light() -> void:
+	pass
+
+
 ## The light circle's current radius in screen pixels, 0 when nothing is lit
 ## and a large value in "lit". The light search uses it to tell what the light reveals.
 func light_radius() -> float:

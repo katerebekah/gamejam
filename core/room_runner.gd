@@ -46,6 +46,7 @@ func play(room_data: Dictionary) -> void:
 func _enter() -> void:
 	screen.set_light_style(room.light_style)
 	screen.set_light_ambient(room.light_ambient)
+	screen.free_light()
 	GameState.enter_room(room)
 	screen.show_background(room.background)
 	_refresh_overlays()
@@ -166,6 +167,10 @@ static func say(target: ScreenContract, lines: Array) -> void:
 	for line in lines:
 		if not line.light.is_empty():
 			GameState.set_light(line.light)
+		if line.light_at.size() == 2:
+			target.pin_light(Vector2(line.light_at[0], line.light_at[1]))
+		elif line.light_free:
+			target.free_light()
 		if not line.sfx.is_empty():
 			Audio.play_sfx(line.sfx)
 		if line.shake:
