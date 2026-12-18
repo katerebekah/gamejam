@@ -1,0 +1,23 @@
+{
+  "name": "Test: sequence",
+  "background": "bg_computer_bank",
+  "light": "candle",
+  "candle": 6,
+  "opening": "TEST ROOM. Wake the screens: Once, upon, a, time, there. A wrong click burns a unit.",
+  "exit_flag": "screens_awake",
+  "actions": [
+    {
+      "id": "wake_screens",
+      "label": "Wake the screens",
+      "cost": 0,
+      "minigame": {
+        "type": "sequence",
+        "settings": {"items": ["Once", "upon", "a", "time", "there"], "shuffle": true, "wrong_cost": 1},
+        "sets": ["screens_awake"],
+        "sfx": "lock_click",
+        "text": "The lock clicks green. A printer whirs."
+      }
+    },
+    {"id": "try_door", "label": "Try the door", "repeatable": true, "text": "Locked."}
+  ]
+}

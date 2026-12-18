@@ -1,0 +1,37 @@
+{
+  "name": "Test: light search",
+  "background": "bg_closet",
+  "light": "candle",
+  "candle": 6,
+  "opening": "TEST ROOM. Sweep the light, click the key. Clicking a box burns a unit.",
+  "exit_flag": "found_crumbs",
+  "actions": [
+    {
+      "id": "search_key",
+      "label": "Search for the key",
+      "cost": 0,
+      "text": "You sweep the light along the cluttered shelves.",
+      "minigame": {
+        "type": "light_search",
+        "settings": {"target": "key", "decoys": 4, "wrong_cost": 1},
+        "sets": ["has_key"],
+        "sfx": "lock_click",
+        "text": "There, under a rag: a key."
+      }
+    },
+    {
+      "id": "follow_crumbs",
+      "label": "Follow the crumbs",
+      "requires": ["has_key"],
+      "cost": 0,
+      "text": "Crumbs, somewhere on the carpet.",
+      "minigame": {
+        "type": "light_search",
+        "settings": {"target": "crumbs", "decoys": 6, "area": [8, 40, 304, 70], "wrong_cost": 1},
+        "sets": ["found_crumbs"],
+        "text": "A trail of crumbs. Somewhere ahead, someone is singing."
+      }
+    },
+    {"id": "try_door", "label": "Try the door", "repeatable": true, "text": "Locked."}
+  ]
+}
