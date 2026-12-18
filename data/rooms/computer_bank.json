@@ -24,6 +24,9 @@
       "id": "check_drawer",
       "hotspot": [30, 89, 65, 11],
       "label": "Check the drawer",
+      "shake": true,
+      "flash": "ov_computer_bank_mouse_leap",
+      "sfx": "mouse_squeak",
       "sets": ["drawer_open"],
       "text": [
         "The desk drawer sticks, then jerks open.",
@@ -65,46 +68,54 @@
           "sockets": 6,
           "cords": [
             {
+              "name": "the radio",
+              "rect": [241, 33, 20, 19],
+              "needed": false,
+              "text": "Static, then a dance band from very far away. Not what the door wants. You pull the plug back out.",
+              "lit": "ov_computer_bank_lit_radio"
+            },
+            {
               "name": "monitor 1",
               "rect": [24, 51, 33, 26],
-              "needed": true
+              "needed": true,
+              "lit": "ov_computer_bank_lit_monitor1"
             },
             {
               "name": "monitor 2",
               "rect": [66, 51, 33, 26],
-              "needed": true
+              "needed": true,
+              "lit": "ov_computer_bank_lit_monitor2"
             },
             {
-              "name": "monitor 3",
-              "rect": [108, 51, 33, 26],
-              "needed": true
-            },
-            {
-              "name": "monitor 4",
-              "rect": [150, 51, 33, 26],
-              "needed": true
-            },
-            {
-              "name": "monitor 5",
-              "rect": [192, 51, 31, 26],
-              "needed": true
+              "name": "the desk fan",
+              "rect": [196, 36, 14, 17],
+              "needed": false,
+              "text": "The fan stutters and spins, and the sticky notes flutter. Not what the door wants. You unplug it.",
+              "lit": "ov_computer_bank_lit_fan"
             },
             {
               "name": "the printer",
               "rect": [230, 65, 38, 18],
-              "needed": true
+              "needed": true,
+              "lit": "ov_computer_bank_lit_printer"
             },
             {
-              "name": "the desk lamp",
-              "rect": [163, 36, 18, 15],
-              "needed": false,
-              "text": "The little green lamp flickers, but it won't help you here. You pull its plug back out."
+              "name": "monitor 3",
+              "rect": [108, 51, 33, 26],
+              "needed": true,
+              "lit": "ov_computer_bank_lit_monitor3"
             },
             {
-              "name": "the globe",
-              "rect": [222, 27, 19, 24],
-              "needed": false,
-              "text": "The globe lights up from inside and slowly spins. Pretty, but useless. You unplug it."
+              "name": "monitor 4",
+              "rect": [150, 51, 33, 26],
+              "needed": true,
+              "lit": "ov_computer_bank_lit_monitor4"
+            },
+            {
+              "name": "monitor 5",
+              "rect": [192, 51, 31, 26],
+              "needed": true,
+              "lit": "ov_computer_bank_lit_monitor5"
             }
           ],
           "prompt": "Plug in the cords that matter.",
