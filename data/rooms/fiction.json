@@ -22,7 +22,7 @@
       "speaker": "holmes",
       "text": [
         {"speaker": "", "text": "A lean man in a long coat steps out, already studying the lock."},
-        "Five letters. The wear on the last dial tells me the word ends in T. That much is certain.",
+        "Five letters. The second dial is the most worn of all. L, worn nearly smooth.",
         "As for the rest, I have only the dials to go on. The others may know more. Weigh what they say against each other."
       ]
     },
@@ -37,7 +37,7 @@
       "speaker": "jo_march",
       "text": [
         {"speaker": "", "text": "A girl with ink on her fingers climbs out, pen behind her ear."},
-        "The lock? It begins with L. I'd stake my best story on it.",
+        "The lock? It begins with F. I'd stake my best story on it.",
         "I'm not much for riddles. Meg's the clever one about these things. Actually, don't tell her I said so."
       ]
     },
@@ -52,12 +52,13 @@
       "speaker": "anne_shirley",
       "text": [
         {"speaker": "", "text": "A freckled girl with red braids tumbles out, talking before her feet touch the floor."},
-        "Oh, isn't it a wonderful lock? The word is the very thing you're carrying, I'm sure of it.",
-        "The thing this whole dark building has been missing. Isn't that romantic?"
+        "Oh, isn't it a wonderful lock? It ends with an E, like my name. Anne with an E!",
+        "A lock that only opens for exactly the right word. Isn't that romantic?"
       ]
     },
     {
       "id": "open_silver",
+      "sets": ["met_silver"],
       "retires": ["at_dracula"],
       "hotspot": [192, 38, 30, 30],
       "forbids": ["lamp_down"],
@@ -66,7 +67,7 @@
       "speaker": "long_john_silver",
       "text": [
         {"speaker": "", "text": "A one-legged man swings out on a crutch, a parrot on his shoulder."},
-        "The word, shipmate? There's a G in it, sure as there's gold in the hold.",
+        "The word, shipmate? FIRE. Always is.",
         {"speaker": "", "text": "The parrot screams \"Pieces of eight!\" and nothing more useful."}
       ]
     },
@@ -81,7 +82,7 @@
       "speaker": "dracula",
       "text": [
         {"speaker": "", "text": "An old man with a long white mustache unfolds from the pages, very polite and very cold."},
-        "The word? It is the thing that ends every night, my friend.",
+        "The word? It is the thing my kind fears most, my friend.",
         "But first, set down that lamp. It is so bright. It hurts an old man's eyes."
       ]
     },
@@ -95,8 +96,8 @@
       "speaker": "don_quixote",
       "text": [
         {"speaker": "", "text": "A thin old knight clanks out, a barber's basin on his head for a helmet."},
-        "The word is the thing every giant fears! A knight carries it into the darkest wood!",
-        "And mark me: like a knight's dagger in his boot, a silent letter hides in its middle!",
+        "The word? It rhymes with what every knight seeks! FAME!",
+        "I have sought it in a hundred battles! Mostly with windmills, but the principle stands!",
         {"speaker": "", "text": "He levels his lance at a book cart."}
       ]
     },
@@ -131,7 +132,7 @@
       "id": "use_lock",
       "retires": ["at_dracula"],
       "hotspot": [286, 59, 26, 14],
-      "requires": ["met_holmes", "met_jo", "met_anne"],
+      "requires": ["met_holmes", "met_jo", "met_anne", "met_silver"],
       "label": "Turn the dials",
       "forbids": ["lamp_down"],
       "text": "Five brass dials, each stamped with the alphabet.",
@@ -139,20 +140,20 @@
         "flash": "ov_fiction_lock_open",
         "type": "code_lock",
         "settings": {
-          "answer": "LIGHT",
+          "answer": "FLAME",
           "charset": "letters",
           "prompt": "Five letters.",
           "wrong_cost": 0,
           "wrong_lines": [
-            "The dials stick. Some of the clues name the word. Others only point near it.",
-            "Nothing. Which clues fit together? Put them side by side.",
-            "The lock stays shut. A first letter, a last letter, something you carry, a letter you don't hear."
+            "The dials stick. Five dials, and some of the words you've heard only fill four of them.",
+            "Nothing. Set the clues side by side. Which ones agree?",
+            "The lock stays shut. A first letter, a second letter, a rhyme, a last letter, and a word that means nearly the same."
           ]
         },
         "sets": ["door_open"],
         "sfx": "dial_lock",
         "text": [
-          "L. I. G. H. T. The last dial clicks into place, and the lock falls open.",
+          "F. L. A. M. E. The last dial clicks into place, and the lock falls open.",
           {"speaker": "holmes", "text": "Elementary. Though I confess the March girl did most of the work."},
           "Tucked into the lock's housing is a folded page."
         ]
