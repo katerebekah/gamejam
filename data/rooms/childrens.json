@@ -5,7 +5,7 @@
   "candle": 9,
   "opening": [
     "Everything here is shorter than you. Low shelves. Tiny chairs. The smell of crayons.",
-    "Your candle finds rows of spines, a rug printed with letters, a sign in round paint: STORY TIME.",
+    "Your candle finds rows of spines, a rug printed with flowers and stars, a sign in round paint: STORY TIME.",
     "Books. Shelves and shelves of them, all the way into the dark.",
     "Behind you the door locks itself. The flame keeps shrinking."
   ],
@@ -14,6 +14,7 @@
   "actions": [
     {
       "id": "open_gretel",
+      "cost": 0,
       "label": "Open Hansel and Gretel",
       "sets": ["met_gretel"],
       "sfx": "book_open",
@@ -25,6 +26,7 @@
     },
     {
       "id": "open_rumpel",
+      "cost": 0,
       "label": "Open the straw book",
       "sets": ["met_rumpel"],
       "sfx": "book_open",
@@ -36,6 +38,7 @@
     },
     {
       "id": "open_nancy",
+      "cost": 0,
       "label": "Open Nancy Drew",
       "sfx": "book_open",
       "speaker": "nancy_drew",
@@ -47,15 +50,26 @@
     },
     {
       "id": "follow_crumbs",
+      "cost": 0,
       "label": "Follow the crumbs",
       "requires": ["met_gretel"],
       "text": "You lower the candle to the floor and look for the trail.",
       "minigame": {
         "type": "light_search",
-        "settings": {"target": "crumbs", "decoys": 4, "wrong_cost": 1},
+        "settings": {
+          "wrong_cost": 1,
+          "empty_line": "You look under {name}. No crumbs.",
+          "spots": [
+            {"name": "the toy chest", "rect": [28, 89, 42, 26]},
+            {"name": "the puppet theater", "rect": [81, 83, 36, 32]},
+            {"name": "the beanbag", "rect": [126, 87, 43, 28]},
+            {"name": "the low book shelf", "rect": [179, 89, 47, 26], "target": true, "text": "You look under the low book shelf. Crumbs, in a trail toward the back shelves."},
+            {"name": "the rug", "rect": [232, 94, 60, 21]}
+          ]
+        },
         "sets": ["heard_name"],
         "text": [
-          "The crumbs lead behind the last low shelf. Someone small is dancing there, singing to himself.",
+          "You follow them past the last low shelf. Someone small is dancing there, singing to himself.",
           {"speaker": "rumpelstiltskin", "text": "Tonight I spin, tomorrow I bake... and none can guess, for goodness' sake, that RUMPELSTILTSKIN's the name I take!"},
           "You back away quietly before he sees you."
         ]
@@ -63,6 +77,7 @@
     },
     {
       "id": "guess_name",
+      "cost": 0,
       "label": "Guess his name",
       "requires": ["met_rumpel"],
       "text": [
@@ -73,7 +88,6 @@
         "type": "name_guess",
         "settings": {
           "answers": ["Rumpelstiltskin"],
-          "answer_requires": "heard_name",
           "speaker": "rumpelstiltskin",
           "prompt": "What is his name?",
           "wrong_lines": [
@@ -84,7 +98,6 @@
             "Hee! Not even close. A good detective would have found my trail by now.",
             "No, no, no! Even the crumbs know more than you do."
           ],
-          "early_line": "How did you... no. No! A lucky guess doesn't count. You never heard it from me. Hee hee!",
           "right_line": "Who told you? Who TOLD you?",
           "wrong_cost": 1
         },
@@ -108,7 +121,7 @@
         "Dark again. In the last of the smoke, you hear pages turning by themselves.",
         "A book slides off a low shelf and falls open at your feet. Warm light spills from its pages.",
         "A boy in a striped sash climbs out, holding an old clay lamp.",
-        {"speaker": "aladdin", "text": "Your candle's spent. Take mine. It's had a long rest, and it doesn't burn down."},
+        {"speaker": "aladdin", "text": "Your candle's spent. Take my lamp. It's had a long rest, and it doesn't burn down."},
         {"speaker": "aladdin", "text": "Don't rub it. Trust me."}
       ]
     },
