@@ -145,6 +145,8 @@
         "settings": {
           "answers": ["Rumpelstiltskin"],
           "speaker": "rumpelstiltskin",
+          "wrong_mood": "gloat",
+          "right_mood": "furious",
           "prompt": "What is his name?",
           "wrong_lines": [
             "Wrong! I only ever sing my name where nobody's listening. Behind the shelves, say.",
