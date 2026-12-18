@@ -26,6 +26,7 @@ const ROOM_DEFAULTS := {
 	"exit_flag": "",
 	"page": 0,
 	"candle_out": "restart",
+	"light_style": "circle",
 	"candle_out_text": [],
 	"actions": [],
 }

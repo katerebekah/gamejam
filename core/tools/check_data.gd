@@ -50,6 +50,8 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 	_check_page(content, room.page, where)
 	_check_lines(content, assets, room.opening, where + " opening")
 	_check_lines(content, assets, room.candle_out_text, where + " candle_out_text")
+	if room.light_style not in ["circle", "wash"]:
+		problems.append("%s: light_style '%s' must be \"circle\" or \"wash\"" % [where, room.light_style])
 	if room.candle_out not in ["restart", "dark"]:
 		problems.append("%s: candle_out '%s' must be \"restart\" or \"dark\"" % [where, room.candle_out])
 	var set_somewhere := {}
