@@ -16,6 +16,7 @@
     {"speaker": "nancy_drew", "text": "That storytime shelf goes in order, A to Z by title. Start there."}
   ],
   "overlays": [
+    {"art": "ov_childrens_nancy_open"},
     {"art": "ov_childrens_books_scattered", "forbids": ["shelved"]},
     {"art": "ov_childrens_books_shelved", "requires": ["shelved"]},
     {"art": "ov_childrens_straw", "requires": ["met_rumpel"]},
