@@ -25,7 +25,7 @@
     },
     {
       "id": "open_rumpel",
-      "label": "Open the spinning-wheel book",
+      "label": "Open the straw book",
       "sets": ["met_rumpel"],
       "sfx": "book_open",
       "text": [

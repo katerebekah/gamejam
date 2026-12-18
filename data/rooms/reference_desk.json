@@ -54,7 +54,7 @@
     },
     {
       "id": "correct_story",
-      "label": "Help her tell the story",
+      "label": "Correct the story",
       "requires": ["asked_to_help"],
       "text": {"speaker": "librarian", "text": "All right. From the beginning."},
       "minigame": {
