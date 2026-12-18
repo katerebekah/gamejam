@@ -161,6 +161,8 @@ func _candle_out() -> void:
 ## Coroutine. Shows lines from Content.lines() in the text box, one at a time.
 static func say(target: ScreenContract, lines: Array) -> void:
 	for line in lines:
+		if not line.light.is_empty():
+			GameState.set_light(line.light)
 		Events.character_speaking.emit(line.speaker, line.text)
 		await target.show_text(line.text, line.speaker, Content.portrait(line.speaker, line.mood))
 

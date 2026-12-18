@@ -55,7 +55,7 @@ const ACTION_DEFAULTS := {
 }
 const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "text": [], "sfx": "", "flash": ""}
 const OVERLAY_DEFAULTS := {"art": "", "requires": [], "forbids": []}
-const LINE_DEFAULTS := {"text": "", "speaker": "", "mood": ""}
+const LINE_DEFAULTS := {"text": "", "speaker": "", "mood": "", "light": ""}
 const PAGE_DEFAULTS := {"number": 0, "title": "", "text": "", "art": ""}
 const CHARACTER_DEFAULTS := {"name": "", "portraits": {}, "blip_pitch": 1.0}
 
@@ -161,7 +161,7 @@ func lines(value, speaker: String, mood: String, where: String) -> Array:
 	for item in items:
 		if item is String:
 			if not item.is_empty():
-				out.append({"text": item, "speaker": speaker, "mood": mood})
+				out.append({"text": item, "speaker": speaker, "mood": mood, "light": ""})
 		elif item is Dictionary:
 			out.append(_fill(item, LINE_DEFAULTS, where + " text"))
 		else:

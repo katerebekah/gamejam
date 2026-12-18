@@ -126,6 +126,8 @@ func _check_lines(content: Node, assets: Node, lines: Array, where: String) -> v
 			problems.append("%s: speaker '%s' is not in characters.json" % [where, line.speaker])
 		elif not line.mood.is_empty() and not content.characters[line.speaker].portraits.has(line.mood):
 			problems.append("%s: %s has no '%s' portrait" % [where, line.speaker, line.mood])
+		if not line.light.is_empty() and line.light not in PHASES:
+			problems.append("%s: line light '%s' is not one of %s" % [where, line.light, PHASES])
 
 
 func _check_page(content: Node, number: int, where: String) -> void:
