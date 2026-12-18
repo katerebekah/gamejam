@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://minigames/stub_minigame.gd" id="1_stub"]
+[ext_resource type="Script" path="res://minigames/correct_story.gd" id="1_script"]
 
 [node name="CorrectStory" type="Control"]
 layout_mode = 3
@@ -10,4 +10,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_stub")
+script = ExtResource("1_script")
