@@ -297,13 +297,13 @@ Room id `conference`. Lamp, no candle cost. The corkboard holds a century of ove
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Read the corkboard | | `read_board` | notices a century deep; some stamped THE BOOK OF LAMPS |
-| The yellowed notice | `read_board` | | red stamp: sent 1951, due October 1926 |
+| The yellowed notice | `read_board` | `read_yellow` | red stamp: sent 1951, due October 1926 |
 | The plain notice (flavor) | `read_board` | | a bird guide, due 1963 |
-| The cream notice | `read_board` | | red stamp: sent 1987, due 1926 |
+| The cream notice | `read_board` | `read_cream` | red stamp: sent 1987, due 1926 |
 | The torn notice (flavor) | `read_board` | | Treasure Island, due 2002 |
-| The white notice | `read_board` | | red stamp: sent 2019, due 1926, signed the Librarian |
+| The white notice | `read_board` | `read_white` | red stamp: sent 2019, due 1926, |
 | Open the filing cabinet (flavor) | | | carbon copies of every notice |
-| Use the keypad (minigame `code_lock`, digits, answer 1926, wrong moves cost 0) | `read_board` | on success `door_open` (exit flag); sound `lock_click` | "When was it due?" |
+| Use the keypad (minigame `code_lock`, digits, answer 1926, wrong moves cost 0) | `read_yellow`, `read_cream`, `read_white` | on success `door_open` (exit flag); sound `lock_click` | "When was it due?" |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
 ### Room 5: Fiction
@@ -312,15 +312,15 @@ Room id `fiction`. Lamp, no candle cost. Holmes, Jo and Anne tell the truth; Sil
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Open Sherlock Holmes | forbids `lamp_down` | | ends in T; trust Jo and Anne, not the others |
-| Open Little Women | forbids `lamp_down` | | it begins with L |
-| Open Anne of Green Gables | forbids `lamp_down` | | the thing you're carrying |
+| Open Sherlock Holmes | forbids `lamp_down` | `met_holmes` | ends in T; trust Jo and Anne, not the others |
+| Open Little Women | forbids `lamp_down` | `met_jo` | it begins with L |
+| Open Anne of Green Gables | forbids `lamp_down` | `met_anne` | the thing you're carrying |
 | Open Treasure Island | forbids `lamp_down` | | lie: GOLD |
 | Open Dracula | forbids `lamp_down` | `met_dracula` | lie: NIGHT; put the lamp down |
 | Open Don Quixote | forbids `lamp_down` | | lie: GIANT |
 | Set the lamp down (repeatable) | `met_dracula`; forbids `lamp_down` | `lamp_down`; light becomes `dark` | Dracula's trap |
 | Pick up the lamp (repeatable) | `lamp_down` | retires `lamp_down`; light becomes `lamp` | light back |
-| Turn the dials (minigame `code_lock`, letters, answer LIGHT, wrong moves cost 0) | forbids `lamp_down` | on success `door_open` (exit flag); sound `lock_click` | five letters |
+| Turn the dials (minigame `code_lock`, letters, answer LIGHT, wrong moves cost 0) | `met_holmes`, `met_jo`, `met_anne`; forbids `lamp_down` | on success `door_open` (exit flag); sound `lock_click` | five letters |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
 ### Room 6: Non-fiction
@@ -332,10 +332,10 @@ Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the comb
 | Read the nameplates | | `read_plates` | FRANKLIN · DARWIN · AUDUBON; "how long, and how many" |
 | Open Franklin's Autobiography | | `met_franklin` | founded a lending library in 1731 |
 | Ask Franklin about the dials (flavor) | `met_franklin`, `read_plates` | | four dials are his year |
-| Open The Voyage of the Beagle | | | five years at sea |
-| Open Birds of America | | | four volumes, every bird life-size |
+| Open The Voyage of the Beagle | | `met_darwin` | five years at sea |
+| Open Birds of America | | `met_audubon` | four volumes, every bird life-size |
 | Look in the specimen case (flavor) | | | beetles and a blue feather |
-| Turn the dials (minigame `code_lock`, digits, answer 173154, wrong moves cost 0) | `read_plates` | on success `door_open` (exit flag); sound `lock_click` | six dials |
+| Turn the dials (minigame `code_lock`, digits, answer 173154, wrong moves cost 0) | `read_plates`, `met_franklin`, `met_darwin`, `met_audubon` | on success `door_open` (exit flag); sound `lock_click` | six dials |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
 ### Room 7: Reference desk
