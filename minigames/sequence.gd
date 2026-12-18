@@ -2,6 +2,8 @@ extends Minigame
 ## Sequence: click the screens in the order of settings.items. A wrong click
 ## turns every screen dark again and reports a wrong move.
 ## Settings: items (the words in the right order), shuffle (default true),
+## layout (the same words in the order the screens appear left to right; it
+## replaces shuffle),
 ## prompt (the line above the screens), wrong_cost (read by the game).
 
 const DEFAULT_ITEMS := ["Once", "upon", "a", "time", "there"]
@@ -25,10 +27,24 @@ func begin() -> void:
 	_lit_box.border_color = Color(0.6, 1.0, 0.7)
 	_lit_box.set_border_width_all(1)
 	var count := _items.size()
-	for i in count:
-		_slot_item.append(i)
-	if settings.get("shuffle", true):
-		_slot_item.shuffle()
+	var layout: Array = settings.get("layout", [])
+	if not layout.is_empty():
+		# Each screen shows the next unused item with its word, so repeated words work.
+		var used := {}
+		for word in layout:
+			for i in count:
+				if _items[i] == word and not used.has(i):
+					used[i] = true
+					_slot_item.append(i)
+					break
+		if _slot_item.size() != count:
+			push_error("sequence: layout %s doesn't hold the same words as items %s" % [layout, _items])
+			_slot_item.clear()
+	if _slot_item.is_empty():
+		for i in count:
+			_slot_item.append(i)
+		if settings.get("shuffle", true):
+			_slot_item.shuffle()
 	MinigameUI.label(self, settings.get("prompt", "Wake the screens the way a story wakes."), Vector2(8, 22), Vector2(304, 20))
 	var width := minf(56.0, (MinigameUI.SCREEN.x - 8.0 - GAP * (count - 1)) / count)
 	var x := (MinigameUI.SCREEN.x - (width * count + GAP * (count - 1))) / 2.0
