@@ -400,12 +400,15 @@ You help the Librarian tell the story whole. Lamplight, no cost. A wrong pick in
 
 ![Reference desk choice graph](docs/graphs/room7_reference_desk.png)
 
-Opening: "A long desk, a bell": the ceiling is out of sight.
+Opening: "A long desk, a bell": the ceiling is out of sight, and a storm through an open window has wrecked the hall. The room must be put right before the bell will ring: close the window first, or every cleanup action blows back.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Ring the bell | | `rang_bell`; sound `desk_bell` | the Librarian appears (speaker `librarian`) |
-| Look at the desk | | `read_page_4`; action `page`: 10 | the last page lies there |
+| Close the window | | `window_closed`; sound `window_close` | the wind stops |
+| Shelve the books, Pick up the chairs, Stack the papers, Lift the card catalog (each repeatable while the window is open) | forbids `window_closed` | retires all four cleanup flags; sound `wind_gust` | a gust undoes everything |
+| The same four, once the window is shut | `window_closed` | `books_shelved_rd`, `chairs_up`, `papers_stacked`, `catalog_up` | each mess is put right |
+| Ring the bell | `window_closed` and all four cleanup flags | `rang_bell`; sound `desk_bell` | the Librarian appears (speaker `librarian`); "You know that voice. It's the voice from the screens." |
+| Look at the desk | | `read_page_4`; action `page`: 10 | the last page is propped against the bell |
 | Read the sign (flavor) | | | RETURNS |
 | Talk to the Librarian | `rang_bell`, `read_page_4` | `asked_to_help` | she has lost the story |
 | Correct the story (minigame `correct_story`, wrong picks cost 0) | `asked_to_help` | on success `story_whole` (exit flag) | one wrong detail per page |
