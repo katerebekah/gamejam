@@ -561,6 +561,8 @@ func _finish_typing() -> void:
 func _set_portrait(asset_id: String) -> void:
 	_portrait.visible = not asset_id.is_empty()
 	_portrait_art.texture = Assets.texture(asset_id)
+	# Real portraits stand over the room picture; only the stand-in gets the dark box.
+	_portrait.self_modulate.a = 0.0 if _portrait_art.texture else 1.0
 	_portrait_missing.text = "" if _portrait_art.texture else "[%s]" % asset_id.replace("_", "_\n")
 
 
