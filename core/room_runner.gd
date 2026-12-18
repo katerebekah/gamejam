@@ -80,6 +80,8 @@ func _take(action: Dictionary) -> void:
 	Events.action_taken.emit(room.id, action.id)
 	if not action.sfx.is_empty():
 		Audio.play_sfx(action.sfx)
+	if action.shake:
+		screen.shake()
 	await say(screen, action.text)
 	if not action.flash.is_empty():
 		_refresh_overlays()

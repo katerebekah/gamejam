@@ -50,6 +50,7 @@ const ACTION_DEFAULTS := {
 	"refill": false,
 	"hotspot": [],
 	"flash": "",
+	"shake": false,
 	"minigame": null,
 }
 const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "text": [], "sfx": "", "flash": ""}

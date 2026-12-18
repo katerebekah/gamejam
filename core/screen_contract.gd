@@ -35,6 +35,12 @@ func set_hotspots(_rects: Array[Rect2]) -> void:
 	pass
 
 
+## Jolts the whole screen briefly, for a sudden moment such as a mouse leaping
+## out. Returns at once; the shake plays while the text starts.
+func shake() -> void:
+	pass
+
+
 ## Coroutine. Plays the transition between rooms: called after a room's page
 ## and before the next room's background shows, and before the ending. The
 ## screen covers the old room, the game swaps rooms underneath, then

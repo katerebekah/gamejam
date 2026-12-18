@@ -436,6 +436,7 @@ Each action:
 | `page` | `0` | Page number shown after the text, 0 for none |
 | `refill` | `false` | Refills the candle to the room's budget (Light another candle) |
 | `flash` | `""` | A transparent 320×180 overlay id shown on top only while this action's text plays, for brief moments such as a gust or a flicker. A minigame object takes `flash` too, shown during its success `text`. Lasting changes use room `overlays` tied to flags |
+| `shake` | `false` | Jolts the screen as the action's text starts, for sudden moments. Pair it with `flash` and `sfx` |
 | `hotspot` | `[]` | `[x, y, width, height]` in screen pixels (320×180). The action becomes a clickable spot on the picture instead of a menu row, shown and hidden by its flags like any action. Leave it empty for actions with nothing to point at, such as talking |
 | `minigame` | `null` | `{type, settings, sets, text, sfx, flash}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets`, plays `sfx`, shows `text` with `flash` on top |
 
@@ -488,6 +489,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `show_title(title)` coroutine | Title screen; returns when the player starts |
 | `show_background(asset_id)` | Shows a background under the light mask; clears text, menu, and portrait |
 | `show_text(text, speaker, portrait)` coroutine | One text box line, with the speaker's name and portrait asset; returns when the player advances (click, Enter). Plays `Audio.play_blip(speaker)` as letters appear |
+| `shake()` | Jolts the whole screen briefly; returns at once |
 | `cover_room()` coroutine | Covers the screen between rooms: after a room's page, and before the ending |
 | `reveal_room()` coroutine | Uncovers the room once its background, light and overlays are set. Called as every room starts, so it returns at once when nothing is covered |
 | `set_hotspots(rects)` | Called before each `choose_action` with one `Rect2` per label. A nonzero rect makes that label a clickable spot on the picture: a soft halo like the light search's, brighter on hover, with the label shown near it. `Rect2()` keeps it in the menu, and the menu hides when it has no rows. Keyboard players can still reach every spot |
