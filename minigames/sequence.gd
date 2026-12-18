@@ -9,7 +9,8 @@ extends Minigame
 ## per layout entry, left to right. When set, the box row isn't drawn: each rect
 ## is a clickable screen, outlined on hover and focus. The words are on the
 ## sticky notes in the art, so hovering or focusing a screen shows a big
-## close-up of its note above it. A woken screen fills with a soft glow. The glow leaves out the top-right
+## close-up of its note above it. closeup: "note" (default, a yellow sticky
+## note) or "spine" (the word as a title on a cloth book spine). A woken screen fills with a soft glow. The glow leaves out the top-right
 ## NOTE x NOTE pixels, where each monitor's sticky note sits.
 
 const DEFAULT_ITEMS := ["Once", "upon", "a", "time", "there"]
@@ -105,11 +106,23 @@ func _make_screens(screens: Array) -> void:
 	_note.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_note.add_theme_font_size_override("font_size", 16)
-	_note.add_theme_color_override("font_color", Color(0.22, 0.16, 0.08))
 	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color(0.98, 0.86, 0.32)
-	paper.border_color = Color(0.78, 0.6, 0.16)
-	paper.set_border_width_all(1)
+	if settings.get("closeup", "note") == "spine":
+		_note.add_theme_color_override("font_color", Color(0.98, 0.85, 0.5))
+		_note.add_theme_font_size_override("font_size", 8)
+		paper.bg_color = Color(0.45, 0.13, 0.12)
+		paper.border_color = Color(0.85, 0.66, 0.3)  # Gilt bands at either end.
+		paper.border_width_left = 3
+		paper.border_width_right = 3
+		paper.border_width_top = 1
+		paper.border_width_bottom = 1
+		paper.content_margin_left = 8
+		paper.content_margin_right = 8
+	else:
+		_note.add_theme_color_override("font_color", Color(0.22, 0.16, 0.08))
+		paper.bg_color = Color(0.98, 0.86, 0.32)
+		paper.border_color = Color(0.78, 0.6, 0.16)
+		paper.set_border_width_all(1)
 	paper.shadow_color = Color(0, 0, 0, 0.55)
 	paper.shadow_size = 1
 	paper.shadow_offset = Vector2(2, 2)
@@ -121,8 +134,10 @@ func _make_screens(screens: Array) -> void:
 func _show_note(slot: int) -> void:
 	var r: Array = _screens[slot]
 	_note.text = _items[_slot_item[slot]]
-	_note.size = NOTE_SIZE
-	_note.position = Vector2(clampf(r[0] + r[2] / 2.0 - NOTE_SIZE.x / 2.0, 4, MinigameUI.SCREEN.x - NOTE_SIZE.x - 4), maxf(14, r[1] - NOTE_SIZE.y - 6))
+	# Wide enough for a long title such as "Hansel and Gretel".
+	var size := Vector2(maxf(NOTE_SIZE.x, _note.get_theme_font("font").get_string_size(_note.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _note.get_theme_font_size("font_size")).x + 20), NOTE_SIZE.y)
+	_note.size = size
+	_note.position = Vector2(clampf(r[0] + r[2] / 2.0 - size.x / 2.0, 4, MinigameUI.SCREEN.x - size.x - 4), maxf(14, r[1] - size.y - 6))
 	_note.show()
 
 
