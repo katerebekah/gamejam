@@ -41,8 +41,8 @@
       "label": "Read the sticky notes",
       "sets": ["read_notes"],
       "text": [
-        "Each glass face wears a yellow square of paper in its corner.",
-        "Each square holds one word in faded pencil. Left to right: \"upon\", \"Once\", \"there\", \"a\", \"time\".",
+        "Four of the glass faces wear a yellow square of paper in the corner. The last screen, by the printer, has none.",
+        "Each square holds one word in faded pencil. Left to right: \"upon\", \"Once\", \"time\", \"a\".",
         "The words don't seem to be in any order."
       ]
     },
@@ -55,7 +55,7 @@
       "text": [
         "The switch clicks. Down the long table, one small power button after another lights up green.",
         "A hum rises in the table.",
-        "One screen flickers grey, then pale. Out of it comes a voice, soft and very tired.",
+        "The last screen at the end of the table, the one by the printer, flickers grey, then pale. Out of it comes a voice, soft and very tired.",
         {"speaker": "voice", "text": "Oh. Oh, someone's here. Is someone really here?"}
       ]
     },
@@ -84,14 +84,14 @@
       "id": "wake_screens",
       "label": "Wake the screens",
       "requires": ["knows_order", "read_notes"],
-      "text": "You set your hand on the first cold face. A story wakes with five words.",
+      "text": "You set your hand on the first cold face. A story wakes with four words.",
       "minigame": {
         "type": "sequence",
-        "settings": {"items": ["Once", "upon", "a", "time", "there"], "layout": ["upon", "Once", "there", "a", "time"], "wrong_cost": 1},
+        "settings": {"items": ["Once", "upon", "a", "time"], "layout": ["upon", "Once", "time", "a"], "wrong_cost": 1},
         "sets": ["screens_awake"],
         "sfx": "lock_click",
         "text": [
-          "Once. Upon. A. Time. There.",
+          "Once. Upon. A. Time.",
           "Every screen glows at once. Across the room, the lock clicks and blinks green.",
           "The printer whirs awake, clatters, and slowly pushes a page out into the candlelight. One warm sheet of paper."
         ]
