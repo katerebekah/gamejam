@@ -1,0 +1,27 @@
+{
+  "name": "Test: code locks",
+  "background": "bg_reference_desk",
+  "light": "lamp",
+  "opening": "TEST ROOM. Three locks: 1926 (digits), LIGHT (letters), 173154 (digits). Type, or click and use the arrows.",
+  "exit_flag": "all_open",
+  "actions": [
+    {
+      "id": "conference", "label": "Conference door (1926)", "cost": 0,
+      "minigame": {"type": "code_lock", "sets": ["conference_open"], "text": "The conference door swings open.",
+        "settings": {"answer": "1926", "charset": "digits", "prompt": "Four dials on the conference room door.", "wrong_cost": 0,
+          "wrong_lines": ["The dials click back. Wrong.", "Still locked. Look at the notices again."], "right_line": "Click."}}
+    },
+    {
+      "id": "fiction", "label": "Fiction door (LIGHT)", "cost": 0,
+      "minigame": {"type": "code_lock", "sets": ["fiction_open"], "text": "The fiction door opens.",
+        "settings": {"answer": "LIGHT", "charset": "letters", "prompt": "Five letter dials.", "speaker": "librarian", "wrong_cost": 0,
+          "wrong_lines": ["Hm, no... think about what the book held."], "right_line": "Yes. Light."}}
+    },
+    {
+      "id": "nonfiction", "label": "Nonfiction door (173154)", "cost": 0,
+      "minigame": {"type": "code_lock", "sets": ["nonfiction_open"], "text": "The nonfiction door opens.",
+        "settings": {"answer": "173154", "prompt": "Six dials.", "wrong_cost": 0, "wrong_lines": ["Wrong."]}}
+    },
+    {"id": "leave", "label": "Leave", "cost": 0, "requires": ["conference_open", "fiction_open", "nonfiction_open"], "sets": ["all_open"], "text": "Every door is open."}
+  ]
+}

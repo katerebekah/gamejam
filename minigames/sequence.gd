@@ -7,8 +7,9 @@ extends Minigame
 ## prompt (the line above the screens), wrong_cost (read by the game).
 ## screens: optional [x, y, w, h] rects over the monitors in the room art, one
 ## per layout entry, left to right. When set, the box row isn't drawn: each rect
-## is a clickable screen with its word on it, outlined on hover and focus, and
-## it fills with a soft glow when woken. The glow leaves out the top-right
+## is a clickable screen, outlined on hover and focus. The words are on the
+## sticky notes in the art, so hovering or focusing a screen shows a big
+## close-up of its note above it. A woken screen fills with a soft glow. The glow leaves out the top-right
 ## NOTE x NOTE pixels, where each monitor's sticky note sits.
 
 const DEFAULT_ITEMS := ["Once", "upon", "a", "time", "there"]
@@ -17,6 +18,7 @@ const SCREEN_H := 36.0
 const NOTE := 4.0
 const GLOW := Color(0.55, 0.95, 0.85, 0.5)
 const GLOW_EDGE := Color(0.8, 1.0, 0.92, 0.9)
+const NOTE_SIZE := Vector2(56, 28)
 
 var _items: Array = []
 var _buttons: Array[Button] = []
@@ -25,6 +27,9 @@ var _next := 0
 var _dark_box := StyleBoxFlat.new()
 var _lit_box := StyleBoxFlat.new()
 var _hover_box := StyleBoxFlat.new()
+var _screens: Array = []
+## The close-up of the focused screen's sticky note.
+var _note: Label
 
 
 func begin() -> void:
@@ -54,15 +59,17 @@ func begin() -> void:
 			_slot_item.append(i)
 		if settings.get("shuffle", true):
 			_slot_item.shuffle()
-	MinigameUI.label(self, settings.get("prompt", "Wake the screens the way a story wakes."), Vector2(8, 22), Vector2(304, 20))
-	var screens: Array = settings.get("screens", [])
-	if not screens.is_empty() and screens.size() != count:
-		push_error("sequence: %d screens for %d items; drawing boxes instead" % [screens.size(), count])
-		screens = []
-	if screens.is_empty():
+	var prompt := MinigameUI.label(self, settings.get("prompt", "Wake the screens the way a story wakes."), Vector2(8, 22), Vector2(304, 20))
+	_screens = settings.get("screens", [])
+	if not _screens.is_empty() and _screens.size() != count:
+		push_error("sequence: %d screens for %d items; drawing boxes instead" % [_screens.size(), count])
+		_screens = []
+	if _screens.is_empty():
 		_make_boxes(count)
 	else:
-		_make_screens(screens)
+		prompt.position = Vector2(40, 2)  # Top, clear of the note close-ups.
+		prompt.size = Vector2(240, 10)
+		_make_screens(_screens)
 	_darken_all()
 	_buttons[0].grab_focus()
 	MinigameUI.back_button(self)
@@ -90,14 +97,33 @@ func _make_screens(screens: Array) -> void:
 	for slot in screens.size():
 		var r: Array = screens[slot]
 		var b := MinigameUI.button(self, "", Vector2(r[0], r[1]), Vector2(r[2], r[3]), _press.bind(slot))
-		var word := MinigameUI.label(b, _items[_slot_item[slot]], Vector2(-8, 0), Vector2(r[2] + 16, r[3]))
-		word.autowrap_mode = TextServer.AUTOWRAP_OFF
-		word.add_theme_constant_override("outline_size", 3)
-		word.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-		word.size.y = 0
-		word.position.y = (r[3] - word.get_combined_minimum_size().y) / 2.0
 		b.draw.connect(_draw_glow.bind(b))
+		b.mouse_entered.connect(b.grab_focus)  # Hover and keyboard focus show the same note.
+		b.focus_entered.connect(_show_note.bind(slot))
 		_buttons.append(b)
+	_note = MinigameUI.label(self, "", Vector2.ZERO, NOTE_SIZE)
+	_note.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_note.add_theme_font_size_override("font_size", 16)
+	_note.add_theme_color_override("font_color", Color(0.22, 0.16, 0.08))
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = Color(0.98, 0.86, 0.32)
+	paper.border_color = Color(0.78, 0.6, 0.16)
+	paper.set_border_width_all(1)
+	paper.shadow_color = Color(0, 0, 0, 0.55)
+	paper.shadow_size = 1
+	paper.shadow_offset = Vector2(2, 2)
+	_note.add_theme_stylebox_override("normal", paper)
+	_note.hide()
+
+
+## Shows the sticky note of the screen in `slot`, large, above the monitor.
+func _show_note(slot: int) -> void:
+	var r: Array = _screens[slot]
+	_note.text = _items[_slot_item[slot]]
+	_note.size = NOTE_SIZE
+	_note.position = Vector2(clampf(r[0] + r[2] / 2.0 - NOTE_SIZE.x / 2.0, 4, MinigameUI.SCREEN.x - NOTE_SIZE.x - 4), maxf(14, r[1] - NOTE_SIZE.y - 6))
+	_note.show()
 
 
 ## A woken screen's glow, notched at the top right so the sticky note shows.
