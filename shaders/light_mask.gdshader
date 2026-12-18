@@ -16,6 +16,8 @@ uniform float flicker = 0.0;
 // Wash style: no circle. The whole room shows under an even dim that is a
 // little darker toward the right edge. 0 is clear, 1 is fully dark.
 uniform bool wash_mode = false;
+// Circle style: how much of the room shows outside the circle, 0 (black) to 1.
+uniform float ambient = 0.0;
 uniform float wash_dark = 0.0;
 uniform vec4 dark_color : source_color = vec4(0.02, 0.03, 0.06, 1.0);
 uniform vec4 tint : source_color = vec4(1.0, 0.62, 0.25, 0.12);
@@ -44,7 +46,7 @@ void fragment() {
 		// 0 well inside the circle, 1 past its edge.
 		float edge = r <= 0.0 ? 1.0 : clamp((d - (r - softness)) / softness, 0.0, 1.0);
 		if (edge > threshold) {
-			COLOR = dark_color;
+			COLOR = vec4(dark_color.rgb, 1.0 - ambient);
 		} else {
 			// Darken in three bands from the middle third outward.
 			float shade = clamp((d - r * 0.35) / max(r * 0.65, 1.0), 0.0, 1.0);

@@ -71,6 +71,8 @@ var _page: Control
 
 var _phase := "lit"
 var _style := "circle"
+## How much of the room shows outside the circle (set_light_ambient).
+var _ambient := 0.0
 ## Where the circle is drawn, and where the mouse last asked it to be.
 var _light_pos := LIGHT_REST
 var _light_target := LIGHT_REST
@@ -336,9 +338,17 @@ func set_light_style(style: String) -> void:
 	_mask.material.set_shader_parameter("wash_mode", style == "wash")
 
 
+## How much of the room shows outside the light circle, 0 (black) to 1. The
+## "dark" phase and the candle running out stay fully black.
+func set_light_ambient(amount: float) -> void:
+	_ambient = clampf(amount, 0.0, 1.0)
+	_mask.material.set_shader_parameter("ambient", 0.0 if _phase == "dark" else _ambient)
+
+
 func set_light(phase: String, candle_fraction: float) -> void:
 	_phase = phase
 	_mask.visible = phase != "lit"
+	_mask.material.set_shader_parameter("ambient", 0.0 if phase == "dark" else _ambient)
 	if _style == "wash":
 		_set_wash_light(phase, candle_fraction)
 		return
@@ -370,6 +380,8 @@ func play_candle_out() -> void:
 		_tween_light(_set_wash, _wash, 1.0, 1.2)
 	else:
 		_tween_radius(0.0, 1.2)
+		# The dim room around the circle fades out with it.
+		_radius_tween.parallel().tween_method(func(a: float): _mask.material.set_shader_parameter("ambient", a), _ambient, 0.0, 1.2)
 	await _radius_tween.finished
 
 
