@@ -14,6 +14,7 @@
           "layout": ["Hansel and Gretel", "Aladdin", "Rumpelstiltskin", "Cinderella"],
           "screens": [[60, 96, 22, 12], [110, 100, 22, 12], [170, 94, 22, 12], [230, 100, 22, 12]],
           "closeup": "spine",
+          "shelf": true,
           "prompt": "Shelve them A to Z.",
           "wrong_cost": 0
         },
