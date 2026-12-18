@@ -35,6 +35,21 @@ func set_hotspots(_rects: Array[Rect2]) -> void:
 	pass
 
 
+## Coroutine. Plays the transition between rooms: called after a room's page
+## and before the next room's background shows, and before the ending. The
+## screen covers the old room, the game swaps rooms underneath, then
+## `reveal_room` uncovers the new one.
+func cover_room() -> void:
+	pass
+
+
+## Coroutine. Uncovers the room once its background, light and overlays are
+## set. Called as every room starts, including the first, so it must return
+## at once when nothing is covered. See cover_room.
+func reveal_room() -> void:
+	pass
+
+
 ## Coroutine. Shows the action menu and returns the index of the chosen label.
 ## Players click, use up/down and Enter, or press a number key (1 is the first label).
 func choose_action(_labels: Array[String]) -> int:

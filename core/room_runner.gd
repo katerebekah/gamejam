@@ -19,6 +19,7 @@ func _init(target_screen: ScreenContract) -> void:
 func play(room_data: Dictionary) -> void:
 	room = room_data
 	_enter()
+	await screen.reveal_room()
 	Events.room_entered.emit(room.id)
 	await say(screen, room.opening)
 	while not _exited():

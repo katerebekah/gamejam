@@ -488,6 +488,8 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `show_title(title)` coroutine | Title screen; returns when the player starts |
 | `show_background(asset_id)` | Shows a background under the light mask; clears text, menu, and portrait |
 | `show_text(text, speaker, portrait)` coroutine | One text box line, with the speaker's name and portrait asset; returns when the player advances (click, Enter). Plays `Audio.play_blip(speaker)` as letters appear |
+| `cover_room()` coroutine | Covers the screen between rooms: after a room's page, and before the ending |
+| `reveal_room()` coroutine | Uncovers the room once its background, light and overlays are set. Called as every room starts, so it returns at once when nothing is covered |
 | `set_hotspots(rects)` | Called before each `choose_action` with one `Rect2` per label. A nonzero rect makes that label a clickable spot on the picture: a soft halo like the light search's, brighter on hover, with the label shown near it. `Rect2()` keeps it in the menu, and the menu hides when it has no rows. Keyboard players can still reach every spot |
 | `choose_action(labels)` coroutine | Shows the menu and returns the chosen index. Click, up/down and Enter, or number keys (1 is the first label) |
 | `set_candle(units, max_units)` | Candle meter; `max_units` 0 hides it |

@@ -44,10 +44,13 @@ func play_game(start_room: String = "") -> void:
 		rooms = rooms.slice(rooms.find(start_room))
 	elif not start_room.is_empty():
 		rooms = [start_room]  # A test room outside the game order: play it alone.
-	for id in rooms:
+	for i in rooms.size():
+		if i > 0:
+			await screen.cover_room()
 		var runner := RoomRunner.new(screen)
-		await runner.play(Content.room(id))
+		await runner.play(Content.room(rooms[i]))
 	if rooms.back() == Content.game.rooms.back():
+		await screen.cover_room()
 		await play_ending()
 
 
@@ -56,6 +59,7 @@ func play_ending() -> void:
 	screen.set_light_style("circle")
 	screen.show_background(ending.background)
 	GameState.set_light(ending.light)
+	await screen.reveal_room()
 	await RoomRunner.say(screen, ending.text)
 	Events.game_ended.emit()
 	await screen.show_end()
