@@ -308,7 +308,7 @@ Room id `conference`. Lamp, no candle cost. The corkboard holds a century of ove
 
 ### Room 5: Fiction
 
-Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Holmes, Jo, Anne and Quixote each give a true clue: it ends in T, it begins with L, it's what you carry, and a silent letter hides in the middle. Silver and Dracula are vague or slightly off: there's a G in it (toward GOLD), and it's the thing that ends every night (toward DAWN). The answer is LIGHT. Page 5.
+Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Holmes, Jo, Anne and Quixote each give a true clue: it ends in T, it begins with L, it's what you carry, and a silent letter hides in the middle. Silver and Dracula are vague or slightly off: there's a G in it (toward GOLD), and it's the thing that ends every night (toward DAWN). The answer is LIGHT. Page 5. Set the lamp down is offered only right after Dracula asks for it: opening Dracula sets `at_dracula`, and every other action in the room retires it.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -316,10 +316,10 @@ Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player w
 | Open Little Women | forbids `lamp_down` | `met_jo` | it begins with L |
 | Open Anne of Green Gables | forbids `lamp_down` | `met_anne` | the thing you're carrying |
 | Open Treasure Island | forbids `lamp_down` | | vague: there's a G in it |
-| Open Dracula | forbids `lamp_down` | `met_dracula` | vague: what ends every night; put the lamp down |
+| Open Dracula (repeatable) | forbids `lamp_down` | `at_dracula` | vague: what ends every night; put the lamp down |
 | Open Don Quixote | forbids `lamp_down` | | what giants fear; a silent letter in the middle |
-| Set the lamp down (repeatable) | `met_dracula`; forbids `lamp_down` | `lamp_down`; light becomes `dark` | Dracula's trap |
-| Pick up the lamp (repeatable) | `lamp_down` | retires `lamp_down`; light becomes `lamp` | light back |
+| Set the lamp down (repeatable) | `at_dracula`; forbids `lamp_down` | `lamp_down`; retires `at_dracula`; light becomes `dark` | Dracula's trap |
+| Pick up the lamp (repeatable) | `lamp_down` | retires `lamp_down` and `at_dracula`; light becomes `lamp` | light back |
 | Turn the dials (minigame `code_lock`, letters, answer LIGHT, wrong moves cost 0) | `met_holmes`, `met_jo`, `met_anne`; forbids `lamp_down` | on success `door_open` (exit flag); sound `lock_click` | five letters |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 

@@ -13,6 +13,7 @@
   "actions": [
     {
       "id": "open_holmes",
+      "retires": ["at_dracula"],
       "hotspot": [98, 38, 40, 30],
       "sets": ["met_holmes"],
       "forbids": ["lamp_down"],
@@ -27,6 +28,7 @@
     },
     {
       "id": "open_jo",
+      "retires": ["at_dracula"],
       "hotspot": [212, 74, 32, 32],
       "sets": ["met_jo"],
       "forbids": ["lamp_down"],
@@ -41,6 +43,7 @@
     },
     {
       "id": "open_anne",
+      "retires": ["at_dracula"],
       "hotspot": [170, 74, 30, 32],
       "sets": ["met_anne"],
       "forbids": ["lamp_down"],
@@ -55,6 +58,7 @@
     },
     {
       "id": "open_silver",
+      "retires": ["at_dracula"],
       "hotspot": [192, 38, 30, 30],
       "forbids": ["lamp_down"],
       "label": "Open Treasure Island",
@@ -70,7 +74,8 @@
       "id": "open_dracula",
       "hotspot": [124, 74, 30, 32],
       "forbids": ["lamp_down"],
-      "sets": ["met_dracula"],
+      "sets": ["at_dracula"],
+      "repeatable": true,
       "label": "Open Dracula",
       "sfx": "book_open",
       "speaker": "dracula",
@@ -82,6 +87,7 @@
     },
     {
       "id": "open_quixote",
+      "retires": ["at_dracula"],
       "hotspot": [80, 74, 32, 32],
       "forbids": ["lamp_down"],
       "label": "Open Don Quixote",
@@ -97,7 +103,8 @@
     {
       "id": "lamp_down",
       "label": "Set the lamp down",
-      "requires": ["met_dracula"],
+      "requires": ["at_dracula"],
+      "retires": ["at_dracula"],
       "forbids": ["lamp_down"],
       "sets": ["lamp_down"],
       "light": "dark",
@@ -112,7 +119,7 @@
       "id": "lamp_up",
       "label": "Pick up the lamp",
       "requires": ["lamp_down"],
-      "retires": ["lamp_down"],
+      "retires": ["lamp_down", "at_dracula"],
       "light": "lamp",
       "repeatable": true,
       "text": [
@@ -122,6 +129,7 @@
     },
     {
       "id": "use_lock",
+      "retires": ["at_dracula"],
       "hotspot": [286, 59, 26, 14],
       "requires": ["met_holmes", "met_jo", "met_anne"],
       "label": "Turn the dials",
@@ -152,6 +160,7 @@
     },
     {
       "id": "try_door",
+      "retires": ["at_dracula"],
       "hotspot": [282, 22, 36, 36],
       "label": "Try the door",
       "forbids": ["door_open"],
