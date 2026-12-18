@@ -1,6 +1,7 @@
 extends Minigame
-## Code lock: a row of dials, one per character of `answer`. Click the top or
-## bottom half of a dial to turn it up or down; up/down turn the selected dial,
+## Code lock: a row of dials, one per character of `answer`. Click the bottom
+## half of a dial, or press down, to move it forward (A to B, 1 to 2); the top
+## half, or up, moves it back. The selected dial turns;
 ## left/right select another, and typing a digit or letter sets the selected
 ## dial and moves on. Enter or Try checks the code. A wrong code shows the next
 ## of wrong_lines (they cycle) and is one wrong move.
@@ -84,7 +85,7 @@ func _dial_input(event: InputEvent, i: int) -> void:
 		return
 	_dials[i].accept_event()
 	_selected = i
-	_turn(1 if event.position.y < DIAL.y / 2.0 else -1)
+	_turn(-1 if event.position.y < DIAL.y / 2.0 else 1)
 
 
 func _turn(step: int) -> void:
@@ -120,9 +121,9 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("confirm"):
 		_check()
 	elif event.is_action_pressed("menu_up") or event.is_action_pressed("ui_up"):
-		_turn(1)
-	elif event.is_action_pressed("menu_down") or event.is_action_pressed("ui_down"):
 		_turn(-1)
+	elif event.is_action_pressed("menu_down") or event.is_action_pressed("ui_down"):
+		_turn(1)
 	elif event.is_action_pressed("ui_left"):
 		_selected = posmod(_selected - 1, _dials.size())
 		_refresh()
