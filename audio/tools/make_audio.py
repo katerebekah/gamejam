@@ -1,0 +1,404 @@
+"""Makes every sound in Illustro: the effects, the text blip, the four music
+layers, and the rain loop. Run from the repository root:
+
+    uv run --with numpy python audio/tools/make_audio.py RAIN_SOURCE.ogg
+
+Effects and the blip come from a small sfxr-style retro sound generator (wave
+type, envelope with punch, frequency slide, vibrato, low- and high-pass filter),
+defined in the "Generator" section. The theme is written note by note in the
+"Theme" section and rendered as four stems that play in sync and build with the
+light: dark (a faint drone), candle (+ the melody on one pulse voice), lamp
+(+ bass and broken chords), lit (+ harmony, sparkle, and drums).
+
+Rain source: "Rain" by ezwa, pdsounds.org record 682, released into the public
+domain (no credit needed): https://commons.wikimedia.org/wiki/File:Rain_(1).ogg
+Download: https://upload.wikimedia.org/wikipedia/commons/0/0e/Rain_%281%29.ogg
+
+Needs numpy and ffmpeg (for the .ogg files).
+"""
+
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+
+SR = 44100
+ROOT = Path(__file__).resolve().parents[1]
+rng = np.random.default_rng(1926)
+
+
+# ---------------------------------------------------------------- Generator
+
+def secs(d):
+	return int(SR * d)
+
+
+def osc(wave_type, freq, n, duty=0.5):
+	"""Oscillator. freq is Hz, a number or an array of n per-sample values."""
+	freq = np.broadcast_to(np.asarray(freq, dtype=float), (n,))
+	phase = np.cumsum(freq) / SR
+	frac = phase % 1.0
+	if wave_type == "square":
+		return np.where(frac < duty, 1.0, -1.0)
+	if wave_type == "saw":
+		return 2.0 * frac - 1.0
+	if wave_type == "tri":
+		return 4.0 * np.abs(frac - 0.5) - 1.0
+	if wave_type == "sine":
+		return np.sin(2 * np.pi * phase)
+	if wave_type == "noise":
+		# sfxr noise: a new random value 32 times per period, so pitch colors it.
+		steps = np.floor(phase * 32).astype(np.int64)
+		values = rng.uniform(-1, 1, steps[-1] + 2)
+		return values[steps]
+	raise ValueError(wave_type)
+
+
+def envelope(attack, sustain, decay, punch=0.0):
+	"""sfxr envelope: linear attack, sustain (with an optional punch that fades), linear decay."""
+	a = np.linspace(0, 1, secs(attack), endpoint=False)
+	s = 1 + punch * np.linspace(1, 0, secs(sustain))
+	d = np.linspace(1, 0, secs(decay))
+	return np.concatenate([a, s, d])
+
+
+def slide(f0, f1, n, curve=1.0):
+	"""Frequency slide from f0 to f1 over n samples; curve > 1 slides late, < 1 early."""
+	x = np.linspace(0, 1, n) ** curve
+	return f0 * (f1 / f0) ** x
+
+
+def vibrato(freq, depth, speed):
+	n = len(freq)
+	return freq * (1 + depth * np.sin(2 * np.pi * speed * np.arange(n) / SR))
+
+
+def lowpass(x, cutoff):
+	a = np.exp(-2 * np.pi * cutoff / SR)
+	y = np.empty_like(x)
+	acc = 0.0
+	for i, v in enumerate(x):
+		acc = (1 - a) * v + a * acc
+		y[i] = acc
+	return y
+
+
+def highpass(x, cutoff):
+	return x - lowpass(x, cutoff)
+
+
+def voice(wave_type, freq, env, duty=0.5, vol=1.0):
+	"""One sfxr voice: an oscillator shaped by an envelope."""
+	n = len(env)
+	if np.ndim(freq) and len(freq) != n:
+		freq = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(freq)), freq)
+	return osc(wave_type, freq, n, duty) * env * vol
+
+
+def mix(*parts):
+	"""Mixes (offset_seconds, samples) pairs."""
+	end = max(secs(off) + len(x) for off, x in parts)
+	out = np.zeros(end)
+	for off, x in parts:
+		out[secs(off):secs(off) + len(x)] += x
+	return out
+
+
+def ding(freq, dur, vol, partials=((1, 1.0),), wave_type="sine"):
+	"""A struck note with an exponential decay, for chimes and bells."""
+	n = secs(dur)
+	t = np.arange(n) / SR
+	out = np.zeros(n)
+	for ratio, amp in partials:
+		out += osc(wave_type, freq * ratio, n) * amp * np.exp(-t * 4.5 * ratio ** 0.5 / dur)
+	attack = np.minimum(1, t / 0.003)
+	return out * attack * vol
+
+
+def normalize(x, peak_db):
+	x = x - np.mean(x)
+	fade = min(secs(0.004), len(x) // 4)
+	x[-fade:] *= np.linspace(1, 0, fade)
+	return x / (np.max(np.abs(x)) + 1e-9) * 10 ** (peak_db / 20)
+
+
+def write_wav(path, x):
+	path.parent.mkdir(parents=True, exist_ok=True)
+	data = (np.clip(x, -1, 1) * 32767).astype("<i2")
+	with wave.open(str(path), "wb") as w:
+		w.setnchannels(1)
+		w.setsampwidth(2)
+		w.setframerate(SR)
+		w.writeframes(data.tobytes())
+	print("wrote", path.relative_to(ROOT.parent), "%.2fs" % (len(x) / SR))
+
+
+def write_ogg(path, x):
+	path.parent.mkdir(parents=True, exist_ok=True)
+	data = (np.clip(x, -1, 1) * 32767).astype("<i2")
+	subprocess.run(
+		["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
+		 "-c:a", "libvorbis", "-q:a", "4", str(path)],
+		input=data.tobytes(), check=True)
+	print("wrote", path.relative_to(ROOT.parent), "%.2fs" % (len(x) / SR))
+
+
+# ---------------------------------------------------------------- Effects
+
+def match_strike():
+	# A rough scratch along the box, then the flame catching with a soft whoosh.
+	scratch = voice("noise", slide(2600, 1400, 100), envelope(0.005, 0.07, 0.06, punch=0.6))
+	scratch = highpass(scratch, 1200)
+	flare = voice("noise", slide(500, 900, 100, 0.5), envelope(0.08, 0.15, 0.35), vol=0.7)
+	flare = lowpass(flare, 1800)
+	pop = voice("square", slide(900, 300, 100), envelope(0.0, 0.01, 0.03), duty=0.3, vol=0.25)
+	return normalize(mix((0, scratch), (0.1, pop), (0.1, flare)), -3)
+
+
+def candle_tick():
+	# A tiny soft tick, like wax giving way.
+	tick = voice("square", slide(1500, 1100, 100), envelope(0.0, 0.006, 0.03), duty=0.25)
+	snap = highpass(voice("noise", 4000, envelope(0.0, 0.003, 0.012), vol=0.6), 2000)
+	return normalize(lowpass(mix((0, tick), (0, snap)), 5000), -9)
+
+
+def book_open():
+	# The cover thumps and the pages flap open, then a chime as someone steps out.
+	thump = lowpass(voice("noise", 300, envelope(0.002, 0.03, 0.09, punch=0.8)), 600)
+	flap = highpass(voice("noise", slide(1800, 900, 100), envelope(0.04, 0.06, 0.12), vol=0.45), 900)
+	notes = [(0.18, 76), (0.27, 83), (0.36, 88)]  # E5, B5, E6
+	chime = [(t, ding(440 * 2 ** ((m - 69) / 12), 1.2, 0.33, ((1, 1.0), (2, 0.25)), "tri"))
+		for t, m in notes]
+	return normalize(mix((0, thump), (0.03, flap), *chime), -3)
+
+
+def page_rustle():
+	# Paper turning: a few soft brushes of filtered noise.
+	parts = []
+	for off, dur, vol in [(0.0, 0.10, 0.6), (0.08, 0.16, 1.0), (0.24, 0.12, 0.7), (0.34, 0.2, 0.45)]:
+		brush = voice("noise", slide(2600, 1500, 100), envelope(dur * 0.3, dur * 0.2, dur * 0.5), vol=vol)
+		parts.append((off, highpass(lowpass(brush, 4500), 700)))
+	return normalize(mix(*parts), -6)
+
+
+def screen_on():
+	# An old monitor waking: a click, a rising hum, and a faint high whine.
+	click = highpass(voice("noise", 5000, envelope(0.0, 0.004, 0.02)), 1500)
+	rise = voice("square", slide(60, 520, 100, 0.6), envelope(0.02, 0.35, 0.25), duty=0.25, vol=0.35)
+	rise = lowpass(rise, 2200)
+	whine = voice("sine", vibrato(np.full(secs(0.6), 3900.0), 0.004, 9), envelope(0.15, 0.25, 0.2), vol=0.08)
+	return normalize(mix((0, click), (0.02, rise), (0.12, whine)), -4)
+
+
+def wrong():
+	# A soft, low thud: nothing harsh, just no.
+	body = voice("sine", slide(150, 55, 100, 0.7), envelope(0.002, 0.04, 0.22, punch=0.5))
+	knock = voice("tri", slide(110, 70, 100), envelope(0.0, 0.03, 0.12), vol=0.5)
+	dust = lowpass(voice("noise", 400, envelope(0.0, 0.02, 0.08), vol=0.25), 500)
+	return normalize(mix((0, body), (0, knock), (0, dust)), -3)
+
+
+def lock_click():
+	# The bolt: a small click, then a heavier clack as it turns.
+	def click(freq, vol):
+		metal = voice("square", slide(freq, freq * 0.7, 100), envelope(0.0, 0.004, 0.03), duty=0.2, vol=0.5)
+		snap = highpass(voice("noise", 6000, envelope(0.0, 0.003, 0.02)), 2500)
+		return mix((0, metal), (0, snap)) * vol
+	clunk = lowpass(voice("noise", 300, envelope(0.0, 0.01, 0.06)), 700) * 0.6
+	return normalize(mix((0, click(2400, 0.6)), (0.09, click(1500, 1.0)), (0.09, clunk)), -3)
+
+
+def desk_bell():
+	# A brass service bell: inharmonic partials ringing out.
+	bell = ding(1318.5, 1.8, 1.0, ((1, 1.0), (2.76, 0.45), (5.4, 0.2), (8.9, 0.08)))
+	strike = highpass(voice("noise", 8000, envelope(0.0, 0.002, 0.01), vol=0.4), 3000)
+	return normalize(mix((0, bell), (0, strike)), -3)
+
+
+def blip():
+	# One text blip at pitch 1.0; the game pitches it per character with blip_pitch.
+	return normalize(voice("square", 520, envelope(0.002, 0.018, 0.025), duty=0.25), -8)
+
+
+EFFECTS = {
+	"match_strike": match_strike, "candle_tick": candle_tick, "book_open": book_open,
+	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
+	"lock_click": lock_click, "desk_bell": desk_bell,
+}
+
+
+# ---------------------------------------------------------------- Theme
+
+BPM = 84
+BAR = 8  # Eighth notes per bar.
+EIGHTH = 60 / BPM / 2
+NOTE = {n: i for i, n in enumerate(["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"])}
+
+
+def midi(name):
+	return NOTE[name[:-1]] + 12 * (int(name[-1]) + 1)
+
+
+def hz(m):
+	return 440 * 2 ** ((m - 69) / 12)
+
+
+# Sixteen bars in A minor. Each chord is (root, chord tones).
+CHORDS = [
+	("A2", "A C E"), ("F2", "F A C"), ("C3", "C E G"), ("G2", "G B D"),
+	("A2", "A C E"), ("F2", "F A C"), ("D3", "D F A"), ("E2", "E G# B"),
+	("F2", "F A C"), ("G2", "G B D"), ("C3", "C E G"), ("A2", "A C E"),
+	("D3", "D F A"), ("G2", "G B D"), ("F2", "F A C"), ("E2", "E G# D"),
+]
+
+# The melody, bar by bar: (note, length in eighths); "r" is a rest.
+MELODY = [
+	[("A4", 3), ("B4", 1), ("C5", 2), ("E5", 2)],
+	[("F5", 4), ("E5", 2), ("C5", 2)],
+	[("E5", 3), ("D5", 1), ("C5", 2), ("G4", 2)],
+	[("D5", 6), ("B4", 2)],
+	[("A4", 3), ("B4", 1), ("C5", 2), ("E5", 2)],
+	[("A5", 4), ("G5", 2), ("F5", 2)],
+	[("F5", 2), ("E5", 2), ("D5", 2), ("F5", 2)],
+	[("E5", 6), ("G#4", 2)],
+	[("A4", 2), ("C5", 2), ("F5", 4)],
+	[("G5", 3), ("F5", 1), ("E5", 2), ("D5", 2)],
+	[("E5", 2), ("G5", 2), ("C6", 4)],
+	[("B5", 2), ("A5", 2), ("E5", 4)],
+	[("F5", 3), ("E5", 1), ("D5", 2), ("A4", 2)],
+	[("B4", 2), ("D5", 2), ("G5", 4)],
+	[("A5", 3), ("G5", 1), ("F5", 2), ("E5", 2)],
+	[("E5", 4), ("D5", 2), ("B4", 2)],
+]
+
+LOOP = len(CHORDS) * BAR * EIGHTH
+
+
+def chord_notes(bar, octave):
+	return [midi(n + str(octave)) for n in CHORDS[bar][1].split()]
+
+
+class Track:
+	"""A loop-length buffer; notes that run past the end wrap to the start."""
+
+	def __init__(self):
+		self.buf = np.zeros(secs(LOOP))
+
+	def note(self, wave_type, m, start, length, vol, duty=0.5, attack=0.006, decay=0.18,
+			sustain=0.6, release=0.08, vib=0.0):
+		n = secs(length * EIGHTH + release)
+		t = np.arange(n) / SR
+		held = length * EIGHTH
+		env = np.minimum(1, t / attack) * (sustain + (1 - sustain) * np.exp(-t / decay))
+		env *= np.clip((held + release - t) / release, 0, 1)
+		freq = np.full(n, hz(m))
+		if vib:
+			freq *= 1 + vib * np.sin(2 * np.pi * 5.5 * t) * np.clip((t - 0.25) / 0.3, 0, 1)
+		x = osc(wave_type, freq, n, duty) * env * vol
+		i = secs(start * EIGHTH)
+		idx = (i + np.arange(n)) % len(self.buf)
+		np.add.at(self.buf, idx, x)
+
+
+def stem_dark():
+	# Near silence: a low drone on each bar's root, and a faint high note now and then.
+	tr = Track()
+	for bar in range(len(CHORDS)):
+		tr.note("tri", midi(CHORDS[bar][0]) - 12, bar * BAR, BAR, 0.16, attack=0.8, decay=9, sustain=1, release=0.8)
+		if bar % 4 == 3:
+			tr.note("tri", chord_notes(bar, 6)[0], bar * BAR + 4, 2, 0.05, decay=0.4, sustain=0, release=0.6)
+	return tr.buf
+
+
+def stem_candle():
+	# One instrument: the melody on a soft pulse.
+	tr = Track()
+	for bar, notes in enumerate(MELODY):
+		pos = bar * BAR
+		for name, length in notes:
+			if name != "r":
+				tr.note("square", midi(name), pos, length * 0.92, 0.22, duty=0.25, vib=0.006)
+			pos += length
+	return tr.buf
+
+
+def stem_lamp():
+	# Warmer: a triangle bass and gentle broken chords.
+	tr = Track()
+	for bar in range(len(CHORDS)):
+		root = midi(CHORDS[bar][0])
+		tr.note("tri", root, bar * BAR, 3.6, 0.42, sustain=0.8, decay=0.5)
+		tr.note("tri", root + 7, bar * BAR + 4, 3.6, 0.34, sustain=0.8, decay=0.5)
+		tones = chord_notes(bar, 4)
+		for step, k in enumerate([0, 1, 2, 1, 0, 1, 2, 1]):
+			tr.note("square", tones[k], bar * BAR + step, 0.9, 0.06, duty=0.125, decay=0.12, sustain=0.2)
+	return tr.buf
+
+
+def stem_lit():
+	# The full theme: a harmony a third below, octave sparkle, and soft drums.
+	tr = Track()
+	for bar, notes in enumerate(MELODY):
+		pos = bar * BAR
+		tones = chord_notes(bar, 4) + chord_notes(bar, 5)
+		for name, length in notes:
+			m = midi(name)
+			below = max([t for t in tones if t < m - 2] or [m - 12])
+			tr.note("square", below, pos, length * 0.92, 0.10, duty=0.5, vib=0.006)
+			pos += length
+		for step in range(0, BAR, 2):
+			tr.note("square", chord_notes(bar, 6)[step // 2 % 3], bar * BAR + step + 1, 0.5, 0.035,
+				duty=0.25, decay=0.08, sustain=0)
+	drums = np.zeros_like(tr.buf)
+	for beat in range(len(CHORDS) * 4):
+		start = secs(beat * 2 * EIGHTH)
+		if beat % 2 == 0:
+			kick = voice("sine", slide(140, 45, 100, 0.5), envelope(0.0, 0.02, 0.12), vol=0.5)
+		else:
+			kick = lowpass(voice("noise", 1500, envelope(0.0, 0.015, 0.09), vol=0.22), 3000)
+		hat = highpass(voice("noise", 8000, envelope(0.0, 0.004, 0.03), vol=0.08), 5000)
+		drums[start:start + len(kick)] += kick
+		off = start + secs(EIGHTH)
+		drums[off:off + len(hat)] += hat[:len(drums) - off]
+	return tr.buf + drums
+
+
+STEMS = {"music_dark": stem_dark, "music_candle": stem_candle, "music_lamp": stem_lamp, "music_lit": stem_lit}
+MUSIC_GAIN = 0.8  # Headroom so all four stems together stay under full scale.
+
+
+# ---------------------------------------------------------------- Rain
+
+def rain(source):
+	# 34 seconds of steady rain, behind glass: muffled, quiet, and looped with a crossfade.
+	raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(source), "-ac", "1", "-ar", str(SR),
+		"-f", "f32le", "-"], capture_output=True, check=True).stdout
+	x = np.frombuffer(raw, dtype=np.float32).astype(float)[secs(3):secs(37)]
+	x = lowpass(lowpass(x, 1100), 1600)
+	x = highpass(x, 80)
+	fade = secs(2)
+	ramp = np.linspace(0, 1, fade)
+	loop = x[fade:].copy()
+	loop[-fade:] = x[-fade:] * np.sqrt(1 - ramp) + x[:fade] * np.sqrt(ramp)
+	return loop / np.sqrt(np.mean(loop ** 2)) * 10 ** (-24 / 20)
+
+
+def main():
+	for sid, make in EFFECTS.items():
+		write_wav(ROOT / "sfx" / f"{sid}.wav", make())
+	write_wav(ROOT / "blips" / "blip.wav", blip())
+	stems = {sid: make() for sid, make in STEMS.items()}
+	total = sum(stems.values())
+	scale = MUSIC_GAIN / np.max(np.abs(total))
+	for sid, x in stems.items():
+		write_ogg(ROOT / "music" / f"{sid}.ogg", x * scale)
+	if len(sys.argv) > 1:
+		write_ogg(ROOT / "ambience" / "rain.ogg", rain(sys.argv[1]))
+	else:
+		print("no rain source given; skipped audio/ambience/rain.ogg")
+
+
+if __name__ == "__main__":
+	main()
