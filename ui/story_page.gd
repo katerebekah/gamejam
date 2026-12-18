@@ -33,6 +33,7 @@ func setup(body_font: Font, story_font: Font) -> void:
 
 func show_page(page: Dictionary) -> void:
 	_title.position.y = 5
+	_title.size.y = 21
 	_title.add_theme_font_size_override("font_size", 21)
 	_title.text = page.title
 	_art_id = page.art
@@ -40,19 +41,25 @@ func show_page(page: Dictionary) -> void:
 	_art.show()
 	_text.position.y = 127
 	_text.text = page.text
+	_footer.position.y = 164
 	_footer.text = "~ %d ~" % page.number
 	_open()
 
 
+## The end card: title and thanks centered inside the border, the prompt near
+## its bottom with the same margin as the title has at the top of a page.
 func show_end() -> void:
-	_title.position.y = 54
+	_title.position.y = 58
 	_title.size.y = 42
 	_title.add_theme_font_size_override("font_size", 42)
 	_title.text = "The End"
 	_art_id = ""
+	# Clear the last page's woodcut too, or its frame still draws.
+	_art.texture = null
 	_art.hide()
-	_text.position.y = 104
+	_text.position.y = 106
 	_text.text = "Thank you for playing."
+	_footer.position.y = 157
 	_footer.text = "Click or press Enter"
 	_open()
 
