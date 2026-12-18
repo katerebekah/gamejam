@@ -3,7 +3,7 @@
   "background": "bg_childrens",
   "light": "candle",
   "candle": 9,
-  "light_ambient": 0.15,
+  "light_ambient": 0.2,
   "opening": [
     "Everything here is shorter than you. Low shelves. Tiny chairs. The smell of crayons.",
     "Your candle finds rows of spines, a rug printed with flowers and stars, a sign in round paint: STORY TIME.",
@@ -102,7 +102,7 @@
     },
     {
       "id": "follow_crumbs",
-      "hotspot": [0, 84, 200, 36],
+      "hotspot": [225, 84, 39, 30],
       "cost": 0,
       "label": "Follow the crumbs",
       "requires": ["met_gretel"],
@@ -150,7 +150,7 @@
           "right_mood": "furious",
           "prompt": "What is his name?",
           "wrong_lines": [
-            "Wrong! I only ever sing my name where nobody's listening. Behind the shelves, say.",
+            "Wrong! I only ever sing my name where nobody's listening.",
             "Ha! Ask the girl from the oven book. She's always following somebody's crumbs.",
             "Wrong again! I'm a hungry little man. Where there's gingerbread, there's me.",
             "Guessing, guessing! That nosy girl with the magnifying glass notices everything. Pity you don't.",
