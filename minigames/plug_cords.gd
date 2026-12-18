@@ -4,9 +4,11 @@ extends Minigame
 ## press the cord's number key to plug it into the next free socket). Pointing
 ## at a cord highlights the device it leads to, its `rect` in the room art, and
 ## names it. An unneeded cord is a wrong move: its `text` shows and it pops back
-## out. Plugging in every `needed` cord wins.
+## out. Plugging in every `needed` cord wins. A cord's `lit` is an asset id
+## drawn over the whole scene while that cord is in a socket, such as a
+## device's standby light; while its art is missing, a warm glow shows at its `rect`.
 ## Settings: sockets (default 4), cords: [{name, rect: [x, y, w, h], needed,
-## text}], prompt, background (asset id drawn behind, default the room's),
+## text, lit}], prompt, background (asset id drawn behind, default the room's),
 ## wrong_cost (read by the game).
 
 const PANEL := Rect2(40, 86, 240, 32)  # Below the desk, so the devices stay visible.
@@ -31,7 +33,7 @@ func begin() -> void:
 	_sockets = int(settings.get("sockets", 4))
 	for c in settings.get("cords", []):
 		var r: Array = c.get("rect", [0, 0, 0, 0])
-		_cords.append({"name": c.get("name", ""), "rect": Rect2(r[0], r[1], r[2], r[3]), "needed": c.get("needed", false), "text": c.get("text", ""), "socket": -1})
+		_cords.append({"name": c.get("name", ""), "rect": Rect2(r[0], r[1], r[2], r[3]), "needed": c.get("needed", false), "text": c.get("text", ""), "lit_id": c.get("lit", ""), "lit": Assets.texture(c.get("lit", "")), "socket": -1})
 	var needed := _cords.filter(func(c): return c.needed).size()
 	if needed > _sockets:
 		push_error("plug_cords: %d needed cords but only %d sockets" % [needed, _sockets])
@@ -68,6 +70,13 @@ func _socket_rect(s: int) -> Rect2:
 
 
 func _draw_all() -> void:
+	for c in _cords:
+		if c.socket >= 0 and not c.lit_id.is_empty():
+			if c.lit:
+				_canvas.draw_texture_rect(c.lit, Rect2(Vector2.ZERO, MinigameUI.SCREEN), false)
+			else:
+				for ring in 6:
+					_canvas.draw_circle(c.rect.get_center(), c.rect.size.length() / 2.0 + ring * 3, Color(1.0, 0.85, 0.5, 0.12))
 	# The device the pointed-at (or picked) cord leads to.
 	var shown := _hover if _hover >= 0 else _selected
 	if shown >= 0:

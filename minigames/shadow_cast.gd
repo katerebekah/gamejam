@@ -1,0 +1,276 @@
+extends Minigame
+## Shadow cast: three glass cases, each with a lamp that sits left, center, or
+## right. Select a case (click it, or press 1-3), move its lamp (arrow keys or
+## the Lamp buttons) and watch its shadow slide the opposite way across the
+## framed picture. Confirm (Enter) leaves the outline on the picture; select the
+## case again to reposition it. When every case is confirmed in its `answer`
+## position, the finished picture shows and the minigame succeeds. No wrong moves.
+## Settings: picture (asset id), picture_rect [x, y, w, h], finished (asset id
+## drawn over the picture on success), prompt, cases: [{name, label (the plaque
+## line), silhouette (asset id), rect (the case in the art), shadow_rects (three
+## rects: where the shadow falls with the lamp left, center, right), answer (0-2)}].
+## Missing art is drawn as placeholders, picked by words in the asset ids:
+## "moon", "tree"/"forest", "cottage"/"house".
+
+const AMBER := Color(1.0, 0.8, 0.45)
+const PAPER := Color(0.86, 0.82, 0.7)
+const INK := Color(0.12, 0.1, 0.09)
+
+var _picture_rect := Rect2(60, 12, 200, 56)
+var _picture: Texture2D
+var _finished: Texture2D
+var _finished_id := ""
+## Each case: {name, label, silhouette_id, silhouette (Texture2D or null),
+## rect, shadows: Array[Rect2], answer, lamp, confirmed}.
+var _cases: Array[Dictionary] = []
+var _selected := -1
+## Where the selected case's preview shadow is drawn while it slides.
+var _preview := Rect2()
+var _slide: Tween
+var _canvas: Control
+var _status: Label
+var _controls: Array[Button] = []
+var _done_drawing := false
+var _busy := false
+
+
+func begin() -> void:
+	_picture_rect = _rect(settings.get("picture_rect", [60, 12, 200, 56]))
+	_picture = Assets.texture(settings.get("picture", ""))
+	_finished_id = settings.get("finished", "")
+	_finished = Assets.texture(_finished_id)
+	for c in settings.get("cases", []):
+		var shadows: Array[Rect2] = []
+		for r in c.get("shadow_rects", []):
+			shadows.append(_rect(r))
+		_cases.append({
+			"name": c.get("name", ""), "label": c.get("label", ""),
+			"silhouette_id": c.get("silhouette", ""), "silhouette": Assets.texture(c.get("silhouette", "")),
+			"rect": _rect(c.get("rect", [0, 0, 0, 0])), "shadows": shadows,
+			"answer": int(c.get("answer", 1)), "lamp": 1, "confirmed": false,
+		})
+	_canvas = Control.new()
+	_canvas.set_anchors_preset(PRESET_FULL_RECT)
+	_canvas.mouse_filter = MOUSE_FILTER_IGNORE
+	_canvas.draw.connect(_draw_all)
+	add_child(_canvas)
+	# One centered line at the top: the prompt, or the selected case's name.
+	_status = MinigameUI.label(self, "", Vector2(20, 2), Vector2(260, 10))
+	var x := 108.0
+	for b in [["< Lamp", _move_lamp.bind(-1), 42], ["Lamp >", _move_lamp.bind(1), 42], ["Confirm", _confirm, 46], ["Plaque", _read_plaque, 40]]:
+		var button := MinigameUI.button(self, b[0], Vector2(x, 106), Vector2(b[2], 12), b[1])
+		button.focus_mode = FOCUS_NONE
+		_controls.append(button)
+		x += b[2] + 4
+	MinigameUI.back_button(self)
+	mouse_filter = MOUSE_FILTER_STOP
+	_refresh()
+
+
+func _rect(r: Array) -> Rect2:
+	return Rect2(r[0], r[1], r[2], r[3])
+
+
+func select(i: int) -> void:
+	if _busy or is_done() or i < 0 or i >= _cases.size():
+		return
+	_selected = i
+	_cases[i].confirmed = false  # Selecting a placed case lets it move again.
+	_preview = _cases[i].shadows[_cases[i].lamp]
+	_refresh()
+
+
+func _move_lamp(step: int) -> void:
+	if _busy or _selected < 0:
+		return
+	var c: Dictionary = _cases[_selected]
+	var lamp := clampi(c.lamp + step, 0, c.shadows.size() - 1)
+	if lamp == c.lamp:
+		return
+	c.lamp = lamp
+	if _slide:
+		_slide.kill()
+	_slide = create_tween()
+	_slide.tween_method(func(r: Rect2):
+		_preview = r
+		_canvas.queue_redraw(), _preview, c.shadows[lamp], 0.25)
+	_refresh()
+
+
+func _confirm() -> void:
+	if _busy or _selected < 0:
+		return
+	_cases[_selected].confirmed = true
+	Audio.play_sfx("page_rustle")
+	_selected = -1
+	_refresh()
+	if _cases.all(func(c): return c.confirmed):
+		if _cases.all(func(c): return c.lamp == c.answer):
+			_win()
+		else:
+			_status.text = "Something in the picture doesn't fit yet."
+
+
+func _read_plaque() -> void:
+	if _busy or _selected < 0 or not screen:
+		return
+	var text: String = _cases[_selected].label
+	if text.is_empty():
+		return
+	_busy = true
+	mouse_filter = MOUSE_FILTER_IGNORE
+	for b in _controls:
+		b.hide()
+	await screen.show_text(text, "", "")
+	mouse_filter = MOUSE_FILTER_STOP
+	_busy = false
+	_refresh()
+
+
+func _win() -> void:
+	_busy = true
+	_done_drawing = true
+	for b in _controls:
+		b.hide()
+	_status.text = ""
+	_canvas.queue_redraw()
+	Audio.play_sfx("lock_click")
+	await get_tree().create_timer(1.2).timeout
+	finish(true)
+
+
+func _refresh() -> void:
+	var has := _selected >= 0
+	for b in _controls:
+		b.visible = has and not _busy
+	if has:
+		var c: Dictionary = _cases[_selected]
+		_controls[0].disabled = c.lamp == 0
+		_controls[1].disabled = c.lamp == c.shadows.size() - 1
+		_controls[3].disabled = c.label.is_empty()
+		_status.text = c.name
+	elif not _cases.all(func(c): return c.confirmed):
+		_status.text = settings.get("prompt", "Match the shadows to the picture.")
+	_canvas.queue_redraw()
+
+
+func _gui_input(event: InputEvent) -> void:
+	if _busy or is_done() or not event.is_action_pressed("click"):
+		return
+	for i in _cases.size():
+		if _cases[i].rect.grow(2).has_point(event.position):
+			accept_event()
+			select(i)
+			return
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _busy or is_done():
+		return
+	var handled := true
+	if event.is_action_pressed("ui_cancel"):
+		finish(false)
+	elif event.is_action_pressed("ui_left"):
+		_move_lamp(-1)
+	elif event.is_action_pressed("ui_right"):
+		_move_lamp(1)
+	elif event.is_action_pressed("confirm"):
+		_confirm()
+	else:
+		var i := MinigameUI.chosen_index(event, _cases.size())
+		if i >= 0:
+			select(i)
+		else:
+			handled = false
+	if handled:
+		get_viewport().set_input_as_handled()
+
+
+func _draw_all() -> void:
+	var cv := _canvas
+	# The framed picture.
+	cv.draw_rect(_picture_rect.grow(3), Color(0.45, 0.32, 0.16))
+	cv.draw_rect(_picture_rect.grow(1), Color(0.7, 0.55, 0.28))
+	if _picture:
+		cv.draw_texture_rect(_picture, _picture_rect, false)
+	else:
+		cv.draw_rect(_picture_rect, PAPER)
+		for c in _cases:
+			_draw_clue(c)
+	for i in _cases.size():
+		var c: Dictionary = _cases[i]
+		if c.confirmed:
+			_draw_shape(c, c.shadows[c.lamp], Color(INK, 0.8), true)
+		elif i == _selected:
+			_draw_shape(c, _preview, Color(INK, 0.4), false)
+	if _done_drawing:
+		if _finished:
+			cv.draw_texture_rect(_finished, _picture_rect, false)
+		else:
+			# Placeholder woodcut: hatch the shadows in warm ink.
+			for c in _cases:
+				var r: Rect2 = c.shadows[c.lamp]
+				for k in range(0, int(r.size.x + r.size.y), 3):
+					var a := r.position + Vector2(k, 0)
+					var b := r.position + Vector2(k - r.size.y, r.size.y)
+					cv.draw_line(Vector2(clampf(a.x, r.position.x, r.end.x), a.y + maxf(0, a.x - r.end.x)), Vector2(clampf(b.x, r.position.x, r.end.x), b.y - maxf(0, r.position.x - b.x)), Color(0.55, 0.3, 0.1, 0.6))
+	# The cases, their objects and lamps.
+	for i in _cases.size():
+		var c: Dictionary = _cases[i]
+		var r: Rect2 = c.rect
+		cv.draw_rect(Rect2(r.position + Vector2(-2, r.size.y), Vector2(r.size.x + 4, 4)), Color(0.35, 0.3, 0.26))
+		cv.draw_rect(r, Color(0.75, 0.85, 0.9, 0.12))
+		var inner := Rect2(r.get_center() - r.size * 0.25, r.size * 0.5)
+		if c.silhouette:
+			cv.draw_texture_rect(c.silhouette, inner, false, Color(0.35, 0.33, 0.3))
+		else:
+			_draw_shape(c, inner, Color(0.55, 0.5, 0.42), true)
+		cv.draw_rect(r, AMBER if i == _selected else Color(0.8, 0.88, 0.92, 0.5), false)
+		for k in 3:
+			var p := Vector2(r.position.x + r.size.x * (0.15 + 0.35 * k), r.end.y + 7)
+			cv.draw_circle(p, 2.0 if k == c.lamp else 1.0, AMBER if k == c.lamp else Color(0.5, 0.45, 0.35))
+		cv.draw_string(get_theme_default_font(), r.position + Vector2(2, 8), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.7))
+
+
+## A shadow: the silhouette art if it exists, else a placeholder shape.
+func _draw_shape(c: Dictionary, r: Rect2, color: Color, solid: bool) -> void:
+	var cv := _canvas
+	if c.silhouette:
+		cv.draw_texture_rect(c.silhouette, r, false, color)
+		return
+	var id: String = c.silhouette_id.to_lower()
+	if "moon" in id:
+		var radius := minf(r.size.x, r.size.y) / 2.0
+		cv.draw_circle(r.get_center(), radius, color)
+		cv.draw_circle(r.get_center() + Vector2(radius * 0.45, -radius * 0.2), radius * 0.85, PAPER if r.intersects(_picture_rect) else Color(0.1, 0.1, 0.1))
+	elif "tree" in id or "forest" in id:
+		for k in 3:
+			var w := r.size.x / 3.0
+			var x := r.position.x + w * k
+			cv.draw_colored_polygon(PackedVector2Array([Vector2(x + w / 2, r.position.y + (k % 2) * 3), Vector2(x + w, r.end.y), Vector2(x, r.end.y)]), color)
+	elif "cottage" in id or "house" in id:
+		var roof := r.position.y + r.size.y * 0.4
+		cv.draw_colored_polygon(PackedVector2Array([Vector2(r.position.x, roof), r.position + Vector2(r.size.x / 2, 0), Vector2(r.end.x, roof)]), color)
+		cv.draw_rect(Rect2(r.position.x + 2, roof, r.size.x - 4, r.end.y - roof), color)
+	else:
+		cv.draw_rect(r, color)
+	if not solid:
+		cv.draw_rect(r, Color(color, 0.8), false)
+
+
+## Placeholder picture clues where each shadow belongs: a pond under the moon,
+## stumps under the trees, and a path ending at the cottage.
+func _draw_clue(c: Dictionary) -> void:
+	var cv := _canvas
+	var r: Rect2 = c.shadows[c.answer]
+	var ground := _picture_rect.end.y - 5
+	var id: String = c.silhouette_id.to_lower()
+	if "moon" in id:
+		cv.draw_rect(Rect2(r.position.x - 4, ground - 1, r.size.x + 8, 5), Color(0.45, 0.6, 0.7))
+		cv.draw_circle(Vector2(r.get_center().x, ground + 1), 2.0, Color(0.9, 0.9, 0.75))
+	elif "tree" in id or "forest" in id:
+		for k in 3:
+			cv.draw_rect(Rect2(r.position.x + r.size.x / 3.0 * k + r.size.x / 6.0 - 2, ground, 4, 3), Color(0.45, 0.32, 0.2))
+	elif "cottage" in id or "house" in id:
+		var path := PackedVector2Array([Vector2(_picture_rect.position.x + 10, _picture_rect.end.y), Vector2(r.get_center().x - 20, ground + 2), Vector2(r.get_center().x, r.end.y)])
+		cv.draw_polyline(path, Color(0.6, 0.5, 0.35), 2)

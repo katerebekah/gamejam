@@ -1,0 +1,31 @@
+{
+  "name": "Test: shadow cast",
+  "background": "",
+  "light": "lamp",
+  "opening": "TEST ROOM. Move each case's lamp so its shadow fits the picture: the moon over the pond, the trees on their stumps, the cottage at the end of the path.",
+  "exit_flag": "picture_whole",
+  "actions": [
+    {
+      "id": "exhibits", "label": "Look at the exhibits", "cost": 0,
+      "minigame": {
+        "type": "shadow_cast",
+        "settings": {
+          "picture": "gallery_picture",
+          "picture_rect": [60, 12, 200, 56],
+          "finished": "gallery_finished",
+          "prompt": "Match the shadows to the picture.",
+          "cases": [
+            {"name": "A saucer", "label": "PORCELAIN SAUCER. Chipped at the rim.", "silhouette": "sil_moon",
+             "rect": [104, 72, 28, 16], "shadow_rects": [[220, 16, 16, 16], [154, 16, 16, 16], [88, 16, 16, 16]], "answer": 2},
+            {"name": "A comb", "label": "TORTOISESHELL COMB. Three teeth missing.", "silhouette": "sil_forest",
+             "rect": [146, 72, 28, 16], "shadow_rects": [[196, 34, 42, 26], [140, 34, 42, 26], [84, 34, 42, 26]], "answer": 1},
+            {"name": "A key", "label": "BRASS KEY. Lock unknown.", "silhouette": "sil_cottage",
+             "rect": [188, 72, 28, 16], "shadow_rects": [[218, 36, 28, 26], [156, 36, 28, 26], [94, 36, 28, 26]], "answer": 0}
+          ]
+        },
+        "sets": ["picture_whole"],
+        "text": "Smoke curls from the little chimney. Across the gallery, a door swings open."
+      }
+    }
+  ]
+}
