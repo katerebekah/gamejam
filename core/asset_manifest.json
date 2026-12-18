@@ -82,7 +82,8 @@
     "ov_office_key": {"path": "res://assets/art/overlays/ov_office_key.png", "size": [320, 180], "note": "Office: the sheet lifted, a flat brass key in a cutout in the blotter, on a transparent 320x180 layer that lines up with bg_office"},
     "ov_office_door_open": {"path": "res://assets/art/overlays/ov_office_door_open.png", "size": [320, 180], "note": "Office: the door open onto a dim corridor, on a transparent 320x180 layer that lines up with bg_office"},
     "ov_office_model_open": {"path": "res://assets/art/overlays/ov_office_model_open.png", "size": [320, 180], "note": "Office: the scale model's drawer ajar, on a transparent 320x180 layer that lines up with bg_office"},
-    "ov_office_sheet": {"path": "res://assets/art/overlays/ov_office_sheet.png", "size": [320, 180], "note": "Office: the blank sheet lying on the blotter, on a transparent 320x180 layer that lines up with bg_office"}
+    "ov_office_sheet": {"path": "res://assets/art/overlays/ov_office_sheet.png", "size": [320, 180], "note": "Office: the blank sheet lying on the blotter, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_sheet_inked": {"path": "res://assets/art/overlays/ov_office_sheet_inked.png", "size": [320, 180], "note": "Office: the developed sheet on the blotter (brown heading, lines of writing, a little lamp on a book), on a transparent 320x180 layer that lines up with bg_office"}
   },
   "pages": {
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
@@ -183,8 +184,8 @@
   },
   "akari": {
     "akari_frame": {"path": "res://assets/art/akari/akari_frame.png", "size": [102, 102], "note": "Scale model close-up: dark walnut rim around the 90x90 board (6 px border), drawn at (110,14)"},
-    "akari_tile": {"path": "res://assets/art/akari/akari_tile.png", "size": [18, 18], "note": "Parquet floor tile"},
-    "akari_tile_lit": {"path": "res://assets/art/akari/akari_tile_lit.png", "size": [18, 18], "note": "Warm amber wash laid over a lit floor tile, semi-transparent"},
+    "akari_tile": {"path": "res://assets/art/akari/akari_tile.png", "size": [18, 18], "note": "Parquet floor tile, unlit: dim and slightly cool, so a fresh board reads dark"},
+    "akari_tile_lit": {"path": "res://assets/art/akari/akari_tile_lit.png", "size": [18, 18], "note": "Lit parquet floor tile, warm amber, opaque; drawn over akari_tile"},
     "akari_case": {"path": "res://assets/art/akari/akari_case.png", "size": [18, 18], "note": "Bookcase seen from above, no plate (the blank shelf)"},
     "akari_lamp": {"path": "res://assets/art/akari/akari_lamp.png", "size": [18, 18], "note": "Green-shaded brass lamp, transparent, drawn over a tile"},
     "akari_plate_0": {"path": "res://assets/art/akari/akari_plate_0.png", "size": [18, 18], "note": "Brass number plate 0 at the case top left, transparent, drawn over akari_case"},

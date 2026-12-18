@@ -10,7 +10,8 @@
   ],
   "overlays": [
     {"art": "ov_office_model_open", "requires": ["model_open"]},
-    {"art": "ov_office_sheet", "requires": ["model_open"], "forbids": ["lifted_sheet"]},
+    {"art": "ov_office_sheet", "requires": ["model_open"], "forbids": ["sheet_developed"]},
+    {"art": "ov_office_sheet_inked", "requires": ["sheet_developed"], "forbids": ["lifted_sheet"]},
     {"art": "ov_office_key", "requires": ["lifted_sheet"], "forbids": ["has_key"]},
     {"art": "ov_office_door_open", "requires": ["door_open"]}
   ],
@@ -21,11 +22,52 @@
       "id": "solve_model",
       "hotspot": [204, 94, 46, 22],
       "label": "Look at the model",
-      "forbids": ["model_open"],
+      "forbids": ["model_open", "saw_model"],
+      "sets": ["saw_model"],
       "text": [
         "You kneel by the model. A drawer is set into its wooden base. You pull. It catches, as if something inside is holding it shut.",
         "The lid is hinged. Inside it, in small careful letters, someone has written the rules."
       ],
+      "minigame": {
+        "type": "akari",
+        "settings": {
+            "board": [
+              "2....",
+              "...1.",
+              ".....",
+              ".1...",
+              "..#.0"
+            ],
+            "rules": "Light every square of floor. Lamps shine straight along the aisles until a bookcase stops them. No two lamps may shine on each other. Each brass number tells you exactly how many lamps belong beside that bookcase. Diagonals don't count.",
+            "hints": [
+              "How many sides of the corner bookcase marked 2 can you reach?",
+              "The little aisle at the bottom left is boxed in. What has to light it?"
+            ],
+            "prompt": "Light every aisle of the model.",
+            "frame_art": "akari_frame",
+            "tile_art": "akari_tile",
+            "lit_art": "akari_tile_lit",
+            "case_art": "akari_case",
+            "plate_art": "akari_plate_",
+            "lamp_art": "akari_lamp",
+            "cross_art": "akari_cross",
+            "conflict_art": "akari_conflict",
+            "check_art": "akari_check"
+          },
+        "sets": ["model_open"],
+        "sfx": "lock_click",
+        "text": [
+          "The last aisle lights. Every tiny lamp glows, and under the model something gives a small, satisfied click.",
+          "The drawer in its base slides open. Inside lies a single sheet of good paper, perfectly blank. You set it on the desk."
+        ]
+      }
+    },
+    {
+      "id": "solve_model_again",
+      "hotspot": [204, 94, 46, 22],
+      "label": "Look at the model",
+      "requires": ["saw_model"],
+      "forbids": ["model_open"],
       "minigame": {
         "type": "akari",
         "settings": {
