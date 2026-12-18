@@ -31,7 +31,7 @@
       "sets": ["drawer_open"],
       "text": [
         "The desk drawer sticks, then jerks open.",
-        "Something small and grey scrambles out over your hand and up onto the desk. A mouse.",
+        "Something small and white scrambles out over your hand and up onto the desk. A mouse.",
         "It sits there among the keyboards, whiskers twitching in your candlelight, as startled as you are."
       ]
     },
@@ -158,7 +158,7 @@
       "text": [
         {"speaker": "voice", "text": "The door responds to a good story. How does a good story begin?"},
         {"speaker": "voice", "text": "Wake the screens the way a story wakes. You know how a story wakes, don't you?"},
-        "The screen dims, but the hum stays."
+        "The hum stays."
       ]
     },
     {
