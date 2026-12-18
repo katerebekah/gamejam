@@ -240,12 +240,12 @@ Opening: "You wake in the dark": no memory, no light.
 | Stand up | | `standing` | your head brushes a shelf |
 | Call out (flavor) | | | the echo says: small room |
 | Stand on the bucket | `found_bucket`, `standing` | `has_match` | top shelf: a matchbox |
-| Feel the walls | `standing` | `found_shelf` | a locked door, a shelf |
+| Feel the walls | `standing` | `found_shelf`, `found_door` | a locked door, a shelf |
 | Search the shelf | `found_shelf` | `has_candle` | an unlit candle |
 | Light the candle | `has_candle`, `has_match` | `candle_lit`; light becomes `candle`; sound `match_strike` | needs candle and match |
 | Light search (minigame `light_search`, wrong moves cost 1) | `candle_lit` | on success `has_key` | find the key in the clutter |
 | Unlock the door (exit) | `has_key` | `door_open` (exit flag); sound `lock_click` | page 1 is wrapped round it; room `page` is 1 |
-| Try the door (repeatable) | | | locked |
+| Try the door (repeatable) | `found_door`; forbids `has_key` | | locked; offered only once you've felt the door |
 
 ### Room 2: Computer bank
 

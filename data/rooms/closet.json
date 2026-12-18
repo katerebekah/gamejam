@@ -52,7 +52,7 @@
       "id": "feel_walls",
       "label": "Feel the walls",
       "requires": ["standing"],
-      "sets": ["found_shelf"],
+      "sets": ["found_shelf", "found_door"],
       "text": [
         "You walk your hands along cool plaster. Three steps, and a corner. Three more.",
         "Wood under your palm, smooth and flat. A door. A round knob that won't turn.",
@@ -156,6 +156,7 @@
     {
       "id": "try_door",
       "label": "Try the door",
+      "requires": ["found_door"],
       "forbids": ["has_key"],
       "repeatable": true,
       "text": "You find the knob and twist. It doesn't give. Locked."
