@@ -6,7 +6,10 @@
     "bg_computer_bank": {"path": "res://assets/art/backgrounds/bg_computer_bank.png", "size": [320, 180], "note": "Room 2, computer bank, drawn fully lit"},
     "bg_childrens": {"path": "res://assets/art/backgrounds/bg_childrens.png", "size": [320, 180], "note": "Room 3, children's section, drawn fully lit"},
     "bg_reference_desk": {"path": "res://assets/art/backgrounds/bg_reference_desk.png", "size": [320, 180], "note": "Room 7, reference desk, drawn fully lit"},
-    "bg_steps_dawn": {"path": "res://assets/art/backgrounds/bg_steps_dawn.png", "size": [320, 180], "note": "Ending, the library's front steps at dawn, full daylight palette"}
+    "bg_steps_dawn": {"path": "res://assets/art/backgrounds/bg_steps_dawn.png", "size": [320, 180], "note": "Ending, the library's front steps at dawn, full daylight palette"},
+    "bg_conference": {"path": "res://assets/art/backgrounds/bg_conference.png", "size": [320, 180], "note": "Conference room (stretch)"},
+    "bg_fiction": {"path": "res://assets/art/backgrounds/bg_fiction.png", "size": [320, 180], "note": "Fiction room (stretch)"},
+    "bg_nonfiction": {"path": "res://assets/art/backgrounds/bg_nonfiction.png", "size": [320, 180], "note": "Non-fiction room (stretch), folio closed"}
   },
   "portraits": {
     "portrait_librarian": {"path": "res://assets/art/portraits/portrait_librarian.png", "size": [64, 64], "note": "The Librarian, neutral"},
@@ -14,18 +17,57 @@
     "portrait_gretel": {"path": "res://assets/art/portraits/portrait_gretel.png", "size": [64, 64], "note": "Gretel (with Hansel)"},
     "portrait_rumpelstiltskin": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin.png", "size": [64, 64], "note": "Rumpelstiltskin, from the Grimm tale, not the film versions"},
     "portrait_nancy_drew": {"path": "res://assets/art/portraits/portrait_nancy_drew.png", "size": [64, 64], "note": "Nancy Drew, 1930 book look"},
-    "portrait_aladdin": {"path": "res://assets/art/portraits/portrait_aladdin.png", "size": [64, 64], "note": "Aladdin, with the terracotta lamp"}
+    "portrait_aladdin": {"path": "res://assets/art/portraits/portrait_aladdin.png", "size": [64, 64], "note": "Aladdin, with the terracotta lamp"},
+    "portrait_holmes": {"path": "res://assets/art/portraits/portrait_holmes.png", "size": [64, 64]},
+    "portrait_jo_march": {"path": "res://assets/art/portraits/portrait_jo_march.png", "size": [64, 64]},
+    "portrait_anne_shirley": {"path": "res://assets/art/portraits/portrait_anne_shirley.png", "size": [64, 64]},
+    "portrait_long_john_silver": {"path": "res://assets/art/portraits/portrait_long_john_silver.png", "size": [64, 64]},
+    "portrait_dracula": {"path": "res://assets/art/portraits/portrait_dracula.png", "size": [64, 64]},
+    "portrait_don_quixote": {"path": "res://assets/art/portraits/portrait_don_quixote.png", "size": [64, 64]},
+    "portrait_franklin": {"path": "res://assets/art/portraits/portrait_franklin.png", "size": [64, 64]},
+    "portrait_darwin": {"path": "res://assets/art/portraits/portrait_darwin.png", "size": [64, 64]},
+    "portrait_audubon": {"path": "res://assets/art/portraits/portrait_audubon.png", "size": [64, 64]}
   },
   "overlays": {
     "ov_computer_bank_power": {"path": "res://assets/art/overlays/ov_computer_bank_power.png", "size": [320, 180], "note": "Computer bank: the screens' power buttons lit green, on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_paper": {"path": "res://assets/art/overlays/ov_computer_bank_paper.png", "size": [320, 180], "note": "Computer bank: a printed page coming out of the printer, on a transparent 320x180 layer that lines up with bg_computer_bank (whose printer is empty)"},
-    "ov_computer_bank_mouse": {"path": "res://assets/art/overlays/ov_computer_bank_mouse.png", "size": [320, 180], "note": "Computer bank: the drawer pulled open and the mouse on the desk, on a transparent 320x180 layer that lines up with bg_computer_bank"}
+    "ov_computer_bank_mouse": {"path": "res://assets/art/overlays/ov_computer_bank_mouse.png", "size": [320, 180], "note": "Computer bank: the drawer pulled open and the mouse on the desk, on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_cords_plugged": {"path": "res://assets/art/overlays/ov_computer_bank_cords_plugged.png", "size": [320, 180], "note": "Computer bank: the six device cords plugged into the strip, on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_screens_awake": {"path": "res://assets/art/overlays/ov_computer_bank_screens_awake.png", "size": [320, 180], "note": "Computer bank: screens 1-4 glowing and the door lock lit green, on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_voice_screen": {"path": "res://assets/art/overlays/ov_computer_bank_voice_screen.png", "size": [320, 180], "note": "Computer bank: the fifth screen glowing pale grey, on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_door_red": {"path": "res://assets/art/overlays/ov_computer_bank_door_red.png", "size": [320, 180], "note": "Computer bank: red light beside the door lock (flash), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_childrens_books_scattered": {"path": "res://assets/art/overlays/ov_childrens_books_scattered.png", "size": [320, 180], "note": "Children's: the low shelf emptied, five books on the floor, on a transparent 320x180 layer that lines up with bg_childrens"},
+    "ov_childrens_books_shelved": {"path": "res://assets/art/overlays/ov_childrens_books_shelved.png", "size": [320, 180], "note": "Children's: the low shelf full again, on a transparent 320x180 layer that lines up with bg_childrens"},
+    "ov_childrens_aladdin_book": {"path": "res://assets/art/overlays/ov_childrens_aladdin_book.png", "size": [320, 180], "note": "Children's: Aladdin's book open on the floor with the lamp, on a transparent 320x180 layer that lines up with bg_childrens"},
+    "ov_childrens_crumb_trail": {"path": "res://assets/art/overlays/ov_childrens_crumb_trail.png", "size": [320, 180], "note": "Children's: crumbs from the low shelf toward the back shelves, on a transparent 320x180 layer that lines up with bg_childrens"},
+    "ov_childrens_door_unlocked": {"path": "res://assets/art/overlays/ov_childrens_door_unlocked.png", "size": [320, 180], "note": "Children's: the door ajar, on a transparent 320x180 layer that lines up with bg_childrens"},
+    "ov_childrens_straw": {"path": "res://assets/art/overlays/ov_childrens_straw.png", "size": [320, 180], "note": "Children's: straw spilled below the straw book, on a transparent 320x180 layer that lines up with bg_childrens"},
+    "ov_childrens_key_thrown": {"path": "res://assets/art/overlays/ov_childrens_key_thrown.png", "size": [320, 180], "note": "Children's: a small key on the floor (flash), on a transparent 320x180 layer that lines up with bg_childrens"},
+    "ov_closet_box_open": {"path": "res://assets/art/overlays/ov_closet_box_open.png", "size": [320, 180], "note": "Closet: the small box open, lid off, on a transparent 320x180 layer that lines up with bg_closet"},
+    "ov_closet_bucket_upright": {"path": "res://assets/art/overlays/ov_closet_bucket_upright.png", "size": [320, 180], "note": "Closet: a pail upright under the top shelf, on a transparent 320x180 layer that lines up with bg_closet"},
+    "ov_closet_door_open": {"path": "res://assets/art/overlays/ov_closet_door_open.png", "size": [320, 180], "note": "Closet: the door swung open onto dark (flash), on a transparent 320x180 layer that lines up with bg_closet"},
+    "ov_reference_desk_window_open": {"path": "res://assets/art/overlays/ov_reference_desk_window_open.png", "size": [320, 180], "note": "Reference desk: the left window blown open, rain, on a transparent 320x180 layer that lines up with bg_reference_desk"},
+    "ov_reference_desk_books_fallen": {"path": "res://assets/art/overlays/ov_reference_desk_books_fallen.png", "size": [320, 180], "note": "Reference desk: books fallen in a heap, on a transparent 320x180 layer that lines up with bg_reference_desk"},
+    "ov_reference_desk_chairs_tipped": {"path": "res://assets/art/overlays/ov_reference_desk_chairs_tipped.png", "size": [320, 180], "note": "Reference desk: two chairs knocked over, on a transparent 320x180 layer that lines up with bg_reference_desk"},
+    "ov_reference_desk_papers_scattered": {"path": "res://assets/art/overlays/ov_reference_desk_papers_scattered.png", "size": [320, 180], "note": "Reference desk: papers blowing across the hall, on a transparent 320x180 layer that lines up with bg_reference_desk"},
+    "ov_reference_desk_catalog_fallen": {"path": "res://assets/art/overlays/ov_reference_desk_catalog_fallen.png", "size": [320, 180], "note": "Reference desk: the card catalog toppled, cards spilled, on a transparent 320x180 layer that lines up with bg_reference_desk"},
+    "ov_reference_desk_librarian": {"path": "res://assets/art/overlays/ov_reference_desk_librarian.png", "size": [320, 180], "note": "Reference desk: the Librarian standing by the shelves, on a transparent 320x180 layer that lines up with bg_reference_desk"},
+    "ov_reference_desk_page_on_desk": {"path": "res://assets/art/overlays/ov_reference_desk_page_on_desk.png", "size": [320, 180], "note": "Reference desk: page 4 lying on the desk, on a transparent 320x180 layer that lines up with bg_reference_desk"},
+    "ov_reference_desk_lights_up": {"path": "res://assets/art/overlays/ov_reference_desk_lights_up.png", "size": [320, 180], "note": "Reference desk: lights up, doors open onto dawn (flash), on a transparent 320x180 layer that lines up with bg_reference_desk"},
+    "ov_conference_cabinet_open": {"path": "res://assets/art/overlays/ov_conference_cabinet_open.png", "size": [320, 180], "note": "Conference: filing drawer pulled out, full of carbons, on a transparent 320x180 layer that lines up with bg_conference"},
+    "ov_conference_keypad_green": {"path": "res://assets/art/overlays/ov_conference_keypad_green.png", "size": [320, 180], "note": "Conference: keypad display lit green (flash), on a transparent 320x180 layer that lines up with bg_conference"},
+    "ov_fiction_lock_open": {"path": "res://assets/art/overlays/ov_fiction_lock_open.png", "size": [320, 180], "note": "Fiction: letter lock lit green, bolt drawn (flash), on a transparent 320x180 layer that lines up with bg_fiction"},
+    "ov_nonfiction_lock_open": {"path": "res://assets/art/overlays/ov_nonfiction_lock_open.png", "size": [320, 180], "note": "Non-fiction: number lock lit green, bolt drawn (flash), on a transparent 320x180 layer that lines up with bg_nonfiction"},
+    "ov_nonfiction_folio_heron": {"path": "res://assets/art/overlays/ov_nonfiction_folio_heron.png", "size": [320, 180], "note": "Non-fiction: Birds of America open to the heron, on a transparent 320x180 layer that lines up with bg_nonfiction"}
   },
   "pages": {
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
     "page_2": {"path": "res://assets/art/pages/page_2.png", "size": [128, 96], "note": "Woodcut: the book lent one evening"},
     "page_3": {"path": "res://assets/art/pages/page_3.png", "size": [128, 96], "note": "Woodcut: the lamps dimming, pages hidden among stories"},
-    "page_4": {"path": "res://assets/art/pages/page_4.png", "size": [128, 96], "note": "Woodcut: the last lamp out, the doors locked"}
+    "page_4": {"path": "res://assets/art/pages/page_4.png", "size": [128, 96], "note": "Woodcut: the last lamp out, the doors locked"},
+    "page_overdue": {"path": "res://assets/art/pages/page_overdue.png", "size": [128, 96], "note": "Woodcut: a century of overdue notices"},
+    "page_lamplighters": {"path": "res://assets/art/pages/page_lamplighters.png", "size": [128, 96], "note": "Woodcut: the characters who tried to light the lamps"},
+    "page_purpose": {"path": "res://assets/art/pages/page_purpose.png", "size": [128, 96], "note": "Woodcut: what a library is for"}
   },
   "ui": {
     "ui_textbox": {"path": "res://assets/art/ui/ui_textbox.png", "size": [312, 56], "note": "Text box frame"},
