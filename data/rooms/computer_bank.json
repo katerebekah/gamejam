@@ -3,6 +3,7 @@
   "background": "bg_computer_bank",
   "light": "candle",
   "candle": 9,
+  "light_style": "wash",
   "opening": [
     "Your candle shows you a long table of cold glass faces, each one blank.",
     "The door shuts behind you. A lock turns on its own.",
