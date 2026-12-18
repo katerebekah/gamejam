@@ -107,6 +107,17 @@
       ]
     },
     {
+      "id": "close_dracula",
+      "label": "Close the book",
+      "requires": ["at_dracula"],
+      "retires": ["at_dracula"],
+      "repeatable": true,
+      "text": [
+        "You shut the book. The old man folds back into the pages, still smiling.",
+        {"speaker": "dracula", "text": "Another time, then."}
+      ]
+    },
+    {
       "id": "lamp_down",
       "label": "Set the lamp down",
       "requires": ["at_dracula"],
