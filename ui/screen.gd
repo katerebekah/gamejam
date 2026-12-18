@@ -8,6 +8,10 @@ extends ScreenContract
 const SIZE := Vector2(320, 180)
 ## Where the light circle rests: left of the menu, above the text box.
 const LIGHT_REST := Vector2(108, 60)
+## The light circle follows the mouse inside this area, above the text box.
+const LIGHT_AREA := Rect2(0, 0, 320, 116)
+## How fast the circle catches up with the mouse; higher is snappier.
+const LIGHT_FOLLOW := 14.0
 const CANDLE_MIN := 12.0
 const CANDLE_MAX := 48.0
 const LAMP_RADIUS := 104.0
@@ -41,6 +45,8 @@ var _story_font: Font = preload("res://ui/fonts/Jacquard12-Regular.ttf")
 var _background_fill: ColorRect
 var _background: TextureRect
 var _background_missing: Label
+## Holds the room's overlay layers (set_overlays), between the background and the mask.
+var _overlays: Control
 var _mask: ColorRect
 var _minigames: Control
 var _candle: Control
@@ -62,6 +68,12 @@ var _page: Control
 
 var _phase := "lit"
 var _style := "circle"
+## Where the circle is drawn, and where the mouse last asked it to be.
+var _light_pos := LIGHT_REST
+var _light_target := LIGHT_REST
+var _in_minigame := false
+## True once the running minigame moves the light itself (the light search).
+var _minigame_light := false
 var _wash := 0.0
 var _radius := 0.0
 var _radius_tween: Tween
@@ -89,6 +101,7 @@ func _ready() -> void:
 	_background_fill.color = Color(0.42, 0.33, 0.22)
 	_background = _add(TextureRect.new(), Vector2.ZERO, SIZE)
 	_background_missing = _add(_label(HORIZONTAL_ALIGNMENT_CENTER), LIGHT_REST - Vector2(60, 4), Vector2(120, 9))
+	_overlays = _add(Control.new(), Vector2.ZERO, SIZE)
 	_mask = _add(ColorRect.new(), Vector2.ZERO, SIZE)
 	_mask.material = ShaderMaterial.new()
 	_mask.material.shader = load("res://shaders/light_mask.gdshader")
@@ -163,8 +176,11 @@ func _ready() -> void:
 	add_child(_page)
 	_page.setup(_body_font, _story_font)
 
-	Events.minigame_finished.connect(func(_type, _success): set_light_center(LIGHT_REST))
-	set_light_center(LIGHT_REST)
+	Events.minigame_started.connect(func(_type): _in_minigame = true)
+	Events.minigame_finished.connect(func(_type, _success):
+		_in_minigame = false
+		_minigame_light = false)
+	_apply_light_center(LIGHT_REST)
 	set_light("lit", 1.0)
 
 
@@ -179,12 +195,12 @@ func show_background(asset_id: String) -> void:
 	_background.texture = Assets.texture(asset_id)
 	_background_fill.visible = not asset_id.is_empty() and _background.texture == null
 	_background_missing.text = "[%s]" % asset_id if _background_fill.visible else ""
+	set_overlays([])
 	_text.text = ""
 	_textbox.hide()
 	_name_tab.hide()
 	_portrait.hide()
 	_close_menu()
-	set_light_center(LIGHT_REST)
 
 
 func show_text(text: String, speaker: String, portrait: String) -> void:
@@ -237,8 +253,6 @@ func set_lamp(has_lamp: bool) -> void:
 func set_light_style(style: String) -> void:
 	_style = style
 	_mask.material.set_shader_parameter("wash_mode", style == "wash")
-	if style == "wash":
-		set_light_center(LIGHT_REST)
 
 
 func set_light(phase: String, candle_fraction: float) -> void:
@@ -293,13 +307,34 @@ func show_end() -> void:
 	_page.hide()
 
 
+## Full-screen 320x180 layers over the background and under the light mask, in
+## order, replacing the previous set. Ids whose art is missing draw nothing.
+func set_overlays(asset_ids: Array) -> void:
+	for child in _overlays.get_children():
+		_overlays.remove_child(child)
+		child.queue_free()
+	for id in asset_ids:
+		var texture := Assets.texture(id)
+		if texture:
+			_add(TextureRect.new(), Vector2.ZERO, SIZE, _overlays).texture = texture
+
+
 func minigame_layer() -> Control:
 	return _minigames
 
 
+## Moves the circle for a minigame (the light search sweeps it). While that
+## minigame runs, the mouse no longer moves the circle. No effect in "wash".
 func set_light_center(position: Vector2) -> void:
-	if _style == "wash" and position != LIGHT_REST:
+	if _style == "wash":
 		return
+	if _in_minigame:
+		_minigame_light = true
+	_light_pos = position
+	_apply_light_center(position)
+
+
+func _apply_light_center(position: Vector2) -> void:
 	_mask.material.set_shader_parameter("center", position)
 
 
@@ -309,7 +344,18 @@ func light_radius() -> float:
 	return 0.0 if _style == "wash" else _radius
 
 
+func _input(event: InputEvent) -> void:
+	# Watch every mouse move, even over the menu, without consuming it.
+	if event is InputEventMouseMotion:
+		_light_target = (event as InputEventMouseMotion).position.clamp(LIGHT_AREA.position, LIGHT_AREA.end)
+
+
 func _process(delta: float) -> void:
+	if _style == "circle" and not _minigame_light and _light_pos != _light_target:
+		_light_pos = _light_pos.lerp(_light_target, 1.0 - exp(-LIGHT_FOLLOW * delta))
+		if _light_pos.distance_to(_light_target) < 0.25:
+			_light_pos = _light_target
+		_apply_light_center(_light_pos)
 	_blink += delta
 	var blink_on := int(_blink * 2.5) % 2 == 0
 	_title_prompt.visible = blink_on
