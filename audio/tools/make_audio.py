@@ -218,6 +218,37 @@ def desk_bell():
 	return normalize(mix((0, bell), (0, strike)), -3)
 
 
+def wind_gust():
+	# A gust through the open window: a swell of low wind, and loose papers
+	# fluttering in it.
+	n = secs(0.9)
+	swell = np.sin(np.linspace(0, np.pi, n)) ** 1.5
+	wind = lowpass(lowpass(osc("noise", 600, n), 700), 900) * swell
+	parts = [(0, wind * 1.4)]
+	for off in [0.18, 0.26, 0.31, 0.38, 0.47, 0.55, 0.62]:
+		flap = voice("noise", slide(2200, 1300, 100), envelope(0.005, 0.02, 0.05), vol=rng.uniform(0.25, 0.5))
+		parts.append((off, highpass(lowpass(flap, 4000), 900)))
+	return normalize(mix(*parts), -4)
+
+
+def window_close():
+	# A heavy old sash slides down and thuds shut, and the rain behind it goes muffled.
+	slide_down = lowpass(voice("noise", 500, envelope(0.05, 0.18, 0.05), vol=0.35), 1200)
+	thud = voice("sine", slide(120, 48, 100, 0.6), envelope(0.0, 0.05, 0.3, punch=0.6))
+	knock = lowpass(voice("noise", 800, envelope(0.0, 0.015, 0.08), vol=0.6), 1500)
+	rattle = voice("square", slide(700, 500, 100), envelope(0.0, 0.01, 0.06), duty=0.3, vol=0.12)
+	# Rain loud through the open window, then cut to a dull patter at the thud.
+	n = secs(1.1)
+	hit = secs(0.28)
+	rain_open = highpass(osc("noise", 3000, n), 500) * 0.12
+	rain_shut = lowpass(lowpass(osc("noise", 800, n), 500), 600) * 0.25
+	gate = np.ones(n)
+	gate[hit:] = 0
+	tail = np.linspace(1, 0, n - hit) ** 2
+	rain = rain_open * gate + np.concatenate([np.zeros(hit), rain_shut[hit:] * tail])
+	return normalize(mix((0, rain), (0, slide_down), (0.28, thud), (0.28, knock), (0.3, rattle)), -3)
+
+
 def blip():
 	# One text blip at pitch 1.0; the game pitches it per character with blip_pitch.
 	return normalize(voice("square", 520, envelope(0.002, 0.018, 0.025), duty=0.25), -8)
@@ -227,6 +258,7 @@ EFFECTS = {
 	"match_strike": match_strike, "candle_tick": candle_tick, "book_open": book_open,
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
+	"wind_gust": wind_gust, "window_close": window_close,
 }
 
 

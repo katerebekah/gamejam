@@ -76,7 +76,9 @@
     "screen_on": {"path": "res://audio/sfx/screen_on.wav"},
     "wrong": {"path": "res://audio/sfx/wrong.wav", "note": "Soft thud: wrong move and candle out"},
     "lock_click": {"path": "res://audio/sfx/lock_click.wav"},
-    "desk_bell": {"path": "res://audio/sfx/desk_bell.wav"}
+    "desk_bell": {"path": "res://audio/sfx/desk_bell.wav"},
+    "wind_gust": {"path": "res://audio/sfx/wind_gust.wav", "note": "Reference desk: a gust through the open window, papers fluttering; plays each time the mess blows back"},
+    "window_close": {"path": "res://audio/sfx/window_close.wav", "note": "Reference desk: a heavy old window thuds shut and the rain goes muffled"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
