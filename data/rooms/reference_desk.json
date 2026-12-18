@@ -17,9 +17,9 @@
       "sfx": "desk_bell",
       "text": [
         "Ding. The note rings out and keeps ringing, up into the dark.",
-        "Footsteps. A woman steps into your lamplight, cardigan, glasses on a chain, tired kind eyes.",
-        {"speaker": "librarian", "text": "There you are. I knew your voice would find its way here."},
-        "You know hers. It's the voice from the screens."
+        "Your lamplight finds a woman shelving books. She turns, unsurprised, and smiles like you're late for something.",
+        {"speaker": "librarian", "text": "There you are. Overdue, but not lost."},
+        "You know that voice. It's the voice from the screens."
       ]
     },
     {

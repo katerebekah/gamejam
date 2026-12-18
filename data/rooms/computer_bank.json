@@ -18,15 +18,6 @@
   "page": 2,
   "actions": [
     {
-      "id": "follow_cord",
-      "label": "Follow a cord",
-      "sets": ["found_strip"],
-      "text": [
-        "Behind the screens, a grey cord trails from every machine. They drop off the edge of the table in a tangle.",
-        "You follow the tangle down to the floor. Every cord ends in the same power strip: a row of sockets and a little switch."
-      ]
-    },
-    {
       "id": "check_drawer",
       "label": "Check the drawer",
       "sets": ["drawer_open"],
@@ -44,6 +35,15 @@
         "Four of the glass faces wear a yellow square of paper in the corner. The last screen, by the printer, has none.",
         "Each square holds one word in faded pencil. Left to right: \"upon\", \"Once\", \"time\", \"a\".",
         "The words don't seem to be in any order."
+      ]
+    },
+    {
+      "id": "follow_cord",
+      "label": "Follow a cord",
+      "sets": ["found_strip"],
+      "text": [
+        "Behind the screens, a grey cord trails from every machine. They drop off the edge of the table in a tangle.",
+        "You follow the tangle down to the floor. Every cord ends in the same power strip: a row of sockets and a little switch."
       ]
     },
     {
@@ -75,7 +75,7 @@
       "requires": ["voice_on"],
       "sets": ["knows_order"],
       "text": [
-        {"speaker": "voice", "text": "The door obeys the catalog. It always did."},
+        {"speaker": "voice", "text": "The door responds to a good story. How does a good story begin?"},
         {"speaker": "voice", "text": "Wake the screens the way a story wakes. You know how a story wakes, don't you?"},
         "The screen dims, but the hum stays."
       ]
