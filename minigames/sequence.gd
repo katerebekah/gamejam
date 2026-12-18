@@ -13,10 +13,12 @@ extends Minigame
 ## note) or "spine" (the word as a title on a cloth book spine). A woken screen fills with a soft glow. The glow leaves out the top-right
 ## NOTE x NOTE pixels, where each monitor's sticky note sits.
 ## shelf: true (with screens) shows a close-up of a bookshelf with one empty
-## slot per item above the floor books. A right pick lifts that book and slides
-## it, spine out, into the next slot; a wrong pick wobbles it and drops it back
-## (one wrong move, the shelf keeps its books). The full shelf holds for a beat
-## before success.
+## slot per item above the floor books. Any pick lifts that book and slides it,
+## spine out, into the next slot. When the shelf is full it is checked: in order,
+## it holds for a beat and succeeds; out of order, that is one wrong move, every
+## book slides back to the floor, and a line shows. wrong_line: that line.
+## wrong_lines_by_item: {item: line}, used instead when that item is misplaced
+## (the first misplaced book with a line wins). speaker and mood: who says it.
 
 const DEFAULT_ITEMS := ["Once", "upon", "a", "time", "there"]
 const GAP := 4.0
@@ -45,6 +47,9 @@ var _shelf := false
 var _slots: Array[Rect2] = []
 ## True while a book is in the air; picks wait for it.
 var _busy := false
+## The floor slots of the books on the shelf, left to right, and their copies.
+var _shelved: Array[int] = []
+var _books: Array[Label] = []
 
 
 func begin() -> void:
@@ -208,39 +213,71 @@ func _book(slot: int) -> Label:
 	return book
 
 
-## Right pick: lift the book and slide it into the next empty slot.
+## Lifts the floor book in `slot` and slides it into the next empty slot.
+## Once every slot is full, checks the order.
 func _shelve(slot: int) -> void:
 	_busy = true
+	_note.hide()
 	var book := _book(slot)
-	var target := _slots[_next - 1]
+	var target := _slots[_shelved.size()]
+	_shelved.append(slot)
+	_books.append(book)
 	var t := create_tween()
 	t.tween_property(book, "position:y", book.position.y - 8, 0.15).set_ease(Tween.EASE_OUT)
 	t.tween_property(book, "position", target.position, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.parallel().tween_property(book, "size", target.size, 0.4).set_trans(Tween.TRANS_SINE)
 	await t.finished
 	Audio.play_sfx("books_shelve")
-	_busy = false
-	if _next < _items.size():
+	if _shelved.size() < _items.size():
+		_busy = false
 		_focus_next_dark()
 		return
-	await get_tree().create_timer(HOLD).timeout
-	finish(true)
+	var line: Variant = _shelf_mistake()
+	if line == null:
+		await get_tree().create_timer(HOLD).timeout
+		finish(true)
+		return
+	await get_tree().create_timer(HOLD / 2.0).timeout
+	report_wrong()
+	await _unshelve()
+	if not is_done() and screen and not str(line).is_empty():
+		var speaker: String = settings.get("speaker", "")
+		await screen.show_text(line, speaker, Content.portrait(speaker, settings.get("mood", "")) if not speaker.is_empty() else "")
+	_busy = false
+	if not is_done():
+		_buttons[0].grab_focus()
 
 
-## Wrong pick: the book lifts, wobbles, and drops back to the floor.
-func _wobble(slot: int) -> void:
-	_busy = true
-	var book := _book(slot)
-	var floor_y := book.position.y
-	var t := create_tween()
-	t.tween_property(book, "position:y", floor_y - 6, 0.12)
-	for angle in [0.25, -0.25, 0.18, -0.12, 0.0]:
-		t.tween_property(book, "rotation", angle, 0.07)
-	t.tween_property(book, "position:y", floor_y, 0.15).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+## null when the shelf is in order. Otherwise the line to show: the
+## wrong_lines_by_item line of the first misplaced book that has one, else
+## wrong_line.
+func _shelf_mistake() -> Variant:
+	var by_item: Dictionary = settings.get("wrong_lines_by_item", {})
+	var right := true
+	for i in _shelved.size():
+		var word: String = _items[_slot_item[_shelved[i]]]
+		if word == _items[i]:
+			continue
+		right = false
+		if by_item.has(word):
+			return by_item[word]
+	return null if right else settings.get("wrong_line", "")
+
+
+## Slides every book off the shelf back to its place on the floor.
+func _unshelve() -> void:
+	var t := create_tween().set_parallel()
+	for i in _books.size():
+		var b := _buttons[_shelved[i]]
+		t.tween_property(_books[i], "position", b.position, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN).set_delay(i * 0.06)
+		t.tween_property(_books[i], "size", b.size, 0.45).set_trans(Tween.TRANS_SINE).set_delay(i * 0.06)
 	await t.finished
 	Audio.play_sfx("book_fall")
-	book.queue_free()
-	_busy = false
+	for book in _books:
+		book.queue_free()
+	_books.clear()
+	_shelved.clear()
+	_darken_all()
 
 
 ## Shows the sticky note of the screen in `slot`, large, above the monitor.
@@ -285,24 +322,23 @@ func _press(slot: int) -> void:
 	var b := _buttons[slot]
 	if is_done() or b.disabled or _busy:
 		return
+	if _shelf:
+		b.disabled = true
+		for style in ["normal", "hover", "pressed", "focus", "disabled"]:
+			b.add_theme_stylebox_override(style, _lit_box)
+		_shelve(slot)
+		return
 	# Compare words, so a repeated word ("a ... a") may wake either screen.
 	if _items[_slot_item[slot]] == _items[_next]:
 		_next += 1
 		b.disabled = true
 		for style in ["normal", "hover", "pressed", "focus", "disabled"]:
 			b.add_theme_stylebox_override(style, _lit_box)
-		if _shelf:
-			_shelve(slot)
-			return
 		Audio.play_sfx("screen_on")
 		if _next == _items.size():
 			finish(true)
 		else:
 			_focus_next_dark()
-		return
-	if _shelf:
-		report_wrong()
-		_wobble(slot)
 		return
 	_next = 0
 	_darken_all()
