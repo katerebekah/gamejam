@@ -14,7 +14,7 @@
     "Near the shelf, one book already lies open. A young woman with a magnifying glass leans out of it, as if she'd been waiting for you.",
     {"speaker": "nancy_drew", "text": "Finally. I'm Nancy. Nancy Drew. Don't mind the magnifying glass."},
     {"speaker": "nancy_drew", "text": "The characters in this room can't step out of a book that's lost. Every story has to be home on its shelf before any of them will wake."},
-    {"speaker": "nancy_drew", "text": "So start with anything that isn't where it belongs."}
+    {"speaker": "nancy_drew", "text": "That storytime shelf goes in order, A to Z by title. Start there."}
   ],
   "overlays": [
     {"art": "ov_childrens_nancy_open"},
@@ -49,7 +49,7 @@
             "The Velveteen Rabbit"
           ],
           "layout": ["Grimm's Fairy Tales", "Aesop's Fables", "The Velveteen Rabbit", "Mother Goose", "Thumbelina"],
-          "screens": [[3, 109, 24, 13], [29, 106, 20, 17], [52, 105, 20, 18], [78, 102, 14, 19], [183, 108, 21, 14]],
+          "screens": [[5, 109, 22, 13], [29, 106, 20, 17], [61, 105, 11, 18], [82, 102, 10, 19], [93, 104, 11, 18]],
           "closeup": "spine",
           "shelf": true,
           "prompt": "Shelve them A to Z by title.",
@@ -65,7 +65,7 @@
           "Aesop. Grimm. Mother Goose. Thumbelina. The Velveteen Rabbit.",
           "The last book slides home. Along the shelf, a few other spines shiver, as if something inside them just woke up.",
           {"speaker": "nancy_drew", "text": "That's better. Now look around. Something's been waking up."},
-          {"speaker": "nancy_drew", "text": "Some of these stories look ready to be opened."}
+          {"speaker": "nancy_drew", "text": "That big book leaning on the door looks like it wants to be opened."}
         ]
       }
     },
@@ -81,7 +81,7 @@
         "You open the book. A girl steps out of the oven's glow, brushing ash from her apron.",
         {"speaker": "gretel", "text": "You're lost too? Then do what we did. Follow the crumbs. They always lead somewhere."},
         {"speaker": "gretel", "text": "There's a trail across the floor. Somebody's been eating gingerbread in the dark."},
-        {"speaker": "nancy_drew", "text": "Small things hide in the dark. Keep your candle close and look carefully."}
+        {"speaker": "nancy_drew", "text": "Crumbs. Bring your candle down low to the floor and see where they go."}
       ]
     },
     {
@@ -125,7 +125,7 @@
           "You follow them past the last low shelf. Someone small is dancing there, singing to himself.",
           {"speaker": "rumpelstiltskin", "text": "Tonight I spin, tomorrow I bake... and none can guess, for goodness' sake, that RUMPELSTILTSKIN's the name I take!"},
           "You back away quietly before he sees you.",
-          {"speaker": "nancy_drew", "text": "You heard something back there, didn't you? Go see if he's still waiting."}
+          {"speaker": "nancy_drew", "text": "A song with a name in it? Must be a clue!"}
         ]
       }
     },
@@ -163,7 +163,7 @@
         "text": [
           {"speaker": "rumpelstiltskin", "mood": "furious", "text": "His face goes red, then purple. He stamps so hard the shelves rattle.", "shake": true, "sfx": "shelf_rattle"},
           {"speaker": "rumpelstiltskin", "mood": "stomp", "text": "He flings the key at your feet and stomps back into his book. It slams shut behind him."},
-          {"speaker": "nancy_drew", "text": "Now, what would a key like that open? Have a look around."}
+          {"speaker": "nancy_drew", "text": "A little key for a little door. I wonder which one."}
         ]
       }
     },

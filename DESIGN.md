@@ -187,7 +187,7 @@ Every character is public domain in the US (published in 1930 or earlier). Chara
 | --- | --- | --- |
 | Gretel (with Hansel) | Hansel and Gretel (Grimm) | Points out the crumb trail |
 | Rumpelstiltskin | Rumpelstiltskin (Grimm) | Holds the key and trades it for his name. Decoy names come from the tale: Ribs-of-Beef, Sheepshanks, Laceleg. |
-| Nancy Drew | The Secret of the Old Clock (Carolyn Keene, 1930) | Hint-giver for stuck players: "A good detective follows every clue, even the small ones." Nudges you to look around without naming the book, object or answer. |
+| Nancy Drew | The Secret of the Old Clock (Carolyn Keene, 1930) | Hint-giver for stuck players: "A good detective follows every clue, even the small ones." Hints only at the very next step; never names the book that holds the answer or anything about his name. |
 | Aladdin | Aladdin and the Wonderful Lamp (Arabian Nights) | Gives you the lamp |
 
 Bench (for flavor books or a weekend second pass): the troll from Three Billy Goats Gruff, the Bremen Town Musicians, the Elves and the Shoemaker, the Gingerbread Man, the Princess and the Pea, Old Mother Hubbard, the Nightingale.
