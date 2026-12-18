@@ -286,6 +286,17 @@ VERSIONS = {
 	"childrens": {"bpm": 94, "key": 5, "lead": "square", "duty": 0.5, "vol": 0.15, "legato": 0.6, "muffle": 3500},
 	# A step down and unhurried, a round pulse, for the finale.
 	"reference_desk": {"bpm": 78, "key": -2, "lead": "square", "duty": 0.25, "vol": 0.20, "legato": 0.98, "muffle": 3000},
+	# The stretch rooms are lamp-lit and come before the finale, so they never
+	# reach the lit layer; they skip its file and fall back to music_lit.
+	# Up a minor third, steady and papery, for the corkboard of overdue notices.
+	"conference": {"bpm": 80, "key": 3, "lead": "square", "duty": 0.5, "vol": 0.14, "legato": 0.75,
+		"muffle": 2800, "skip": ["lit"]},
+	# Down a minor third and a little sly: a buzzy, softened lead for the unreliable narrators.
+	"fiction": {"bpm": 90, "key": -3, "lead": "saw", "duty": 0.5, "vol": 0.12, "legato": 0.8,
+		"muffle": 2200, "skip": ["lit"]},
+	# Up a major third and plain-spoken: a clear triangle lead for the real authors.
+	"nonfiction": {"bpm": 82, "key": 4, "lead": "tri", "duty": 0.5, "vol": 0.32, "legato": 0.95,
+		"muffle": 0, "skip": ["lit"]},
 }
 
 STYLE = VERSIONS[""]
@@ -463,7 +474,9 @@ def main():
 		scale = MUSIC_GAIN / np.max(np.abs(total))
 		prefix = f"music_{room}_" if room else "music_"
 		for sid, x in stems.items():
-			write_ogg(ROOT / "music" / f"{prefix}{sid.removeprefix('music_')}.ogg", x * scale)
+			layer = sid.removeprefix("music_")
+			if layer not in style.get("skip", []):
+				write_ogg(ROOT / "music" / f"{prefix}{layer}.ogg", x * scale)
 	use_style(VERSIONS[""], bars=8)
 	title = stem_title()
 	write_ogg(ROOT / "music" / "music_title.ogg", title * 0.5 / np.max(np.abs(title)))

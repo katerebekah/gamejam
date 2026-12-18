@@ -54,7 +54,16 @@
     "music_reference_desk_dark": {"path": "res://audio/music/music_reference_desk_dark.ogg", "note": "Reference desk: a step down, unhurried; dark layer"},
     "music_reference_desk_candle": {"path": "res://audio/music/music_reference_desk_candle.ogg", "note": "Reference desk: a step down, unhurried; candle layer"},
     "music_reference_desk_lamp": {"path": "res://audio/music/music_reference_desk_lamp.ogg", "note": "Reference desk: a step down, unhurried; lamp layer"},
-    "music_reference_desk_lit": {"path": "res://audio/music/music_reference_desk_lit.ogg", "note": "Reference desk: a step down, unhurried; lit layer"}
+    "music_reference_desk_lit": {"path": "res://audio/music/music_reference_desk_lit.ogg", "note": "Reference desk: a step down, unhurried; lit layer"},
+    "music_conference_dark": {"path": "res://audio/music/music_conference_dark.ogg", "note": "Conference room (stretch): up a minor third, steady; dark layer (no lit layer: the room never reaches it)"},
+    "music_conference_candle": {"path": "res://audio/music/music_conference_candle.ogg", "note": "Conference room (stretch): up a minor third, steady; candle layer (no lit layer: the room never reaches it)"},
+    "music_conference_lamp": {"path": "res://audio/music/music_conference_lamp.ogg", "note": "Conference room (stretch): up a minor third, steady; lamp layer (no lit layer: the room never reaches it)"},
+    "music_fiction_dark": {"path": "res://audio/music/music_fiction_dark.ogg", "note": "Fiction (stretch): down a minor third, a sly buzzy lead; dark layer (no lit layer: the room never reaches it)"},
+    "music_fiction_candle": {"path": "res://audio/music/music_fiction_candle.ogg", "note": "Fiction (stretch): down a minor third, a sly buzzy lead; candle layer (no lit layer: the room never reaches it)"},
+    "music_fiction_lamp": {"path": "res://audio/music/music_fiction_lamp.ogg", "note": "Fiction (stretch): down a minor third, a sly buzzy lead; lamp layer (no lit layer: the room never reaches it)"},
+    "music_nonfiction_dark": {"path": "res://audio/music/music_nonfiction_dark.ogg", "note": "Non-fiction (stretch): up a major third, a clear triangle lead; dark layer (no lit layer: the room never reaches it)"},
+    "music_nonfiction_candle": {"path": "res://audio/music/music_nonfiction_candle.ogg", "note": "Non-fiction (stretch): up a major third, a clear triangle lead; candle layer (no lit layer: the room never reaches it)"},
+    "music_nonfiction_lamp": {"path": "res://audio/music/music_nonfiction_lamp.ogg", "note": "Non-fiction (stretch): up a major third, a clear triangle lead; lamp layer (no lit layer: the room never reaches it)"}
   },
   "ambience": {
     "rain": {"path": "res://audio/ambience/rain.ogg", "note": "Rain on the windows, faint and muffled, loops all game"}
