@@ -5,6 +5,10 @@ extends Minigame
 ## Settings: target ("key" or "crumbs"), decoys (count), area ([x, y, w, h]),
 ## background (asset id to search over, default the room's), speed (arrow-key
 ## pixels per second, default 90), wrong_cost (read by the game).
+## spots: optional fixed places to search, [{rect: [x, y, w, h], name, text,
+## target, art}]. When set, they replace target and decoys. A lit spot glows at
+## its outline. Clicking a non-target spot shows its text and is one wrong move,
+## once per spot. Clicking the target spot (target: true) succeeds.
 
 const DEFAULT_AREA := [8, 16, 304, 100]
 const DEFAULT_RADIUS := 28.0
@@ -18,6 +22,10 @@ var _target := "key"
 var _target_rect: Rect2
 var _decoys: Array[Rect2] = []
 var _layer: Control
+## Each spot: {rect: Rect2, text, target, art (Texture2D or null), searched}.
+var _spots: Array[Dictionary] = []
+## True while a spot's text shows, so the screen gets the clicks and Enter.
+var _busy := false
 
 
 func begin() -> void:
@@ -38,7 +46,18 @@ func begin() -> void:
 		rect.mouse_filter = MOUSE_FILTER_IGNORE
 		_layer.add_child(rect)
 		_layer.move_child(rect, 0)
-	_place_things(int(settings.get("decoys", 3)))
+	if settings.has("spots"):
+		for spot in settings.spots:
+			var r: Array = spot.get("rect", [0, 0, 0, 0])
+			_spots.append({
+				"rect": Rect2(r[0], r[1], r[2], r[3]),
+				"text": spot.get("text", ""),
+				"target": spot.get("target", false),
+				"art": Assets.texture(spot.get("art", "")),
+				"searched": false,
+			})
+	else:
+		_place_things(int(settings.get("decoys", 3)))
 	MinigameUI.label(self, "Sweep the light. Click what you find.", Vector2(8, 106), Vector2(240, 10), HORIZONTAL_ALIGNMENT_LEFT)
 	MinigameUI.back_button(self)
 	mouse_filter = MOUSE_FILTER_STOP
@@ -65,6 +84,9 @@ func _free_rect(taken: Array[Rect2], size: Vector2) -> Rect2:
 
 
 func _draw_things() -> void:
+	if not _spots.is_empty():
+		_draw_spots()
+		return
 	for i in _decoys.size():
 		var r := _decoys[i]
 		var a := _lit(r)
@@ -83,6 +105,19 @@ func _draw_things() -> void:
 		_layer.draw_circle(r.position + Vector2(3, 5), 3, c)
 		_layer.draw_line(r.position + Vector2(5, 5), r.position + Vector2(14, 5), c, 2)
 		_layer.draw_line(r.position + Vector2(11, 5), r.position + Vector2(11, 8), c, 1)
+
+
+## Spots are already in the background art: draw their own art if they have
+## any, and an amber outline where the light reaches. Searched spots go dim.
+func _draw_spots() -> void:
+	for spot in _spots:
+		var a := _lit(spot.rect)
+		if a <= 0.0:
+			continue
+		if spot.art:
+			_layer.draw_texture_rect(spot.art, spot.rect, false, Color(1, 1, 1, a))
+		var glow := Color(1.0, 0.8, 0.45, a * (0.25 if spot.searched else 0.8))
+		_layer.draw_rect(spot.rect.grow(1), glow, false)
 
 
 ## How much the light shows a thing: 1 near the center, fading to 0 at the edge.
@@ -107,7 +142,7 @@ func _move_light(pos: Vector2) -> void:
 
 
 func _process(delta: float) -> void:
-	if is_done():
+	if is_done() or _busy:
 		return
 	var dir := Input.get_vector("ui_left", "ui_right", "menu_up", "menu_down")
 	if dir != Vector2.ZERO:
@@ -115,7 +150,7 @@ func _process(delta: float) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if is_done():
+	if is_done() or _busy:
 		return
 	if event is InputEventMouseMotion:
 		_move_light(event.position)
@@ -126,7 +161,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_done():
+	if is_done() or _busy:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -140,6 +175,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _look_at(pos: Vector2) -> void:
 	if pos.distance_to(_light) > _radius():
 		return
+	if not _spots.is_empty():
+		_look_at_spot(pos)
+		return
 	if _target_rect.grow(3).has_point(pos):
 		finish(true)
 		return
@@ -149,3 +187,29 @@ func _look_at(pos: Vector2) -> void:
 			_layer.queue_redraw()
 			report_wrong()
 			return
+
+
+func _look_at_spot(pos: Vector2) -> void:
+	for spot in _spots:
+		if not spot.rect.grow(2).has_point(pos):
+			continue
+		if spot.target:
+			finish(true)
+		elif not spot.searched:
+			spot.searched = true
+			_layer.queue_redraw()
+			await _say(spot.text)
+			report_wrong()
+		return
+
+
+## Shows a spot's line. The search ignores input meanwhile, so the screen can
+## advance the text.
+func _say(text: String) -> void:
+	if text.is_empty() or not screen:
+		return
+	_busy = true
+	mouse_filter = MOUSE_FILTER_IGNORE
+	await screen.show_text(text, "", "")
+	mouse_filter = MOUSE_FILTER_STOP
+	_busy = false

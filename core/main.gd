@@ -53,6 +53,7 @@ func play_game(start_room: String = "") -> void:
 
 func play_ending() -> void:
 	var ending: Dictionary = Content.game.ending
+	screen.set_light_style("circle")
 	screen.show_background(ending.background)
 	GameState.set_light(ending.light)
 	await RoomRunner.say(screen, ending.text)

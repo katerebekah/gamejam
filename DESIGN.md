@@ -359,6 +359,7 @@ All game content is JSON in `data/`, loaded by `core/content.gd` (autoload `Cont
 | `opening` | `[]` | Text shown when the room starts |
 | `exit_flag` | `""` | The room ends when this flag is set |
 | `page` | `0` | Page number shown at the exit, 0 for none |
+| `light_style` | `"circle"` | How the light is drawn: `"circle"` around the light's center, or `"wash"`, where the whole room shows and dims across the screen as the candle burns (the computer bank) |
 | `candle_out` | `"restart"` | What happens when the candle runs out: `"restart"` starts the room over; `"dark"` keeps the room's flags, sets the light to `dark`, and sets the flag `candle_out`, so an action such as Light another candle can take over |
 | `candle_out_text` | `[]` | Text shown when the candle runs out, instead of `game.json`'s `candle_out_text` |
 | `actions` | `[]` | Menu actions, in menu order |
@@ -434,6 +435,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `set_candle(units, max_units)` | Candle meter; `max_units` 0 hides it |
 | `set_lamp(has_lamp)` | Lamp icon |
 | `set_light(phase, candle_fraction)` | Light circle: none in `dark`, a small circle shrinking with `candle_fraction` in `candle`, wide in `lamp`, no mask in `lit` |
+| `set_light_style(style)` | `"circle"` or `"wash"`, from the room's `light_style`; called as each room starts, before `set_light` |
 | `set_light_center(position)` | Moves the light circle's center, in screen pixels; the light search sweeps it. The screen puts it back at rest on `Events.minigame_finished` and `show_background` |
 | `light_radius()` | The light circle's current radius in pixels: 0 when nothing is lit, large in `lit` |
 | `play_candle_out()` coroutine | The light circle shrinks to nothing |

@@ -49,6 +49,13 @@ func set_light(_phase: String, _candle_fraction: float) -> void:
 	pass
 
 
+## How the light is shaped in this room: "circle" (default, a circle around
+## the light's center) or "wash" (the whole room shows, dimming across the
+## screen as the candle burns). Called when a room starts, before set_light.
+func set_light_style(_style: String) -> void:
+	pass
+
+
 ## Moves the light circle's center to `position` in screen pixels (320x180).
 ## The light search sweeps it with the mouse or arrows. The screen puts it back
 ## at its resting spot when the minigame finishes (Events.minigame_finished)
