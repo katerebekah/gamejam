@@ -306,16 +306,16 @@ Nancy Drew is the room's guide. Her book lies open from the start, and she speak
 
 ### Room 4: Conference room
 
-Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and that date is the door code. Page 7.
+Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and its year is the door code. Only the oldest prints the year; the other two give how many years overdue they were when sent, so the year checks out by subtraction. Page 7.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Read the corkboard | | `read_board` | notices a century deep; some stamped THE BOOK OF LAMPS |
-| The yellowed notice (repeatable) | `read_board` | | red stamp: sent 1951, due October 1926 |
+| The yellowed notice (repeatable) | `read_board` | | red stamp: sent 1951, twenty-five years overdue, due the last day of October 1926 (the only notice that prints the year) |
 | The plain notice (repeatable, flavor) | `read_board` | | a bird guide, due 1963 |
-| The cream notice (repeatable) | `read_board` | | red stamp: sent 1987, due 1926 |
+| The cream notice (repeatable) | `read_board` | | red stamp: sent 1987, sixty-one years overdue, due the last day of October |
 | The torn notice (repeatable, flavor) | `read_board` | | Treasure Island, due 2002 |
-| The white notice (repeatable) | `read_board` | | red stamp: sent 2019, due 1926 |
+| The white notice (repeatable) | `read_board` | | red stamp: sent 2019, ninety-three years overdue |
 | Open the filing cabinet (flavor) | | `cabinet_open` (shows the open drawer); sound `cabinet_open` | carbon copies of every notice |
 | Use the keypad (minigame `code_lock`, digits, answer 1926, wrong moves cost 0) | | on success `door_open` (exit flag); sound `keypad_beep`; flashes the keypad green | "When was it due?"; the page was pinned under the newest notice |
 | Try the door (repeatable) | forbids `door_open` | | locked |
