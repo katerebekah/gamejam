@@ -147,7 +147,7 @@
       "sets": ["door_open"],
       "sfx": "lock_click",
       "text": [
-        "You fit the little key to the lock. It turns with a heavy click. The door sighs open onto more dark.",
+        {"text": "You fit the little key to the lock. It turns with a heavy click. The door sighs open onto more dark.", "light_at": [290, 70]},
         "Before you go, you unfold the paper. Old handwriting, careful and small."
       ]
     },
