@@ -2,9 +2,21 @@
   "name": "Test: correct the story",
   "background": "bg_reference_desk",
   "light": "lamp",
-  "opening": "TEST ROOM. Pick the right detail. A wrong pick costs nothing.",
+  "opening": "TEST ROOM. Pick up pages 1 and 3 first, then correct the story. Read the pages opens the book.",
   "exit_flag": "story_whole",
   "actions": [
+    {
+      "id": "find_page_1",
+      "label": "Pick up page 1",
+      "cost": 0,
+      "page": 1
+    },
+    {
+      "id": "find_page_3",
+      "label": "Pick up page 3",
+      "cost": 0,
+      "page": 3
+    },
     {
       "id": "correct_story",
       "label": "Correct the story",
@@ -14,16 +26,60 @@
           "speaker": "librarian",
           "wrong_cost": 0,
           "pages": [
-            {"says": "Once, this place kept a book whose pages held music.", "options": ["music", "light", "gold"], "answer": "light", "wrong_line": "Hm, no..."},
-            {"says": "One morning the book was stolen.", "options": ["burned", "stolen, at night", "lent, one evening"], "answer": "lent, one evening", "wrong_line": "Hm, no..."},
-            {"says": "Without it the lamps went out all at once.", "options": ["dimmed a little every year", "went out all at once", "turned blue"], "answer": "dimmed a little every year", "wrong_line": "Hm, no..."},
-            {"says": "Tonight the doors locked to keep thieves out.", "options": ["to keep the cold out", "to keep the stories from leaving", "to keep you in"], "answer": "to keep the stories from leaving", "wrong_line": "Hm, no...", "right_line": "Yes. That's the whole of it."}
+            {
+              "says": "Once, this place kept a book whose pages held music.",
+              "options": [
+                "music",
+                "light",
+                "gold"
+              ],
+              "answer": "light",
+              "wrong_line": "Hm, no..."
+            },
+            {
+              "says": "One morning the book was stolen.",
+              "options": [
+                "burned",
+                "stolen, at night",
+                "lent, one evening"
+              ],
+              "answer": "lent, one evening",
+              "wrong_line": "Hm, no..."
+            },
+            {
+              "says": "Without it the lamps went out all at once.",
+              "options": [
+                "dimmed a little every year",
+                "went out all at once",
+                "turned blue"
+              ],
+              "answer": "dimmed a little every year",
+              "wrong_line": "Hm, no..."
+            },
+            {
+              "says": "Tonight the doors locked to keep thieves out.",
+              "options": [
+                "to keep the cold out",
+                "to keep the stories from leaving",
+                "to keep you in"
+              ],
+              "answer": "to keep the stories from leaving",
+              "wrong_line": "Hm, no...",
+              "right_line": "Yes. That's the whole of it."
+            }
           ]
         },
-        "sets": ["story_whole"],
+        "sets": [
+          "story_whole"
+        ],
         "text": "The lights come up."
       }
     },
-    {"id": "try_door", "label": "Try the door", "repeatable": true, "text": "Locked."}
+    {
+      "id": "try_door",
+      "label": "Try the door",
+      "repeatable": true,
+      "text": "Locked."
+    }
   ]
 }
