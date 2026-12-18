@@ -70,7 +70,12 @@ static func _take(room: Dictionary, state: Dictionary, action: Dictionary) -> Di
 	var pressure: bool = next.light == "candle" and room.candle > 0
 	next.burned = action.cost if pressure else 0
 	if action.minigame != null:
-		RoomLogic.apply_flags(action.minigame.sets, [], next.flags)
+		# A minigame can need a flag before its right answer counts (name_guess).
+		var needs: String = str(action.minigame.settings.get("answer_requires", ""))
+		if needs.is_empty() or next.flags.has(needs):
+			RoomLogic.apply_flags(action.minigame.sets, [], next.flags)
+		else:
+			next.taken.erase(action.id)  # It stays in the menu, as after a failed try.
 	return next
 
 
