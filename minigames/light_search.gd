@@ -58,7 +58,7 @@ func begin() -> void:
 			})
 	else:
 		_place_things(int(settings.get("decoys", 3)))
-	MinigameUI.label(self, "Sweep the light. Click what you find.", Vector2(8, 106), Vector2(240, 10), HORIZONTAL_ALIGNMENT_LEFT)
+	MinigameUI.label(self, "Sweep the light. Click what you find.", Vector2(40, 2), Vector2(240, 10))  # Top centre, clear of the shelves.
 	MinigameUI.back_button(self)
 	mouse_filter = MOUSE_FILTER_STOP
 	_move_light(_light)
