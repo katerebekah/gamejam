@@ -49,12 +49,15 @@ func _enter() -> void:
 	_refresh_overlays()
 
 
-## Shows the room's overlays whose flags match right now.
-func _refresh_overlays() -> void:
+## Shows the room's overlays whose flags match right now, plus `flash` (an
+## action's momentary overlay, shown on top while its text plays).
+func _refresh_overlays(flash: String = "") -> void:
 	var ids := []
 	for o in room.overlays:
 		if o.requires.all(func(f): return GameState.has_flag(f)) and not o.forbids.any(func(f): return GameState.has_flag(f)):
 			ids.append(o.art)
+	if not flash.is_empty():
+		ids.append(flash)
 	screen.set_overlays(ids)
 
 
@@ -66,7 +69,7 @@ func _take(action: Dictionary) -> void:
 	if RoomLogic.taken_on_choose(action):
 		GameState.taken[action.id] = true
 	GameState.apply_flags(action.sets, action.retires)
-	_refresh_overlays()
+	_refresh_overlays(action.flash)
 	if not action.light.is_empty():
 		GameState.set_light(action.light)
 	if action.refill:
@@ -77,6 +80,8 @@ func _take(action: Dictionary) -> void:
 	if not action.sfx.is_empty():
 		Audio.play_sfx(action.sfx)
 	await say(screen, action.text)
+	if not action.flash.is_empty():
+		_refresh_overlays()
 	if action.page > 0:
 		await show_page(screen, action.page)
 	_burn(action.cost)
