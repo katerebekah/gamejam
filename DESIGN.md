@@ -192,7 +192,7 @@ Every character is public domain in the US (published in 1930 or earlier). Chara
 
 Bench (for flavor books or a weekend second pass): the troll from Three Billy Goats Gruff, the Bremen Town Musicians, the Elves and the Shoemaker, the Gingerbread Man, the Princess and the Pea, Old Mother Hubbard, the Nightingale.
 
-**Fiction (stretch).** The room is built on reliable and unreliable narrators. Sherlock Holmes, Jo March and Anne Shirley tell the truth. Long John Silver, Dracula (who wants you to put your lamp down) and Don Quixote mislead you. Captain Nemo and Frankenstein's creature are bench characters.
+**Fiction (stretch).** Nobody tells you whom to trust; you weigh the clues yourself. Sherlock Holmes, Jo March, Anne Shirley and Don Quixote each give a true clue. Long John Silver is vague and Dracula (who wants you to put your lamp down) points slightly off. Captain Nemo and Frankenstein's creature are bench characters.
 
 **Non-fiction (stretch).** Benjamin Franklin (founded one of the first American lending libraries in 1731), Charles Darwin and John James Audubon.
 
@@ -308,16 +308,16 @@ Room id `conference`. Lamp, no candle cost. The corkboard holds a century of ove
 
 ### Room 5: Fiction
 
-Room id `fiction`. Lamp, no candle cost. Holmes, Jo and Anne tell the truth; Silver, Dracula and Quixote lie. Holmes says the word ends in T and names whom to trust, Jo says it starts with L, and Anne says it's what you carry. The liars offer GOLD, NIGHT and GIANT. The answer is LIGHT. Page 5.
+Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Holmes, Jo, Anne and Quixote each give a true clue: it ends in T, it begins with L, it's what you carry, and a silent letter hides in the middle. Silver and Dracula are vague or slightly off: there's a G in it (toward GOLD), and it's the thing that ends every night (toward DAWN). The answer is LIGHT. Page 5.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Open Sherlock Holmes | forbids `lamp_down` | `met_holmes` | ends in T; trust Jo and Anne, not the others |
+| Open Sherlock Holmes | forbids `lamp_down` | `met_holmes` | ends in T |
 | Open Little Women | forbids `lamp_down` | `met_jo` | it begins with L |
 | Open Anne of Green Gables | forbids `lamp_down` | `met_anne` | the thing you're carrying |
-| Open Treasure Island | forbids `lamp_down` | | lie: GOLD |
-| Open Dracula | forbids `lamp_down` | `met_dracula` | lie: NIGHT; put the lamp down |
-| Open Don Quixote | forbids `lamp_down` | | lie: GIANT |
+| Open Treasure Island | forbids `lamp_down` | | vague: there's a G in it |
+| Open Dracula | forbids `lamp_down` | `met_dracula` | vague: what ends every night; put the lamp down |
+| Open Don Quixote | forbids `lamp_down` | | what giants fear; a silent letter in the middle |
 | Set the lamp down (repeatable) | `met_dracula`; forbids `lamp_down` | `lamp_down`; light becomes `dark` | Dracula's trap |
 | Pick up the lamp (repeatable) | `lamp_down` | retires `lamp_down`; light becomes `lamp` | light back |
 | Turn the dials (minigame `code_lock`, letters, answer LIGHT, wrong moves cost 0) | `met_holmes`, `met_jo`, `met_anne`; forbids `lamp_down` | on success `door_open` (exit flag); sound `lock_click` | five letters |

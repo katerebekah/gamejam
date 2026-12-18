@@ -6,7 +6,7 @@
   "opening": [
     "Tall stacks lean in on every side. Six books stand face out on a shelf, as if they've been waiting to be picked.",
     "The door ahead has a lock of five letter dials.",
-    "Somewhere a page turns. In here, the stories talk back. Not all of them tell the truth."
+    "Somewhere a page turns. In here, the stories talk back, and each one has something to say about that lock."
   ],
   "exit_flag": "door_open",
   "page": 5,
@@ -22,7 +22,7 @@
       "text": [
         {"speaker": "", "text": "A lean man in a long coat steps out, already studying the lock."},
         "Five letters. The wear on the last dial tells me the word ends in T. That much is certain.",
-        "As for the rest, ask the others. But mind who is lying. I would trust the March girl and the redhead from Avonlea. The other three, never."
+        "As for the rest, I have only the dials to go on. The others may know more. Weigh what they say against each other."
       ]
     },
     {
@@ -36,7 +36,7 @@
       "text": [
         {"speaker": "", "text": "A girl with ink on her fingers climbs out, pen behind her ear."},
         "The lock? It begins with L. I'd stake my best story on it.",
-        "I'm not much for riddles, but I never lie. Ask Meg. Actually, don't."
+        "I'm not much for riddles. Meg's the clever one about these things. Actually, don't tell her I said so."
       ]
     },
     {
@@ -62,8 +62,8 @@
       "speaker": "long_john_silver",
       "text": [
         {"speaker": "", "text": "A one-legged man swings out on a crutch, a parrot on his shoulder."},
-        "The word, shipmate? GOLD. Always is. Trust old John.",
-        {"speaker": "", "text": "The parrot screams something about pieces of eight. It doesn't sound like agreement."}
+        "The word, shipmate? There's a G in it, sure as there's gold in the hold.",
+        {"speaker": "", "text": "The parrot screams \"Pieces of eight!\" and nothing more useful."}
       ]
     },
     {
@@ -76,7 +76,7 @@
       "speaker": "dracula",
       "text": [
         {"speaker": "", "text": "An old man with a long white mustache unfolds from the pages, very polite and very cold."},
-        "The word is NIGHT, my friend. It ends in T, as the detective says.",
+        "The word? It is the thing that ends every night, my friend.",
         "But first, set down that lamp. It is so bright. It hurts an old man's eyes."
       ]
     },
@@ -89,7 +89,8 @@
       "speaker": "don_quixote",
       "text": [
         {"speaker": "", "text": "A thin old knight clanks out, a barber's basin on his head for a helmet."},
-        "The word is GIANT! I have seen it with mine own eyes! It ends in T, and it must be fought!",
+        "The word is the thing every giant fears! A knight carries it into the darkest wood!",
+        "And mark me: like a knight's dagger in his boot, a silent letter hides in its middle!",
         {"speaker": "", "text": "He levels his lance at a book cart."}
       ]
     },
@@ -135,9 +136,9 @@
           "prompt": "Five letters.",
           "wrong_cost": 0,
           "wrong_lines": [
-            "The dials stick. Whoever told you that wasn't telling the truth.",
-            "Nothing. The detective said whom to trust.",
-            "The lock stays shut. Begins with L, ends with T. Who said what?"
+            "The dials stick. Some of the clues name the word. Others only point near it.",
+            "Nothing. Which clues fit together? Put them side by side.",
+            "The lock stays shut. A first letter, a last letter, something you carry, a letter you don't hear."
           ]
         },
         "sets": ["door_open"],
