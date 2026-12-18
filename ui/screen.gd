@@ -115,10 +115,11 @@ func _ready() -> void:
 	# Text box with the typewriter and a blinking "more" arrow.
 	_textbox = _add(Panel.new(), Vector2(4, 120), Vector2(312, 56))
 	_textbox.add_theme_stylebox_override("panel", _frame_style("ui_textbox", 0))
-	_text = _add(_label(), Vector2(9, 6), Vector2(294, 45), _textbox)
+	# Inside the frame art's dark interior, (10, 10) to (302, 46), with a little air: three lines.
+	_text = _add(_label(), Vector2(13, 12), Vector2(286, 33), _textbox)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-	_more = _add(_arrow(true), Vector2(301, 47), Vector2(5, 3), _textbox)
+	_more = _add(_arrow(true), Vector2(295, 42), Vector2(5, 3), _textbox)
 	_textbox.hide()
 
 	# Speaker's name tab on the text box's top edge.
