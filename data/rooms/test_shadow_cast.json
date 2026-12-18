@@ -6,24 +6,165 @@
   "exit_flag": "picture_whole",
   "actions": [
     {
-      "id": "exhibits", "label": "Look at the exhibits", "cost": 0,
+      "id": "exhibits",
+      "label": "Look at the exhibits",
+      "cost": 0,
       "minigame": {
         "type": "shadow_cast",
         "settings": {
           "picture": "gallery_picture",
-          "picture_rect": [60, 12, 200, 56],
+          "picture_rect": [
+            104,
+            15,
+            112,
+            39
+          ],
           "finished": "gallery_finished",
           "prompt": "Match the shadows to the picture.",
           "cases": [
-            {"name": "A saucer", "label": "PORCELAIN SAUCER. Chipped at the rim.", "silhouette": "sil_moon",
-             "rect": [104, 72, 28, 16], "shadow_rects": [[220, 16, 16, 16], [154, 16, 16, 16], [88, 16, 16, 16]], "answer": 2},
-            {"name": "A comb", "label": "TORTOISESHELL COMB. Three teeth missing.", "silhouette": "sil_forest",
-             "rect": [146, 72, 28, 16], "shadow_rects": [[196, 34, 42, 26], [140, 34, 42, 26], [84, 34, 42, 26]], "answer": 1},
-            {"name": "A key", "label": "BRASS KEY. Lock unknown.", "silhouette": "sil_cottage",
-             "rect": [188, 72, 28, 16], "shadow_rects": [[218, 36, 28, 26], [156, 36, 28, 26], [94, 36, 28, 26]], "answer": 0}
+            {
+              "name": "A saucer",
+              "label": "PORCELAIN SAUCER. Chipped at the rim.",
+              "silhouette": "sil_moon",
+              "rect": [
+                75,
+                67,
+                43,
+                36
+              ],
+              "shadow_rects": [
+                [
+                  190,
+                  16,
+                  9,
+                  13
+                ],
+                [
+                  153,
+                  16,
+                  9,
+                  13
+                ],
+                [
+                  116,
+                  16,
+                  9,
+                  13
+                ]
+              ],
+              "answer": 2,
+              "lamps": [
+                [
+                  84.5,
+                  99.5
+                ],
+                [
+                  96.5,
+                  99.5
+                ],
+                [
+                  108.5,
+                  99.5
+                ]
+              ]
+            },
+            {
+              "name": "A comb",
+              "label": "TORTOISESHELL COMB. Three teeth missing.",
+              "silhouette": "sil_forest",
+              "rect": [
+                139,
+                67,
+                43,
+                36
+              ],
+              "shadow_rects": [
+                [
+                  170,
+                  18,
+                  44,
+                  32
+                ],
+                [
+                  136,
+                  18,
+                  44,
+                  32
+                ],
+                [
+                  106,
+                  18,
+                  44,
+                  32
+                ]
+              ],
+              "answer": 1,
+              "lamps": [
+                [
+                  148.5,
+                  99.5
+                ],
+                [
+                  160.5,
+                  99.5
+                ],
+                [
+                  173.5,
+                  99.5
+                ]
+              ]
+            },
+            {
+              "name": "A key",
+              "label": "BRASS KEY. Lock unknown.",
+              "silhouette": "sil_cottage",
+              "rect": [
+                203,
+                67,
+                43,
+                36
+              ],
+              "shadow_rects": [
+                [
+                  185,
+                  23,
+                  20,
+                  23
+                ],
+                [
+                  150,
+                  23,
+                  20,
+                  23
+                ],
+                [
+                  115,
+                  23,
+                  20,
+                  23
+                ]
+              ],
+              "answer": 0,
+              "lamps": [
+                [
+                  212.5,
+                  99.5
+                ],
+                [
+                  224.5,
+                  99.5
+                ],
+                [
+                  237.5,
+                  99.5
+                ]
+              ]
+            }
           ]
         },
-        "sets": ["picture_whole"],
+        "sets": [
+          "picture_whole"
+        ],
         "text": "Smoke curls from the little chimney. Across the gallery, a door swings open."
       }
     }
