@@ -243,6 +243,8 @@ func _shelve(slot: int) -> void:
 	if not is_done() and screen and not str(line).is_empty():
 		var speaker: String = settings.get("speaker", "")
 		await screen.show_text(line, speaker, Content.portrait(speaker, settings.get("mood", "")) if not speaker.is_empty() else "")
+		if not is_done():
+			screen.clear_text()
 	_busy = false
 	if not is_done():
 		_buttons[0].grab_focus()
