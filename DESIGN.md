@@ -115,7 +115,7 @@ Illustro is a retro 2D visual-novel escape game. You wake in total darkness with
 | 3 | Children's section | Without it the lamps dimmed a little every year. The Librarian wrote the story down from memory and hid the pages among the others, so it could never be lost. |
 | 4 | Reference desk (before the retelling) | Tonight the last lamp went out. The doors locked and the building waited for someone who could tell the story whole. |
 
-The rooms after the children's section add pages between page 3 and the last page: the pictures she remembered (gallery, page 4), everything she kept (archives, page 5), the overdue notices she sent year after year (conference, page 6), the characters who tried to light the lamps their own way (fiction, page 7), and what a library is for (non-fiction, page 8). The last page, 9, lies on the reference desk. Pages 4 and 5 have temporary text and no art yet.
+The rooms after the children's section add pages between page 3 and the last page: the pictures she remembered (gallery, page 4), everything she kept (archives, page 5), the overdue notices she sent year after year (conference, page 6), the characters who tried to light the lamps their own way (fiction, page 7), and what a library is for (non-fiction, page 8). The last page, 9, lies on the reference desk. Pages 4 and 5 have temporary text; their woodcuts are `page_gallery` and `page_archives`.
 
 **The frame.** You came after closing to drop your returns in the book slot. You sat on the front steps to wait out the rain and fell asleep. The game is the dream.
 
@@ -280,7 +280,7 @@ Nancy Drew is the room's guide. Her book lies open from the start, and she speak
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Shelve the books (minigame `sequence`, `shelf`, wrong moves cost 1) | forbids `shelved` | on success `shelved` | five floor books A to Z by title; Nancy: look around, the big book by the door |
+| Shelve the books (minigame `sequence`, `shelf`, wrong moves cost 1) | forbids `shelved` | on success `shelved` | shelve all five, then the shelf is checked; wrong order costs 1 and every book goes back to the floor. Correct order Aesop's Fables, Grimm's Fairy Tales, Mother Goose, Thumbelina, The Velveteen Rabbit (articles skipped). Nancy speaks the wrong lines: the article reminder whenever The Velveteen Rabbit is out of its slot, a general line otherwise. Then: look around, the big book by the door |
 | Open Hansel and Gretel | `shelved` | `met_gretel`; sound `book_open` | Gretel: follow the crumbs (speaker `gretel`); Nancy: candle low to the floor |
 | Open the straw book | `shelved` | `met_rumpel`; sound `straw_rustle` | the key, for his name (speaker `rumpelstiltskin`); Nancy: the gingerbread girl may have seen him |
 | Follow the crumbs (minigame `light_search`, wrong moves cost 1) | `met_gretel` | on success `heard_name` | hear him sing his name; Nancy: go see if he's still waiting |
