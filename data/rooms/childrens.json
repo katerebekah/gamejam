@@ -36,7 +36,6 @@
     },
     {
       "id": "open_nancy",
-      "forbids": ["guessing"],
       "label": "Open Nancy Drew",
       "sfx": "book_open",
       "speaker": "nancy_drew",
@@ -48,7 +47,6 @@
     },
     {
       "id": "follow_crumbs",
-      "forbids": ["guessing"],
       "label": "Follow the crumbs",
       "requires": ["met_gretel"],
       "text": "You lower the candle to the floor and look for the trail.",
@@ -67,55 +65,35 @@
       "id": "guess_name",
       "label": "Guess his name",
       "requires": ["met_rumpel"],
-      "forbids": ["guessing"],
-      "sets": ["guessing"],
-      "repeatable": true,
       "text": [
         "You find the little man again. He crosses his arms.",
         {"speaker": "rumpelstiltskin", "text": "Well? What's my name?"}
-      ]
-    },
-    {
-      "id": "guess_ribs",
-      "label": "\"Ribs-of-Beef?\"",
-      "requires": ["guessing"],
-      "retires": ["guessing"],
-      "repeatable": true,
-      "sfx": "wrong",
-      "speaker": "rumpelstiltskin",
-      "text": "Ha! Ribs-of-Beef! That's not my name!"
-    },
-    {
-      "id": "guess_sheepshanks",
-      "label": "\"Sheepshanks?\"",
-      "requires": ["guessing"],
-      "retires": ["guessing"],
-      "repeatable": true,
-      "sfx": "wrong",
-      "speaker": "rumpelstiltskin",
-      "text": "Sheepshanks? Hee! Not even close!"
-    },
-    {
-      "id": "guess_laceleg",
-      "label": "\"Laceleg?\"",
-      "requires": ["guessing"],
-      "retires": ["guessing"],
-      "repeatable": true,
-      "sfx": "wrong",
-      "speaker": "rumpelstiltskin",
-      "text": "Laceleg! Ho ho! Guess again, guess again!"
-    },
-    {
-      "id": "guess_right",
-      "label": "\"Rumpelstiltskin.\"",
-      "requires": ["guessing", "heard_name"],
-      "retires": ["guessing"],
-      "sets": ["has_key"],
-      "text": [
-        "His face goes red, then purple. He stamps so hard the shelves rattle.",
-        {"speaker": "rumpelstiltskin", "text": "Who told you? Who TOLD you?"},
-        "He flings the key at your feet and stomps back into his book. It slams shut behind him."
-      ]
+      ],
+      "minigame": {
+        "type": "name_guess",
+        "settings": {
+          "answers": ["Rumpelstiltskin"],
+          "answer_requires": "heard_name",
+          "speaker": "rumpelstiltskin",
+          "prompt": "What is his name?",
+          "wrong_lines": [
+            "Wrong! I only ever sing my name where nobody's listening. Behind the shelves, say.",
+            "Ha! Ask the girl from the oven book. She's always following somebody's crumbs.",
+            "Wrong again! I'm a hungry little man. Where there's gingerbread, there's me.",
+            "Guessing, guessing. That detective with the flashlight wouldn't guess. She'd follow the clues.",
+            "Hee! Not even close. A good detective would have found my trail by now.",
+            "No, no, no! Even the crumbs know more than you do."
+          ],
+          "early_line": "How did you... no. No! A lucky guess doesn't count. You never heard it from me. Hee hee!",
+          "right_line": "Who told you? Who TOLD you?",
+          "wrong_cost": 1
+        },
+        "sets": ["has_key"],
+        "text": [
+          "His face goes red, then purple. He stamps so hard the shelves rattle.",
+          "He flings the key at your feet and stomps back into his book. It slams shut behind him."
+        ]
+      }
     },
     {
       "id": "unlock_door",
@@ -159,7 +137,7 @@
     {
       "id": "try_door",
       "label": "Try the door",
-      "forbids": ["door_unlocked", "guessing", "has_key"],
+      "forbids": ["door_unlocked", "has_key"],
       "repeatable": true,
       "text": "The door is painted with ducks. It is also locked."
     }
