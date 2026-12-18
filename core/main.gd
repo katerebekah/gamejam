@@ -36,6 +36,9 @@ func play_game(start_room: String = "") -> void:
 	GameState.new_game()
 	screen.set_lamp(false)
 	Events.game_started.emit()
+	# The light goes out on the screen we came from, so the first room is never
+	# glimpsed lit before its own light phase starts.
+	await screen.play_candle_out()
 	var rooms: Array = Content.game.rooms
 	if start_room in rooms:
 		rooms = rooms.slice(rooms.find(start_room))

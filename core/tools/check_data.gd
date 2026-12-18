@@ -49,7 +49,12 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 		problems.append("%s: exit_flag is missing" % where)
 	_check_page(content, room.page, where)
 	_check_lines(content, assets, room.opening, where + " opening")
+	_check_lines(content, assets, room.candle_out_text, where + " candle_out_text")
+	if room.candle_out not in ["restart", "dark"]:
+		problems.append("%s: candle_out '%s' must be \"restart\" or \"dark\"" % [where, room.candle_out])
 	var set_somewhere := {}
+	if room.candle_out == "dark":
+		set_somewhere["candle_out"] = true  # The game sets it when the candle runs out.
 	var ids := {}
 	for a in room.actions:
 		for f in a.sets:
@@ -86,7 +91,11 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 		return
 	print("%s: shortest solution burns %d candle in %d actions: %s" % [
 		room.id, result.burn, result.path.size(), " > ".join(result.path)])
-	if room.candle > 0:
+	if room.candle_out == "dark":
+		if not room.actions.any(func(a): return "candle_out" in a.requires and a.refill):
+			problems.append("%s: candle_out is \"dark\" but no action requires the flag candle_out and refills the candle, so the player is stuck in the dark" % where)
+		print("   candle budget %d, relit from a stack when it runs out" % room.candle)
+	elif room.candle > 0:
 		var advised: int = result.burn + 4
 		var note := "" if room.candle == advised else "  (design rule says %d)" % advised
 		print("   candle budget %d%s" % [room.candle, note])

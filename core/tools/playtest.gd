@@ -4,9 +4,10 @@ extends SceneTree
 ##   godot --headless --path . -s core/tools/playtest.gd
 ## In each room the bot follows the shortest solution from the solver. In rooms
 ## with candle pressure it first burns the candle with a repeatable action (such
-## as Try the door) until the room restarts. Each minigame gets one wrong move,
+## as Try the door) until the room restarts, or, in a "candle_out": "dark" room,
+## until it goes dark and the bot relights. Each minigame gets one wrong move,
 ## then succeeds. Exits 1 unless every room is exited in order, every candle
-## room restarts once, and the ending plays.
+## room burns out once, and the ending plays.
 
 const Solver := preload("res://core/tools/solver.gd")
 const MAX_FRAMES := 20000
@@ -46,7 +47,11 @@ class Bot extends ScreenContract:
 			index = actions.find_custom(func(a): return a.repeatable and room.exit_flag not in a.sets)
 		if index == -1:
 			index = actions.find_custom(func(a): return a.id == plan[step])
-			step += 1
+			if index == -1:
+				# The room went dark ("candle_out": "dark"): relight before going on.
+				index = actions.find_custom(func(a): return "candle_out" in a.requires and a.refill)
+			else:
+				step += 1
 		print("  > %s   (candle %d/%d, %s)" % [labels[index], state.candle, state.candle_max, state.light_phase])
 		return index
 
@@ -79,7 +84,11 @@ func _initialize() -> void:
 		bot.plan = Solver.solve(bot.room).path
 		bot.step = 0
 		bot.burn_first = true)
-	events_bus.candle_out.connect(func(id): events.append("candle_out " + id))
+	events_bus.candle_out.connect(func(id):
+		events.append("candle_out " + id)
+		if bot.room.candle_out == "dark":
+			print("  -- candle out: room went dark --")
+			bot.burn_first = false)
 	events_bus.room_restarted.connect(func(id):
 		events.append("restarted " + id)
 		print("  -- candle out: room restarted --")
@@ -103,12 +112,14 @@ func _verdict(content: Node) -> int:
 		expected.append("entered " + id)
 		var room: Dictionary = content.room(id)
 		if _burns(room):
-			expected.append_array(["candle_out " + id, "restarted " + id])
+			expected.append("candle_out " + id)
+			if room.candle_out != "dark":
+				expected.append("restarted " + id)
 		expected.append("exited " + id)
 	expected.append("ended")
 	print("\nEvents: " + ", ".join(events))
 	if events == expected:
-		print("PASS: every room finished, every candle room restarted once, the ending played.")
+		print("PASS: every room finished, every candle room burned out once, the ending played.")
 		return 0
 	print("FAIL: expected " + ", ".join(expected))
 	return 1

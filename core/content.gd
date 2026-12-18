@@ -25,6 +25,8 @@ const ROOM_DEFAULTS := {
 	"opening": [],
 	"exit_flag": "",
 	"page": 0,
+	"candle_out": "restart",
+	"candle_out_text": [],
 	"actions": [],
 }
 const ACTION_DEFAULTS := {
@@ -43,6 +45,7 @@ const ACTION_DEFAULTS := {
 	"light": "",
 	"lamp": false,
 	"page": 0,
+	"refill": false,
 	"minigame": null,
 }
 const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "text": [], "sfx": ""}
@@ -100,6 +103,7 @@ func room(id: String) -> Dictionary:
 	r.candle = int(r.candle)
 	r.page = int(r.page)
 	r.opening = lines(r.opening, "", "", where + " opening")
+	r.candle_out_text = lines(r.candle_out_text, "", "", where + " candle_out_text")
 	var actions := []
 	for a in r.actions:
 		var action := _fill(a, ACTION_DEFAULTS, where + " action")

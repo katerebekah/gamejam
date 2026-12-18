@@ -58,9 +58,12 @@ The skeleton shipped a plain placeholder in each stream's folder (`ui/screen.gd`
 From the design interview with Kate:
 
 - Each core room follows Kate's choice graph (below, and as images in `docs/graphs/`).
-- Every room also offers **Try the door**, which stays locked until the room's exit.
+- Every room also offers **Try the door**, which stays locked until the room's exit. Trying and unlocking the door are the same action: once you have the key, Try the door opens it, and the menu never shows a separate Unlock the door.
 - An action leaves the menu once taken, except Try the door and Guess his name, which stay until they work. This keeps the menu at 3 to 5 actions.
-- When the candle runs out, the light circle shrinks to nothing and the soft "wrong" thud plays. One line reads "The flame drowns. You feel your way back to where you came in," and the room starts over with a full candle.
+- When the candle runs out, the light circle shrinks to nothing and the soft "wrong" thud plays. One line reads "The flame drowns. You feel your way back to where you came in," and the room starts over with a full candle. The supply closet is the exception: it holds a stack of candles, so when one burns out the room goes dark and you light another, keeping your progress.
+- The game opens by letting the light go out on the title screen; the closet is never seen lit before its own light phase starts.
+- The closet's light search uses real objects drawn in the background (boxes, bottles, a stack of papers, a pile of paper clips, a card catalog drawer unit), and the key is found by opening a box.
+- The closet's darkness has a quiet lo-fi music layer, and the rain stays faint and soft rather than staticky.
 - Difficulty lives in the room files, so harder rooms and higher stakes come later by editing data, not code: each action's candle cost, flags an action must not have (actions that close off others), and each minigame's settings, such as sequence length, decoy count, search area, and how many units a wrong move burns.
 - Players click, or use the up and down arrows, number keys or number pad, and Enter. Progress doesn't save, since a full run takes 15 to 20 minutes.
 - The art thread generates the pixel art with Amp's image tool, in the style below, and Kate approves each piece. The jam allows and encourages AI art.
@@ -72,7 +75,7 @@ Decided by the skeleton thread (Kate can change any of these):
 
 - **Renderer and stretch.** Compatibility renderer (required for web). The game draws at 320×180 with `viewport` stretch and integer scaling, so pixels stay square; the window opens at 1280×720. Textures use nearest filtering.
 - **Web template.** The export uses the no-threads web template, so itch.io needs no SharedArrayBuffer setting and the build runs in any browser frame.
-- **Candle pressure** applies only while the light phase is `candle` and the room has a candle budget above 0. The closet (budget 0) never burns, even after the candle is lit. When the candle gutters out in the children's section (light becomes `dark`), burning stops.
+- **Candle pressure** applies only while the light phase is `candle` and the room has a candle budget above 0. A room with budget 0 never burns, even after a candle is lit. When the candle gutters out in the children's section (light becomes `dark`), burning stops.
 - **Order of a turn.** Taking an action sets and retires its flags, changes the light, plays its sound, shows its text, shows its page, then burns its cost, then starts its minigame. If the exit flag is set, the room ends even if that last action burned the final unit.
 - **Minigame actions** count as taken only when the minigame succeeds. If the player steps back, the action stays in the menu.
 - **A restart** clears the room's flags and taken actions, refills the candle, and resets the light to the room's starting phase. It does not replay the opening text. Pages already found stay found.
@@ -356,6 +359,8 @@ All game content is JSON in `data/`, loaded by `core/content.gd` (autoload `Cont
 | `opening` | `[]` | Text shown when the room starts |
 | `exit_flag` | `""` | The room ends when this flag is set |
 | `page` | `0` | Page number shown at the exit, 0 for none |
+| `candle_out` | `"restart"` | What happens when the candle runs out: `"restart"` starts the room over; `"dark"` keeps the room's flags, sets the light to `dark`, and sets the flag `candle_out`, so an action such as Light another candle can take over |
+| `candle_out_text` | `[]` | Text shown when the candle runs out, instead of `game.json`'s `candle_out_text` |
 | `actions` | `[]` | Menu actions, in menu order |
 
 Each action:
@@ -377,6 +382,7 @@ Each action:
 | `light` | `""` | New light phase when taken, `""` for no change |
 | `lamp` | `false` | Gives the player the lamp |
 | `page` | `0` | Page number shown after the text, 0 for none |
+| `refill` | `false` | Refills the candle to the room's budget (Light another candle) |
 | `minigame` | `null` | `{type, settings, sets, text, sfx}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets`, plays `sfx`, shows `text` |
 
 A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood"}` for one line by someone else. Each item is one text box the player advances.
@@ -409,7 +415,7 @@ Difficulty lives in these settings. The minigames stream may add settings; docum
 | Type | Settings |
 | --- | --- |
 | all | `wrong_cost`: candle units a wrong move burns (default 1). Every minigame has a Back button (top right), and Escape also steps out with `finish(false)` |
-| `light_search` | `target`: `"key"` (default) or `"crumbs"`. `decoys`: how many decoy things hide in the clutter (default 3). `area`: `[x, y, width, height]` of the search area in screen pixels (default `[8, 16, 304, 100]`). `background`: asset id to search over (default none). `speed`: how fast the arrow keys move the light, in pixels per second (default 90) |
+| `light_search` | `target`: `"key"` (default) or `"crumbs"`. `decoys`: how many decoy things hide in the clutter (default 3). `area`: `[x, y, width, height]` of the search area in screen pixels (default `[8, 16, 304, 100]`). `background`: asset id to search over (default none). `speed`: how fast the arrow keys move the light, in pixels per second (default 90). `spots`: fixed places to search instead of random decoys, a list of `{"rect": [x, y, w, h], "name", "text", "target", "art"}`. Exactly one spot has `"target": true`. A spot shows when the light reaches it; clicking a lit non-target spot shows its `text`, reports one wrong move, and marks it searched; clicking the target succeeds. `art` is an optional manifest id drawn at the rect, for objects not already in the background. With `spots`, `decoys` and random placement are ignored |
 | `sequence` | `items`: the words in the right order, such as `["Once", "upon", "a", "time", "there"]`; its length is the sequence length. `shuffle`: show them in random order (default true). `prompt`: the line above the screens (default "Wake the screens the way a story wakes.") |
 | `correct_story` | `speaker`: who tells it (`librarian`). `prompt`: the line above the options (default "That's not right. It was..."). `pages`: a list of `{"says", "options", "answer", "wrong_line", "right_line"}`, where `says` is her line with the wrong detail, `options` the three choices, `answer` the right one, `wrong_line` her reply to a wrong pick (default "Hm, no..."), and `right_line` her optional reply to a right pick |
 
