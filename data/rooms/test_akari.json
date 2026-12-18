@@ -1,0 +1,45 @@
+{
+  "name": "Test: akari",
+  "background": "",
+  "light": "lamp",
+  "opening": "TEST ROOM. A scale model of the library sits on the table. Its drawer won't open.",
+  "exit_flag": "model_solved",
+  "actions": [
+    {
+      "id": "model",
+      "label": "Study the model library",
+      "cost": 0,
+      "minigame": {
+        "type": "akari",
+        "settings": {
+          "board": [
+            "2....",
+            "...1.",
+            ".....",
+            ".1...",
+            "..#.0"
+          ],
+          "rules": "Light every square of floor. Lamps shine straight along the aisles until a bookcase stops them. No two lamps may shine on each other. Each brass number tells you exactly how many lamps belong beside that bookcase. Diagonals don't count.",
+          "hints": [
+            "How many sides of the corner bookcase marked 2 can you reach?",
+            "The little aisle at the bottom left is boxed in. What has to light it?"
+          ],
+          "prompt": "Light every aisle of the model.",
+          "frame_art": "akari_frame",
+          "tile_art": "akari_tile",
+          "lit_art": "akari_tile_lit",
+          "case_art": "akari_case",
+          "plate_art": "akari_plate_",
+          "lamp_art": "akari_lamp",
+          "cross_art": "akari_cross",
+          "conflict_art": "akari_conflict",
+          "check_art": "akari_check"
+        },
+        "sets": [
+          "model_solved"
+        ],
+        "text": "A latch clicks. The drawer in the model's base slides ajar."
+      }
+    }
+  ]
+}

@@ -14,13 +14,52 @@
         "settings": {
           "blank": "office_sheet_blank",
           "full": "office_sheet_full",
-          "sheet_rect": [80, 16, 160, 100],
-          "regions": [[96, 22, 128, 12], [92, 40, 72, 64], [170, 40, 58, 64]],
-          "hint_curl": [[224, 22], [163, 103], [228, 40]],
+          "sheet_rect": [
+            80,
+            16,
+            160,
+            100
+          ],
+          "regions": [
+            [
+              90,
+              18,
+              140,
+              20
+            ],
+            [
+              84,
+              46,
+              92,
+              58
+            ],
+            [
+              176,
+              40,
+              58,
+              66
+            ]
+          ],
+          "hint_curl": [
+            [
+              228,
+              20
+            ],
+            [
+              174,
+              50
+            ],
+            [
+              178,
+              42
+            ]
+          ],
           "dwell": 1.5,
           "prompt": "Hold the lamp over the sheet."
         },
-        "sets": ["page_developed"],
+        "sets": [
+          "page_developed"
+        ],
         "text": "The whole page stands out in warm brown ink."
       }
     }
