@@ -7,7 +7,9 @@ extends Minigame
 ## hyphens, and punctuation), typos (letters a guess may be off by, default 2),
 ## answer_requires (a flag, "" for none), speaker (who replies), prompt (the line
 ## above the field), wrong_lines, early_line, right_line (his reply to the right
-## name, "" for none), wrong_cost (read by the game).
+## name, "" for none), wrong_mood (the speaker's portrait mood for wrong_lines
+## and early_line, "" for neutral), right_mood (the mood for right_line),
+## wrong_cost (read by the game).
 
 var _field: LineEdit
 var _box: Control
@@ -51,13 +53,13 @@ func _submit(text: String) -> void:
 	if _matches(text):
 		var needs: String = settings.get("answer_requires", "")
 		if needs.is_empty() or GameState.has_flag(needs):
-			await _say(settings.get("right_line", ""))
+			await _say(settings.get("right_line", ""), settings.get("right_mood", ""))
 			finish(true)
 			return
-		await _say(settings.get("early_line", "How did you... no. No! That's not it."))
+		await _say(settings.get("early_line", "How did you... no. No! That's not it."), settings.get("wrong_mood", ""))
 	else:
 		var lines: Array = settings.get("wrong_lines", ["No!"])
-		await _say(lines[_wrong_count % lines.size()] if not lines.is_empty() else "No!")
+		await _say(lines[_wrong_count % lines.size()] if not lines.is_empty() else "No!", settings.get("wrong_mood", ""))
 		_wrong_count += 1
 	report_wrong()
 
@@ -72,13 +74,13 @@ func _matches(text: String) -> bool:
 
 
 ## Shows one reply. The field hides meanwhile, so Enter and clicks advance the text.
-func _say(text: String) -> void:
+func _say(text: String, mood: String) -> void:
 	if text.is_empty() or not screen:
 		return
 	_busy = true
 	_box.hide()
 	_back.hide()
-	await screen.show_text(text, _speaker, Content.portrait(_speaker))
+	await screen.show_text(text, _speaker, Content.portrait(_speaker, mood))
 	_busy = false
 	if not is_done():
 		_box.show()
