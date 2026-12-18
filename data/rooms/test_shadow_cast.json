@@ -1,6 +1,6 @@
 {
   "name": "Test: shadow cast",
-  "background": "",
+  "background": "bg_gallery",
   "light": "lamp",
   "opening": "TEST ROOM. Move each case's lamp so its shadow fits the picture: the moon over the pond, the trees on their stumps, the cottage at the end of the path.",
   "exit_flag": "picture_whole",
