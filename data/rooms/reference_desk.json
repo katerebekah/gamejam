@@ -22,7 +22,7 @@
   "actions": [
     {
       "id": "close_window",
-      "hotspot": [100, 40, 24, 40],
+      "hotspot": [96, 38, 30, 44],
       "label": "Close the window",
       "sets": [
         "window_closed"
@@ -35,7 +35,7 @@
     },
     {
       "id": "shelve_books_gust",
-      "hotspot": [0, 111, 36, 9],
+      "hotspot": [200, 84, 34, 26],
       "label": "Shelve the books",
       "forbids": [
         "window_closed"
@@ -53,7 +53,7 @@
     },
     {
       "id": "shelve_books",
-      "hotspot": [0, 111, 36, 9],
+      "hotspot": [200, 84, 34, 26],
       "label": "Shelve the books",
       "requires": [
         "window_closed"
@@ -67,7 +67,7 @@
     },
     {
       "id": "pick_up_chairs_gust",
-      "hotspot": [128, 104, 38, 12],
+      "hotspot": [128, 104, 55, 16],
       "label": "Pick up the chairs",
       "forbids": [
         "window_closed"
@@ -85,7 +85,7 @@
     },
     {
       "id": "pick_up_chairs",
-      "hotspot": [128, 104, 38, 12],
+      "hotspot": [128, 104, 55, 16],
       "label": "Pick up the chairs",
       "requires": [
         "window_closed"
@@ -99,7 +99,7 @@
     },
     {
       "id": "stack_papers_gust",
-      "hotspot": [84, 82, 60, 22],
+      "hotspot": [126, 40, 80, 38],
       "label": "Stack the papers",
       "forbids": [
         "window_closed"
@@ -117,7 +117,7 @@
     },
     {
       "id": "stack_papers",
-      "hotspot": [84, 82, 60, 22],
+      "hotspot": [126, 40, 80, 38],
       "label": "Stack the papers",
       "requires": [
         "window_closed"
@@ -131,7 +131,7 @@
     },
     {
       "id": "lift_catalog_gust",
-      "hotspot": [36, 103, 68, 17],
+      "hotspot": [30, 88, 70, 32],
       "label": "Lift the card catalog",
       "forbids": [
         "window_closed"
@@ -149,7 +149,7 @@
     },
     {
       "id": "lift_catalog",
-      "hotspot": [36, 103, 68, 17],
+      "hotspot": [30, 88, 70, 32],
       "label": "Lift the card catalog",
       "requires": [
         "window_closed"
@@ -188,14 +188,14 @@
     },
     {
       "id": "look_desk",
-      "hotspot": [166, 112, 24, 8],
+      "hotspot": [184, 108, 15, 12],
       "label": "Look at the desk",
       "sets": [
         "read_page_4"
       ],
       "page": 10,
       "text": [
-        "Stamps, a card file, a cup of pencils. And one sheet of paper, lying face up as if it were left for you.",
+        "Stamps, a card file, a cup of pencils. And one sheet of paper, propped against the bell as if it were left for you.",
         "The same careful handwriting as the others."
       ]
     },
@@ -245,8 +245,8 @@
             {
               "says": "Once, this place kept a book unlike the others. Its pages held music, and every lamp woke.",
               "options": [
-                "light",
                 "music",
+                "light",
                 "gold"
               ],
               "answer": "light",
