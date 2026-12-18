@@ -1,0 +1,43 @@
+{
+  "name": "Test: name guess",
+  "background": "bg_childrens",
+  "light": "candle",
+  "candle": 9,
+  "opening": "TEST ROOM. Guess his name. The right name only counts after Hear him sing.",
+  "exit_flag": "has_key",
+  "actions": [
+    {
+      "id": "hear_name",
+      "label": "Hear him sing",
+      "cost": 0,
+      "sets": ["heard_name"],
+      "text": "Behind the shelf, a little man dances: \"Rumpelstiltskin is my name!\""
+    },
+    {
+      "id": "guess_name",
+      "label": "Guess his name",
+      "cost": 0,
+      "text": {"speaker": "rumpelstiltskin", "text": "Well? What's my name?"},
+      "minigame": {
+        "type": "name_guess",
+        "settings": {
+          "answers": ["Rumpelstiltskin"],
+          "answer_requires": "heard_name",
+          "speaker": "rumpelstiltskin",
+          "prompt": "What is his name?",
+          "wrong_lines": [
+            "Ha! Wrong! Ask the girl from the oven book about the crumbs.",
+            "No, no! Even a detective follows the small clues.",
+            "Wrong again! Follow the crumbs and listen."
+          ],
+          "early_line": "How did you... no! A lucky guess doesn't count. Hee hee!",
+          "right_line": "WHO TOLD YOU? Fine. Take your key.",
+          "wrong_cost": 1
+        },
+        "sets": ["has_key"],
+        "text": "He stamps his foot and throws you the key."
+      }
+    },
+    {"id": "try_door", "label": "Try the door", "repeatable": true, "text": "Locked."}
+  ]
+}

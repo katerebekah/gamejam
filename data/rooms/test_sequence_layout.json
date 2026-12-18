@@ -1,0 +1,27 @@
+{
+  "name": "Test: sequence with a fixed layout",
+  "background": "bg_computer_bank",
+  "light": "candle",
+  "candle": 6,
+  "opening": "TEST ROOM. The screens always read: upon, Once, time, a, there. Wake them in story order.",
+  "exit_flag": "screens_awake",
+  "actions": [
+    {
+      "id": "wake_screens",
+      "label": "Wake the screens",
+      "cost": 0,
+      "minigame": {
+        "type": "sequence",
+        "settings": {
+          "items": ["Once", "upon", "a", "time", "there"],
+          "layout": ["upon", "Once", "time", "a", "there"],
+          "wrong_cost": 1
+        },
+        "sets": ["screens_awake"],
+        "sfx": "lock_click",
+        "text": "The lock clicks green."
+      }
+    },
+    {"id": "try_door", "label": "Try the door", "repeatable": true, "text": "Locked."}
+  ]
+}

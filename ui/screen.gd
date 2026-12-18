@@ -12,6 +12,9 @@ const CANDLE_MIN := 12.0
 const CANDLE_MAX := 48.0
 const LAMP_RADIUS := 104.0
 const LIT_RADIUS := 1000.0
+## Wash style: how dark the room gets with a full candle and just before it runs out.
+const WASH_FULL := 0.08
+const WASH_LOW := 0.7
 const CANDLE_TINT := Color(1.0, 0.62, 0.25, 0.12)
 const LAMP_TINT := Color(1.0, 0.95, 0.82, 0.05)
 ## Letters per second the typewriter shows.
@@ -49,7 +52,7 @@ var _name_tab: PanelContainer
 var _name: Label
 var _textbox: Panel
 var _text: Label
-var _more: Label
+var _more: Control
 var _menu: PanelContainer
 var _rows: VBoxContainer
 var _title: Control
@@ -58,6 +61,8 @@ var _title_prompt: Label
 var _page: Control
 
 var _phase := "lit"
+var _style := "circle"
+var _wash := 0.0
 var _radius := 0.0
 var _radius_tween: Tween
 var _waiting := false
@@ -227,9 +232,21 @@ func set_lamp(has_lamp: bool) -> void:
 	_lamp.visible = has_lamp
 
 
+## "circle" (a light circle) or "wash" (the whole room shows, dimming as the
+## candle burns). The game calls it as each room starts, before set_light.
+func set_light_style(style: String) -> void:
+	_style = style
+	_mask.material.set_shader_parameter("wash_mode", style == "wash")
+	if style == "wash":
+		set_light_center(LIGHT_REST)
+
+
 func set_light(phase: String, candle_fraction: float) -> void:
 	_phase = phase
 	_mask.visible = phase != "lit"
+	if _style == "wash":
+		_set_wash_light(phase, candle_fraction)
+		return
 	var target := 0.0
 	var flicker := 0.0
 	var tint := CANDLE_TINT
@@ -254,7 +271,10 @@ func set_light(phase: String, candle_fraction: float) -> void:
 
 func play_candle_out() -> void:
 	_mask.material.set_shader_parameter("flicker", 3.0)
-	_tween_radius(0.0, 1.2)
+	if _style == "wash":
+		_tween_light(_set_wash, _wash, 1.0, 1.2)
+	else:
+		_tween_radius(0.0, 1.2)
 	await _radius_tween.finished
 
 
@@ -278,11 +298,15 @@ func minigame_layer() -> Control:
 
 
 func set_light_center(position: Vector2) -> void:
+	if _style == "wash" and position != LIGHT_REST:
+		return
 	_mask.material.set_shader_parameter("center", position)
 
 
 func light_radius() -> float:
-	return LIT_RADIUS if _phase == "lit" else _radius
+	if _phase == "lit" or (_style == "wash" and _wash < 1.0):
+		return LIT_RADIUS
+	return 0.0 if _style == "wash" else _radius
 
 
 func _process(delta: float) -> void:
@@ -407,17 +431,41 @@ func _close_menu() -> void:
 
 
 func _tween_radius(target: float, duration: float, from := -1.0) -> void:
-	if _radius_tween:
-		_radius_tween.kill()
 	if from >= 0.0:
 		_set_radius(from)
+	_tween_light(_set_radius, _radius, target, duration)
+
+
+## Tweens one light value (the circle's radius or the wash's darkness). Only one
+## runs at a time, and play_candle_out awaits it.
+func _tween_light(setter: Callable, from: float, target: float, duration: float) -> void:
+	if _radius_tween:
+		_radius_tween.kill()
+	_radius_tween = create_tween()
 	if duration <= 0.0:
-		_set_radius(target)
-		_radius_tween = create_tween()
+		setter.call(target)
 		_radius_tween.tween_interval(0.0)
 		return
-	_radius_tween = create_tween()
-	_radius_tween.tween_method(_set_radius, _radius, target, duration).set_trans(Tween.TRANS_SINE)
+	_radius_tween.tween_method(setter, from, target, duration).set_trans(Tween.TRANS_SINE)
+
+
+func _set_wash_light(phase: String, candle_fraction: float) -> void:
+	var target := 1.0
+	var tint := CANDLE_TINT
+	match phase:
+		"candle": target = lerpf(WASH_LOW, WASH_FULL, clampf(candle_fraction, 0.0, 1.0))
+		"lamp":
+			target = 0.0
+			tint = LAMP_TINT
+		"lit": target = 0.0
+	_mask.material.set_shader_parameter("flicker", 1.0 if phase == "candle" else 0.0)
+	_mask.material.set_shader_parameter("tint", tint)
+	_tween_light(_set_wash, _wash, target, 0.6)
+
+
+func _set_wash(darkness: float) -> void:
+	_wash = darkness
+	_mask.material.set_shader_parameter("wash_dark", darkness)
 
 
 func _set_radius(radius: float) -> void:
