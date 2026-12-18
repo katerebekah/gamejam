@@ -24,6 +24,8 @@
           "answers": ["Rumpelstiltskin"],
           "answer_requires": "heard_name",
           "speaker": "rumpelstiltskin",
+          "wrong_mood": "gloat",
+          "right_mood": "furious",
           "prompt": "What is his name?",
           "wrong_lines": [
             "Ha! Wrong! Ask the girl from the oven book about the crumbs.",
