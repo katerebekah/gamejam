@@ -41,11 +41,11 @@ func texture(id: String) -> Texture2D:
 	var anim := AnimatedTexture.new()
 	anim.frames = frames
 	anim.speed_scale = float(entries[id].get("fps", 6))
-	var w := tex.get_width() / frames
+	# AnimatedTexture ignores an AtlasTexture's region, so each frame is its own image.
+	var strip := tex.get_image()
+	var w := strip.get_width() / frames
 	for i in frames:
-		var frame := AtlasTexture.new()
-		frame.atlas = tex
-		frame.region = Rect2(i * w, 0, w, tex.get_height())
+		var frame := ImageTexture.create_from_image(strip.get_region(Rect2i(i * w, 0, w, strip.get_height())))
 		anim.set_frame_texture(i, frame)
 		anim.set_frame_duration(i, 1.0)
 	return anim
