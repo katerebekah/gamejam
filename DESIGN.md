@@ -276,19 +276,18 @@ Two books together open the door. Candle room. The lamp at the end ends candle p
 
 Opening: "Low shelves, tiny chairs": it's a library. This is the first time the text names the library.
 
+Nancy Drew is the room's guide. Her book lies open from the start, and she speaks in the opening: the characters can't wake until every story is home on its shelf, and the storytime shelf goes A to Z by title. After each key step she adds one unprompted line that hints only at the very next step, never at the little man's name.
+
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Open Hansel and Gretel | | `met_gretel`; sound `book_open` | Gretel: follow the crumbs (speaker `gretel`) |
-| Open Rumpelstiltskin | | `met_rumpel`; sound `book_open` | the key, for his name (speaker `rumpelstiltskin`) |
-| Open Nancy Drew (flavor) | | sound `book_open` | hint: try the gingerbread (speaker `nancy_drew`) |
-| Follow the crumbs (minigame `light_search`, wrong moves cost 1) | `met_gretel` | on success `heard_name` | light search; hear him sing his name |
-| Guess his name (repeatable) | `met_rumpel`; forbids `guessing` | `guessing` | only decoys until you hear it |
-| Ribs-of-Beef / Sheepshanks / Laceleg (each repeatable) | `guessing` | retires `guessing` | wrong: he laughs (sound `wrong`) |
-| Rumpelstiltskin | `guessing`, `heard_name` | `has_key`; retires `guessing` | right: he gives you the key |
-| Unlock the door | `has_key` | `door_unlocked`; light becomes `dark`; sound `lock_click` | your candle gutters out |
-| A book falls open | `door_unlocked` | `lamp_offered`; sound `book_open` | Aladdin offers his lamp (speaker `aladdin`) |
+| Shelve the books (minigame `sequence`, `shelf`, wrong moves cost 1) | forbids `shelved` | on success `shelved` | five floor books A to Z by title; Nancy: look around, the big book by the door |
+| Open Hansel and Gretel | `shelved` | `met_gretel`; sound `book_open` | Gretel: follow the crumbs (speaker `gretel`); Nancy: candle low to the floor |
+| Open the straw book | `shelved` | `met_rumpel`; sound `straw_rustle` | the key, for his name (speaker `rumpelstiltskin`); Nancy: the gingerbread girl may have seen him |
+| Follow the crumbs (minigame `light_search`, wrong moves cost 1) | `met_gretel` | on success `heard_name` | hear him sing his name; Nancy: go see if he's still waiting |
+| Guess his name (minigame `name_guess`, wrong moves cost 1, `wrong_mood` gloat, `right_mood` furious) | `met_rumpel` | on success `has_key` | he flings the key; Nancy: a little key for a little door |
+| Unlock the door | `has_key` | `door_unlocked`, `lamp_offered`; sound `door_unlock` | the candle goes out on its own line; Aladdin's book lights the room and he offers his lamp (speaker `aladdin`) |
 | Take the lamp (exit) | `lamp_offered` | `took_lamp` (exit flag); `lamp`: true; light becomes `lamp` | yours to keep; page 3 inside (room `page` is 3) |
-| Try the door (repeatable) | forbids `door_unlocked` | | locked |
+| Try the door (repeatable) | forbids `door_unlocked`, `has_key` | | locked |
 
 ### Room 4: Conference room
 
