@@ -119,13 +119,13 @@
     },
     {
       "id": "unlock_door",
-      "label": "Unlock the door",
+      "label": "Try the door",
       "requires": ["has_key"],
       "sets": ["door_unlocked"],
       "light": "dark",
       "sfx": "lock_click",
       "text": [
-        "The key turns. The lock gives.",
+        "You try the door with the little man's key. It turns. The lock gives.",
         "And your candle gutters, shrinks to a blue bead, and goes out.",
         "Dark again. In the last of the smoke, you hear pages turning by themselves."
       ]
@@ -159,7 +159,7 @@
     {
       "id": "try_door",
       "label": "Try the door",
-      "forbids": ["door_unlocked", "guessing"],
+      "forbids": ["door_unlocked", "guessing", "has_key"],
       "repeatable": true,
       "text": "The door is painted with ducks. It is also locked."
     }
