@@ -142,6 +142,8 @@ func _say(text: String) -> void:
 	_box.hide()
 	_back.hide()
 	await screen.show_text(text, speaker, Content.portrait(speaker))
+	if not is_done():
+		screen.clear_text()
 	_busy = false
 	if not is_done():
 		_box.show()
