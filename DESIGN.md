@@ -378,17 +378,16 @@ Room id `archives`. Lamp, no candle cost. Temporary story text. Page 6.
 
 ### Room 6: Non-fiction
 
-Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 9. The three books, Ask Franklin and the specimen case are repeatable, so a player can reread a clue; each book ends with a line that ties its number to the nameplates' "how long, and how many".
+Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 9. The three books and the specimen case are repeatable, so a player can reread a clue; each book ends with a line that ties its number to the nameplates' "how long, and how many".
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Read the nameplates | | `read_plates` | FRANKLIN · DARWIN · AUDUBON; "how long, and how many" |
-| Open Franklin's Autobiography (repeatable) | | `met_franklin` | "In 1731 I set on foot ... a subscription library"; set on foot means started |
-| Ask Franklin about the dials (flavor, repeatable) | `met_franklin`, `read_plates` | | four dials are his year |
+| Read the nameplates | | `read_plates` | one brass plate beside the dials, top to bottom FRANKLIN · DARWIN · AUDUBON; "how long, and how many" |
+| Open Franklin's Autobiography (repeatable) | | `met_franklin` | "In 1731 I set on foot ... a subscription library"; set on foot means started; four of the dials are his year |
 | Open The Voyage of the Beagle (repeatable) | | `met_darwin` | FIVE years at sea; "if anyone asks how long" |
 | Open Birds of America (repeatable) | | `met_audubon` | FOUR volumes, every bird life-size; "if anyone asks how many" |
 | Look in the specimen case (flavor, repeatable) | | | beetles and a blue feather |
-| Turn the dials (minigame `code_lock`, digits, answer 173154, wrong moves cost 0) | `read_plates`, `met_franklin`, `met_darwin`, `met_audubon` | on success `door_open` (exit flag); sound `lock_click` | six dials |
+| Turn the dials (minigame `code_lock`, digits, answer 173154, wrong moves cost 0) | `read_plates`, `met_franklin`, `met_darwin`, `met_audubon` | on success `door_open` (exit flag); sound `dial_lock` | six dials |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
 ### Room 7: Reference desk
