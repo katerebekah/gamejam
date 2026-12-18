@@ -17,8 +17,8 @@ extends Minigame
 ## spine out, into the next slot. When the shelf is full it is checked: in order,
 ## it holds for a beat and succeeds; out of order, that is one wrong move, every
 ## book slides back to the floor, and a line shows. wrong_line: that line.
-## wrong_lines_by_item: {item: line}, used instead when that item is misplaced
-## (the first misplaced book with a line wins). speaker and mood: who says it.
+## wrong_lines_by_item: {item: line}, used instead when that item is the one
+## fix: moving just it to its slot would put the whole shelf in order. speaker and mood: who says it.
 
 const DEFAULT_ITEMS := ["Once", "upon", "a", "time", "there"]
 const GAP := 4.0
@@ -251,19 +251,25 @@ func _shelve(slot: int) -> void:
 
 
 ## null when the shelf is in order. Otherwise the line to show: the
-## wrong_lines_by_item line of the first misplaced book that has one, else
-## wrong_line.
+## wrong_lines_by_item line of a book that is the one fix (moving just that
+## book to its slot would put the whole shelf in order), else wrong_line.
 func _shelf_mistake() -> Variant:
+	var shelf: Array = []
+	for slot in _shelved:
+		shelf.append(_items[_slot_item[slot]])
+	if shelf == _items:
+		return null
 	var by_item: Dictionary = settings.get("wrong_lines_by_item", {})
-	var right := true
-	for i in _shelved.size():
-		var word: String = _items[_slot_item[_shelved[i]]]
-		if word == _items[i]:
-			continue
-		right = false
-		if by_item.has(word):
+	for word in shelf:
+		if by_item.has(word) and _without(shelf, word) == _without(_items, word):
 			return by_item[word]
-	return null if right else settings.get("wrong_line", "")
+	return settings.get("wrong_line", "")
+
+
+func _without(words: Array, word: String) -> Array:
+	var rest := words.duplicate()
+	rest.erase(word)
+	return rest
 
 
 ## Slides every book off the shelf back to its place on the floor.
