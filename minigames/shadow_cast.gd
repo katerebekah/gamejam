@@ -9,6 +9,7 @@ extends Minigame
 ## drawn over the picture on success), prompt, cases: [{name, label (the plaque
 ## line), silhouette (asset id), rect (the case in the art), shadow_rects (three
 ## rects: where the shadow falls with the lamp left, center, right), answer (0-2),
+## start (0-2, where the lamp begins, default 1 for center),
 ## lamps (optional: three [x, y] centers of the lamp sockets in the art; by
 ## default they sit just under the case)}].
 ## Missing art is drawn as placeholders, picked by words in the asset ids:
@@ -49,7 +50,7 @@ func begin() -> void:
 			"name": c.get("name", ""), "label": c.get("label", ""),
 			"silhouette_id": c.get("silhouette", ""), "silhouette": Assets.texture(c.get("silhouette", "")),
 			"rect": _rect(c.get("rect", [0, 0, 0, 0])), "shadows": shadows,
-			"answer": int(c.get("answer", 1)), "lamp": 1, "confirmed": false,
+			"answer": int(c.get("answer", 1)), "lamp": clampi(int(c.get("start", 1)), 0, 2), "confirmed": false,
 			"lamps": c.get("lamps", []).map(func(p): return Vector2(p[0], p[1])),
 		})
 	_canvas = Control.new()
