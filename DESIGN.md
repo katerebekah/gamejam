@@ -426,6 +426,8 @@ Difficulty lives in these settings. The minigames stream may add settings; docum
 | `set_candle(units, max_units)` | Candle meter; `max_units` 0 hides it |
 | `set_lamp(has_lamp)` | Lamp icon |
 | `set_light(phase, candle_fraction)` | Light circle: none in `dark`, a small circle shrinking with `candle_fraction` in `candle`, wide in `lamp`, no mask in `lit` |
+| `set_light_center(position)` | Moves the light circle's center, in screen pixels; the light search sweeps it. The screen puts it back at rest on `Events.minigame_finished` and `show_background` |
+| `light_radius()` | The light circle's current radius in pixels: 0 when nothing is lit, large in `lit` |
 | `play_candle_out()` coroutine | The light circle shrinks to nothing |
 | `show_page(page)` coroutine | A story page `{number, title, text, art}`; returns when dismissed |
 | `show_end()` coroutine | End card after the ending text |

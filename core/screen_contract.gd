@@ -49,6 +49,20 @@ func set_light(_phase: String, _candle_fraction: float) -> void:
 	pass
 
 
+## Moves the light circle's center to `position` in screen pixels (320x180).
+## The light search sweeps it with the mouse or arrows. The screen puts it back
+## at its resting spot when the minigame finishes (Events.minigame_finished)
+## and on show_background.
+func set_light_center(_position: Vector2) -> void:
+	pass
+
+
+## The light circle's current radius in screen pixels, 0 when nothing is lit
+## and a large value in "lit". The light search uses it to tell what the light reveals.
+func light_radius() -> float:
+	return 0.0
+
+
 ## Coroutine. Plays the candle running out: the light circle shrinks to nothing.
 func play_candle_out() -> void:
 	pass
