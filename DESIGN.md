@@ -1,0 +1,481 @@
+# Illustro: design
+
+Illustro is a retro 2D visual-novel escape game for a one-day game jam, built in Godot 4.8 with a web export published on itch.io. This file is the source of truth: Kate's design doc, every decision settled since, each room's choice graph as text, and the shared interfaces every thread builds against. If something you need isn't here, ask Kate one specific question with a suggested default answer.
+
+Kate's working rules for every thread are the how-you-work skill: https://ampcode.com/artifacts/skills/how-you-work-8d96f969-fb76-4001-bd72-9cc1822dd69f
+
+Contents: [Interface files](#interface-files) · [Schedule](#schedule) · [Streams and ownership](#streams-and-ownership) · [Settled decisions](#settled-decisions) · [Game design](#game-design) · [Choice graphs](#choice-graphs) · [Shared interfaces](#shared-interfaces) · [Running, checking, and exporting](#running-checking-and-exporting)
+
+## Interface files
+
+These files define the shared interfaces. Use them as written. To change one, propose the change to the integration thread and wait for approval.
+
+| File | Defines |
+| --- | --- |
+| `core/game_state.gd` | Game state (autoload `GameState`): room, flags, candle, light phase, pages found, lamp |
+| `core/events.gd` | Event names (autoload `Events`) |
+| `core/content.gd` | Data file loading and every field's default (autoload `Content`) |
+| `core/room_logic.gd` | The choice-graph rules: which actions the menu shows |
+| `core/screen_contract.gd` | Screen contract: the calls the game makes to draw (base class `ScreenContract`) |
+| `core/minigame.gd` | Minigame contract (base class `Minigame`) |
+| `audio/audio.gd` | Audio contract (autoload `Audio`); the audio stream owns the body, not the three function signatures |
+| `core/assets.gd`, `core/asset_manifest.json` | Asset manifest: every art and audio file by id, path, and size (autoload `Assets`) |
+| `data/` file formats | Room files, `game.json`, `pages.json`, `characters.json` (see [Data files](#data-files)) |
+| `project.godot` | Input map, autoloads, 320×180 display |
+
+Which streams use which files:
+
+| Stream | Interface files it uses |
+| --- | --- |
+| Screen and UI | `core/screen_contract.gd`, `core/events.gd`, `core/game_state.gd` (read), `core/assets.gd` + `core/asset_manifest.json`, `core/content.gd` (character names), `audio/audio.gd` (`play_blip`), input map in `project.godot` |
+| Minigames | `core/minigame.gd`, `core/screen_contract.gd` (`show_text`, `minigame_layer`), `core/game_state.gd` (read), `core/assets.gd`, `audio/audio.gd` (`play_sfx`), [Minigame settings](#minigame-settings), input map |
+| Rooms and story | [Data files](#data-files), `core/content.gd`, `core/room_logic.gd`, [Minigame settings](#minigame-settings), asset and sound ids in `core/asset_manifest.json`, `core/tools/check_data.gd`, `core/tools/playtest.gd` |
+| Art | `core/asset_manifest.json` (ids, paths, sizes), [Art and audio](#art-and-audio) style notes |
+| Audio | `audio/audio.gd`, `core/asset_manifest.json` (audio ids and paths), `core/events.gd`, `blip_pitch` in `data/characters.json` |
+
+## Schedule
+
+- Kate's work day ends at 6 pm her time.
+- The polish phase starts at 3 pm: no new features after that, only bugs, feel, and a full playthrough.
+
+## Streams and ownership
+
+One skeleton thread built the playable frame and every shared interface. Five piece threads build in parallel, each on its own branch, and the skeleton thread stays on as the integration thread that merges them into main. Every push and merge waits for Kate's okay.
+
+| Stream | Goal | Owns | Done when |
+| --- | --- | --- | --- |
+| Skeleton and integration | The Godot project, shared interfaces, merging | `project.godot`, `export_presets.cfg`, `core/`, `tools/`, `.agents/`, `AGENTS.md`, `DESIGN.md`, `docs/` | The web build opens, a placeholder room finishes through menu actions and a stub minigame, an empty candle restarts the room, and a fresh thread can run and export the game |
+| Screen and UI | Everything around the room: typewriter text box, action menu, portrait, candle meter, lamp icon, light mask, page and ending screens, title screen | `ui/`, `shaders/` | The placeholder room shows each element at 320×180 scaled up, and the light circle follows the phase and the candle |
+| Minigames | Light search, sequence, and correct the story, each a scene a room can start | `minigames/`, plus test rooms `data/rooms/test_*.json` | Each minigame starts from a test room, reports wrong moves and success, and hands control back to the room |
+| Rooms and story | Rooms 1, 2, 3, and 7 as data files, plus page text, ending beats, and the character list | `data/` (except `data/rooms/test_*.json`) | The core game plays start to finish with placeholder art, and each room matches its choice graph |
+| Art | The core asset list in pixel art at 320×180 | `assets/art/` | Every core asset exists under its manifest name and looks right in the build |
+| Audio | Layered theme, rain ambience, the eight sound effects, and per-character text blips | `audio/` | Each sound plays at its moment in the build, and the music layer changes with the light |
+
+The skeleton shipped a plain placeholder in each stream's folder (`ui/screen.gd`, `shaders/light_mask.gdshader`, `minigames/*.tscn`, `data/`, `audio/audio.gd`). The owning stream takes over that file and replaces it. Stretch rooms (4–6) stay out until the core game plays start to finish, then arrive as room files from the rooms and story stream.
+
+## Settled decisions
+
+From the design interview with Kate:
+
+- Each core room follows Kate's choice graph (below, and as images in `docs/graphs/`).
+- Every room also offers **Try the door**, which stays locked until the room's exit.
+- An action leaves the menu once taken, except Try the door and Guess his name, which stay until they work. This keeps the menu at 3 to 5 actions.
+- When the candle runs out, the light circle shrinks to nothing and the soft "wrong" thud plays. One line reads "The flame drowns. You feel your way back to where you came in," and the room starts over with a full candle.
+- Difficulty lives in the room files, so harder rooms and higher stakes come later by editing data, not code: each action's candle cost, flags an action must not have (actions that close off others), and each minigame's settings, such as sequence length, decoy count, search area, and how many units a wrong move burns.
+- Players click, or use the up and down arrows, number keys or number pad, and Enter. Progress doesn't save, since a full run takes 15 to 20 minutes.
+- The art thread generates the pixel art with Amp's image tool, in the style below, and Kate approves each piece. The jam allows and encourages AI art.
+- The audio thread makes the sound effects and text blips with a retro sound generator and writes a short chiptune theme in four layers itself. The rain comes from a free recording that needs no credit.
+- The finished game is published on itch.io, playable in the browser, so the web export targets itch.io's browser player.
+- GDScript on Godot 4.8 (latest stable). Room files are JSON, so stretch rooms slot in as files without new code.
+
+Decided by the skeleton thread (Kate can change any of these):
+
+- **Renderer and stretch.** Compatibility renderer (required for web). The game draws at 320×180 with `viewport` stretch and integer scaling, so pixels stay square; the window opens at 1280×720. Textures use nearest filtering.
+- **Web template.** The export uses the no-threads web template, so itch.io needs no SharedArrayBuffer setting and the build runs in any browser frame.
+- **Candle pressure** applies only while the light phase is `candle` and the room has a candle budget above 0. The closet (budget 0) never burns, even after the candle is lit. When the candle gutters out in the children's section (light becomes `dark`), burning stops.
+- **Order of a turn.** Taking an action sets and retires its flags, changes the light, plays its sound, shows its text, shows its page, then burns its cost, then starts its minigame. If the exit flag is set, the room ends even if that last action burned the final unit.
+- **Minigame actions** count as taken only when the minigame succeeds. If the player steps back, the action stays in the menu.
+- **A restart** clears the room's flags and taken actions, refills the candle, and resets the light to the room's starting phase. It does not replay the opening text. Pages already found stay found.
+- **Pages** show at the room's exit (`page` on the room) or mid-room (`page` on an action, for page 4 on the reference desk).
+- **Guess his name** needs no minigame: it is a repeatable action that sets a `guessing` flag, and each name is an action that requires `guessing` and retires it. The real name also requires the flag the crumb trail sets. See the children's section graph.
+- **The bodiless Librarian** in the computer bank speaks as the character `voice` ("A voice") so the player recognizes her later; she is `librarian` at the reference desk. **Rumpelstiltskin** shows as "The little man" so the name stays a secret. Both are suggestions for the rooms and story stream.
+
+## Game design
+
+This is Kate's design doc (Dec 18, 2026), unchanged except that the choice diagrams are written out in [Choice graphs](#choice-graphs).
+
+### Overview
+
+Illustro is a retro 2D visual-novel escape game. You wake in total darkness with no memory and escape room by room by choosing actions from a menu and solving one hands-on minigame per room. Each room you escape gives you the next page of a fairy tale about why the lights went out. You eventually realize you're in a library. The final reveal is that it's your own public library and you dreamed the whole thing on its front steps.
+
+**Pillars**
+
+- **Mystery and wonder.** Withhold, then reveal. Darkness hides the setting, and the story arrives one page at a time.
+- **Nostalgia.** Fairy-tale and classic book characters step out of their books to talk to you.
+- **Light is progress.** The screen gets brighter as you advance: darkness, then candle, then lamp, then the lights coming on. Light is both a resource and the reward.
+- **Diagrammable, not open world.** Every room is a small graph of choices. Actions unlock other actions, and there's no inventory.
+
+**Scope.** This is a solo build in one work day, with the weekend as a possible bonus. The core game is four rooms and an ending, roughly 15–20 minutes of play. Three stretch rooms slot in as data files without new code. The engine is Godot 4 with a web export.
+
+### Story
+
+**The tale: "The Book of Lamps".** The library once kept a book whose pages held light. Long ago the book was lent and never returned, and the library has dimmed every year since. Tonight the last lamp went out, and the library locked its doors to keep its remaining stories from leaving. The doors open only when someone can tell the lost story whole.
+
+**Pages.** The Librarian wrote the story down from memory and hid the pages among the other stories so it could never be lost completely. This explains why you find pages room by room. Pages arrive in story order, and each one plays as narration on the screen between rooms.
+
+| Page | Found in | Draft text |
+| --- | --- | --- |
+| 1 | Supply closet | Once, this place kept a book unlike the others. Its pages held light, and each night the Librarian read one aloud, and every lamp woke. |
+| 2 | Computer bank | A library lends what it keeps. One evening the book was lent, and its due date came and went. |
+| 3 | Children's section | Without it the lamps dimmed a little every year. The Librarian wrote the story down from memory and hid the pages among the others, so it could never be lost. |
+| 4 | Reference desk (before the retelling) | Tonight the last lamp went out. The doors locked and the building waited for someone who could tell the story whole. |
+
+The stretch rooms add bonus pages between pages 3 and 4: the overdue notices the Librarian sent year after year, the characters who tried to light the lamps their own way, and what a library is for. The game makes sense without them.
+
+**The frame.** You came after closing to drop your returns in the book slot. You sat on the front steps to wait out the rain and fell asleep. The game is the dream.
+
+**Ending.** The lights come up, the doors open, and you step into... daylight. You wake on the steps at dawn as the real Librarian, the same face from the dream, unlocks the door. Final beat: in your returns stack is a thin, old book you don't remember borrowing, *The Book of Lamps*, with a due-date stamp from 1926. It's sort of real, and the game leaves it unexplained.
+
+### Core mechanics
+
+**Screen.** The screen has a room background under a light mask, a text box for narration, a portrait when someone speaks, and a menu of 3–5 actions.
+
+**Choices.** Each action has *requires* flags and *sets* flags. Taking an action can unlock new actions, retire old ones or start the room's minigame. A room is finished when its exit flag is set. Flags reset when you leave a room.
+
+**No inventory.** The lamp is the only thing you keep. Anything else you find, like a match or a word on a sticky note, exists only inside its room or minigame. Pages are narration, not items. The finale draws on what the *player* remembers, not anything they hold.
+
+**Light phases**
+
+| Phase | Rooms | Light | Pressure |
+| --- | --- | --- | --- |
+| Dark | Supply closet | None: black screen, text only, described by touch | None. This is the tutorial. |
+| Candle | Computer bank, Children's | A small circle that shrinks as the candle burns | Every action burns one unit. At zero, the room restarts. |
+| Lamp | Stretch rooms, Reference desk | A wide, steady circle | None. Puzzles get harder instead. |
+| Lit | Ending | Full lights, art shown fully lit for the first time | None |
+
+**Candle rules.** Each candle room's budget is the shortest solution plus 4 actions. Actions in the menu burn one unit each. Inside a minigame, only wrong moves burn. A room restart refills the candle and clears the room's flags. Pages already found stay found.
+
+**Minigames.** Each room has at least one hands-on minigame. Types in the core game:
+
+- **Light search:** sweep your light circle across a scene to find something hidden (closet, children's).
+- **Sequence:** wake the screens in the right order (computer bank).
+- **Correct the story:** the Librarian retells the tale with one wrong detail per page, and you pick the right one (finale).
+
+**Text voice.** Second person, present tense: "You feel a shelf. Something papery." Never name the library before the children's section. Up to that point, describe it only by touch and shape.
+
+### Rooms
+
+The order is the supply closet, then the computer bank, then the children's section, then the three stretch rooms, then the reference desk. The core game is rooms 1, 2, 3 and 7, and the stretch rooms (4–6) slot in as a block before the finale.
+
+**1. Supply closet (core).** Light: dark. Teaches: the action menu, unlocking actions, light search. Opens: "Cold floor. Total dark. You don't remember lying down." Goal: find the candle and a match by touch. Then sweep the candlelight over the cluttered shelves to find the key. Page 1 is folded around the key. The first puzzle has two halves: the candle is on the shelf, and the match is on a top shelf you can only reach from the bucket.
+
+**2. Computer bank (core).** Light: candle. Teaches: the candle budget and sequence puzzles. Opens: "A long table of cold glass faces, each one blank." Goal: follow a cord to a power strip. One screen flickers on, and the Librarian speaks through it as a voice without a body. She remembers little, but she tells you the door obeys the catalog: "Wake the screens the way a story wakes." Each screen has a word on a sticky note. Minigame: click the five screens in the order *Once / upon / a / time / there*. A wrong click turns them all dark and burns one unit of candle. Exit: the lock clicks green, and a printer whirs out page 2. The screens need two separate finds: the order comes from the Librarian's hint, and the words come from the sticky notes.
+
+**3. Children's section (core).** Light: candle, then lamp. This is where the player realizes the building is a library, and the text names it for the first time. Opens: "Everything here is shorter than you. Low shelves. Tiny chairs. The smell of crayons." Goal: Rumpelstiltskin holds the door key and will trade it for his name. Gretel mentions a trail of crumbs, and following them leads you to where he's singing his name to himself. Minigame: a light search for the crumb trail, then the name guess. Exit: as the key turns, the candle gutters out. In the last light, one book falls open by itself. Aladdin gives you his lamp, an ancient terracotta one, and page 3 is tucked inside his book. The name guess is always available, but the right name only appears after the crumb trail. Until then, the options are the decoys from the tale.
+
+**4–6. Stretch rooms (lamp).**
+
+| Room | Mechanic | Bonus page |
+| --- | --- | --- |
+| Conference room | Wall of clues: the Librarian's corkboard of a century of overdue notices. Find the notices that share a detail to get the door code. | The notices she sent year after year |
+| Fiction | Character dialogue, with harder logic. Characters give conflicting clues, and you work out who to trust. | The characters who tried to light the lamps their own way |
+| Non-fiction | Real authors speak from their own books, and facts from their books form the lock combination. | What a library is for |
+
+**7. Reference desk (core finale).** Light: lamp. Opens: "A ceiling too high for your lamp to find. A long desk. A bell." Goal: ring the bell, and the Librarian appears in person for the first time. You recognize her voice from the computer bank. Page 4 is lying on the desk. She has lost the story and asks you to help her tell it. Minigame (correct the story): she retells each page with one wrong detail. You say "That's not right" and choose the correct detail from three options. A wrong pick costs nothing; she just says "Hm, no..." and goes on. Exit: the story is whole, so the lights come up, the doors open and you walk out into the waking scene. The retelling only opens once you've rung the bell and read page 4, so the player has the whole story fresh before she gets it wrong.
+
+| Page | She says | Correct detail |
+| --- | --- | --- |
+| 1 | Its pages held *music* | light |
+| 2 | One morning the book was *stolen* | lent, one evening |
+| 3 | The lamps went out *all at once* | dimmed a little every year |
+| 4 | The doors locked *to keep thieves out* | to keep the stories from leaving |
+
+### Characters
+
+Every character is public domain in the US (published in 1930 or earlier). Characters appear when you open their book: a portrait and dialogue, never a sprite walking around the room.
+
+**The Librarian.** She's a voice without a body in the computer bank, appears in person at the reference desk, and is the real librarian who unlocks the door at dawn. She's kind and tired and has forgotten the story she wrote down. She's the only character who appears in more than one room. She has no name beyond "the Librarian."
+
+**Children's section: core cast**
+
+| Character | Tale | Role |
+| --- | --- | --- |
+| Gretel (with Hansel) | Hansel and Gretel (Grimm) | Points out the crumb trail |
+| Rumpelstiltskin | Rumpelstiltskin (Grimm) | Holds the key and trades it for his name. Decoy names come from the tale: Ribs-of-Beef, Sheepshanks, Laceleg. |
+| Nancy Drew | The Secret of the Old Clock (Carolyn Keene, 1930) | Hint-giver for stuck players: "A good detective follows every clue, even the small ones." Points to the gingerbread book. |
+| Aladdin | Aladdin and the Wonderful Lamp (Arabian Nights) | Gives you the lamp |
+
+Bench (for flavor books or a weekend second pass): the troll from Three Billy Goats Gruff, the Bremen Town Musicians, the Elves and the Shoemaker, the Gingerbread Man, the Princess and the Pea, Old Mother Hubbard, the Nightingale.
+
+**Fiction (stretch).** The room is built on reliable and unreliable narrators. Sherlock Holmes, Jo March and Anne Shirley tell the truth. Long John Silver, Dracula (who wants you to put your lamp down) and Don Quixote mislead you. Captain Nemo and Frankenstein's creature are bench characters.
+
+**Non-fiction (stretch).** Benjamin Franklin (founded one of the first American lending libraries in 1731), Charles Darwin and John James Audubon.
+
+**Design cautions.** Draw from the book versions, not the film versions. Avoid Universal's flat-headed, bolted Frankenstein and the high-collared Lugosi-style Dracula (the book's Dracula is an old man with a white mustache), and avoid Shrek's Rumpelstiltskin.
+
+### Art and audio
+
+**Look.** Retro 2D visual-novel adventure in pixel art, drawn at 320×180 and scaled up. The layout is a background, a character portrait, a text box and an action menu. In prompts, describe the style this way instead of naming any existing game.
+
+**Palette.** The darkness is blue-black, candlelight is amber and the lamp is warm white. Only the ending shows the full daylight palette. The story pages get their own look, a storybook woodcut, so they read as a different voice from the rooms.
+
+**Light mask.** Each room is one background drawn fully lit, shown through a shader circle whose radius is set by the light phase. Revealing more light costs no extra art.
+
+**Core asset list** (file names, paths, and sizes are in `core/asset_manifest.json`)
+
+- Backgrounds: the closet, computer bank, children's section, reference desk, the waking scene on the steps at dawn and a title screen
+- Portraits: the Librarian (neutral and smiling), Gretel, Rumpelstiltskin, Nancy Drew and Aladdin
+- Page illustrations: 4 woodcuts
+- UI: the text box, the action menu, the candle meter and the lamp icon
+
+**Audio**
+
+- **Music:** one theme in layers that build as the light grows. It's near silent in the dark, a single instrument by candlelight, warmer with the lamp, and the full theme when the lights come on.
+- **Ambience:** rain on the windows all game, faint and muffled. It's the rain from the front steps, bleeding into the dream.
+- **SFX:** match strike, candle tick, book opening (a chime when a character arrives), page rustle, screen power-on, a soft "wrong" thud, lock click and the desk bell.
+- **Voices:** text blips in the visual-novel style, with a different pitch for each character. There's no recorded dialogue.
+
+## Choice graphs
+
+Kate drew one graph per core room; the images are in `docs/graphs/`. An arrow means *unlocks*, and an action with two arrows coming in needs both. Flavor actions unlock nothing, but in candle rooms they still burn a unit. Every room also has Try the door (repeatable, stays locked until the exit). The stretch rooms get graphs when they're built.
+
+Each table lists the menu actions in the graph. **Requires** and **Sets** use suggested flag names; the rooms and story stream may rename them. The gist is the graph's own wording; the stream writes the full text.
+
+### Room 1: Supply closet
+
+Everything is found by touch until the candle is lit. Dark, no candle cost (budget 0).
+
+![Closet choice graph](docs/graphs/room1_closet.png)
+
+Opening: "You wake in the dark": no memory, no light.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Feel the floor | | `found_bucket` | a bucket |
+| Stand up | | `standing` | your head brushes a shelf |
+| Call out (flavor) | | | the echo says: small room |
+| Stand on the bucket | `found_bucket`, `standing` | `has_match` | top shelf: a matchbox |
+| Feel the walls | `standing` | `found_shelf` | a locked door, a shelf |
+| Search the shelf | `found_shelf` | `has_candle` | an unlit candle |
+| Light the candle | `has_candle`, `has_match` | `candle_lit`; light becomes `candle`; sound `match_strike` | needs candle and match |
+| Light search (minigame `light_search`, wrong moves cost 0) | `candle_lit` | on success `has_key` | find the key in the clutter |
+| Unlock the door (exit) | `has_key` | `door_open` (exit flag); sound `lock_click` | page 1 is wrapped round it; room `page` is 1 |
+| Try the door (repeatable) | | | locked |
+
+### Room 2: Computer bank
+
+The Librarian's voice tells you how the door wakes. Candle room: every action and every wrong screen burns a unit. At zero, the room restarts. Shortest solution: 5 actions, so the budget is 9.
+
+![Computer bank choice graph](docs/graphs/room2_computer_bank.png)
+
+Opening: "Cold glass faces": a long table of dead screens.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Follow a cord | | `found_strip` | a power strip |
+| Check the drawer (flavor) | | | a mouse bolts out |
+| Read the sticky notes | | `read_notes` | one word on each screen |
+| Flip the power strip | `found_strip` | `voice_on`; sound `screen_on` | one screen wakes: a voice (speaker `voice`) |
+| Ask who she is (flavor) | `voice_on` | | the Librarian, she thinks |
+| Ask how to get out | `voice_on` | `knows_order` | wake them as a story wakes |
+| Wake the screens (minigame `sequence`, wrong click costs 1) | `knows_order`, `read_notes` | on success `screens_awake` (exit flag); sound `lock_click` | Once, upon, a, time, there |
+| Try the door (repeatable) | | | locked |
+
+Exit: the lock clicks green, and the printer prints page 2 (minigame success text; room `page` is 2).
+
+### Room 3: Children's section
+
+Two books together open the door. Candle room. The lamp at the end ends candle pressure for the rest of the game. Shortest solution: 5 burning actions (Unlock the door puts the candle out before it would burn), so the budget is 9.
+
+![Children's section choice graph](docs/graphs/room3_childrens.png)
+
+Opening: "Low shelves, tiny chairs": it's a library. This is the first time the text names the library.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Open Hansel and Gretel | | `met_gretel`; sound `book_open` | Gretel: follow the crumbs (speaker `gretel`) |
+| Open Rumpelstiltskin | | `met_rumpel`; sound `book_open` | the key, for his name (speaker `rumpelstiltskin`) |
+| Open Nancy Drew (flavor) | | sound `book_open` | hint: try the gingerbread (speaker `nancy_drew`) |
+| Follow the crumbs (minigame `light_search`, wrong moves cost 1) | `met_gretel` | on success `heard_name` | light search; hear him sing his name |
+| Guess his name (repeatable) | `met_rumpel`; forbids `guessing` | `guessing` | only decoys until you hear it |
+| Ribs-of-Beef / Sheepshanks / Laceleg (each repeatable) | `guessing` | retires `guessing` | wrong: he laughs (sound `wrong`) |
+| Rumpelstiltskin | `guessing`, `heard_name` | `has_key`; retires `guessing` | right: he gives you the key |
+| Unlock the door | `has_key` | `door_unlocked`; light becomes `dark`; sound `lock_click` | your candle gutters out |
+| A book falls open | `door_unlocked` | `lamp_offered`; sound `book_open` | Aladdin offers his lamp (speaker `aladdin`) |
+| Take the lamp (exit) | `lamp_offered` | `took_lamp` (exit flag); `lamp`: true; light becomes `lamp` | yours to keep; page 3 inside (room `page` is 3) |
+| Try the door (repeatable) | forbids `door_unlocked` | | locked |
+
+### Room 7: Reference desk
+
+You help the Librarian tell the story whole. Lamplight, no cost. A wrong pick in the retelling costs nothing; she just tries again.
+
+![Reference desk choice graph](docs/graphs/room7_reference_desk.png)
+
+Opening: "A long desk, a bell": the ceiling is out of sight.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Ring the bell | | `rang_bell`; sound `desk_bell` | the Librarian appears (speaker `librarian`) |
+| Look at the desk | | `read_page_4`; action `page`: 4 | page 4 lies there |
+| Read the sign (flavor) | | | RETURNS |
+| Talk to the Librarian | `rang_bell`, `read_page_4` | `asked_to_help` | she has lost the story |
+| Correct the story (minigame `correct_story`, wrong picks cost 0) | `asked_to_help` | on success `story_whole` (exit flag) | one wrong detail per page |
+| Try the door (repeatable) | | | locked |
+
+Exit: the lights come up, the doors open, and you wake at dawn: the ending plays (`ending` in `data/game.json`, light `lit`, background `bg_steps_dawn`).
+
+## Shared interfaces
+
+### How the game runs
+
+`core/main.tscn` is the main scene. `core/main.gd` shows the title, plays each room in `data/game.json` `rooms` in order with `core/room_runner.gd`, then plays the ending and returns to the title. The room runner shows the room's opening text, then loops: show the menu of available actions, take the chosen one, restart the room if the candle is out, until the exit flag is set. Then it shows the room's page.
+
+### Game state
+
+`core/game_state.gd`, autoload `GameState`. Only `core/` writes it; everyone reads it.
+
+| Field | Meaning |
+| --- | --- |
+| `room_id` | Current room, the name of its file in `data/rooms/` |
+| `flags` | Flags set in this room (flag → true). Cleared on entering, leaving, or restarting a room |
+| `taken` | Actions taken in this room (action id → true) |
+| `candle`, `candle_max` | Candle units left, and the room's budget (0 means no candle pressure) |
+| `light_phase` | `"dark"`, `"candle"`, `"lamp"`, or `"lit"` |
+| `pages_found` | Page numbers found this run; they stay found through restarts |
+| `has_lamp` | True once the lamp is taken; it stays for the rest of the run |
+
+Helpers: `has_flag(flag)`, `candle_pressure()` (true while actions burn), `candle_fraction()` (0..1, 1 without pressure), `candle_is_out()`.
+
+### Events
+
+`core/events.gd`, autoload `Events`. `core/` emits every signal; any stream may connect. Each signal's comment in the file says exactly when it fires.
+
+`game_started`, `room_entered(room_id)`, `action_taken(room_id, action_id)`, `flags_changed(flags)`, `candle_changed(units, max_units)`, `light_changed(phase)`, `lamp_taken`, `minigame_started(type)`, `wrong_move(units)`, `minigame_finished(type, success)`, `candle_out(room_id)`, `room_restarted(room_id)`, `character_speaking(speaker, text)`, `page_shown(number)`, `room_exited(room_id)`, `game_ended`.
+
+### Data files
+
+All game content is JSON in `data/`, loaded by `core/content.gd` (autoload `Content`), which fills every optional field with its default. Unknown fields are reported, which catches typos. Run the [data checker](#running-checking-and-exporting) after every edit.
+
+**`data/game.json`**
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Shown on the title screen |
+| `rooms` | Room ids in play order, such as `["closet", "computer_bank", "childrens", "reference_desk"]`. Stretch rooms slot in before `reference_desk` |
+| `candle_out_text` | Text shown when the candle runs out |
+| `ending` | `{background, light, text}`: the ending scene, played after the last room |
+
+**`data/rooms/<id>.json`**, one file per room. The file name is the room id.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `name` | `""` | Room name, for people reading the file |
+| `background` | `""` | Background asset id from the manifest, such as `bg_closet` |
+| `light` | `"dark"` | Starting light phase: `dark`, `candle`, `lamp`, or `lit` |
+| `candle` | `0` | Candle budget in units (shortest solution + 4). 0 means no candle pressure |
+| `opening` | `[]` | Text shown when the room starts |
+| `exit_flag` | `""` | The room ends when this flag is set |
+| `page` | `0` | Page number shown at the exit, 0 for none |
+| `actions` | `[]` | Menu actions, in menu order |
+
+Each action:
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `id` | required | Unique within the room |
+| `label` | required | Menu text |
+| `requires` | `[]` | Flags that must all be set for the action to show |
+| `forbids` | `[]` | Flags that must all be unset for the action to show (closes it off) |
+| `sets` | `[]` | Flags set when taken |
+| `retires` | `[]` | Flags cleared when taken (after `sets`) |
+| `cost` | `1` | Candle units burned, only under candle pressure |
+| `repeatable` | `false` | Stays in the menu after it's taken (Try the door, Guess his name) |
+| `text` | `[]` | Text shown when taken |
+| `speaker` | `""` | Default speaker for this action's text lines: a character id |
+| `mood` | `""` | Default portrait mood, such as `smiling` |
+| `sfx` | `""` | Sound id played when taken |
+| `light` | `""` | New light phase when taken, `""` for no change |
+| `lamp` | `false` | Gives the player the lamp |
+| `page` | `0` | Page number shown after the text, 0 for none |
+| `minigame` | `null` | `{type, settings, sets, text, sfx}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets`, plays `sfx`, shows `text` |
+
+A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood"}` for one line by someone else. Each item is one text box the player advances.
+
+```json
+"text": [
+  "You open the book. A girl steps out of the oven's glow.",
+  {"speaker": "gretel", "text": "Follow the crumbs. They always lead somewhere."}
+]
+```
+
+**`data/pages.json`**: `{"pages": [{"number", "title", "text", "art"}]}`; `art` is a manifest id such as `page_1`.
+
+**`data/characters.json`**: character id → `{"name", "portraits", "blip_pitch"}`. `portraits` maps a mood to a manifest id; `neutral` is the default. `blip_pitch` scales the text blip (1.0 is normal). The narrator is speaker `""` and has no portrait.
+
+### Minigame contract
+
+`core/minigame.gd`, base class `Minigame`. A room action with `"minigame": {"type": "sequence", "settings": {...}}` makes the game:
+
+1. load `res://minigames/<type>.tscn`, whose root node's script extends `Minigame`;
+2. set its `settings` (from the room file, whole numbers as ints) and `screen` (for `screen.show_text()` lines);
+3. add it to `screen.minigame_layer()`, which covers the room above the light mask and below the text box, and call `begin()`.
+
+The minigame calls `report_wrong()` for each wrong move and `finish(true)` on success, or `finish(false)` when the player steps back. The game burns `settings.wrong_cost` units (default 1) per wrong move while the room has candle pressure, plays the `wrong` sound, and ends the minigame with `finish(false)` if the candle runs out. On success it sets the minigame's flags. A minigame reads `GameState` for the light phase and candle, handles its own mouse and keyboard input, and plays its own sounds with `Audio.play_sfx`.
+
+#### Minigame settings
+
+Difficulty lives in these settings. The minigames stream may add settings; document each one here (through the integration thread) so room files can use it.
+
+| Type | Settings |
+| --- | --- |
+| all | `wrong_cost`: candle units a wrong move burns (default 1) |
+| `light_search` | `target`: what you're looking for, such as `"key"` or `"crumbs"`. `decoys`: how many decoy things hide in the clutter. `area`: `[x, y, width, height]` of the search area in screen pixels, default the room above the text box. `background`: asset id to search over, default the room's |
+| `sequence` | `items`: the words in the right order, such as `["Once", "upon", "a", "time", "there"]`; its length is the sequence length. `shuffle`: show them in random order (default true) |
+| `correct_story` | `speaker`: who tells it (`librarian`). `pages`: a list of `{"says", "options", "answer", "wrong_line"}`, where `says` is her line with the wrong detail, `options` the three choices, `answer` the right one, and `wrong_line` her reply to a wrong pick ("Hm, no...") |
+
+### Screen contract
+
+`core/screen_contract.gd`, base class `ScreenContract`. `ui/screen.tscn` is the screen; its script extends the contract and overrides every method. Methods marked coroutine are awaited, so they return when the player has finished with them.
+
+| Method | Does |
+| --- | --- |
+| `show_title(title)` coroutine | Title screen; returns when the player starts |
+| `show_background(asset_id)` | Shows a background under the light mask; clears text, menu, and portrait |
+| `show_text(text, speaker, portrait)` coroutine | One text box line, with the speaker's name and portrait asset; returns when the player advances (click, Enter). Plays `Audio.play_blip(speaker)` as letters appear |
+| `choose_action(labels)` coroutine | Shows the menu and returns the chosen index. Click, up/down and Enter, or number keys (1 is the first label) |
+| `set_candle(units, max_units)` | Candle meter; `max_units` 0 hides it |
+| `set_lamp(has_lamp)` | Lamp icon |
+| `set_light(phase, candle_fraction)` | Light circle: none in `dark`, a small circle shrinking with `candle_fraction` in `candle`, wide in `lamp`, no mask in `lit` |
+| `play_candle_out()` coroutine | The light circle shrinks to nothing |
+| `show_page(page)` coroutine | A story page `{number, title, text, art}`; returns when dismissed |
+| `show_end()` coroutine | End card after the ending text |
+| `minigame_layer()` | The node minigames are added to |
+
+### Audio contract
+
+`audio/audio.gd`, autoload `Audio`. The audio stream owns the file; keep these three functions and their meaning.
+
+| Function | Called by | When |
+| --- | --- | --- |
+| `play_sfx(id)` | Room runner, minigames | An action's or minigame's `sfx`; `candle_tick` each time candle burns; `wrong` on each wrong move and when the candle runs out; `page_rustle` when a page shows |
+| `set_music_layer(phase)` | `core/main.gd` | Every light phase change: `dark`, `candle`, `lamp`, `lit` |
+| `play_blip(speaker)` | The screen's typewriter | As letters appear; `speaker` is a character id, `""` for the narrator |
+
+The rain ambience starts by itself and loops all game. Browsers start audio only after the first click or key press, which the title screen provides. The audio stream may also connect to `Events`.
+
+### Asset manifest
+
+`core/asset_manifest.json` lists every art and audio file by id, with its path and, for art, its size in pixels. Code and room files refer only to ids; `Assets.texture(id)` and `Assets.sound(id)` load them and return null while a file is missing, so the screen shows a placeholder and audio stays silent. Art and audio drop in at their paths without code changes. New ids go through the integration thread.
+
+| Kind | Path | Size | Ids |
+| --- | --- | --- | --- |
+| Backgrounds | `assets/art/backgrounds/<id>.png` | 320×180 | `bg_title`, `bg_closet`, `bg_computer_bank`, `bg_childrens`, `bg_reference_desk`, `bg_steps_dawn` |
+| Portraits | `assets/art/portraits/<id>.png` | 64×64 | `portrait_librarian`, `portrait_librarian_smiling`, `portrait_gretel`, `portrait_rumpelstiltskin`, `portrait_nancy_drew`, `portrait_aladdin` |
+| Page woodcuts | `assets/art/pages/<id>.png` | 128×96 | `page_1` … `page_4` |
+| UI | `assets/art/ui/<id>.png` | text box 312×56, menu 112×96, candle 16×48, lamp 16×16 | `ui_textbox`, `ui_menu`, `ui_candle`, `ui_lamp` |
+| Music (looping .ogg) | `audio/music/<id>.ogg` | | `music_dark`, `music_candle`, `music_lamp`, `music_lit` |
+| Ambience (looping .ogg) | `audio/ambience/rain.ogg` | | `rain` |
+| Effects (.wav) | `audio/sfx/<id>.wav` | | `match_strike`, `candle_tick`, `book_open`, `page_rustle`, `screen_on`, `wrong`, `lock_click`, `desk_bell` |
+| Text blip (.wav) | `audio/blips/blip.wav` | | `blip`, pitched per character |
+
+Commit the `.import` file Godot writes next to each new asset.
+
+### Input map
+
+Defined in `project.godot`: `click` (left mouse), `menu_up` and `menu_down` (arrow keys), `confirm` (Enter and keypad Enter), and `choose_1` … `choose_9` (number keys and number pad). Godot's built-in `ui_up`, `ui_down`, and `ui_accept` also move focus between buttons.
+
+## Running, checking, and exporting
+
+New orbs install Godot 4.8 and the web export templates from `.agents/setup`; `godot` is on the PATH.
+
+| Task | Command |
+| --- | --- |
+| Check the data files and every room's graph | `godot --headless --path . -s core/tools/check_data.gd` |
+| Play the whole game headless with a bot | `godot --headless --path . -s core/tools/playtest.gd` |
+| Export the web build | `tools/export_web.sh` (writes `build/web/` and `build/illustro-web.zip`) |
+| Serve the web build to play it | `amp orb service start web --command 'python3 -m http.server $PORT --directory build/web' --portal` |
+| Start at one room | add `?room=<id>` to the web build's URL, or `-- --room=<id>` to a `godot` run |
+
+The data checker reports typos, missing assets, speakers, pages, and minigame scenes, flags nothing sets, rooms the player can't finish or can get stuck in, and each room's shortest solution against its candle budget. The playtest follows each room's shortest solution through the real game flow, burns each candle room out once to check the restart, makes one wrong move in each minigame, and fails unless every room finishes and the ending plays.
+
+To publish on itch.io, upload `build/illustro-web.zip` as an HTML project and tick "This file will be played in the browser". The no-threads build needs no SharedArrayBuffer option.
