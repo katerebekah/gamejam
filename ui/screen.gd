@@ -300,7 +300,9 @@ func choose_action(labels: Array[String]) -> int:
 	_more.hide()
 	_menu.visible = not _row_labels.is_empty()
 	_menu_open = true
-	_select(_row_labels[0] if not _row_labels.is_empty() else 0)
+	# With no menu rows nothing starts selected, so no spot label shows until
+	# the pointer or a key picks one.
+	_select(_row_labels[0] if not _row_labels.is_empty() else -1)
 	var index: int = await _picked
 	_close_menu()
 	return index
@@ -517,13 +519,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		var count := _items.size()
 		if event.is_action_pressed("menu_up") or event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_focus_prev"):
 			get_viewport().set_input_as_handled()
-			_select(posmod(_selected - 1, count))
+			_select(count - 1 if _selected < 0 else posmod(_selected - 1, count))
 		elif event.is_action_pressed("menu_down") or event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right") or event.is_action_pressed("ui_focus_next"):
 			get_viewport().set_input_as_handled()
 			_select(posmod(_selected + 1, count))
 		elif event.is_action_pressed("confirm") or event.is_action_pressed("ui_accept"):
 			get_viewport().set_input_as_handled()
-			_pick(_selected)
+			if _selected >= 0:
+				_pick(_selected)
 		else:
 			# Number keys pick menu rows by the number they show.
 			for i in mini(_row_labels.size(), 9):
@@ -622,6 +625,9 @@ func _spot(index: int, rect: Rect2, text: String) -> Control:
 		for r in 3:
 			spot.draw_rect(Rect2(Vector2(-r, -r), spot.size + Vector2(2 * r, 2 * r)), Color(AMBER, a * (0.8 - 0.25 * r)), false, 1.0))
 	spot.mouse_entered.connect(func(): _select(index))
+	spot.mouse_exited.connect(func():
+		if _selected == index:
+			_select(-1))
 	spot.gui_input.connect(func(event: InputEvent):
 		if event.is_action_pressed("click"):
 			spot.accept_event()
