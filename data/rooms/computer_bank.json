@@ -24,6 +24,7 @@
       "id": "check_drawer",
       "hotspot": [30, 89, 65, 11],
       "label": "Check the drawer",
+      "flash_lines": 2,
       "shake": true,
       "flash": "ov_computer_bank_mouse_leap",
       "sfx": "mouse_squeak",
@@ -71,7 +72,7 @@
               "name": "the radio",
               "rect": [241, 33, 20, 19],
               "needed": false,
-              "text": "Static, then a dance band from very far away. Not what the door wants. You pull the plug back out.",
+              "text": "The little radio by the door crackles to life: static, then a dance band from very far away. Not what the door wants. You pull the plug back out.",
               "lit": "ov_computer_bank_lit_radio"
             },
             {
@@ -90,7 +91,7 @@
               "name": "the desk fan",
               "rect": [196, 36, 14, 17],
               "needed": false,
-              "text": "The fan stutters and spins, and the sticky notes flutter. Not what the door wants. You unplug it.",
+              "text": "The desk fan on the shelf stutters and spins, and the sticky notes flutter. Not what the door wants. You unplug it.",
               "lit": "ov_computer_bank_lit_fan"
             },
             {
@@ -182,7 +183,7 @@
       "id": "try_door",
       "sfx": "door_buzz",
       "flash": "ov_computer_bank_door_red",
-      "hotspot": [264, 31, 45, 50],
+      "hotspot": [264, 31, 45, 79],
       "label": "Try the door",
       "repeatable": true,
       "text": "You pull the handle. A small red light blinks beside the lock. Locked."
