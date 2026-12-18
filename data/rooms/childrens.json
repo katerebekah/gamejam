@@ -1,0 +1,167 @@
+{
+  "name": "Children's section",
+  "background": "bg_childrens",
+  "light": "candle",
+  "candle": 9,
+  "opening": [
+    "Everything here is shorter than you. Low shelves. Tiny chairs. The smell of crayons.",
+    "Your candle finds rows of spines, a rug printed with letters, a sign in round paint: STORY TIME.",
+    "Books. Shelves and shelves of them, all the way into the dark. You're in a library.",
+    "Behind you the door locks itself. The flame keeps shrinking."
+  ],
+  "exit_flag": "took_lamp",
+  "page": 3,
+  "actions": [
+    {
+      "id": "open_gretel",
+      "label": "Open Hansel and Gretel",
+      "sets": ["met_gretel"],
+      "sfx": "book_open",
+      "text": [
+        "You open the book. A girl steps out of the oven's glow, brushing ash from her apron.",
+        {"speaker": "gretel", "text": "You're lost too? Then do what we did. Follow the crumbs. They always lead somewhere."},
+        {"speaker": "gretel", "text": "There's a trail across the floor. Somebody's been eating gingerbread in the dark."}
+      ]
+    },
+    {
+      "id": "open_rumpel",
+      "label": "Open the spinning-wheel book",
+      "sets": ["met_rumpel"],
+      "sfx": "book_open",
+      "text": [
+        "Straw spills from the pages. A little man hops out, no taller than the chairs, and jingles a key at you.",
+        {"speaker": "rumpelstiltskin", "text": "Want this, do you? It's the door key. I'll trade it."},
+        {"speaker": "rumpelstiltskin", "text": "Tell me my name, and it's yours. Guess all night if you like. Nobody ever does."}
+      ]
+    },
+    {
+      "id": "open_nancy",
+      "forbids": ["guessing"],
+      "label": "Open Nancy Drew",
+      "sfx": "book_open",
+      "speaker": "nancy_drew",
+      "text": [
+        {"speaker": "", "text": "A young woman with a flashlight leans out of the cover, as if she'd been waiting."},
+        "A good detective follows every clue, even the small ones.",
+        "Have you tried the gingerbread book? Crumbs don't lie."
+      ]
+    },
+    {
+      "id": "follow_crumbs",
+      "forbids": ["guessing"],
+      "label": "Follow the crumbs",
+      "requires": ["met_gretel"],
+      "text": "You lower the candle to the floor and look for the trail.",
+      "minigame": {
+        "type": "light_search",
+        "settings": {"target": "crumbs", "decoys": 4, "wrong_cost": 1},
+        "sets": ["heard_name"],
+        "text": [
+          "The crumbs lead behind the last low shelf. Someone small is dancing there, singing to himself.",
+          {"speaker": "rumpelstiltskin", "text": "Tonight I spin, tomorrow I bake... and none can guess, for goodness' sake, that RUMPELSTILTSKIN's the name I take!"},
+          "You back away quietly before he sees you."
+        ]
+      }
+    },
+    {
+      "id": "guess_name",
+      "label": "Guess his name",
+      "requires": ["met_rumpel"],
+      "forbids": ["guessing"],
+      "sets": ["guessing"],
+      "repeatable": true,
+      "text": [
+        "You find the little man again. He crosses his arms.",
+        {"speaker": "rumpelstiltskin", "text": "Well? What's my name?"}
+      ]
+    },
+    {
+      "id": "guess_ribs",
+      "label": "\"Ribs-of-Beef?\"",
+      "requires": ["guessing"],
+      "retires": ["guessing"],
+      "repeatable": true,
+      "sfx": "wrong",
+      "speaker": "rumpelstiltskin",
+      "text": "Ha! Ribs-of-Beef! That's not my name!"
+    },
+    {
+      "id": "guess_sheepshanks",
+      "label": "\"Sheepshanks?\"",
+      "requires": ["guessing"],
+      "retires": ["guessing"],
+      "repeatable": true,
+      "sfx": "wrong",
+      "speaker": "rumpelstiltskin",
+      "text": "Sheepshanks? Hee! Not even close!"
+    },
+    {
+      "id": "guess_laceleg",
+      "label": "\"Laceleg?\"",
+      "requires": ["guessing"],
+      "retires": ["guessing"],
+      "repeatable": true,
+      "sfx": "wrong",
+      "speaker": "rumpelstiltskin",
+      "text": "Laceleg! Ho ho! Guess again, guess again!"
+    },
+    {
+      "id": "guess_right",
+      "label": "\"Rumpelstiltskin.\"",
+      "requires": ["guessing", "heard_name"],
+      "retires": ["guessing"],
+      "sets": ["has_key"],
+      "text": [
+        "His face goes red, then purple. He stamps so hard the shelves rattle.",
+        {"speaker": "rumpelstiltskin", "text": "Who told you? Who TOLD you?"},
+        "He flings the key at your feet and stomps back into his book. It slams shut behind him."
+      ]
+    },
+    {
+      "id": "unlock_door",
+      "label": "Unlock the door",
+      "requires": ["has_key"],
+      "sets": ["door_unlocked"],
+      "light": "dark",
+      "sfx": "lock_click",
+      "text": [
+        "The key turns. The lock gives.",
+        "And your candle gutters, shrinks to a blue bead, and goes out.",
+        "Dark again. In the last of the smoke, you hear pages turning by themselves."
+      ]
+    },
+    {
+      "id": "book_falls",
+      "label": "A book falls open",
+      "requires": ["door_unlocked"],
+      "sets": ["lamp_offered"],
+      "sfx": "book_open",
+      "text": [
+        "A book slides off a low shelf and falls open at your feet. Warm light spills from its pages.",
+        "A boy in a striped sash climbs out, holding an old clay lamp.",
+        {"speaker": "aladdin", "text": "Your candle's spent. Take mine. It's had a long rest, and it doesn't burn down."},
+        {"speaker": "aladdin", "text": "Don't rub it. Trust me."}
+      ]
+    },
+    {
+      "id": "take_lamp",
+      "label": "Take the lamp",
+      "requires": ["lamp_offered"],
+      "sets": ["took_lamp"],
+      "light": "lamp",
+      "lamp": true,
+      "text": [
+        "The lamp is terracotta, worn smooth, and warm in your hands. Its light is steady and wide.",
+        "It's yours to keep.",
+        "A folded page is tucked inside Aladdin's book. You know the handwriting now."
+      ]
+    },
+    {
+      "id": "try_door",
+      "label": "Try the door",
+      "forbids": ["door_unlocked", "guessing"],
+      "repeatable": true,
+      "text": "The door is painted with ducks. It is also locked."
+    }
+  ]
+}

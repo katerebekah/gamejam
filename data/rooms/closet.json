@@ -1,0 +1,119 @@
+{
+  "name": "Supply closet",
+  "background": "bg_closet",
+  "light": "dark",
+  "candle": 0,
+  "opening": [
+    "Cold floor. Total dark.",
+    "You don't remember lying down. You don't remember anything at all.",
+    "You hold a hand in front of your face and see nothing."
+  ],
+  "exit_flag": "door_open",
+  "page": 1,
+  "actions": [
+    {
+      "id": "feel_floor",
+      "label": "Feel the floor",
+      "sets": ["found_bucket"],
+      "text": [
+        "Grit. A damp rag. Then your knuckles knock something hollow.",
+        "A metal bucket, upside down. It rings softly when you tap it."
+      ]
+    },
+    {
+      "id": "stand_up",
+      "label": "Stand up",
+      "sets": ["standing"],
+      "text": [
+        "You get your feet under you and rise slowly.",
+        "Your head brushes the edge of something hard. A shelf, close above you."
+      ]
+    },
+    {
+      "id": "call_out",
+      "label": "Call out",
+      "text": [
+        "\"Hello?\"",
+        "The sound comes straight back off the walls. Whatever this place is, it's small.",
+        "Nobody answers."
+      ]
+    },
+    {
+      "id": "feel_walls",
+      "label": "Feel the walls",
+      "requires": ["standing"],
+      "sets": ["found_shelf"],
+      "text": [
+        "You walk your hands along cool plaster. Three steps, and a corner. Three more.",
+        "Wood under your palm, smooth and flat. A door. A round knob that won't turn.",
+        "Beside it, shelves climb the wall, crowded with things you can't name."
+      ]
+    },
+    {
+      "id": "stand_on_bucket",
+      "label": "Stand on the bucket",
+      "requires": ["found_bucket", "standing"],
+      "sets": ["has_match"],
+      "text": [
+        "You set the bucket upright and step onto it. It wobbles, then holds.",
+        "Up here the top shelf is thick with dust. Your fingers close on a small box.",
+        "You shake it. A dry rattle. Matches."
+      ]
+    },
+    {
+      "id": "search_shelf",
+      "label": "Search the shelf",
+      "requires": ["found_shelf"],
+      "sets": ["has_candle"],
+      "text": [
+        "Bottles. A roll of tape. A stack of something papery.",
+        "Then a smooth, waxy stick with a stiff thread at one end. A candle, never lit."
+      ]
+    },
+    {
+      "id": "light_candle",
+      "label": "Light the candle",
+      "requires": ["has_candle", "has_match"],
+      "sets": ["candle_lit"],
+      "light": "candle",
+      "sfx": "match_strike",
+      "text": [
+        "The match scratches, sputters, and flares.",
+        "The wick takes the flame. A small amber circle opens around you.",
+        "Cluttered shelves. A mop. A door with a brass lock. Somewhere in all this, there has to be a key."
+      ]
+    },
+    {
+      "id": "search_for_key",
+      "label": "Search by candlelight",
+      "requires": ["candle_lit"],
+      "text": "You raise the candle and sweep its light along the shelves.",
+      "minigame": {
+        "type": "light_search",
+        "settings": {"target": "key", "decoys": 3, "wrong_cost": 0},
+        "sets": ["has_key"],
+        "text": [
+          "There, behind a jar of rusted screws: a small brass key.",
+          "A sheet of paper is folded tight around it."
+        ]
+      }
+    },
+    {
+      "id": "unlock_door",
+      "label": "Unlock the door",
+      "requires": ["has_key"],
+      "sets": ["door_open"],
+      "sfx": "lock_click",
+      "text": [
+        "The key turns with a heavy click. The door sighs open onto more dark.",
+        "Before you go, you unfold the paper. Old handwriting, careful and small."
+      ]
+    },
+    {
+      "id": "try_door",
+      "label": "Try the door",
+      "repeatable": true,
+      "text": "You find the knob and twist. It doesn't give. Locked."
+    }
+  ]
+}

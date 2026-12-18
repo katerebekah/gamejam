@@ -1,0 +1,108 @@
+{
+  "name": "Reference desk",
+  "background": "bg_reference_desk",
+  "light": "lamp",
+  "candle": 0,
+  "opening": [
+    "A ceiling too high for your lamp to find. A long desk. A bell.",
+    "Rain ticks somewhere far above, on windows you can't see.",
+    "The front doors stand at the end of the hall, tall and shut."
+  ],
+  "exit_flag": "story_whole",
+  "actions": [
+    {
+      "id": "ring_bell",
+      "label": "Ring the bell",
+      "sets": ["rang_bell"],
+      "sfx": "desk_bell",
+      "text": [
+        "Ding. The note rings out and keeps ringing, up into the dark.",
+        "Footsteps. A woman steps into your lamplight, cardigan, glasses on a chain, tired kind eyes.",
+        {"speaker": "librarian", "text": "There you are. I knew your voice would find its way here."},
+        "You know hers. It's the voice from the screens."
+      ]
+    },
+    {
+      "id": "look_desk",
+      "label": "Look at the desk",
+      "sets": ["read_page_4"],
+      "page": 4,
+      "text": [
+        "Stamps, a card file, a cup of pencils. And one sheet of paper, lying face up as if it were left for you.",
+        "The same careful handwriting as the others."
+      ]
+    },
+    {
+      "id": "read_sign",
+      "label": "Read the sign",
+      "text": [
+        "A brass slot in the front of the desk. Above it, a sign: RETURNS.",
+        "Something about it tugs at you, like a word on the tip of your tongue."
+      ]
+    },
+    {
+      "id": "talk_librarian",
+      "label": "Talk to the Librarian",
+      "requires": ["rang_bell", "read_page_4"],
+      "sets": ["asked_to_help"],
+      "speaker": "librarian",
+      "text": [
+        "I wrote it all down once, so it could never be lost. And then I lost it anyway. Isn't that silly?",
+        "The doors won't open until someone tells the story whole. I try, and it comes out wrong.",
+        "You've read the pages. Will you help me tell it? Stop me when I go astray."
+      ]
+    },
+    {
+      "id": "correct_story",
+      "label": "Help her tell the story",
+      "requires": ["asked_to_help"],
+      "text": {"speaker": "librarian", "text": "All right. From the beginning."},
+      "minigame": {
+        "type": "correct_story",
+        "settings": {
+          "speaker": "librarian",
+          "wrong_cost": 0,
+          "pages": [
+            {
+              "says": "Once, this place kept a book unlike the others. Its pages held music, and every lamp woke.",
+              "options": ["music", "light", "gold"],
+              "answer": "light",
+              "wrong_line": "Hm, no... that doesn't sound right either."
+            },
+            {
+              "says": "One morning the book was stolen, and it never came back.",
+              "options": ["stolen one morning", "lent one evening", "burned one night"],
+              "answer": "lent one evening",
+              "wrong_line": "Hm, no... I don't think that's it."
+            },
+            {
+              "says": "Without it, the lamps went out all at once.",
+              "options": ["all at once", "a little every year", "only on Sundays"],
+              "answer": "a little every year",
+              "wrong_line": "Hm, no... let me think."
+            },
+            {
+              "says": "Tonight the last lamp went out, and the doors locked to keep thieves out.",
+              "options": ["to keep thieves out", "to keep the stories from leaving", "to keep the rain out"],
+              "answer": "to keep the stories from leaving",
+              "wrong_line": "Hm, no... that's not why."
+            }
+          ]
+        },
+        "sets": ["story_whole"],
+        "sfx": "lock_click",
+        "text": [
+          {"speaker": "librarian", "mood": "smiling", "text": "That's it. That's the whole of it. Thank you."},
+          "Above you, one by one, the lights come up.",
+          "Far down the hall, the front doors swing open. Beyond them is not the dark at all."
+        ]
+      }
+    },
+    {
+      "id": "try_door",
+      "label": "Try the doors",
+      "repeatable": true,
+      "text": "You walk the long hall and push. The front doors don't move. Locked."
+    }
+  ]
+}

@@ -1,14 +1,19 @@
 {
   "title": "Illustro",
-  "rooms": ["placeholder"],
+  "rooms": ["closet", "computer_bank", "childrens", "reference_desk"],
   "candle_out_text": "The flame drowns. You feel your way back to where you came in.",
   "ending": {
     "background": "bg_steps_dawn",
     "light": "lit",
     "text": [
-      "PLACEHOLDER ENDING. The lights come up, the doors open, and you step into daylight.",
-      "You wake on the front steps at dawn. The Librarian is unlocking the door.",
-      "In your returns stack: a thin old book you don't remember borrowing. The Book of Lamps. Due 1926."
+      "You step through the doors, and into daylight.",
+      "Cold stone under you. Grey dawn. The rain has stopped.",
+      "You're sitting on the front steps of the public library, your library, a stack of returns beside you. You must have fallen asleep waiting out the rain.",
+      "Keys jingle behind you. A woman in a cardigan is unlocking the door. Glasses on a chain. Tired, kind eyes.",
+      {"speaker": "librarian", "mood": "smiling", "text": "Long night? The book slot's right there, dear."},
+      "You know that face. You're sure of it.",
+      "You pick up your returns. On the bottom of the stack is a thin, old book you don't remember borrowing.",
+      "The Book of Lamps. Inside the cover, a faded stamp: DUE 1926."
     ]
   }
 }

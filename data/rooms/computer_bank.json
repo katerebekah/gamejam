@@ -1,0 +1,98 @@
+{
+  "name": "Computer bank",
+  "background": "bg_computer_bank",
+  "light": "candle",
+  "candle": 9,
+  "opening": [
+    "Your candle shows you a long table of cold glass faces, each one blank.",
+    "The door shuts behind you. A lock turns on its own.",
+    "The flame is already shorter than it was. Every move you make here, it burns."
+  ],
+  "exit_flag": "screens_awake",
+  "page": 2,
+  "actions": [
+    {
+      "id": "follow_cord",
+      "label": "Follow a cord",
+      "sets": ["found_strip"],
+      "text": [
+        "A grey cord trails off the back of the table. You follow it down, under, along the floor.",
+        "It ends in a long plastic strip with a row of sockets and a little switch."
+      ]
+    },
+    {
+      "id": "check_drawer",
+      "label": "Check the drawer",
+      "text": [
+        "The drawer sticks, then jerks open.",
+        "Something small and grey bolts out over your hand and is gone. A mouse. Your heart takes a moment to settle."
+      ]
+    },
+    {
+      "id": "read_notes",
+      "label": "Read the sticky notes",
+      "sets": ["read_notes"],
+      "text": [
+        "Each glass face wears a yellow square of paper in its corner.",
+        "Each square holds one word in faded pencil: \"time\", \"Once\", \"there\", \"a\", \"upon\".",
+        "The words don't seem to be in any order."
+      ]
+    },
+    {
+      "id": "flip_strip",
+      "label": "Flip the power strip",
+      "requires": ["found_strip"],
+      "sets": ["voice_on"],
+      "sfx": "screen_on",
+      "text": [
+        "The switch clicks. A hum rises in the table.",
+        "One screen flickers grey, then pale. Out of it comes a voice, soft and very tired.",
+        {"speaker": "voice", "text": "Oh. Oh, someone's here. Is someone really here?"}
+      ]
+    },
+    {
+      "id": "ask_who",
+      "label": "Ask who she is",
+      "requires": ["voice_on"],
+      "speaker": "voice",
+      "text": [
+        "I... used to look after this place. I think. I kept things. Put them back where they belong.",
+        "I'm sorry. There's so much I can't remember anymore."
+      ]
+    },
+    {
+      "id": "ask_way_out",
+      "label": "Ask how to get out",
+      "requires": ["voice_on"],
+      "sets": ["knows_order"],
+      "text": [
+        {"speaker": "voice", "text": "The door obeys the catalog. It always did."},
+        {"speaker": "voice", "text": "Wake the screens the way a story wakes. You know how a story wakes, don't you?"},
+        "The screen dims, but the hum stays."
+      ]
+    },
+    {
+      "id": "wake_screens",
+      "label": "Wake the screens",
+      "requires": ["knows_order", "read_notes"],
+      "text": "You set your hand on the first cold face. A story wakes with five words.",
+      "minigame": {
+        "type": "sequence",
+        "settings": {"items": ["Once", "upon", "a", "time", "there"], "shuffle": true, "wrong_cost": 1},
+        "sets": ["screens_awake"],
+        "sfx": "lock_click",
+        "text": [
+          "Once. Upon. A. Time. There.",
+          "Every screen glows at once. Across the room, the lock clicks and blinks green.",
+          "Under the table, something whirs and clatters. A printer pushes out one warm sheet of paper."
+        ]
+      }
+    },
+    {
+      "id": "try_door",
+      "label": "Try the door",
+      "repeatable": true,
+      "text": "You pull the handle. A small red light blinks beside the lock. Locked."
+    }
+  ]
+}
