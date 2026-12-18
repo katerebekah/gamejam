@@ -63,6 +63,8 @@ From the design interview with Kate:
 - When the candle runs out, the light circle shrinks to nothing and the soft "wrong" thud plays. One line reads "The flame drowns. You feel your way back to where you came in," and the room starts over with a full candle. The supply closet is the exception: it holds a stack of candles, so when one burns out the room goes dark and you light another, keeping your progress.
 - The game opens by letting the light go out on the title screen; the closet is never seen lit before its own light phase starts.
 - The closet's light search uses real objects drawn in the background (boxes, bottles, a stack of papers, a pile of paper clips, a card catalog drawer unit), and the key is found by opening a box.
+- The children's section never says outright that you're in a library; the shelves, books, and characters make it obvious.
+- Wherever there's a light circle, it follows the mouse all the time, not only during a light search, so the player can look around while reading.
 - The closet's darkness has a quiet lo-fi music layer, and the rain stays faint and soft rather than staticky.
 - Difficulty lives in the room files, so harder rooms and higher stakes come later by editing data, not code: each action's candle cost, flags an action must not have (actions that close off others), and each minigame's settings, such as sequence length, decoy count, search area, and how many units a wrong move burns.
 - Players click, or use the up and down arrows, number keys or number pad, and Enter. Progress doesn't save, since a full run takes 15 to 20 minutes.
