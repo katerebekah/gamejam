@@ -12,9 +12,19 @@ const LIGHT_REST := Vector2(108, 60)
 const LIGHT_AREA := Rect2(0, 0, 320, 116)
 ## How fast the circle catches up with the mouse; higher is snappier.
 const LIGHT_FOLLOW := 14.0
-const CANDLE_MIN := 12.0
-const CANDLE_MAX := 48.0
-const LAMP_RADIUS := 104.0
+## Light in the circle style. Radii are where full light ends; the light then
+## fades over the falloff down to the phase's floor, or the room's
+## light_ambient if that is higher. The dark phase and candle out stay black.
+## The candle's radius shrinks from CANDLE_MAX to CANDLE_MIN as it burns.
+const CANDLE_MIN := 24.0
+const CANDLE_MAX := 72.0
+const CANDLE_FALLOFF := 44.0
+const CANDLE_FLOOR := 0.2
+const LAMP_RADIUS := 150.0
+const LAMP_FALLOFF := 80.0
+const LAMP_FLOOR := 0.45
+## Where the lamp light rests until the mouse first moves: the screen's middle.
+const LAMP_REST := Vector2(160, 60)
 const LIT_RADIUS := 1000.0
 ## Room transition: the iris's open radius (past the screen's corners) and its time each way.
 const IRIS_OPEN := 196.0
@@ -73,11 +83,14 @@ var _phase := "lit"
 var _style := "circle"
 ## How much of the room shows outside the circle (set_light_ambient).
 var _ambient := 0.0
+## The current light's fade width in pixels.
+var _falloff := CANDLE_FALLOFF
 ## Where the circle is drawn, and where the mouse last asked it to be.
 var _light_pos := LIGHT_REST
 var _light_target := LIGHT_REST
 ## Where the mouse last asked the light to be; pin_light overrides it until free_light.
 var _mouse_target := LIGHT_REST
+var _mouse_moved := false
 var _pinned := false
 var _in_minigame := false
 ## True once the running minigame moves the light itself (the light search).
@@ -345,29 +358,46 @@ func set_light_style(style: String) -> void:
 ## "dark" phase and the candle running out stay fully black.
 func set_light_ambient(amount: float) -> void:
 	_ambient = clampf(amount, 0.0, 1.0)
-	_mask.material.set_shader_parameter("ambient", 0.0 if _phase == "dark" else _ambient)
+	_mask.material.set_shader_parameter("ambient", _ambient_for(_phase))
+
+
+## How much of the room shows past the light in `phase`.
+func _ambient_for(phase: String) -> float:
+	match phase:
+		"candle": return maxf(_ambient, CANDLE_FLOOR)
+		"lamp": return maxf(_ambient, LAMP_FLOOR)
+		"dark": return 0.0
+	return _ambient
 
 
 func set_light(phase: String, candle_fraction: float) -> void:
 	_phase = phase
 	_mask.visible = phase != "lit"
-	_mask.material.set_shader_parameter("ambient", 0.0 if phase == "dark" else _ambient)
+	_mask.material.set_shader_parameter("ambient", _ambient_for(phase))
 	if _style == "wash":
 		_set_wash_light(phase, candle_fraction)
 		return
 	var target := 0.0
 	var flicker := 0.0
 	var tint := CANDLE_TINT
+	var falloff := CANDLE_FALLOFF
 	match phase:
 		"candle":
 			target = lerpf(CANDLE_MIN, CANDLE_MAX, clampf(candle_fraction, 0.0, 1.0))
 			flicker = 1.5
 		"lamp":
 			target = LAMP_RADIUS
+			falloff = LAMP_FALLOFF
 			flicker = 0.4
 			tint = LAMP_TINT
+			if not _mouse_moved:
+				_mouse_target = LAMP_REST
+				if not _pinned:
+					_light_target = LAMP_REST
 		"lit":
 			target = LIT_RADIUS
+	_falloff = falloff
+	_mask.material.set_shader_parameter("softness", falloff)
 	_mask.material.set_shader_parameter("flicker", flicker)
 	_mask.material.set_shader_parameter("tint", tint)
 	if phase == "lit":
@@ -384,7 +414,7 @@ func play_candle_out() -> void:
 	else:
 		_tween_radius(0.0, 1.2)
 		# The dim room around the circle fades out with it.
-		_radius_tween.parallel().tween_method(func(a: float): _mask.material.set_shader_parameter("ambient", a), _ambient, 0.0, 1.2)
+		_radius_tween.parallel().tween_method(func(a: float): _mask.material.set_shader_parameter("ambient", a), _ambient_for(_phase), 0.0, 1.2)
 	await _radius_tween.finished
 
 
@@ -495,7 +525,10 @@ func _apply_light_center(position: Vector2) -> void:
 func light_radius() -> float:
 	if _phase == "lit" or (_style == "wash" and _wash < 1.0):
 		return LIT_RADIUS
-	return 0.0 if _style == "wash" else _radius
+	if _style == "wash" or _radius <= 0.0:
+		return 0.0
+	# Things count as lit to about halfway through the fade.
+	return _radius + _falloff * 0.5
 
 
 func _input(event: InputEvent) -> void:
@@ -506,6 +539,7 @@ func _input(event: InputEvent) -> void:
 			_set_sound(true)
 	# Watch every mouse move, even over the menu, without consuming it.
 	if event is InputEventMouseMotion:
+		_mouse_moved = true
 		_mouse_target = (event as InputEventMouseMotion).position.clamp(LIGHT_AREA.position, LIGHT_AREA.end)
 		if not _pinned:
 			_light_target = _mouse_target
