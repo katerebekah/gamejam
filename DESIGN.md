@@ -416,6 +416,7 @@ Exit: the lights come up, the doors open, and you wake at dawn: the ending plays
 | `light_phase` | `"dark"`, `"candle"`, `"lamp"`, or `"lit"` |
 | `pages_found` | Page numbers found this run; they stay found through restarts |
 | `has_lamp` | True once the lamp is taken; it stays for the rest of the run |
+| `puzzles` | Saved progress inside minigames, such as a half-solved board, by a key the minigame picks. The one field minigames may write. Kept through room restarts, cleared by a new game |
 
 Helpers: `has_flag(flag)`, `candle_pressure()` (true while actions burn), `candle_fraction()` (0..1, 1 without pressure), `candle_is_out()`.
 
@@ -476,6 +477,7 @@ Each action:
 | `page` | `0` | Page number shown after the text, 0 for none |
 | `refill` | `false` | Refills the candle to the room's budget (Light another candle) |
 | `flash` | `""` | A transparent 320×180 overlay id shown on top only while this action's text plays, for brief moments such as a gust or a flicker. It shows over the room's overlays as they were before the action; overlays the action's flags turn on appear after its text. A minigame object takes `flash` too, shown during its success `text`. Lasting changes use room `overlays` tied to flags |
+| `flash_lines` | `0` | How many of the action's text lines the `flash` stays up for; then the lasting overlays take over for the rest of the text. `0` keeps it for every line |
 | `shake` | `false` | Jolts the screen as the action's text starts, for sudden moments. Pair it with `flash` and `sfx` |
 | `hotspot` | `[]` | `[x, y, width, height]` in screen pixels (320×180). The action becomes a clickable spot on the picture instead of a menu row, shown and hidden by its flags like any action. Leave it empty for actions with nothing to point at, such as talking |
 | `minigame` | `null` | `{type, settings, sets, text, sfx, flash}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets`, plays `sfx`, shows `text` with `flash` on top |

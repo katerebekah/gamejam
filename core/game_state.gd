@@ -21,6 +21,9 @@ var light_phase := "dark"
 var pages_found: Array[int] = []
 ## True once the player takes the lamp. It stays for the rest of the run.
 var has_lamp := false
+## Saved progress inside minigames, such as a half-solved board: key -> any value.
+## The one field minigames may write. Cleared by new_game, kept through room restarts.
+var puzzles: Dictionary = {}
 
 
 func new_game() -> void:
@@ -31,6 +34,7 @@ func new_game() -> void:
 	candle_max = 0
 	pages_found.clear()
 	has_lamp = false
+	puzzles.clear()
 	light_phase = ""  # So set_light always announces "dark", even on the first run.
 	set_light("dark")
 

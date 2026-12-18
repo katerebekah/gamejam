@@ -50,6 +50,7 @@ const ACTION_DEFAULTS := {
 	"refill": false,
 	"hotspot": [],
 	"flash": "",
+	"flash_lines": 0,
 	"shake": false,
 	"minigame": null,
 }
