@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Installs Godot (headless-capable editor binary) and the web export templates.
+# Idempotent: skips anything already installed. See AGENTS.md for how to run and export.
+set -euo pipefail
+
+GODOT_VERSION="4.8"
+GODOT_TAG="${GODOT_VERSION}-stable"
+TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+BIN_DIR="$HOME/.local/bin"
+GODOT_HOME="$HOME/.local/opt/godot-${GODOT_TAG}"
+RELEASE_URL="https://github.com/godotengine/godot/releases/download/${GODOT_TAG}"
+
+step() { echo "[setup $(date +%T)] $*"; }
+
+mkdir -p "$BIN_DIR" "$TEMPLATE_DIR" "$GODOT_HOME"
+
+# The Godot binary needs fontconfig at runtime, even headless.
+if ! dpkg -s libfontconfig1 >/dev/null 2>&1; then
+  step "installing libfontconfig1"
+  sudo apt-get update -qq && sudo apt-get install -y -qq libfontconfig1
+fi
+
+if [ ! -x "$GODOT_HOME/godot" ]; then
+  step "downloading Godot ${GODOT_TAG}"
+  tmp="$(mktemp -d)"
+  curl -fsSL --compressed -o "$tmp/godot.zip" "$RELEASE_URL/Godot_v${GODOT_TAG}_linux.x86_64.zip"
+  unzip -q "$tmp/godot.zip" -d "$tmp"
+  mv "$tmp/Godot_v${GODOT_TAG}_linux.x86_64" "$GODOT_HOME/godot"
+  chmod +x "$GODOT_HOME/godot"
+  rm -rf "$tmp"
+fi
+ln -sf "$GODOT_HOME/godot" "$BIN_DIR/godot"
+
+# The full template archive is 1.35 GB. Read only the web templates out of it
+# with HTTP range requests, so setup downloads about 40 MB instead.
+if [ ! -f "$TEMPLATE_DIR/web_nothreads_release.zip" ] || [ ! -f "$TEMPLATE_DIR/web_nothreads_debug.zip" ]; then
+  step "downloading web export templates"
+  python3 - "$RELEASE_URL/Godot_v${GODOT_TAG}_export_templates.tpz" "$TEMPLATE_DIR" <<'PY'
+import io, os, sys, urllib.request, zipfile
+
+url, dest = sys.argv[1], sys.argv[2]
+
+class HttpFile(io.RawIOBase):
+    def __init__(self, url):
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req) as r:
+            self.url, self.size = r.geturl(), int(r.headers["Content-Length"])
+        self.pos = 0
+    def seekable(self): return True
+    def readable(self): return True
+    def tell(self): return self.pos
+    def seek(self, off, whence=0):
+        self.pos = {0: off, 1: self.pos + off, 2: self.size + off}[whence]
+        return self.pos
+    def readinto(self, buf):
+        n = min(len(buf), self.size - self.pos)
+        if n <= 0: return 0
+        req = urllib.request.Request(self.url, headers={"Range": f"bytes={self.pos}-{self.pos + n - 1}"})
+        with urllib.request.urlopen(req) as r: data = r.read()
+        buf[:len(data)] = data
+        self.pos += len(data)
+        return len(data)
+
+wanted = {"version.txt", "web_nothreads_release.zip", "web_nothreads_debug.zip"}
+with zipfile.ZipFile(io.BufferedReader(HttpFile(url), buffer_size=1 << 20)) as z:
+    for info in z.infolist():
+        name = os.path.basename(info.filename)
+        if name in wanted:
+            with z.open(info) as src, open(os.path.join(dest, name), "wb") as out:
+                while chunk := src.read(1 << 20): out.write(chunk)
+            print("  extracted", name)
+PY
+fi
+
+step "godot $("$BIN_DIR/godot" --headless --version 2>/dev/null | tail -1)"
+step "done"
