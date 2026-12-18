@@ -215,7 +215,7 @@ Bench (for flavor books or a weekend second pass): the troll from Three Billy Go
 
 **Audio**
 
-- **Music:** one theme in layers that build as the light grows. It's near silent in the dark, a single instrument by candlelight, warmer with the lamp, and the full theme when the lights come on.
+- **Music:** one theme in layers that build as the light grows. It's near silent in the dark, a single instrument by candlelight, warmer with the lamp, and the full theme when the lights come on. Each room plays its own version of the theme, in a different key, tempo, and lead instrument, and the title screen and end card have a short title song.
 - **Ambience:** rain on the windows all game, faint and muffled. It's the rain from the front steps, bleeding into the dream.
 - **SFX:** match strike, candle tick, book opening (a chime when a character arrives), page rustle, screen power-on, a soft "wrong" thud, lock click and the desk bell.
 - **Voices:** text blips in the visual-novel style, with a different pitch for each character. There's no recorded dialogue.
@@ -459,7 +459,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `set_music_layer(phase)` | `core/main.gd` | Every light phase change: `dark`, `candle`, `lamp`, `lit` |
 | `play_blip(speaker)` | The screen's typewriter | As letters appear; `speaker` is a character id, `""` for the narrator |
 
-The rain ambience starts by itself and loops all game. Browsers start audio only after the first click or key press, which the title screen provides. The audio stream may also connect to `Events`.
+The rain ambience starts by itself and loops all game. Browsers start audio only after the first click or key press, which the title screen provides. The audio stream may also connect to `Events`. It plays `music_title` from startup until `game_started` and again from `game_ended`, and swaps in a room's music version on `room_entered`.
 
 ### Asset manifest
 
@@ -472,7 +472,7 @@ The rain ambience starts by itself and loops all game. Browsers start audio only
 | Portraits | `assets/art/portraits/<id>.png` | 64×64 | `portrait_librarian`, `portrait_librarian_smiling`, `portrait_gretel`, `portrait_rumpelstiltskin`, `portrait_nancy_drew`, `portrait_aladdin` |
 | Page woodcuts | `assets/art/pages/<id>.png` | 128×96 | `page_1` … `page_4` |
 | UI | `assets/art/ui/<id>.png` | text box 312×56, menu 112×96, candle 16×48, lamp 16×16 | `ui_textbox`, `ui_menu`, `ui_candle`, `ui_lamp` |
-| Music (looping .ogg) | `audio/music/<id>.ogg` | | `music_dark`, `music_candle`, `music_lamp`, `music_lit` |
+| Music (looping .ogg) | `audio/music/<id>.ogg` | | `music_title`; `music_<room>_<layer>` for room `closet`, `computer_bank`, `childrens`, `reference_desk` and layer `dark`, `candle`, `lamp`, `lit`; `music_dark`, `music_candle`, `music_lamp`, `music_lit` as the fallback for rooms without their own version |
 | Ambience (looping .ogg) | `audio/ambience/rain.ogg` | | `rain` |
 | Effects (.wav) | `audio/sfx/<id>.wav` | | `match_strike`, `candle_tick`, `book_open`, `page_rustle`, `screen_on`, `wrong`, `lock_click`, `desk_bell` |
 | Text blip (.wav) | `audio/blips/blip.wav` | | `blip`, pitched per character |
