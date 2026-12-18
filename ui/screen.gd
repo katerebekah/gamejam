@@ -281,6 +281,16 @@ func set_hotspots(rects: Array[Rect2]) -> void:
 	_hotspots = rects
 
 
+## Hides the text box, name tab, portrait and "more" arrow, so a minigame gets
+## its whole play area back. The next show_text shows them again.
+func clear_text() -> void:
+	_text.text = ""
+	_textbox.hide()
+	_name_tab.hide()
+	_portrait.hide()
+	_more.hide()
+
+
 func choose_action(labels: Array[String]) -> int:
 	_clear_choices()
 	for i in labels.size():
