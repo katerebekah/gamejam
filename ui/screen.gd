@@ -76,6 +76,9 @@ var _ambient := 0.0
 ## Where the circle is drawn, and where the mouse last asked it to be.
 var _light_pos := LIGHT_REST
 var _light_target := LIGHT_REST
+## Where the mouse last asked the light to be; pin_light overrides it until free_light.
+var _mouse_target := LIGHT_REST
+var _pinned := false
 var _in_minigame := false
 ## True once the running minigame moves the light itself (the light search).
 var _minigame_light := false
@@ -472,6 +475,19 @@ func set_light_center(position: Vector2) -> void:
 	_apply_light_center(position)
 
 
+## Holds the circle on `position`, easing it there; the mouse no longer moves it.
+## A minigame can still move it, and it eases back here when the minigame ends.
+func pin_light(position: Vector2) -> void:
+	_pinned = true
+	_light_target = position
+
+
+## Lets the mouse move the circle again; it eases back to the pointer.
+func free_light() -> void:
+	_pinned = false
+	_light_target = _mouse_target
+
+
 func _apply_light_center(position: Vector2) -> void:
 	_mask.material.set_shader_parameter("center", position)
 
@@ -490,7 +506,9 @@ func _input(event: InputEvent) -> void:
 			_set_sound(true)
 	# Watch every mouse move, even over the menu, without consuming it.
 	if event is InputEventMouseMotion:
-		_light_target = (event as InputEventMouseMotion).position.clamp(LIGHT_AREA.position, LIGHT_AREA.end)
+		_mouse_target = (event as InputEventMouseMotion).position.clamp(LIGHT_AREA.position, LIGHT_AREA.end)
+		if not _pinned:
+			_light_target = _mouse_target
 
 
 func _process(delta: float) -> void:
