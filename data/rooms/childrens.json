@@ -9,7 +9,11 @@
     "One low shelf stands half empty. Its books lie scattered across the rug, face down and splayed, as if story time stopped in the middle of a sentence.",
     "Books. Shelves and shelves of them, all the way into the dark.",
     "Across the room, against a small door, leans one book bigger than the rest, straw poking from its pages.",
-    "Behind you the door locks itself. The flame keeps shrinking."
+    "Behind you the door locks itself. The flame keeps shrinking.",
+    "Near the shelf, one book already lies open. A young woman with a flashlight leans out of it, as if she'd been waiting for you.",
+    {"speaker": "nancy_drew", "text": "Finally. I'm Nancy. Nancy Drew. Don't mind the flashlight."},
+    {"speaker": "nancy_drew", "text": "The characters in this room can't step out of a book that's lost. Every story has to be home on its shelf before any of them will wake."},
+    {"speaker": "nancy_drew", "text": "That storytime shelf goes in order, A to Z by title. Start there."}
   ],
   "overlays": [
     {"art": "ov_childrens_books_scattered", "forbids": ["shelved"]},
@@ -30,7 +34,7 @@
       "forbids": [
         "shelved"
       ],
-      "text": "You kneel on the rug. A shelf like this goes in order, A to Z by title.",
+      "text": "You kneel by the storytime shelf and gather up the books.",
       "minigame": {
         "sfx": "books_shelve",
         "type": "sequence",
@@ -54,7 +58,9 @@
         ],
         "text": [
           "Aesop. Grimm. Mother Goose. Peter Rabbit. The Velveteen Rabbit.",
-          "The last book slides home. Along the shelf, a few other spines shiver, as if something inside them just woke up."
+          "The last book slides home. Along the shelf, a few other spines shiver, as if something inside them just woke up.",
+          {"speaker": "nancy_drew", "text": "That's better. Now look around. Something's been waking up."},
+          {"speaker": "nancy_drew", "text": "That big book leaning on the door looks like it wants to be opened."}
         ]
       }
     },
@@ -69,7 +75,8 @@
       "text": [
         "You open the book. A girl steps out of the oven's glow, brushing ash from her apron.",
         {"speaker": "gretel", "text": "You're lost too? Then do what we did. Follow the crumbs. They always lead somewhere."},
-        {"speaker": "gretel", "text": "There's a trail across the floor. Somebody's been eating gingerbread in the dark."}
+        {"speaker": "gretel", "text": "There's a trail across the floor. Somebody's been eating gingerbread in the dark."},
+        {"speaker": "nancy_drew", "text": "Crumbs. Bring your candle down low to the floor and see where they go."}
       ]
     },
     {
@@ -83,21 +90,8 @@
       "text": [
         "Straw spills from the pages. A little man hops out, no taller than the chairs, and jingles a key at you.",
         {"speaker": "rumpelstiltskin", "text": "Want this, do you? It's the door key. I'll trade it."},
-        {"speaker": "rumpelstiltskin", "text": "Tell me my name, and it's yours. Guess all night if you like. Nobody ever does."}
-      ]
-    },
-    {
-      "id": "open_nancy",
-      "hotspot": [22, 60, 16, 16],
-      "requires": ["shelved"],
-      "cost": 0,
-      "label": "Open Nancy Drew",
-      "sfx": "book_open",
-      "speaker": "nancy_drew",
-      "text": [
-        {"speaker": "", "text": "A young woman with a flashlight leans out of the cover, as if she'd been waiting."},
-        "A good detective follows every clue, even the small ones.",
-        "Have you tried the gingerbread book? Crumbs don't lie."
+        {"speaker": "rumpelstiltskin", "text": "Tell me my name, and it's yours. Guess all night if you like. Nobody ever does."},
+        {"speaker": "nancy_drew", "text": "He won't give that key up easily. Somebody in here must have seen him around. The girl in the gingerbread book, maybe?"}
       ]
     },
     {
@@ -125,7 +119,8 @@
         "text": [
           "You follow them past the last low shelf. Someone small is dancing there, singing to himself.",
           {"speaker": "rumpelstiltskin", "text": "Tonight I spin, tomorrow I bake... and none can guess, for goodness' sake, that RUMPELSTILTSKIN's the name I take!"},
-          "You back away quietly before he sees you."
+          "You back away quietly before he sees you.",
+          {"speaker": "nancy_drew", "text": "You heard something back there, didn't you? Go see if he's still waiting."}
         ]
       }
     },
@@ -152,8 +147,8 @@
             "Wrong! I only ever sing my name where nobody's listening. Behind the shelves, say.",
             "Ha! Ask the girl from the oven book. She's always following somebody's crumbs.",
             "Wrong again! I'm a hungry little man. Where there's gingerbread, there's me.",
-            "Guessing, guessing. That detective with the flashlight wouldn't guess. She'd follow the clues.",
-            "Hee! Not even close. A good detective would have found my trail by now.",
+            "Guessing, guessing! That nosy girl with the flashlight notices everything. Pity you don't.",
+            "Hee! Not even close. Somebody who noticed things would have found my trail by now.",
             "No, no, no! Even the crumbs know more than you do."
           ],
           "right_line": "Who told you? Who TOLD you?",
@@ -162,7 +157,8 @@
         "sets": ["has_key"],
         "text": [
           {"speaker": "rumpelstiltskin", "mood": "furious", "text": "His face goes red, then purple. He stamps so hard the shelves rattle.", "shake": true, "sfx": "shelf_rattle"},
-          {"speaker": "rumpelstiltskin", "mood": "stomp", "text": "He flings the key at your feet and stomps back into his book. It slams shut behind him."}
+          {"speaker": "rumpelstiltskin", "mood": "stomp", "text": "He flings the key at your feet and stomps back into his book. It slams shut behind him."},
+          {"speaker": "nancy_drew", "text": "A little key for a little door. I wonder which one."}
         ]
       }
     },
