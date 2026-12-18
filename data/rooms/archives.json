@@ -21,7 +21,7 @@
       "sets": ["tried_crank"],
       "text": [
         "The handle is stiff, then gives. A whole bank of shelving rolls one notch along its rails.",
-        "CLUNK. It stops against its neighbor. The bare track behind it shows which way it can go."
+        "CLUNK. It stops against its neighbor. From down here you can't tell which banks to move. The floor plan by the entrance might."
       ]
     },
     {
@@ -43,7 +43,6 @@
       "id": "study_plan",
       "hotspot": [10, 30, 30, 48],
       "label": "Study the floor plan",
-      "requires": ["tried_crank"],
       "text": "From above, the room is a maze of banks and rails. Somewhere in it there's a way to the door.",
       "minigame": {
         "type": "slide_shelves",
@@ -234,7 +233,7 @@
           ],
           "prompt": "Clear a walkway to the door.",
           "wrong_cost": 0,
-          "locked_line": "The cart won't budge. Its brake is still on."
+          "locked_line": "The cart won't budge. Its brake is on, and the lever is on the cart itself, by the entrance."
         },
         "sets": ["aisle_open"],
         "text": [
