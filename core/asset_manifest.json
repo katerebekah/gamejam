@@ -11,7 +11,8 @@
     "bg_fiction": {"path": "res://assets/art/backgrounds/bg_fiction.png", "size": [320, 180], "note": "Fiction room (stretch)"},
     "bg_nonfiction": {"path": "res://assets/art/backgrounds/bg_nonfiction.png", "size": [320, 180], "note": "Non-fiction room (stretch), folio closed"},
     "bg_gallery": {"path": "res://assets/art/backgrounds/bg_gallery.png", "size": [320, 180], "note": "Exhibition gallery: three cases, the framed picture left plain at [104,15,112,39], drawn fully lit"},
-    "bg_archives": {"path": "res://assets/art/backgrounds/bg_archives.png", "size": [320, 180], "note": "Archives: compact shelving, one bank slid across the aisle, drawn fully lit"}
+    "bg_archives": {"path": "res://assets/art/backgrounds/bg_archives.png", "size": [320, 180], "note": "Archives: compact shelving, one bank slid across the aisle, drawn fully lit"},
+    "bg_office": {"path": "res://assets/art/backgrounds/bg_office.png", "size": [320, 180], "note": "Librarian's office: sloping desk, blotter and blank sheet, brass lamp rest, pigeonholes, door; drawn fully lit"}
   },
   "portraits": {
     "portrait_librarian": {"path": "res://assets/art/portraits/portrait_librarian.png", "size": [64, 64], "note": "The Librarian, neutral"},
@@ -77,7 +78,11 @@
     "ov_computer_bank_lit_printer": {"path": "res://assets/art/overlays/ov_computer_bank_lit_printer.png", "size": [320, 180], "note": "Computer bank: the printer (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_lit_radio": {"path": "res://assets/art/overlays/ov_computer_bank_lit_radio.png", "size": [320, 180], "note": "Computer bank: the radio on the shelf (decoy) (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_lit_fan": {"path": "res://assets/art/overlays/ov_computer_bank_lit_fan.png", "size": [320, 180], "note": "Computer bank: the desk fan on the shelf (decoy) (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
-    "ov_childrens_nancy_open": {"path": "res://assets/art/overlays/ov_childrens_nancy_open.png", "size": [320, 180], "note": "Children's: Nancy Drew's book lying open on the floor right of the storytime shelf, on a transparent 320x180 layer that lines up with bg_childrens"}
+    "ov_childrens_nancy_open": {"path": "res://assets/art/overlays/ov_childrens_nancy_open.png", "size": [320, 180], "note": "Children's: Nancy Drew's book lying open on the floor right of the storytime shelf, on a transparent 320x180 layer that lines up with bg_childrens"},
+    "ov_office_scrap": {"path": "res://assets/art/overlays/ov_office_scrap.png", "size": [320, 180], "note": "Office: the blotter's corner turned back, a scrap with a scorched half-word, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_lamp_rest": {"path": "res://assets/art/overlays/ov_office_lamp_rest.png", "size": [320, 180], "note": "Office: the brass lamp set on the rest, lit, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_key": {"path": "res://assets/art/overlays/ov_office_key.png", "size": [320, 180], "note": "Office: the sheet lifted, a flat brass key in a cutout in the blotter, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_door_open": {"path": "res://assets/art/overlays/ov_office_door_open.png", "size": [320, 180], "note": "Office: the door open onto a dim corridor, on a transparent 320x180 layer that lines up with bg_office"}
   },
   "pages": {
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
@@ -88,7 +93,8 @@
     "page_lamplighters": {"path": "res://assets/art/pages/page_lamplighters.png", "size": [128, 96], "note": "Woodcut: the characters who tried to light the lamps"},
     "page_purpose": {"path": "res://assets/art/pages/page_purpose.png", "size": [128, 96], "note": "Woodcut: what a library is for"},
     "page_gallery": {"path": "res://assets/art/pages/page_gallery.png", "size": [128, 96], "note": "Woodcut: the Librarian hanging the remembered pictures: moon on still water, a dark wood, a lit cottage"},
-    "page_archives": {"path": "res://assets/art/pages/page_archives.png", "size": [128, 96], "note": "Woodcut: everything she kept, boxed and filed, the stacks pressed shut"}
+    "page_archives": {"path": "res://assets/art/pages/page_archives.png", "size": [128, 96], "note": "Woodcut: everything she kept, boxed and filed, the stacks pressed shut"},
+    "page_office": {"path": "res://assets/art/pages/page_office.png", "size": [128, 96], "note": "Woodcut: the Librarian writing late at her sloping desk by lamplight"}
   },
   "ui": {
     "ui_textbox": {"path": "res://assets/art/ui/ui_textbox.png", "size": [312, 56], "note": "Text box frame"},
@@ -170,5 +176,9 @@
     "sil_moon": {"path": "res://assets/art/gallery/sil_moon.png", "size": [9, 13], "note": "Shadow of the saucer: a crescent moon"},
     "sil_forest": {"path": "res://assets/art/gallery/sil_forest.png", "size": [44, 32], "note": "Shadow of the comb: a pine forest"},
     "sil_cottage": {"path": "res://assets/art/gallery/sil_cottage.png", "size": [20, 23], "note": "Shadow of the key: a cottage with chimney smoke"}
+  },
+  "office": {
+    "office_sheet_blank": {"path": "res://assets/art/office/office_sheet_blank.png", "size": [160, 100], "note": "The blank-looking sheet, close-up"},
+    "office_sheet_full": {"path": "res://assets/art/office/office_sheet_full.png", "size": [160, 100], "note": "The same sheet fully developed: heading, five lines, lamp woodcut"}
   }
 }
