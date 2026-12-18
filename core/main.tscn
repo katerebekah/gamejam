@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://core/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://ui/screen.tscn" id="2_screen"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="Screen" parent="." instance=ExtResource("2_screen")]

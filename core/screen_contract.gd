@@ -1,0 +1,71 @@
+class_name ScreenContract
+extends Control
+## The calls the game makes to draw everything around a room. Shared interface:
+## see DESIGN.md "Screen contract". ui/screen.gd extends this and overrides every
+## method. Methods marked "coroutine" are awaited by the caller, so they return
+## only when the player has finished with them.
+## The screen draws at 320x180. The game owns no layout; the screen decides it.
+
+
+## Coroutine. Shows the title screen and returns when the player starts the game.
+func show_title(_title: String) -> void:
+	pass
+
+
+## Shows a background by asset id (core/asset_manifest.json) under the light mask.
+## Clears the text box, menu, and portrait. "" shows plain black.
+func show_background(_asset_id: String) -> void:
+	pass
+
+
+## Coroutine. Shows one line in the text box and returns when the player
+## advances it (click, Enter, or a number key). `speaker` is a character id from
+## data/characters.json, "" for the narrator; show their portrait and name.
+## `portrait` is the asset id to show, "" for none.
+func show_text(_text: String, _speaker: String, _portrait: String) -> void:
+	pass
+
+
+## Coroutine. Shows the action menu and returns the index of the chosen label.
+## Players click, use up/down and Enter, or press a number key (1 is the first label).
+func choose_action(_labels: Array[String]) -> int:
+	return 0
+
+
+## Shows the candle meter. `max_units` 0 hides it (no candle pressure).
+func set_candle(_units: int, _max_units: int) -> void:
+	pass
+
+
+## Shows the lamp icon when the player carries the lamp.
+func set_lamp(_has_lamp: bool) -> void:
+	pass
+
+
+## Sets the light circle. `phase` is "dark" (nothing visible), "candle" (a small
+## circle that shrinks as `candle_fraction` goes from 1 to 0), "lamp" (wide and
+## steady), or "lit" (no mask at all).
+func set_light(_phase: String, _candle_fraction: float) -> void:
+	pass
+
+
+## Coroutine. Plays the candle running out: the light circle shrinks to nothing.
+func play_candle_out() -> void:
+	pass
+
+
+## Coroutine. Shows a story page and returns when the player dismisses it.
+## `page` is an entry from data/pages.json: {number, title, text, art}.
+func show_page(_page: Dictionary) -> void:
+	pass
+
+
+## Coroutine. Shows the end card after the ending text and returns when dismissed.
+func show_end() -> void:
+	pass
+
+
+## The node minigames are added to. It covers the screen above the room and
+## below the text box, so a minigame can still call show_text.
+func minigame_layer() -> Control:
+	return self

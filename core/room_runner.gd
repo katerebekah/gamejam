@@ -1,0 +1,126 @@
+class_name RoomRunner
+extends RefCounted
+## Plays one room from its data file until its exit flag is set: shows the
+## menu, applies each action, runs minigames, burns candle, and restarts the
+## room when the candle runs out.
+
+var screen: ScreenContract
+var room: Dictionary
+
+
+func _init(target_screen: ScreenContract) -> void:
+	screen = target_screen
+
+
+## Coroutine. Returns after the exit flag is set and the room's page is shown.
+func play(room_data: Dictionary) -> void:
+	room = room_data
+	_enter()
+	Events.room_entered.emit(room.id)
+	await say(screen, room.opening)
+	while not _exited():
+		var actions := RoomLogic.available(room, GameState.flags, GameState.taken)
+		if actions.is_empty():
+			push_error("%s: no actions left and the exit flag is not set" % room.id)
+			return
+		var labels: Array[String] = []
+		for a in actions:
+			labels.append(a.label)
+		var chosen: int = await screen.choose_action(labels)
+		await _take(actions[chosen])
+		if not _exited() and GameState.candle_is_out():
+			await _candle_out()
+	if room.page > 0:
+		await show_page(screen, room.page)
+	Events.room_exited.emit(room.id)
+
+
+func _enter() -> void:
+	GameState.enter_room(room)
+	screen.show_background(room.background)
+
+
+func _exited() -> bool:
+	return GameState.has_flag(room.exit_flag)
+
+
+func _take(action: Dictionary) -> void:
+	if RoomLogic.taken_on_choose(action):
+		GameState.taken[action.id] = true
+	GameState.apply_flags(action.sets, action.retires)
+	if not action.light.is_empty():
+		GameState.set_light(action.light)
+	if action.lamp:
+		GameState.take_lamp()
+	Events.action_taken.emit(room.id, action.id)
+	if not action.sfx.is_empty():
+		Audio.play_sfx(action.sfx)
+	await say(screen, action.text)
+	if action.page > 0:
+		await show_page(screen, action.page)
+	_burn(action.cost)
+	if action.minigame != null and not _exited() and not GameState.candle_is_out():
+		await _run_minigame(action)
+
+
+func _burn(units: int) -> int:
+	var burned := GameState.burn(units)
+	if burned > 0:
+		Audio.play_sfx("candle_tick")
+	return burned
+
+
+func _run_minigame(action: Dictionary) -> void:
+	var mg: Dictionary = action.minigame
+	var path := Content.minigame_scene_path(mg.type)
+	if not ResourceLoader.exists(path):
+		push_error("%s: no minigame scene at %s" % [room.id, path])
+		return
+	var node: Minigame = load(path).instantiate()
+	node.settings = mg.settings
+	node.screen = screen
+	var wrong_cost := int(mg.settings.get("wrong_cost", 1))
+	node.wrong_move.connect(func():
+		Audio.play_sfx("wrong")
+		Events.wrong_move.emit(_burn(wrong_cost))
+		if GameState.candle_is_out():
+			node.finish(false))
+	screen.minigame_layer().add_child(node)
+	Events.minigame_started.emit(mg.type)
+	node.begin()
+	if not node.is_done():
+		await node.finished
+	var success := node.succeeded
+	node.queue_free()
+	Events.minigame_finished.emit(mg.type, success)
+	if not success:
+		return
+	GameState.taken[action.id] = true
+	GameState.apply_flags(mg.sets, [])
+	if not mg.sfx.is_empty():
+		Audio.play_sfx(mg.sfx)
+	await say(screen, mg.text)
+
+
+func _candle_out() -> void:
+	Events.candle_out.emit(room.id)
+	Audio.play_sfx("wrong")
+	await screen.play_candle_out()
+	await say(screen, Content.game.candle_out_text)
+	_enter()
+	Events.room_restarted.emit(room.id)
+
+
+## Coroutine. Shows lines from Content.lines() in the text box, one at a time.
+static func say(target: ScreenContract, lines: Array) -> void:
+	for line in lines:
+		Events.character_speaking.emit(line.speaker, line.text)
+		await target.show_text(line.text, line.speaker, Content.portrait(line.speaker, line.mood))
+
+
+## Coroutine. Records a page as found and shows it.
+static func show_page(target: ScreenContract, number: int) -> void:
+	GameState.add_page(number)
+	Events.page_shown.emit(number)
+	Audio.play_sfx("page_rustle")
+	await target.show_page(Content.page(number))

@@ -1,0 +1,53 @@
+{
+  "_about": "Every art and audio file by id. Code and room files refer to ids; drop each file at its path. Art is pixel art at the listed size in pixels (the game draws at 320x180). Audio: music and ambience are looping .ogg, effects and blips are .wav. Adding an id needs the integration thread.",
+  "backgrounds": {
+    "bg_title": {"path": "res://assets/art/backgrounds/bg_title.png", "size": [320, 180], "note": "Title screen"},
+    "bg_closet": {"path": "res://assets/art/backgrounds/bg_closet.png", "size": [320, 180], "note": "Room 1, supply closet, drawn fully lit"},
+    "bg_computer_bank": {"path": "res://assets/art/backgrounds/bg_computer_bank.png", "size": [320, 180], "note": "Room 2, computer bank, drawn fully lit"},
+    "bg_childrens": {"path": "res://assets/art/backgrounds/bg_childrens.png", "size": [320, 180], "note": "Room 3, children's section, drawn fully lit"},
+    "bg_reference_desk": {"path": "res://assets/art/backgrounds/bg_reference_desk.png", "size": [320, 180], "note": "Room 7, reference desk, drawn fully lit"},
+    "bg_steps_dawn": {"path": "res://assets/art/backgrounds/bg_steps_dawn.png", "size": [320, 180], "note": "Ending, the library's front steps at dawn, full daylight palette"}
+  },
+  "portraits": {
+    "portrait_librarian": {"path": "res://assets/art/portraits/portrait_librarian.png", "size": [64, 64], "note": "The Librarian, neutral"},
+    "portrait_librarian_smiling": {"path": "res://assets/art/portraits/portrait_librarian_smiling.png", "size": [64, 64], "note": "The Librarian, smiling"},
+    "portrait_gretel": {"path": "res://assets/art/portraits/portrait_gretel.png", "size": [64, 64], "note": "Gretel (with Hansel)"},
+    "portrait_rumpelstiltskin": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin.png", "size": [64, 64], "note": "Rumpelstiltskin, from the Grimm tale, not the film versions"},
+    "portrait_nancy_drew": {"path": "res://assets/art/portraits/portrait_nancy_drew.png", "size": [64, 64], "note": "Nancy Drew, 1930 book look"},
+    "portrait_aladdin": {"path": "res://assets/art/portraits/portrait_aladdin.png", "size": [64, 64], "note": "Aladdin, with the terracotta lamp"}
+  },
+  "pages": {
+    "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
+    "page_2": {"path": "res://assets/art/pages/page_2.png", "size": [128, 96], "note": "Woodcut: the book lent one evening"},
+    "page_3": {"path": "res://assets/art/pages/page_3.png", "size": [128, 96], "note": "Woodcut: the lamps dimming, pages hidden among stories"},
+    "page_4": {"path": "res://assets/art/pages/page_4.png", "size": [128, 96], "note": "Woodcut: the last lamp out, the doors locked"}
+  },
+  "ui": {
+    "ui_textbox": {"path": "res://assets/art/ui/ui_textbox.png", "size": [312, 56], "note": "Text box frame"},
+    "ui_menu": {"path": "res://assets/art/ui/ui_menu.png", "size": [112, 96], "note": "Action menu frame"},
+    "ui_candle": {"path": "res://assets/art/ui/ui_candle.png", "size": [16, 48], "note": "Candle meter, full candle; the UI crops it as the candle burns"},
+    "ui_lamp": {"path": "res://assets/art/ui/ui_lamp.png", "size": [16, 16], "note": "Lamp icon, shown once you carry the lamp"}
+  },
+  "music": {
+    "music_dark": {"path": "res://audio/music/music_dark.ogg", "note": "Theme layer for the dark: near silent"},
+    "music_candle": {"path": "res://audio/music/music_candle.ogg", "note": "Theme layer for candlelight: a single instrument"},
+    "music_lamp": {"path": "res://audio/music/music_lamp.ogg", "note": "Theme layer for lamplight: warmer"},
+    "music_lit": {"path": "res://audio/music/music_lit.ogg", "note": "Full theme, lights on"}
+  },
+  "ambience": {
+    "rain": {"path": "res://audio/ambience/rain.ogg", "note": "Rain on the windows, faint and muffled, loops all game"}
+  },
+  "sfx": {
+    "match_strike": {"path": "res://audio/sfx/match_strike.wav"},
+    "candle_tick": {"path": "res://audio/sfx/candle_tick.wav", "note": "Plays each time candle burns"},
+    "book_open": {"path": "res://audio/sfx/book_open.wav", "note": "Book opening, with a chime when a character arrives"},
+    "page_rustle": {"path": "res://audio/sfx/page_rustle.wav", "note": "Plays when a story page shows"},
+    "screen_on": {"path": "res://audio/sfx/screen_on.wav"},
+    "wrong": {"path": "res://audio/sfx/wrong.wav", "note": "Soft thud: wrong move and candle out"},
+    "lock_click": {"path": "res://audio/sfx/lock_click.wav"},
+    "desk_bell": {"path": "res://audio/sfx/desk_bell.wav"}
+  },
+  "blips": {
+    "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
+  }
+}
