@@ -59,7 +59,8 @@ func begin() -> void:
 	add_child(_canvas)
 	MinigameUI.label(self, settings.get("prompt", "Hold the lamp over the sheet."), Vector2(40, 2), Vector2(240, 10))
 	MinigameUI.back_button(self)
-	_move_glow(_sheet.get_center() + Vector2(0, _sheet.size.y * 0.6))
+	# Starts just left of the sheet, in view and clear of the text box.
+	_move_glow(Vector2(_sheet.position.x - GLOW_R - 4, _sheet.get_center().y))
 
 
 func _rect(a: Array) -> Rect2:
@@ -105,9 +106,12 @@ func _draw_all() -> void:
 		cv.draw_arc(p, 3.0, PI * 0.2, PI * 1.6, 8, Color(INK, pulse), 1.0)
 		cv.draw_arc(p + Vector2(3, 1), 1.5, PI, PI * 2.2, 6, Color(INK, pulse), 1.0)
 	# The lamp's glow.
-	cv.draw_circle(_glow, GLOW_R, Color(1.0, 0.8, 0.45, 0.12))
-	cv.draw_circle(_glow, GLOW_R * 0.55, Color(1.0, 0.85, 0.5, 0.12))
-	cv.draw_circle(_glow, 1.5, Color(1.0, 0.9, 0.6, 0.8))
+	# Warm and strong enough to find on cream paper by keyboard too.
+	cv.draw_circle(_glow, GLOW_R, Color(1.0, 0.7, 0.3, 0.18))
+	cv.draw_circle(_glow, GLOW_R * 0.55, Color(1.0, 0.75, 0.35, 0.22))
+	cv.draw_arc(_glow, GLOW_R, 0.0, TAU, 32, Color(0.85, 0.45, 0.1, 0.75), 1.0)
+	cv.draw_circle(_glow, 2.5, Color(0.95, 0.55, 0.15, 0.95))
+	cv.draw_circle(_glow, 1.0, Color(1.0, 0.95, 0.75))
 
 
 func _undeveloped() -> Array[int]:
