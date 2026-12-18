@@ -5,8 +5,10 @@ const SCREEN := Vector2(320, 180)
 
 
 ## A button at `pos` with `size` that calls `action` when pressed.
-static func button(parent: Node, text: String, pos: Vector2, size: Vector2, action: Callable) -> Button:
-	var b := Button.new()
+## Pass `b` to set up a Button subclass instead of a new Button.
+static func button(parent: Node, text: String, pos: Vector2, size: Vector2, action: Callable, b: Button = null) -> Button:
+	if b == null:
+		b = Button.new()
 	b.text = text
 	b.position = pos
 	b.size = size
