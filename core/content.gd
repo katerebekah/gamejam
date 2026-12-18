@@ -27,6 +27,7 @@ const ROOM_DEFAULTS := {
 	"page": 0,
 	"candle_out": "restart",
 	"light_style": "circle",
+	"light_ambient": 0.0,
 	"overlays": [],
 	"candle_out_text": [],
 	"actions": [],

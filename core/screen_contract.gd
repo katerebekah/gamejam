@@ -99,6 +99,13 @@ func set_light_style(_style: String) -> void:
 	pass
 
 
+## How much of the room shows outside the light, from 0 (black, the default)
+## to 1 (fully visible). Inside the light stays fully bright. Called when a room
+## starts, with set_light_style.
+func set_light_ambient(_amount: float) -> void:
+	pass
+
+
 ## Moves the light circle's center to `position` in screen pixels (320x180).
 ## The light search sweeps it with the mouse or arrows. The screen puts it back
 ## at its resting spot when the minigame finishes (Events.minigame_finished)
