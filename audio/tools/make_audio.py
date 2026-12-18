@@ -405,10 +405,29 @@ def mouse_squeak():
 	return normalize(mix(*parts), -7)
 
 
+def shelf_rattle():
+	# An angry stomp on the floorboards, then the wooden shelves and their books
+	# knocking against each other as they rattle and settle.
+	stomp = voice("sine", slide(110, 42, 100, 0.6), envelope(0.006, 0.05, 0.22))
+	boom = lowpass(lowpass(voice("noise", 200, envelope(0.004, 0.03, 0.1), vol=0.6), 350), 350)
+	heel = ding(210, 0.12, 0.6, ((1, 1.0), (2.3, 0.4), (3.7, 0.2)), "tri")
+	scuff = highpass(lowpass(voice("noise", 1500, envelope(0.002, 0.01, 0.04), vol=0.35), 2500), 700)
+	parts = [(0, stomp), (0, boom), (0, heel), (0, scuff)]
+	t = 0.09
+	for i in range(14):
+		fade = 1 - i / 15
+		wood = ding(rng.uniform(380, 720), 0.07, 0.5 * fade, ((1, 1.0), (2.4, 0.35)), "tri")
+		parts.append((t, lowpass(wood, 2000)))
+		if i % 4 == 1:
+			parts.append((t + 0.012, lowpass(voice("noise", 600, envelope(0.0, 0.01, 0.04), vol=0.25 * fade), 900)))
+		t += rng.uniform(0.03, 0.05)
+	return normalize(mix(*parts), -3)
+
+
 OVERLAY_EFFECTS = [
 	"librarian_steps", "lights_up", "book_fall", "crumbs", "door_unlock", "box_open", "bucket",
 	"straw_rustle", "key_toss", "cabinet_open", "keypad_beep", "dial_lock", "folio_open",
-	"door_buzz", "plug_in", "books_shelve", "mouse_squeak",
+	"door_buzz", "plug_in", "books_shelve", "mouse_squeak", "shelf_rattle",
 ]
 
 
