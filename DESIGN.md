@@ -368,10 +368,10 @@ Room id `archives`. Lamp, no candle cost. Temporary story text. Page 6.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Turn the nearest crank | | `tried_crank` | one notch, clunk |
+| Turn the nearest crank (flavor) | | `tried_crank` | one notch, clunk; the floor plan would show which banks to move |
 | Look at the cart | | `saw_brake` | the brake is on |
 | Release the brake | `saw_brake` | `cart_unbraked` | the cart rolls |
-| Study the floor plan (minigame `slide_shelves`, cart `locked_until` `cart_unbraked`) | `tried_crank` | on success `aisle_open` | clear a walkway to the door |
+| Study the floor plan (minigame `slide_shelves`, cart `locked_until` `cart_unbraked`) | | on success `aisle_open` | clear a walkway to the door; the cart must move, so the brake is needed |
 | Open the manuscript box | `aisle_open` | `opened_box` | the page |
 | Open the door (exit) | `opened_box` | `door_open` (exit flag) | light |
 | Try the door (repeatable) | forbids `aisle_open` | | a bank of shelving in the way |
