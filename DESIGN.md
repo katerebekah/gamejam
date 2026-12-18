@@ -408,10 +408,12 @@ Difficulty lives in these settings. The minigames stream may add settings; docum
 
 | Type | Settings |
 | --- | --- |
-| all | `wrong_cost`: candle units a wrong move burns (default 1) |
-| `light_search` | `target`: what you're looking for, such as `"key"` or `"crumbs"`. `decoys`: how many decoy things hide in the clutter. `area`: `[x, y, width, height]` of the search area in screen pixels, default the room above the text box. `background`: asset id to search over, default the room's |
-| `sequence` | `items`: the words in the right order, such as `["Once", "upon", "a", "time", "there"]`; its length is the sequence length. `shuffle`: show them in random order (default true) |
-| `correct_story` | `speaker`: who tells it (`librarian`). `pages`: a list of `{"says", "options", "answer", "wrong_line"}`, where `says` is her line with the wrong detail, `options` the three choices, `answer` the right one, and `wrong_line` her reply to a wrong pick ("Hm, no...") |
+| all | `wrong_cost`: candle units a wrong move burns (default 1). Every minigame has a Back button (top right), and Escape also steps out with `finish(false)` |
+| `light_search` | `target`: `"key"` (default) or `"crumbs"`. `decoys`: how many decoy things hide in the clutter (default 3). `area`: `[x, y, width, height]` of the search area in screen pixels (default `[8, 16, 304, 100]`). `background`: asset id to search over (default none). `speed`: how fast the arrow keys move the light, in pixels per second (default 90) |
+| `sequence` | `items`: the words in the right order, such as `["Once", "upon", "a", "time", "there"]`; its length is the sequence length. `shuffle`: show them in random order (default true). `prompt`: the line above the screens (default "Wake the screens the way a story wakes.") |
+| `correct_story` | `speaker`: who tells it (`librarian`). `prompt`: the line above the options (default "That's not right. It was..."). `pages`: a list of `{"says", "options", "answer", "wrong_line", "right_line"}`, where `says` is her line with the wrong detail, `options` the three choices, `answer` the right one, `wrong_line` her reply to a wrong pick (default "Hm, no..."), and `right_line` her optional reply to a right pick |
+
+Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minigames stream. Open one with `?room=test_<type>`.
 
 ### Screen contract
 
