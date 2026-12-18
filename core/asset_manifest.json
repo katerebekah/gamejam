@@ -10,7 +10,7 @@
     "bg_conference": {"path": "res://assets/art/backgrounds/bg_conference.png", "size": [320, 180], "note": "Conference room (stretch)"},
     "bg_fiction": {"path": "res://assets/art/backgrounds/bg_fiction.png", "size": [320, 180], "note": "Fiction room (stretch)"},
     "bg_nonfiction": {"path": "res://assets/art/backgrounds/bg_nonfiction.png", "size": [320, 180], "note": "Non-fiction room (stretch), folio closed"},
-    "bg_gallery": {"path": "res://assets/art/backgrounds/bg_gallery.png", "size": [320, 180], "note": "Exhibition gallery: three cases, the framed picture left plain at [104,15,112,39], drawn fully lit"},
+    "bg_gallery": {"path": "res://assets/art/backgrounds/bg_gallery.png", "size": [320, 180], "note": "Exhibition gallery: three cases (saucer, comb, key) and a framed picture of three empty arches (pond, stumps, gate) at [104,15,112,39], drawn fully lit"},
     "bg_archives": {"path": "res://assets/art/backgrounds/bg_archives.png", "size": [320, 180], "note": "Archives: compact shelving, one bank slid across the aisle, drawn fully lit"},
     "bg_office": {"path": "res://assets/art/backgrounds/bg_office.png", "size": [320, 180], "note": "Librarian's office: sloping desk, empty blotter, the library scale model on the desk's right (drawer closed), pigeonholes, door; drawn fully lit"}
   },
