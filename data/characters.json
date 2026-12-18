@@ -2,7 +2,7 @@
   "librarian": {"name": "The Librarian", "portraits": {"neutral": "portrait_librarian", "smiling": "portrait_librarian_smiling"}, "blip_pitch": 1.0},
   "voice": {"name": "A voice", "portraits": {}, "blip_pitch": 1.0},
   "gretel": {"name": "Gretel", "portraits": {"neutral": "portrait_gretel"}, "blip_pitch": 1.4},
-  "rumpelstiltskin": {"name": "The little man", "portraits": {"neutral": "portrait_rumpelstiltskin"}, "blip_pitch": 1.7},
+  "rumpelstiltskin": {"name": "The little man", "portraits": {"neutral": "portrait_rumpelstiltskin", "arms": "portrait_rumpelstiltskin_arms", "gloat": "portrait_rumpelstiltskin_gloat", "furious": "portrait_rumpelstiltskin_furious", "stomp": "portrait_rumpelstiltskin_stomp"}, "blip_pitch": 1.7},
   "nancy_drew": {"name": "Nancy Drew", "portraits": {"neutral": "portrait_nancy_drew"}, "blip_pitch": 1.2},
   "aladdin": {"name": "Aladdin", "portraits": {"neutral": "portrait_aladdin"}, "blip_pitch": 0.9},
   "holmes": {"name": "Sherlock Holmes", "portraits": {"neutral": "portrait_holmes"}, "blip_pitch": 1.0},
