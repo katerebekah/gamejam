@@ -13,6 +13,7 @@
   "actions": [
     {
       "id": "open_holmes",
+      "repeatable": true,
       "retires": ["at_dracula"],
       "hotspot": [98, 38, 40, 30],
       "sets": ["met_holmes"],
@@ -28,6 +29,7 @@
     },
     {
       "id": "open_jo",
+      "repeatable": true,
       "retires": ["at_dracula"],
       "hotspot": [212, 74, 32, 32],
       "sets": ["met_jo"],
@@ -43,6 +45,7 @@
     },
     {
       "id": "open_anne",
+      "repeatable": true,
       "retires": ["at_dracula"],
       "hotspot": [170, 74, 30, 32],
       "sets": ["met_anne"],
@@ -58,6 +61,7 @@
     },
     {
       "id": "open_silver",
+      "repeatable": true,
       "sets": ["met_silver"],
       "retires": ["at_dracula"],
       "hotspot": [192, 38, 30, 30],
@@ -88,6 +92,7 @@
     },
     {
       "id": "open_quixote",
+      "repeatable": true,
       "retires": ["at_dracula"],
       "hotspot": [80, 74, 32, 32],
       "forbids": ["lamp_down"],
@@ -96,7 +101,7 @@
       "speaker": "don_quixote",
       "text": [
         {"speaker": "", "text": "A thin old knight clanks out, a barber's basin on his head for a helmet."},
-        "The word? It rhymes with what every knight seeks! FAME!",
+        "The word? It rhymes with what every knight must make for himself. A name!",
         "I have sought it in a hundred battles! Mostly with windmills, but the principle stands!",
         {"speaker": "", "text": "He levels his lance at a book cart."}
       ]
