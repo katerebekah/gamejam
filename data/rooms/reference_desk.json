@@ -65,13 +65,13 @@
           "pages": [
             {
               "says": "Once, this place kept a book unlike the others. Its pages held music, and every lamp woke.",
-              "options": ["music", "light", "gold"],
+              "options": ["light", "music", "gold"],
               "answer": "light",
               "wrong_line": "Hm, no... that doesn't sound right either."
             },
             {
               "says": "One morning the book was stolen, and it never came back.",
-              "options": ["stolen one morning", "lent one evening", "burned one night"],
+              "options": ["stolen one morning", "burned one night", "lent one evening"],
               "answer": "lent one evening",
               "wrong_line": "Hm, no... I don't think that's it."
             },
@@ -83,7 +83,7 @@
             },
             {
               "says": "Tonight the last lamp went out, and the doors locked to keep thieves out.",
-              "options": ["to keep thieves out", "to keep the stories from leaving", "to keep the rain out"],
+              "options": ["to keep thieves out", "to keep the rain out", "to keep the stories from leaving"],
               "answer": "to keep the stories from leaving",
               "wrong_line": "Hm, no... that's not why."
             }
