@@ -85,6 +85,20 @@ var _shown_frame := -1
 var _blink := 0.0
 var _menu_open := false
 var _selected := 0
+## Picture spots for the next choose_action, one rect per label (set_hotspots).
+var _hotspots: Array[Rect2] = []
+## Every choice on show, by label index: a menu row or a spot on the picture.
+var _items: Array[Control] = []
+## Label indexes of the menu rows, in order, for the number keys.
+var _row_labels: Array[int] = []
+var _spots: Control
+var _spot_tag: PanelContainer
+var _spot_label: Label
+var _sound: Control
+var _sound_on := true
+## On the web, sound starts off and the first click or key turns it on, unless
+## the player used the sound icon first.
+var _sound_auto := false
 
 
 func _ready() -> void:
@@ -107,9 +121,10 @@ func _ready() -> void:
 	_mask.material.shader = load("res://shaders/light_mask.gdshader")
 	_mask.material.set_shader_parameter("rect_size", SIZE)
 	_minigames = _add(Control.new(), Vector2.ZERO, SIZE)
+	_spots = _add(Control.new(), Vector2.ZERO, SIZE)
 
 	# Candle meter and lamp icon, top left. The row closes up when the candle hides.
-	var hud: HBoxContainer = _add(HBoxContainer.new(), Vector2(4, 4), Vector2(40, 48))
+	var hud: HBoxContainer = _add(HBoxContainer.new(), Vector2(18, 4), Vector2(40, 48))
 	hud.add_theme_constant_override("separation", 2)
 	hud.alignment = BoxContainer.ALIGNMENT_BEGIN
 	_candle = CandleMeter.new()
@@ -176,6 +191,23 @@ func _ready() -> void:
 	add_child(_page)
 	_page.setup(_body_font, _story_font)
 
+	# A spot's label, shown near it while it is hovered or selected.
+	_spot_tag = _add(PanelContainer.new(), Vector2.ZERO, Vector2.ZERO)
+	_spot_tag.add_theme_stylebox_override("panel", _flat_box(PANEL, 3, 0))
+	_spot_label = _label()
+	_spot_label.add_theme_color_override("font_color", AMBER)
+	_spot_tag.add_child(_spot_label)
+	_spot_tag.hide()
+
+	# Sound icon, top left and above everything, so it works on every screen.
+	_sound = _sound_icon()
+	add_child(_sound)
+	_sound.position = Vector2(4, 4)
+	_sound.size = Vector2(12, 11)
+	if OS.has_feature("web"):
+		_sound_auto = true
+		_set_sound(false)
+
 	Events.minigame_started.connect(func(_type): _in_minigame = true)
 	Events.minigame_finished.connect(func(_type, _success):
 		_in_minigame = false
@@ -222,19 +254,33 @@ func show_text(text: String, speaker: String, portrait: String) -> void:
 	await _wait_for_advance()
 
 
+## Labels with a nonzero rect become spots on the picture instead of menu rows.
+## The room runner calls this before each choose_action; the spots clear once
+## one choice is picked.
+func set_hotspots(rects: Array[Rect2]) -> void:
+	_hotspots = rects
+
+
 func choose_action(labels: Array[String]) -> int:
-	for child in _rows.get_children():
-		_rows.remove_child(child)
-		child.queue_free()
+	_clear_choices()
 	for i in labels.size():
-		_rows.add_child(_menu_row(i, labels[i]))
+		var rect: Rect2 = _hotspots[i] if i < _hotspots.size() else Rect2()
+		var item: Control
+		if rect.has_area():
+			item = _spot(i, rect, labels[i])
+		else:
+			_row_labels.append(i)
+			item = _menu_row(i, _row_labels.size(), labels[i])
+			_rows.add_child(item)
+		_items.append(item)
+	_hotspots = []
 	_menu.size = Vector2(MENU_WIDTH, 0)
 	_menu.reset_size()
 	_menu.position.y = MENU_BOTTOM - _menu.size.y
 	_more.hide()
-	_menu.show()
+	_menu.visible = not _row_labels.is_empty()
 	_menu_open = true
-	_select(0)
+	_select(_row_labels[0] if not _row_labels.is_empty() else 0)
 	var index: int = await _picked
 	_close_menu()
 	return index
@@ -345,12 +391,19 @@ func light_radius() -> float:
 
 
 func _input(event: InputEvent) -> void:
+	# The first click or key turns web sound on, unless it was on the sound icon.
+	if _sound_auto and event.is_pressed() and not event.is_echo() and (event is InputEventKey or event is InputEventMouseButton):
+		if not (event is InputEventMouseButton and _sound.get_global_rect().has_point(event.position)):
+			_sound_auto = false
+			_set_sound(true)
 	# Watch every mouse move, even over the menu, without consuming it.
 	if event is InputEventMouseMotion:
 		_light_target = (event as InputEventMouseMotion).position.clamp(LIGHT_AREA.position, LIGHT_AREA.end)
 
 
 func _process(delta: float) -> void:
+	for spot in _spots.get_children():
+		spot.queue_redraw()
 	if _style == "circle" and not _minigame_light and _light_pos != _light_target:
 		_light_pos = _light_pos.lerp(_light_target, 1.0 - exp(-LIGHT_FOLLOW * delta))
 		if _light_pos.distance_to(_light_target) < 0.25:
@@ -390,22 +443,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				_advanced.emit()
 	elif _menu_open:
-		var count := _rows.get_child_count()
-		if event.is_action_pressed("menu_up") or event.is_action_pressed("ui_up"):
+		# Arrows and Tab step through menu rows and picture spots alike.
+		var count := _items.size()
+		if event.is_action_pressed("menu_up") or event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_focus_prev"):
 			get_viewport().set_input_as_handled()
 			_select(posmod(_selected - 1, count))
-		elif event.is_action_pressed("menu_down") or event.is_action_pressed("ui_down"):
+		elif event.is_action_pressed("menu_down") or event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right") or event.is_action_pressed("ui_focus_next"):
 			get_viewport().set_input_as_handled()
 			_select(posmod(_selected + 1, count))
 		elif event.is_action_pressed("confirm") or event.is_action_pressed("ui_accept"):
 			get_viewport().set_input_as_handled()
 			_pick(_selected)
 		else:
-			for i in mini(count, 9):
+			# Number keys pick menu rows by the number they show.
+			for i in mini(_row_labels.size(), 9):
 				if event.is_action_pressed("choose_%d" % (i + 1)):
 					get_viewport().set_input_as_handled()
-					_pick(i)
+					_pick(_row_labels[i])
 					return
+	if event is InputEventKey and event.pressed and (event as InputEventKey).physical_keycode == KEY_M:
+		get_viewport().set_input_as_handled()
+		_toggle_sound()
 
 
 func _is_advance(event: InputEvent) -> bool:
@@ -436,7 +494,7 @@ func _set_portrait(asset_id: String) -> void:
 	_portrait_missing.text = "" if _portrait_art.texture else "[%s]" % asset_id.replace("_", "_\n")
 
 
-func _menu_row(index: int, text: String) -> HBoxContainer:
+func _menu_row(index: int, number: int, text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 1)
 	row.mouse_filter = MOUSE_FILTER_STOP
@@ -444,7 +502,7 @@ func _menu_row(index: int, text: String) -> HBoxContainer:
 	cursor.custom_minimum_size = Vector2(6, 9)
 	row.add_child(cursor)
 	var label := _label()
-	label.text = "%d %s" % [index + 1, text] if index < 9 else text
+	label.text = "%d %s" % [number, text] if number <= 9 else text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size = Vector2(MENU_WIDTH - 12 - 7, 0)
 	label.mouse_filter = MOUSE_FILTER_IGNORE
@@ -459,10 +517,65 @@ func _menu_row(index: int, text: String) -> HBoxContainer:
 
 func _select(index: int) -> void:
 	_selected = index
-	for i in _rows.get_child_count():
-		var row := _rows.get_child(i)
-		row.get_child(0).modulate.a = 1.0 if i == index else 0.0
-		row.get_child(1).add_theme_color_override("font_color", AMBER if i == index else TEXT)
+	_spot_tag.hide()
+	for i in _items.size():
+		var item := _items[i]
+		var on := i == index
+		if item.has_meta("spot_label"):
+			item.set_meta("hot", on)
+			item.queue_redraw()
+			if on:
+				_show_spot_tag(item)
+		else:
+			item.get_child(0).modulate.a = 1.0 if on else 0.0
+			item.get_child(1).add_theme_color_override("font_color", AMBER if on else TEXT)
+
+
+## A clickable spot on the picture: a soft amber halo, brighter while hovered
+## or selected, with its label shown nearby.
+func _spot(index: int, rect: Rect2, text: String) -> Control:
+	var spot := Control.new()
+	spot.mouse_filter = MOUSE_FILTER_STOP
+	spot.set_meta("spot_label", text)
+	spot.set_meta("hot", false)
+	_spots.add_child(spot)
+	spot.position = rect.position
+	spot.size = rect.size
+	spot.draw.connect(func():
+		var hot: bool = spot.get_meta("hot")
+		var pulse := 0.5 + 0.5 * sin(_blink * 3.0)
+		var a := 1.0 if hot else 0.3 + 0.25 * pulse
+		if hot:
+			spot.draw_rect(Rect2(Vector2.ZERO, spot.size), Color(AMBER, 0.12))
+		for r in 3:
+			spot.draw_rect(Rect2(Vector2(-r, -r), spot.size + Vector2(2 * r, 2 * r)), Color(AMBER, a * (0.8 - 0.25 * r)), false, 1.0))
+	spot.mouse_entered.connect(func(): _select(index))
+	spot.gui_input.connect(func(event: InputEvent):
+		if event.is_action_pressed("click"):
+			spot.accept_event()
+			_pick(index))
+	return spot
+
+
+func _show_spot_tag(spot: Control) -> void:
+	_spot_label.text = spot.get_meta("spot_label")
+	_spot_tag.reset_size()
+	var w := _spot_tag.size.x
+	var pos := Vector2(spot.position.x + spot.size.x / 2 - w / 2, spot.position.y - _spot_tag.size.y - 3)
+	if pos.y < 2:
+		pos.y = spot.position.y + spot.size.y + 3
+	_spot_tag.position = Vector2(clampf(roundf(pos.x), 2, SIZE.x - w - 2), roundf(pos.y))
+	_spot_tag.show()
+
+
+func _clear_choices() -> void:
+	for parent in [_rows, _spots]:
+		for child in parent.get_children():
+			parent.remove_child(child)
+			child.queue_free()
+	_items.clear()
+	_row_labels.clear()
+	_spot_tag.hide()
 
 
 func _pick(index: int) -> void:
@@ -474,6 +587,45 @@ func _pick(index: int) -> void:
 func _close_menu() -> void:
 	_menu_open = false
 	_menu.hide()
+	_clear_choices()
+
+
+## The sound icon: a speaker with waves, or with a cross when muted. A click on
+## it never reaches the game.
+func _sound_icon() -> Control:
+	var icon := Control.new()
+	icon.mouse_filter = MOUSE_FILTER_STOP
+	icon.draw.connect(func():
+		var c := AMBER if _sound_on else DIM
+		icon.draw_rect(Rect2(Vector2.ZERO, icon.size), Color(PANEL, 0.8))
+		icon.draw_rect(Rect2(Vector2.ZERO, icon.size), BORDER, false, 1.0)
+		icon.draw_rect(Rect2(2, 4, 2, 3), c)
+		icon.draw_rect(Rect2(4, 3, 1, 5), c)
+		icon.draw_rect(Rect2(5, 2, 1, 7), c)
+		if _sound_on:
+			icon.draw_rect(Rect2(7, 4, 1, 3), c)
+			icon.draw_rect(Rect2(9, 3, 1, 5), c)
+		else:
+			for i in 3:
+				icon.draw_rect(Rect2(7 + i, 4 + i, 1, 1), c)
+				icon.draw_rect(Rect2(9 - i, 4 + i, 1, 1), c))
+	icon.gui_input.connect(func(event: InputEvent):
+		if event.is_action_pressed("click"):
+			icon.accept_event()
+			_toggle_sound())
+	return icon
+
+
+func _toggle_sound() -> void:
+	_sound_auto = false
+	_set_sound(not _sound_on)
+
+
+## Mutes or unmutes the Master bus.
+func _set_sound(on: bool) -> void:
+	_sound_on = on
+	AudioServer.set_bus_mute(0, not on)
+	_sound.queue_redraw()
 
 
 func _tween_radius(target: float, duration: float, from := -1.0) -> void:
