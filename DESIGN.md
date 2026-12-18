@@ -527,7 +527,7 @@ The rain ambience starts by itself and loops all game. Browsers start audio only
 | UI | `assets/art/ui/<id>.png` | text box 312×56, menu 112×96, candle 16×48, lamp 16×16 | `ui_textbox`, `ui_menu`, `ui_candle`, `ui_lamp` |
 | Music (looping .ogg) | `audio/music/<id>.ogg` | | `music_title`; `music_<room>_<layer>` for room `closet`, `computer_bank`, `childrens`, `reference_desk` and layer `dark`, `candle`, `lamp`, `lit`; `music_<room>_<layer>` for the lamp-lit stretch rooms `conference`, `fiction`, `nonfiction` and layer `dark`, `candle`, `lamp` (their lit layer falls back to `music_lit`); `music_dark`, `music_candle`, `music_lamp`, `music_lit` as the fallback for rooms without their own version |
 | Ambience (looping .ogg) | `audio/ambience/rain.ogg` | | `rain` |
-| Effects (.wav) | `audio/sfx/<id>.wav` | | `match_strike`, `candle_tick`, `book_open`, `page_rustle`, `screen_on`, `wrong`, `lock_click`, `desk_bell`, `wind_gust`, `window_close` |
+| Effects (.wav) | `audio/sfx/<id>.wav` | | `match_strike`, `candle_tick`, `book_open`, `page_rustle`, `screen_on`, `wrong`, `lock_click`, `desk_bell`, `wind_gust`, `window_close`, `librarian_steps`, `lights_up`, `book_fall`, `crumbs`, `door_unlock`, `box_open`, `bucket`, `straw_rustle`, `key_toss`, `cabinet_open`, `keypad_beep`, `dial_lock`, `folio_open`, `door_buzz`, `plug_in`, `books_shelve` |
 | Text blip (.wav) | `audio/blips/blip.wav` | | `blip`, pitched per character |
 
 Commit the `.import` file Godot writes next to each new asset.
