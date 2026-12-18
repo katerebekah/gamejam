@@ -18,6 +18,7 @@
   "actions": [
     {
       "id": "feel_floor",
+      "hotspot": [60, 113, 200, 7],
       "label": "Feel the floor",
       "sets": ["found_bucket"],
       "text": [
@@ -46,6 +47,7 @@
     },
     {
       "id": "feel_walls",
+      "hotspot": [0, 0, 38, 100],
       "label": "Feel the walls",
       "requires": ["standing"],
       "sets": ["found_shelf"],
@@ -57,6 +59,7 @@
     },
     {
       "id": "stand_on_bucket",
+      "hotspot": [16, 104, 44, 16],
       "label": "Stand on the bucket",
       "requires": ["found_bucket", "standing"],
       "sets": ["has_match"],
@@ -68,6 +71,7 @@
     },
     {
       "id": "search_shelf",
+      "hotspot": [42, 46, 218, 34],
       "label": "Search the shelf",
       "requires": ["found_shelf"],
       "sets": ["has_candle"],
@@ -78,6 +82,7 @@
     },
     {
       "id": "light_candle",
+      "hotspot": [80, 17, 48, 25],
       "label": "Light the candle",
       "requires": ["has_candle", "has_match"],
       "sets": ["candle_lit"],
@@ -92,6 +97,7 @@
     },
     {
       "id": "search_for_key",
+      "hotspot": [42, 8, 218, 108],
       "label": "Search by candlelight",
       "requires": ["candle_lit"],
       "forbids": ["candle_out"],
@@ -120,6 +126,7 @@
     },
     {
       "id": "light_another",
+      "hotspot": [80, 17, 48, 25],
       "label": "Light another candle",
       "requires": ["candle_out"],
       "retires": ["candle_out"],
@@ -135,6 +142,7 @@
     },
     {
       "id": "unlock_door",
+      "hotspot": [264, 8, 52, 80],
       "label": "Try the door",
       "requires": ["has_key"],
       "sets": ["door_open"],
@@ -146,6 +154,7 @@
     },
     {
       "id": "try_door",
+      "hotspot": [264, 8, 52, 80],
       "label": "Try the door",
       "forbids": ["has_key"],
       "repeatable": true,
