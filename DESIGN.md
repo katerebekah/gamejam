@@ -222,7 +222,7 @@ Bench (for flavor books or a weekend second pass): the troll from Three Billy Go
 
 ## Choice graphs
 
-Kate drew one graph per core room; the images are in `docs/graphs/`. An arrow means *unlocks*, and an action with two arrows coming in needs both. Flavor actions unlock nothing, but in candle rooms they still burn a unit. Every room also has Try the door (repeatable, stays locked until the exit). The stretch rooms get graphs when they're built.
+Kate drew one graph per core room; the images are in `docs/graphs/`. An arrow means *unlocks*, and an action with two arrows coming in needs both. Flavor actions unlock nothing, but in candle rooms they still burn a unit. Every room also has Try the door (repeatable, stays locked until the exit). The stretch rooms' graphs are written out below from the rooms stream's room files.
 
 Each table lists the menu actions in the graph. **Requires** and **Sets** use suggested flag names; the rooms and story stream may rename them. The gist is the graph's own wording; the stream writes the full text.
 
@@ -289,6 +289,54 @@ Opening: "Low shelves, tiny chairs": it's a library. This is the first time the 
 | A book falls open | `door_unlocked` | `lamp_offered`; sound `book_open` | Aladdin offers his lamp (speaker `aladdin`) |
 | Take the lamp (exit) | `lamp_offered` | `took_lamp` (exit flag); `lamp`: true; light becomes `lamp` | yours to keep; page 3 inside (room `page` is 3) |
 | Try the door (repeatable) | forbids `door_unlocked` | | locked |
+
+### Room 4: Conference room
+
+Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and that date is the door code. Page 4.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Read the corkboard | | `read_board` | notices a century deep; some stamped THE BOOK OF LAMPS |
+| The yellowed notice | `read_board` | | red stamp: sent 1951, due October 1926 |
+| The plain notice (flavor) | `read_board` | | a bird guide, due 1963 |
+| The cream notice | `read_board` | | red stamp: sent 1987, due 1926 |
+| The torn notice (flavor) | `read_board` | | Treasure Island, due 2002 |
+| The white notice | `read_board` | | red stamp: sent 2019, due 1926, signed the Librarian |
+| Open the filing cabinet (flavor) | | | carbon copies of every notice |
+| Use the keypad (minigame `code_lock`, digits, answer 1926, wrong moves cost 0) | `read_board` | on success `door_open` (exit flag); sound `lock_click` | "When was it due?" |
+| Try the door (repeatable) | forbids `door_open` | | locked |
+
+### Room 5: Fiction
+
+Room id `fiction`. Lamp, no candle cost. Holmes, Jo and Anne tell the truth; Silver, Dracula and Quixote lie. Holmes says the word ends in T and names whom to trust, Jo says it starts with L, and Anne says it's what you carry. The liars offer GOLD, NIGHT and GIANT. The answer is LIGHT. Page 5.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Open Sherlock Holmes | forbids `lamp_down` | | ends in T; trust Jo and Anne, not the others |
+| Open Little Women | forbids `lamp_down` | | it begins with L |
+| Open Anne of Green Gables | forbids `lamp_down` | | the thing you're carrying |
+| Open Treasure Island | forbids `lamp_down` | | lie: GOLD |
+| Open Dracula | forbids `lamp_down` | `met_dracula` | lie: NIGHT; put the lamp down |
+| Open Don Quixote | forbids `lamp_down` | | lie: GIANT |
+| Set the lamp down (repeatable) | `met_dracula`; forbids `lamp_down` | `lamp_down`; light becomes `dark` | Dracula's trap |
+| Pick up the lamp (repeatable) | `lamp_down` | retires `lamp_down`; light becomes `lamp` | light back |
+| Turn the dials (minigame `code_lock`, letters, answer LIGHT, wrong moves cost 0) | forbids `lamp_down` | on success `door_open` (exit flag); sound `lock_click` | five letters |
+| Try the door (repeatable) | forbids `door_open` | | locked |
+
+### Room 6: Non-fiction
+
+Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 6.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Read the nameplates | | `read_plates` | FRANKLIN · DARWIN · AUDUBON; "how long, and how many" |
+| Open Franklin's Autobiography | | `met_franklin` | founded a lending library in 1731 |
+| Ask Franklin about the dials (flavor) | `met_franklin`, `read_plates` | | four dials are his year |
+| Open The Voyage of the Beagle | | | five years at sea |
+| Open Birds of America | | | four volumes, every bird life-size |
+| Look in the specimen case (flavor) | | | beetles and a blue feather |
+| Turn the dials (minigame `code_lock`, digits, answer 173154, wrong moves cost 0) | `read_plates` | on success `door_open` (exit flag); sound `lock_click` | six dials |
+| Try the door (repeatable) | forbids `door_open` | | locked |
 
 ### Room 7: Reference desk
 
