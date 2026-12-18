@@ -87,7 +87,7 @@
       "text": "You set your hand on the first cold face. A story wakes with four words.",
       "minigame": {
         "type": "sequence",
-        "settings": {"items": ["Once", "upon", "a", "time"], "layout": ["upon", "Once", "time", "a"], "wrong_cost": 1},
+        "settings": {"items": ["Once", "upon", "a", "time"], "layout": ["upon", "Once", "time", "a"], "screens": [[29, 56, 20, 14], [72, 56, 20, 14], [114, 56, 20, 14], [157, 56, 20, 14]], "wrong_cost": 1},
         "sets": ["screens_awake"],
         "sfx": "lock_click",
         "text": [
