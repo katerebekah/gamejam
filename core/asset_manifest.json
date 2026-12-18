@@ -120,7 +120,23 @@
     "lock_click": {"path": "res://audio/sfx/lock_click.wav"},
     "desk_bell": {"path": "res://audio/sfx/desk_bell.wav"},
     "wind_gust": {"path": "res://audio/sfx/wind_gust.wav", "note": "Reference desk: a gust through the open window, papers fluttering; plays each time the mess blows back"},
-    "window_close": {"path": "res://audio/sfx/window_close.wav", "note": "Reference desk: a heavy old window thuds shut and the rain goes muffled"}
+    "window_close": {"path": "res://audio/sfx/window_close.wav", "note": "Reference desk: a heavy old window thuds shut and the rain goes muffled"},
+    "librarian_steps": {"path": "res://audio/sfx/librarian_steps.wav", "note": "Story overlay: Soft footsteps as the Librarian appears"},
+    "lights_up": {"path": "res://audio/sfx/lights_up.wav", "note": "Story overlay: A warm swell as the lamps come on"},
+    "book_fall": {"path": "res://audio/sfx/book_fall.wav", "note": "Story overlay: A book thumping open on the floor; also Aladdin's book"},
+    "crumbs": {"path": "res://audio/sfx/crumbs.wav", "note": "Story overlay: A tiny crunch of crumbs"},
+    "door_unlock": {"path": "res://audio/sfx/door_unlock.wav", "note": "Story overlay: A heavy lock turning, for the children's door"},
+    "box_open": {"path": "res://audio/sfx/box_open.wav", "note": "Story overlay: Cardboard flaps folded back"},
+    "bucket": {"path": "res://audio/sfx/bucket.wav", "note": "Story overlay: A tin bucket set upright"},
+    "straw_rustle": {"path": "res://audio/sfx/straw_rustle.wav", "note": "Story overlay: Dry straw rustling"},
+    "key_toss": {"path": "res://audio/sfx/key_toss.wav", "note": "Story overlay: A key clinking on the floor"},
+    "cabinet_open": {"path": "res://audio/sfx/cabinet_open.wav", "note": "Story overlay: A metal drawer rolling out"},
+    "keypad_beep": {"path": "res://audio/sfx/keypad_beep.wav", "note": "Story overlay: A green accept beep"},
+    "dial_lock": {"path": "res://audio/sfx/dial_lock.wav", "note": "Story overlay: Tumblers clicking, the lock springs open"},
+    "folio_open": {"path": "res://audio/sfx/folio_open.wav", "note": "Story overlay: A heavy folio opening flat"},
+    "door_buzz": {"path": "res://audio/sfx/door_buzz.wav", "note": "Story overlay: A short red-light denial buzz"},
+    "plug_in": {"path": "res://audio/sfx/plug_in.wav", "note": "Story overlay: A plug pushed into a socket"},
+    "books_shelve": {"path": "res://audio/sfx/books_shelve.wav", "note": "Story overlay: Books sliding onto a shelf"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
