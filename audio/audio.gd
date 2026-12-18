@@ -7,6 +7,10 @@ extends Node
 ## The theme is four stems that loop in sync from the first set_music_layer call:
 ## music_dark, music_candle, music_lamp, music_lit. Each light phase fades in its
 ## stem and every stem below it, so the theme builds with the light.
+## Each room has its own version, music_<room>_<layer>, which starts when the room
+## is entered; a room without one (such as a test room) plays the default stems.
+## The title song, music_title, plays from startup until a game starts, and again
+## from the end of the game.
 ## The music and rain loop by their import settings. audio/tools/make_audio.py
 ## makes every sound file.
 
@@ -25,6 +29,10 @@ var _sfx: Array[AudioStreamPlayer] = []
 var _next_sfx := 0
 var _music: Array[AudioStreamPlayer] = []
 var _music_fade: Tween
+## The room whose version of the theme is loaded, "" for the default.
+var _version := ""
+var _title: AudioStreamPlayer
+var _title_fade: Tween
 var _rain: AudioStreamPlayer
 var _blip: AudioStreamPlayer
 var _layer := ""
@@ -51,6 +59,11 @@ func _ready() -> void:
 		_rain.play()
 	_blip = _player(_sounds.get("blip"))
 	_blip.max_polyphony = 2
+	_title = _player(_sounds.get("music_title"))
+	_play_title(true)
+	Events.game_started.connect(_play_title.bind(false))
+	Events.game_ended.connect(_play_title.bind(true))
+	Events.room_entered.connect(_set_version)
 
 
 ## Plays a sound effect by manifest id, such as "match_strike" or "wrong".
@@ -90,6 +103,43 @@ func play_blip(speaker: String) -> void:
 	_last_blip_ms = now
 	_blip.pitch_scale = Content.character(speaker).blip_pitch
 	_blip.play()
+
+
+## Fades the title song in and the theme out, or the other way round.
+func _play_title(on: bool) -> void:
+	if _title_fade:
+		_title_fade.kill()
+	_title_fade = create_tween().set_parallel()
+	if on:
+		# The next game's first light phase starts the theme again from the top.
+		_layer = ""
+		if _music_fade:
+			_music_fade.kill()
+		for p in _music:
+			_title_fade.tween_property(p, "volume_linear", 0.0, FADE)
+		_title_fade.chain().tween_callback(func():
+			for p in _music:
+				p.stop())
+		if _title.stream and not _title.playing:
+			_title.volume_linear = 1.0
+			_title.play()
+	elif _title.playing:
+		_title_fade.tween_property(_title, "volume_linear", 0.0, FADE)
+		_title_fade.chain().tween_callback(_title.stop)
+
+
+## Loads a room's version of the theme, keeping each layer's current volume.
+func _set_version(room_id: String) -> void:
+	var version := room_id if _sounds.has("music_%s_dark" % room_id) else ""
+	if version == _version:
+		return
+	_version = version
+	var prefix := "music_%s_" % version if version else "music_"
+	var playing := _music[0].playing
+	for i in _music.size():
+		_music[i].stream = _sounds.get(prefix + LAYERS[i], _sounds.get("music_" + LAYERS[i]))
+		if playing and _music[i].stream:
+			_music[i].play()
 
 
 func _player(stream: AudioStream) -> AudioStreamPlayer:

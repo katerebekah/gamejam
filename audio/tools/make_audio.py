@@ -1,5 +1,5 @@
-"""Makes every sound in Illustro: the effects, the text blip, the four music
-layers, and the rain loop. Run from the repository root:
+"""Makes every sound in Illustro: the effects, the text blip, the title song,
+the four music layers in a version for each room, and the rain loop. Run from the repository root:
 
     uv run --with numpy python audio/tools/make_audio.py RAIN_SOURCE.ogg
 
@@ -7,8 +7,9 @@ Effects and the blip come from a small sfxr-style retro sound generator (wave
 type, envelope with punch, frequency slide, vibrato, low- and high-pass filter),
 defined in the "Generator" section. The theme is written note by note in the
 "Theme" section and rendered as four stems that play in sync and build with the
-light: dark (a quiet, muffled lo-fi tune), candle (+ the melody on one pulse voice), lamp
-(+ bass and broken chords), lit (+ harmony, sparkle, and drums).
+light: dark (a quiet, muffled lo-fi tune), candle (+ the melody on one lead),
+lamp (+ bass and broken chords), lit (+ harmony, sparkle, and drums). VERSIONS
+gives each room its own key, tempo, and lead instrument.
 
 Rain source: "Rain" by ezwa, pdsounds.org record 682, released into the public
 domain (no credit needed): https://commons.wikimedia.org/wiki/File:Rain_(1).ogg
@@ -140,7 +141,7 @@ def write_ogg(path, x):
 	data = (np.clip(x, -1, 1) * 32767).astype("<i2")
 	subprocess.run(
 		["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
-		 "-c:a", "libvorbis", "-q:a", "4", str(path)],
+		 "-ar", "22050", "-c:a", "libvorbis", "-q:a", "1", str(path)],
 		input=data.tobytes(), check=True)
 	print("wrote", path.relative_to(ROOT.parent), "%.2fs" % (len(x) / SR))
 
@@ -231,9 +232,7 @@ EFFECTS = {
 
 # ---------------------------------------------------------------- Theme
 
-BPM = 84
 BAR = 8  # Eighth notes per bar.
-EIGHTH = 60 / BPM / 2
 NOTE = {n: i for i, n in enumerate(["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"])}
 
 
@@ -273,7 +272,33 @@ MELODY = [
 	[("E5", 4), ("D5", 2), ("B4", 2)],
 ]
 
-LOOP = len(CHORDS) * BAR * EIGHTH
+# Each room plays its own version of the theme: the same tune in another key,
+# at another tempo, with another lead instrument. "" is the default version, for
+# test rooms and any room without its own files. A version's four layers share
+# its key and tempo, so they stay in sync with each other.
+VERSIONS = {
+	"": {"bpm": 84, "key": 0, "lead": "square", "duty": 0.25, "vol": 0.22, "legato": 0.92, "muffle": 0},
+	# Slow and soft: the melody on a muffled triangle, so it sits in the lo-fi dark layer.
+	"closet": {"bpm": 76, "key": 0, "lead": "tri", "duty": 0.5, "vol": 0.34, "legato": 0.92, "muffle": 2500},
+	# A step up and a little quicker, on a thin, glassy pulse like the screens.
+	"computer_bank": {"bpm": 88, "key": 2, "lead": "square", "duty": 0.125, "vol": 0.17, "legato": 0.85, "muffle": 0},
+	# Brighter and bouncier for the children's books: up a fourth, short notes.
+	"childrens": {"bpm": 94, "key": 5, "lead": "square", "duty": 0.5, "vol": 0.15, "legato": 0.6, "muffle": 3500},
+	# A step down and unhurried, a round pulse, for the finale.
+	"reference_desk": {"bpm": 78, "key": -2, "lead": "square", "duty": 0.25, "vol": 0.20, "legato": 0.98, "muffle": 3000},
+}
+
+STYLE = VERSIONS[""]
+EIGHTH = LOOP = 0.0
+KEY = 0
+
+
+def use_style(style, bars=16):
+	"""Sets the tempo, key, and lead for the stems rendered next."""
+	global STYLE, EIGHTH, LOOP, KEY
+	STYLE, KEY = style, style["key"]
+	EIGHTH = 60 / style["bpm"] / 2
+	LOOP = bars * BAR * EIGHTH
 
 
 def chord_notes(bar, octave):
@@ -293,7 +318,7 @@ class Track:
 		held = length * EIGHTH
 		env = np.minimum(1, t / attack) * (sustain + (1 - sustain) * np.exp(-t / decay))
 		env *= np.clip((held + release - t) / release, 0, 1)
-		freq = np.full(n, hz(m))
+		freq = np.full(n, hz(m + KEY))
 		if vib:
 			freq *= 1 + vib * np.sin(2 * np.pi * 5.5 * t) * np.clip((t - 0.25) / 0.3, 0, 1)
 		x = osc(wave_type, freq, n, duty) * env * vol
@@ -333,15 +358,36 @@ def stem_dark():
 
 
 def stem_candle():
-	# One instrument: the melody on a soft pulse.
+	# One instrument: the melody on the version's lead.
 	tr = Track()
 	for bar, notes in enumerate(MELODY):
 		pos = bar * BAR
 		for name, length in notes:
 			if name != "r":
-				tr.note("square", midi(name), pos, length * 0.92, 0.22, duty=0.25, vib=0.006)
+				tr.note(STYLE["lead"], midi(name), pos, length * STYLE["legato"], STYLE["vol"],
+					duty=STYLE["duty"], vib=0.006)
 			pos += length
-	return tr.buf
+	if not STYLE["muffle"]:
+		return tr.buf
+	n = len(tr.buf)
+	return lowpass(np.tile(tr.buf, 2), STYLE["muffle"])[n:]
+
+
+def stem_title():
+	# The title song: the theme's opening as a music box, over soft rolled chords.
+	tr = Track()
+	for bar in range(8):
+		pos = bar * BAR
+		tr.note("tri", midi(CHORDS[bar][0]) - 12, pos, 7.5, 0.22, attack=0.02, decay=1.2, sustain=0.4, release=0.4)
+		for k, m in enumerate(chord_notes(bar, 3)):
+			tr.note("sine", m, pos + k * 0.3, 6, 0.08, attack=0.01, decay=0.8, sustain=0.2, release=0.6)
+		for name, length in MELODY[bar]:
+			m = midi(name) + 12
+			tr.note("sine", m, pos, length, 0.20, attack=0.002, decay=0.35, sustain=0, release=0.5)
+			tr.note("tri", m + 12, pos, length, 0.04, attack=0.002, decay=0.15, sustain=0, release=0.3)
+			pos += length
+	n = len(tr.buf)
+	return lowpass(np.tile(tr.buf, 2), 4000)[n:]
 
 
 def stem_lamp():
@@ -409,11 +455,18 @@ def main():
 	for sid, make in EFFECTS.items():
 		write_wav(ROOT / "sfx" / f"{sid}.wav", make())
 	write_wav(ROOT / "blips" / "blip.wav", blip())
-	stems = {sid: make() for sid, make in STEMS.items()}
-	total = sum(stems.values())
-	scale = MUSIC_GAIN / np.max(np.abs(total))
-	for sid, x in stems.items():
-		write_ogg(ROOT / "music" / f"{sid}.ogg", x * scale)
+	# The default version is music_<layer>; each room's is music_<room>_<layer>.
+	for room, style in VERSIONS.items():
+		use_style(style)
+		stems = {sid: make() for sid, make in STEMS.items()}
+		total = sum(stems.values())
+		scale = MUSIC_GAIN / np.max(np.abs(total))
+		prefix = f"music_{room}_" if room else "music_"
+		for sid, x in stems.items():
+			write_ogg(ROOT / "music" / f"{prefix}{sid.removeprefix('music_')}.ogg", x * scale)
+	use_style(VERSIONS[""], bars=8)
+	title = stem_title()
+	write_ogg(ROOT / "music" / "music_title.ogg", title * 0.5 / np.max(np.abs(title)))
 	if len(sys.argv) > 1:
 		write_ogg(ROOT / "ambience" / "rain.ogg", rain(sys.argv[1]))
 	else:

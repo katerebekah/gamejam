@@ -34,10 +34,27 @@
     "ui_lamp": {"path": "res://assets/art/ui/ui_lamp.png", "size": [16, 16], "note": "Lamp icon, shown once you carry the lamp"}
   },
   "music": {
-    "music_dark": {"path": "res://audio/music/music_dark.ogg", "note": "Theme layer for the dark: near silent"},
+    "music_dark": {"path": "res://audio/music/music_dark.ogg", "note": "Theme layer for the dark: a quiet, muffled lo-fi tune. music_<layer> is the default version, for rooms without their own"},
     "music_candle": {"path": "res://audio/music/music_candle.ogg", "note": "Theme layer for candlelight: a single instrument"},
     "music_lamp": {"path": "res://audio/music/music_lamp.ogg", "note": "Theme layer for lamplight: warmer"},
-    "music_lit": {"path": "res://audio/music/music_lit.ogg", "note": "Full theme, lights on"}
+    "music_lit": {"path": "res://audio/music/music_lit.ogg", "note": "Full theme, lights on"},
+    "music_title": {"path": "res://audio/music/music_title.ogg", "note": "Title song: plays from startup until a game starts, and again from the end card"},
+    "music_closet_dark": {"path": "res://audio/music/music_closet_dark.ogg", "note": "Supply closet: slower, the melody on a muffled triangle; dark layer"},
+    "music_closet_candle": {"path": "res://audio/music/music_closet_candle.ogg", "note": "Supply closet: slower, the melody on a muffled triangle; candle layer"},
+    "music_closet_lamp": {"path": "res://audio/music/music_closet_lamp.ogg", "note": "Supply closet: slower, the melody on a muffled triangle; lamp layer"},
+    "music_closet_lit": {"path": "res://audio/music/music_closet_lit.ogg", "note": "Supply closet: slower, the melody on a muffled triangle; lit layer"},
+    "music_computer_bank_dark": {"path": "res://audio/music/music_computer_bank_dark.ogg", "note": "Computer bank: a step up and quicker, a thin glassy pulse; dark layer"},
+    "music_computer_bank_candle": {"path": "res://audio/music/music_computer_bank_candle.ogg", "note": "Computer bank: a step up and quicker, a thin glassy pulse; candle layer"},
+    "music_computer_bank_lamp": {"path": "res://audio/music/music_computer_bank_lamp.ogg", "note": "Computer bank: a step up and quicker, a thin glassy pulse; lamp layer"},
+    "music_computer_bank_lit": {"path": "res://audio/music/music_computer_bank_lit.ogg", "note": "Computer bank: a step up and quicker, a thin glassy pulse; lit layer"},
+    "music_childrens_dark": {"path": "res://audio/music/music_childrens_dark.ogg", "note": "Children's section: up a fourth, bouncier short notes; dark layer"},
+    "music_childrens_candle": {"path": "res://audio/music/music_childrens_candle.ogg", "note": "Children's section: up a fourth, bouncier short notes; candle layer"},
+    "music_childrens_lamp": {"path": "res://audio/music/music_childrens_lamp.ogg", "note": "Children's section: up a fourth, bouncier short notes; lamp layer"},
+    "music_childrens_lit": {"path": "res://audio/music/music_childrens_lit.ogg", "note": "Children's section: up a fourth, bouncier short notes; lit layer"},
+    "music_reference_desk_dark": {"path": "res://audio/music/music_reference_desk_dark.ogg", "note": "Reference desk: a step down, unhurried; dark layer"},
+    "music_reference_desk_candle": {"path": "res://audio/music/music_reference_desk_candle.ogg", "note": "Reference desk: a step down, unhurried; candle layer"},
+    "music_reference_desk_lamp": {"path": "res://audio/music/music_reference_desk_lamp.ogg", "note": "Reference desk: a step down, unhurried; lamp layer"},
+    "music_reference_desk_lit": {"path": "res://audio/music/music_reference_desk_lit.ogg", "note": "Reference desk: a step down, unhurried; lit layer"}
   },
   "ambience": {
     "rain": {"path": "res://audio/ambience/rain.ogg", "note": "Rain on the windows, faint and muffled, loops all game"}
