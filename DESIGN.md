@@ -387,6 +387,7 @@ Each action:
 | `lamp` | `false` | Gives the player the lamp |
 | `page` | `0` | Page number shown after the text, 0 for none |
 | `refill` | `false` | Refills the candle to the room's budget (Light another candle) |
+| `hotspot` | `[]` | `[x, y, width, height]` in screen pixels (320×180). The action becomes a clickable spot on the picture instead of a menu row, shown and hidden by its flags like any action. Leave it empty for actions with nothing to point at, such as talking |
 | `minigame` | `null` | `{type, settings, sets, text, sfx}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets`, plays `sfx`, shows `text` |
 
 A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood"}` for one line by someone else. Each item is one text box the player advances.
@@ -436,6 +437,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `show_title(title)` coroutine | Title screen; returns when the player starts |
 | `show_background(asset_id)` | Shows a background under the light mask; clears text, menu, and portrait |
 | `show_text(text, speaker, portrait)` coroutine | One text box line, with the speaker's name and portrait asset; returns when the player advances (click, Enter). Plays `Audio.play_blip(speaker)` as letters appear |
+| `set_hotspots(rects)` | Called before each `choose_action` with one `Rect2` per label. A nonzero rect makes that label a clickable spot on the picture: a soft halo like the light search's, brighter on hover, with the label shown near it. `Rect2()` keeps it in the menu, and the menu hides when it has no rows. Keyboard players can still reach every spot |
 | `choose_action(labels)` coroutine | Shows the menu and returns the chosen index. Click, up/down and Enter, or number keys (1 is the first label) |
 | `set_candle(units, max_units)` | Candle meter; `max_units` 0 hides it |
 | `set_lamp(has_lamp)` | Lamp icon |

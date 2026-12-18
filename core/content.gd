@@ -48,6 +48,7 @@ const ACTION_DEFAULTS := {
 	"lamp": false,
 	"page": 0,
 	"refill": false,
+	"hotspot": [],
 	"minigame": null,
 }
 const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "text": [], "sfx": ""}

@@ -82,6 +82,9 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 				problems.append("%s: flag '%s' is never set by any action or minigame" % [at, f])
 		if not a.light.is_empty() and a.light not in PHASES:
 			problems.append("%s: light '%s' is not one of %s" % [at, a.light, PHASES])
+		var h: Array = a.hotspot
+		if not h.is_empty() and (h.size() != 4 or h[2] <= 0 or h[3] <= 0 or h[0] < 0 or h[1] < 0 or h[0] + h[2] > 320 or h[1] + h[3] > 180):
+			problems.append("%s: hotspot %s must be [x, y, width, height] inside the 320x180 screen" % [at, h])
 		_check_sound(assets, a.sfx, at)
 		_check_page(content, a.page, at)
 		_check_lines(content, assets, a.text, at)

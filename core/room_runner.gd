@@ -27,8 +27,12 @@ func play(room_data: Dictionary) -> void:
 			push_error("%s: no actions left and the exit flag is not set" % room.id)
 			return
 		var labels: Array[String] = []
+		var rects: Array[Rect2] = []
 		for a in actions:
 			labels.append(a.label)
+			var h: Array = a.hotspot
+			rects.append(Rect2(h[0], h[1], h[2], h[3]) if h.size() == 4 else Rect2())
+		screen.set_hotspots(rects)
 		var chosen: int = await screen.choose_action(labels)
 		await _take(actions[chosen])
 		if not _exited() and GameState.candle_is_out():

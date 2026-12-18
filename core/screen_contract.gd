@@ -26,6 +26,15 @@ func show_text(_text: String, _speaker: String, _portrait: String) -> void:
 	pass
 
 
+## Called just before each choose_action with one Rect2 per label, in screen
+## pixels (320x180). A label with a nonzero rect is a clickable spot on the
+## picture instead of a menu row; Rect2() keeps it in the menu. choose_action
+## still returns the index into the full label list. A screen that ignores
+## this shows every label in the menu.
+func set_hotspots(_rects: Array[Rect2]) -> void:
+	pass
+
+
 ## Coroutine. Shows the action menu and returns the index of the chosen label.
 ## Players click, use up/down and Enter, or press a number key (1 is the first label).
 func choose_action(_labels: Array[String]) -> int:
