@@ -76,7 +76,8 @@
     "ov_computer_bank_lit_monitor5": {"path": "res://assets/art/overlays/ov_computer_bank_lit_monitor5.png", "size": [320, 180], "note": "Computer bank: monitor 5 (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_lit_printer": {"path": "res://assets/art/overlays/ov_computer_bank_lit_printer.png", "size": [320, 180], "note": "Computer bank: the printer (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_lit_radio": {"path": "res://assets/art/overlays/ov_computer_bank_lit_radio.png", "size": [320, 180], "note": "Computer bank: the radio on the shelf (decoy) (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
-    "ov_computer_bank_lit_fan": {"path": "res://assets/art/overlays/ov_computer_bank_lit_fan.png", "size": [320, 180], "note": "Computer bank: the desk fan on the shelf (decoy) (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"}
+    "ov_computer_bank_lit_fan": {"path": "res://assets/art/overlays/ov_computer_bank_lit_fan.png", "size": [320, 180], "note": "Computer bank: the desk fan on the shelf (decoy) (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_childrens_nancy_open": {"path": "res://assets/art/overlays/ov_childrens_nancy_open.png", "size": [320, 180], "note": "Children's: Nancy Drew's book lying open on the floor right of the storytime shelf, on a transparent 320x180 layer that lines up with bg_childrens"}
   },
   "pages": {
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
