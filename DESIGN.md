@@ -51,6 +51,19 @@ One skeleton thread built the playable frame and every shared interface. Five pi
 | Art | The core asset list in pixel art at 320×180 | `assets/art/` | Every core asset exists under its manifest name and looks right in the build |
 | Audio | Layered theme, rain ambience, the eight sound effects, and per-character text blips | `audio/` | Each sound plays at its moment in the build, and the music layer changes with the light |
 
+### Room threads
+
+From the second build on, each room has its own thread on branch `room/<id>`, which owns everything only that room uses:
+
+- `data/rooms/<id>.json` and the room's graph section in DESIGN.md;
+- the room's art: `bg_<id>`, `ov_<id>_*`, its story page woodcut, and any other art only that room shows (for example the children's Rumpelstiltskin portraits, or the gallery pictures and silhouettes);
+- the room's text in `data/pages.json` (its own page only);
+- the room's entries in `core/asset_manifest.json`. Edit only those lines; the integration thread resolves manifest merges.
+
+Shared files keep their owners. The minigames thread owns `minigames/` and every puzzle's code, and a room thread asks it for puzzle changes. The UI thread owns `ui/` and `shaders/`, and the audio thread owns `audio/` and the music and sound ids. Core interfaces, `data/game.json`, `data/characters.json` and art shared across rooms go through the integration thread. The reference desk thread also owns the ending (`bg_steps_dawn` and the ending text in `data/game.json`).
+
+Room threads match the existing art style; the art thread's history shows how the art was made.
+
 The skeleton shipped a plain placeholder in each stream's folder (`ui/screen.gd`, `shaders/light_mask.gdshader`, `minigames/*.tscn`, `data/`, `audio/audio.gd`). The owning stream takes over that file and replaces it. Stretch rooms (4–6) stay out until the core game plays start to finish, then arrive as room files from the rooms and story stream.
 
 ## Settled decisions
