@@ -49,7 +49,7 @@
             "The Velveteen Rabbit"
           ],
           "layout": ["Grimm's Fairy Tales", "Aesop's Fables", "The Velveteen Rabbit", "Mother Goose", "Thumbelina"],
-          "screens": [[3, 109, 24, 13], [29, 106, 20, 17], [52, 105, 20, 18], [78, 102, 14, 19], [183, 108, 21, 14]],
+          "screens": [[5, 109, 22, 13], [29, 106, 20, 17], [61, 105, 11, 18], [82, 102, 10, 19], [93, 104, 11, 18]],
           "closeup": "spine",
           "shelf": true,
           "prompt": "Shelve them A to Z by title.",
