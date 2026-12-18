@@ -87,9 +87,11 @@ func _take(action: Dictionary) -> void:
 		Audio.play_sfx(action.sfx)
 	if action.shake:
 		screen.shake()
-	await say(screen, action.text)
+	var flash_lines: int = action.flash_lines if action.flash_lines > 0 else action.text.size()
+	await say(screen, action.text.slice(0, flash_lines))
 	if not action.flash.is_empty():
 		_refresh_overlays()
+	await say(screen, action.text.slice(flash_lines))
 	if action.page > 0:
 		await show_page(screen, action.page)
 	_burn(action.cost)
