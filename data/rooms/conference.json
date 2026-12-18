@@ -8,6 +8,9 @@
     "One whole wall is paper. Notices, pinned over notices, layer on layer.",
     "The door shuts behind you. Beside the next one, a keypad waits for four digits."
   ],
+  "overlays": [
+    {"art": "ov_conference_cabinet_open", "requires": ["cabinet_open"]}
+  ],
   "exit_flag": "door_open",
   "page": 4,
   "actions": [
@@ -73,6 +76,7 @@
     },
     {
       "id": "check_cabinet",
+      "sets": ["cabinet_open"],
       "hotspot": [56, 48, 22, 70],
       "label": "Open the filing cabinet",
       "text": [
@@ -87,6 +91,7 @@
       "requires": ["read_yellow", "read_cream", "read_white"],
       "text": "Four keys, worn smooth. A small card above them reads: WHEN WAS IT DUE?",
       "minigame": {
+        "flash": "ov_conference_keypad_green",
         "type": "code_lock",
         "settings": {
           "answer": "1926",

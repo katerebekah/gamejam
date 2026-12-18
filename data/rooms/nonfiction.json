@@ -8,6 +8,9 @@
     "Three books lie open on display, as if someone was in the middle of reading all of them.",
     "The door has six number dials. Below them, three small brass nameplates."
   ],
+  "overlays": [
+    {"art": "ov_nonfiction_folio_heron", "requires": ["met_audubon"]}
+  ],
   "exit_flag": "door_open",
   "page": 6,
   "actions": [
@@ -80,6 +83,7 @@
       "requires": ["read_plates", "met_franklin", "met_darwin", "met_audubon"],
       "text": "Six dials, cold and stiff. FRANKLIN · DARWIN · AUDUBON.",
       "minigame": {
+        "flash": "ov_nonfiction_lock_open",
         "type": "code_lock",
         "settings": {
           "answer": "173154",

@@ -13,6 +13,10 @@
     "You don't remember lying down. You don't remember anything at all.",
     "You hold a hand in front of your face and see nothing."
   ],
+  "overlays": [
+    {"art": "ov_closet_bucket_upright", "requires": ["has_match"]},
+    {"art": "ov_closet_box_open", "requires": ["has_key"]}
+  ],
   "exit_flag": "door_open",
   "page": 1,
   "actions": [
@@ -142,6 +146,7 @@
     },
     {
       "id": "unlock_door",
+      "flash": "ov_closet_door_open",
       "hotspot": [264, 8, 52, 80],
       "label": "Try the door",
       "requires": ["has_key"],

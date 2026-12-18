@@ -127,6 +127,7 @@
       "forbids": ["lamp_down"],
       "text": "Five brass dials, each stamped with the alphabet.",
       "minigame": {
+        "flash": "ov_fiction_lock_open",
         "type": "code_lock",
         "settings": {
           "answer": "LIGHT",

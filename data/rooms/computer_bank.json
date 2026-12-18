@@ -5,6 +5,9 @@
   "candle": 11,
   "light_style": "wash",
   "overlays": [
+    {"art": "ov_computer_bank_cords_plugged", "requires": ["cords_in"]},
+    {"art": "ov_computer_bank_voice_screen", "requires": ["voice_on"]},
+    {"art": "ov_computer_bank_screens_awake", "requires": ["screens_awake"]},
     {"art": "ov_computer_bank_power", "requires": ["voice_on"]},
     {"art": "ov_computer_bank_mouse", "requires": ["drawer_open"]},
     {"art": "ov_computer_bank_paper", "requires": ["screens_awake"]}
@@ -165,6 +168,7 @@
     },
     {
       "id": "try_door",
+      "flash": "ov_computer_bank_door_red",
       "hotspot": [264, 31, 45, 50],
       "label": "Try the door",
       "repeatable": true,

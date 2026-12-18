@@ -9,6 +9,15 @@
     "The storm has been through everything. Books have slid off a shelf. Chairs lie on their backs. Papers are plastered to the floor. The card catalog lies face down, its drawers spilled.",
     "The front doors stand at the end of the hall, tall and shut. Nothing here is ready for anyone."
   ],
+  "overlays": [
+    {"art": "ov_reference_desk_window_open", "forbids": ["window_closed"]},
+    {"art": "ov_reference_desk_books_fallen", "forbids": ["books_shelved_rd"]},
+    {"art": "ov_reference_desk_chairs_tipped", "forbids": ["chairs_up"]},
+    {"art": "ov_reference_desk_papers_scattered", "forbids": ["papers_stacked"]},
+    {"art": "ov_reference_desk_catalog_fallen", "forbids": ["catalog_up"]},
+    {"art": "ov_reference_desk_page_on_desk", "forbids": ["read_page_4"]},
+    {"art": "ov_reference_desk_librarian", "requires": ["rang_bell"]}
+  ],
   "exit_flag": "story_whole",
   "actions": [
     {
@@ -227,6 +236,7 @@
         "text": "All right. From the beginning."
       },
       "minigame": {
+        "flash": "ov_reference_desk_lights_up",
         "type": "correct_story",
         "settings": {
           "speaker": "librarian",

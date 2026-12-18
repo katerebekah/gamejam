@@ -10,6 +10,14 @@
     "Books. Shelves and shelves of them, all the way into the dark.",
     "Behind you the door locks itself. The flame keeps shrinking."
   ],
+  "overlays": [
+    {"art": "ov_childrens_books_scattered", "forbids": ["shelved"]},
+    {"art": "ov_childrens_books_shelved", "requires": ["shelved"]},
+    {"art": "ov_childrens_straw", "requires": ["met_rumpel"]},
+    {"art": "ov_childrens_crumb_trail", "requires": ["heard_name"]},
+    {"art": "ov_childrens_door_unlocked", "requires": ["door_unlocked"]},
+    {"art": "ov_childrens_aladdin_book", "requires": ["lamp_offered"], "forbids": ["took_lamp"]}
+  ],
   "exit_flag": "took_lamp",
   "page": 3,
   "actions": [
@@ -127,6 +135,7 @@
         {"speaker": "rumpelstiltskin", "text": "Well? What's my name?"}
       ],
       "minigame": {
+        "flash": "ov_childrens_key_thrown",
         "type": "name_guess",
         "settings": {
           "answers": ["Rumpelstiltskin"],
