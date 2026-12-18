@@ -163,6 +163,10 @@ static func say(target: ScreenContract, lines: Array) -> void:
 	for line in lines:
 		if not line.light.is_empty():
 			GameState.set_light(line.light)
+		if not line.sfx.is_empty():
+			Audio.play_sfx(line.sfx)
+		if line.shake:
+			target.shake()
 		Events.character_speaking.emit(line.speaker, line.text)
 		await target.show_text(line.text, line.speaker, Content.portrait(line.speaker, line.mood))
 

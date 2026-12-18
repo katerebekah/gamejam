@@ -128,6 +128,8 @@ func _check_lines(content: Node, assets: Node, lines: Array, where: String) -> v
 			problems.append("%s: %s has no '%s' portrait" % [where, line.speaker, line.mood])
 		if not line.light.is_empty() and line.light not in PHASES:
 			problems.append("%s: line light '%s' is not one of %s" % [where, line.light, PHASES])
+		if not line.sfx.is_empty():
+			_check_sound(assets, line.sfx, where)
 
 
 func _check_page(content: Node, number: int, where: String) -> void:
