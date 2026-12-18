@@ -1,0 +1,125 @@
+{
+  "name": "Conference room",
+  "background": "bg_conference",
+  "light": "lamp",
+  "candle": 0,
+  "opening": [
+    "Your lamp finds a long table and a ring of empty chairs, as if a meeting ended a hundred years ago and nobody stood up.",
+    "One whole wall is paper. Notices, pinned over notices, layer on layer.",
+    "The door shuts behind you. Beside the next one, a keypad waits for four digits."
+  ],
+  "overlays": [
+    {"art": "ov_conference_cabinet_open", "requires": ["cabinet_open"]}
+  ],
+  "exit_flag": "door_open",
+  "page": 4,
+  "actions": [
+    {
+      "id": "read_board",
+      "hotspot": [80, 20, 170, 72],
+      "label": "Read the corkboard",
+      "sets": ["read_board"],
+      "text": [
+        "OVERDUE, every one. Some typed, some handwritten, some so old the pins have rusted into the cork.",
+        "Most are for ordinary books. But here and there a notice wears a red stamp: THE BOOK OF LAMPS.",
+        "Five notices sit on top, where you can read them."
+      ]
+    },
+    {
+      "id": "notice_yellow",
+      "hotspot": [90, 40, 28, 35],
+      "sets": ["read_yellow"],
+      "label": "The yellowed notice",
+      "requires": ["read_board"],
+      "text": [
+        "The paper is brown at the edges. Red stamp: THE BOOK OF LAMPS.",
+        "\"Sent 1951. Twenty-five years overdue. This book was due back on the last day of October, 1926. Please return it.\""
+      ]
+    },
+    {
+      "id": "notice_bird",
+      "hotspot": [121, 40, 26, 35],
+      "label": "The plain notice",
+      "requires": ["read_board"],
+      "text": "\"Sent 1964. A Field Guide to Eastern Birds. Due March 2, 1963. A fine of twelve cents is owed.\" No red stamp."
+    },
+    {
+      "id": "notice_cream",
+      "hotspot": [152, 40, 27, 35],
+      "sets": ["read_cream"],
+      "label": "The cream notice",
+      "requires": ["read_board"],
+      "text": [
+        "Cream paper, typed. Red stamp: THE BOOK OF LAMPS.",
+        "\"Sent 1987. Sixty-one years overdue. Due 1926. We have kept a light on for it every night since.\"",
+        "Someone has crossed out \"every night\" in pencil."
+      ]
+    },
+    {
+      "id": "notice_pirate",
+      "hotspot": [183, 40, 26, 35],
+      "label": "The torn notice",
+      "requires": ["read_board"],
+      "text": "\"Sent 2003. Treasure Island. Due April 9, 2002. Returned with sand in it.\" Someone has written \"thank you\" underneath. No red stamp."
+    },
+    {
+      "id": "notice_white",
+      "hotspot": [214, 40, 27, 35],
+      "sets": ["read_white"],
+      "label": "The white notice",
+      "requires": ["read_board"],
+      "text": [
+        "Fresh white paper, handwritten. Red stamp: THE BOOK OF LAMPS.",
+        "\"Sent 2019. Ninety-three years. Due 1926. Still hoping. The Librarian.\"",
+        "The same careful handwriting as the pages."
+      ]
+    },
+    {
+      "id": "check_cabinet",
+      "sfx": "cabinet_open",
+      "sets": ["cabinet_open"],
+      "hotspot": [56, 48, 22, 70],
+      "label": "Open the filing cabinet",
+      "text": [
+        "The drawer is stuffed with carbon copies. One for every notice on the wall, in the same careful hand.",
+        "The oldest ones are filed under L, for Lamps. The newest are filed under H, for Hope."
+      ]
+    },
+    {
+      "id": "use_keypad",
+      "hotspot": [251, 48, 13, 24],
+      "label": "Use the keypad",
+      "requires": ["read_yellow", "read_cream", "read_white"],
+      "text": "Four keys, worn smooth. A small card above them reads: WHEN WAS IT DUE?",
+      "minigame": {
+        "flash": "ov_conference_keypad_green",
+        "type": "code_lock",
+        "settings": {
+          "answer": "1926",
+          "charset": "digits",
+          "prompt": "When was it due?",
+          "wrong_cost": 0,
+          "wrong_lines": [
+            "The keypad buzzes. A small red light.",
+            "Buzz. On the board, the red-stamped notices all seem to say the same thing.",
+            "Buzz. Different years sent, one year due."
+          ]
+        },
+        "sets": ["door_open"],
+        "sfx": "keypad_beep",
+        "text": [
+          "One. Nine. Two. Six. The light turns green and the lock clicks.",
+          "Under the newest notice, a folded page has been pinned all this time. You take it with you."
+        ]
+      }
+    },
+    {
+      "id": "try_door",
+      "hotspot": [266, 20, 50, 98],
+      "label": "Try the door",
+      "forbids": ["door_open"],
+      "repeatable": true,
+      "text": "The handle doesn't move. The keypad glows, patient."
+    }
+  ]
+}

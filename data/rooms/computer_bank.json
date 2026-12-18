@@ -2,9 +2,12 @@
   "name": "Computer bank",
   "background": "bg_computer_bank",
   "light": "candle",
-  "candle": 9,
+  "candle": 11,
   "light_style": "wash",
   "overlays": [
+    {"art": "ov_computer_bank_cords_plugged", "requires": ["cords_in"]},
+    {"art": "ov_computer_bank_voice_screen", "requires": ["voice_on"]},
+    {"art": "ov_computer_bank_screens_awake", "requires": ["screens_awake"]},
     {"art": "ov_computer_bank_power", "requires": ["voice_on"]},
     {"art": "ov_computer_bank_mouse", "requires": ["drawer_open"]},
     {"art": "ov_computer_bank_paper", "requires": ["screens_awake"]}
@@ -46,14 +49,76 @@
       "sets": ["found_strip"],
       "text": [
         "Behind the screens, a grey cord trails from every machine. They drop off the edge of the table in a tangle.",
-        "You follow the tangle down to the floor. Every cord ends in the same power strip: a row of sockets and a little switch."
+        "You follow the tangle down to the floor. The cords lie loose around a power strip, every plug pulled out. Someone unplugged everything before they left."
       ]
     },
     {
-      "id": "flip_strip",
-      "hotspot": [130, 103, 38, 9],
-      "label": "Flip the power strip",
+      "id": "plug_cords",
+      "label": "Plug in the cords",
+      "hotspot": [130, 104, 38, 8],
       "requires": ["found_strip"],
+      "text": "Six sockets. More plugs than that lie tangled on the floor. Only the machines that matter should go in.",
+      "minigame": {
+        "sfx": "plug_in",
+        "type": "plug_cords",
+        "settings": {
+          "sockets": 6,
+          "cords": [
+            {
+              "name": "monitor 1",
+              "rect": [24, 51, 33, 26],
+              "needed": true
+            },
+            {
+              "name": "monitor 2",
+              "rect": [66, 51, 33, 26],
+              "needed": true
+            },
+            {
+              "name": "monitor 3",
+              "rect": [108, 51, 33, 26],
+              "needed": true
+            },
+            {
+              "name": "monitor 4",
+              "rect": [150, 51, 33, 26],
+              "needed": true
+            },
+            {
+              "name": "monitor 5",
+              "rect": [192, 51, 31, 26],
+              "needed": true
+            },
+            {
+              "name": "the printer",
+              "rect": [230, 65, 38, 18],
+              "needed": true
+            },
+            {
+              "name": "the desk lamp",
+              "rect": [163, 36, 18, 15],
+              "needed": false,
+              "text": "The little green lamp flickers, but it won't help you here. You pull its plug back out."
+            },
+            {
+              "name": "the globe",
+              "rect": [222, 27, 19, 24],
+              "needed": false,
+              "text": "The globe lights up from inside and slowly spins. Pretty, but useless. You unplug it."
+            }
+          ],
+          "prompt": "Plug in the cords that matter.",
+          "wrong_cost": 1
+        },
+        "sets": ["cords_in"],
+        "text": "Six plugs, six sockets. Every screen and the printer are connected now."
+      }
+    },
+    {
+      "id": "flip_strip",
+      "hotspot": [130, 104, 38, 8],
+      "label": "Flip the power strip",
+      "requires": ["cords_in"],
       "sets": ["voice_on"],
       "sfx": "screen_on",
       "text": [
@@ -104,6 +169,8 @@
     },
     {
       "id": "try_door",
+      "sfx": "door_buzz",
+      "flash": "ov_computer_bank_door_red",
       "hotspot": [264, 31, 45, 50],
       "label": "Try the door",
       "repeatable": true,

@@ -9,10 +9,20 @@
     "The storm has been through everything. Books have slid off a shelf. Chairs lie on their backs. Papers are plastered to the floor. The card catalog lies face down, its drawers spilled.",
     "The front doors stand at the end of the hall, tall and shut. Nothing here is ready for anyone."
   ],
+  "overlays": [
+    {"art": "ov_reference_desk_window_open", "forbids": ["window_closed"]},
+    {"art": "ov_reference_desk_books_fallen", "forbids": ["books_shelved_rd"]},
+    {"art": "ov_reference_desk_chairs_tipped", "forbids": ["chairs_up"]},
+    {"art": "ov_reference_desk_papers_scattered", "forbids": ["papers_stacked"]},
+    {"art": "ov_reference_desk_catalog_fallen", "forbids": ["catalog_up"]},
+    {"art": "ov_reference_desk_page_on_desk", "forbids": ["read_page_4"]},
+    {"art": "ov_reference_desk_librarian", "requires": ["rang_bell"]}
+  ],
   "exit_flag": "story_whole",
   "actions": [
     {
       "id": "close_window",
+      "hotspot": [100, 40, 24, 40],
       "label": "Close the window",
       "sets": [
         "window_closed"
@@ -25,6 +35,7 @@
     },
     {
       "id": "shelve_books_gust",
+      "hotspot": [0, 111, 36, 9],
       "label": "Shelve the books",
       "forbids": [
         "window_closed"
@@ -42,6 +53,7 @@
     },
     {
       "id": "shelve_books",
+      "hotspot": [0, 111, 36, 9],
       "label": "Shelve the books",
       "requires": [
         "window_closed"
@@ -55,6 +67,7 @@
     },
     {
       "id": "pick_up_chairs_gust",
+      "hotspot": [128, 104, 38, 12],
       "label": "Pick up the chairs",
       "forbids": [
         "window_closed"
@@ -72,6 +85,7 @@
     },
     {
       "id": "pick_up_chairs",
+      "hotspot": [128, 104, 38, 12],
       "label": "Pick up the chairs",
       "requires": [
         "window_closed"
@@ -85,6 +99,7 @@
     },
     {
       "id": "stack_papers_gust",
+      "hotspot": [84, 82, 60, 22],
       "label": "Stack the papers",
       "forbids": [
         "window_closed"
@@ -102,6 +117,7 @@
     },
     {
       "id": "stack_papers",
+      "hotspot": [84, 82, 60, 22],
       "label": "Stack the papers",
       "requires": [
         "window_closed"
@@ -115,6 +131,7 @@
     },
     {
       "id": "lift_catalog_gust",
+      "hotspot": [36, 103, 68, 17],
       "label": "Lift the card catalog",
       "forbids": [
         "window_closed"
@@ -132,6 +149,7 @@
     },
     {
       "id": "lift_catalog",
+      "hotspot": [36, 103, 68, 17],
       "label": "Lift the card catalog",
       "requires": [
         "window_closed"
@@ -145,6 +163,7 @@
     },
     {
       "id": "ring_bell",
+      "hotspot": [199, 112, 17, 8],
       "label": "Ring the bell",
       "sets": [
         "rang_bell"
@@ -169,11 +188,12 @@
     },
     {
       "id": "look_desk",
+      "hotspot": [166, 112, 24, 8],
       "label": "Look at the desk",
       "sets": [
         "read_page_4"
       ],
-      "page": 4,
+      "page": 7,
       "text": [
         "Stamps, a card file, a cup of pencils. And one sheet of paper, lying face up as if it were left for you.",
         "The same careful handwriting as the others."
@@ -181,6 +201,7 @@
     },
     {
       "id": "read_sign",
+      "hotspot": [241, 113, 26, 7],
       "label": "Read the sign",
       "text": [
         "A brass slot in the front of the desk. Above it, a sign: RETURNS.",
@@ -215,6 +236,7 @@
         "text": "All right. From the beginning."
       },
       "minigame": {
+        "flash": "ov_reference_desk_lights_up",
         "type": "correct_story",
         "settings": {
           "speaker": "librarian",
@@ -265,7 +287,7 @@
         "sets": [
           "story_whole"
         ],
-        "sfx": "lock_click",
+        "sfx": "lights_up",
         "text": [
           {
             "speaker": "librarian",
@@ -279,6 +301,7 @@
     },
     {
       "id": "try_door",
+      "hotspot": [144, 80, 33, 24],
       "label": "Try the doors",
       "repeatable": true,
       "text": "You walk the long hall and push. The front doors don't move. Locked."

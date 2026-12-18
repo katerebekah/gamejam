@@ -4,5 +4,14 @@
   "gretel": {"name": "Gretel", "portraits": {"neutral": "portrait_gretel"}, "blip_pitch": 1.4},
   "rumpelstiltskin": {"name": "The little man", "portraits": {"neutral": "portrait_rumpelstiltskin"}, "blip_pitch": 1.7},
   "nancy_drew": {"name": "Nancy Drew", "portraits": {"neutral": "portrait_nancy_drew"}, "blip_pitch": 1.2},
-  "aladdin": {"name": "Aladdin", "portraits": {"neutral": "portrait_aladdin"}, "blip_pitch": 0.9}
+  "aladdin": {"name": "Aladdin", "portraits": {"neutral": "portrait_aladdin"}, "blip_pitch": 0.9},
+  "holmes": {"name": "Sherlock Holmes", "portraits": {"neutral": "portrait_holmes"}, "blip_pitch": 1.0},
+  "jo_march": {"name": "Jo March", "portraits": {"neutral": "portrait_jo_march"}, "blip_pitch": 1.3},
+  "anne_shirley": {"name": "Anne Shirley", "portraits": {"neutral": "portrait_anne_shirley"}, "blip_pitch": 1.45},
+  "long_john_silver": {"name": "Long John Silver", "portraits": {"neutral": "portrait_long_john_silver"}, "blip_pitch": 0.8},
+  "dracula": {"name": "Count Dracula", "portraits": {"neutral": "portrait_dracula"}, "blip_pitch": 0.7},
+  "don_quixote": {"name": "Don Quixote", "portraits": {"neutral": "portrait_don_quixote"}, "blip_pitch": 0.95},
+  "franklin": {"name": "Benjamin Franklin", "portraits": {"neutral": "portrait_franklin"}, "blip_pitch": 0.9},
+  "darwin": {"name": "Charles Darwin", "portraits": {"neutral": "portrait_darwin"}, "blip_pitch": 1.05},
+  "audubon": {"name": "John James Audubon", "portraits": {"neutral": "portrait_audubon"}, "blip_pitch": 1.0}
 }
