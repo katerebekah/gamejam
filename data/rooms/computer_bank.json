@@ -4,6 +4,11 @@
   "light": "candle",
   "candle": 9,
   "light_style": "wash",
+  "overlays": [
+    {"art": "ov_computer_bank_power", "requires": ["voice_on"]},
+    {"art": "ov_computer_bank_mouse", "requires": ["drawer_open"]},
+    {"art": "ov_computer_bank_paper", "requires": ["screens_awake"]}
+  ],
   "opening": [
     "Your candle shows you a long table of cold glass faces, each one blank.",
     "The door shuts behind you. A lock turns on its own.",
