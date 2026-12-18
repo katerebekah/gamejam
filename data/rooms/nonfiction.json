@@ -5,8 +5,8 @@
   "candle": 0,
   "opening": [
     "The shelves here are numbered, not alphabetized. Everything has its place and its decimal.",
-    "Three books lie open on display, as if someone was in the middle of reading all of them.",
-    "The door has six number dials. Below them, three small brass nameplates."
+    "Three books stand on display, as if someone meant to read all of them at once.",
+    "The door has six number dials. Beside them, a brass plate with three names."
   ],
   "overlays": [
     {"art": "ov_nonfiction_folio_heron", "requires": ["met_audubon"]}
@@ -20,7 +20,7 @@
       "label": "Read the nameplates",
       "sets": ["read_plates"],
       "text": [
-        "Six dials, and under them, left to right: FRANKLIN · DARWIN · AUDUBON.",
+        "Six dials, and beside them a brass plate. Top to bottom: FRANKLIN · DARWIN · AUDUBON.",
         "Above the dials, someone has scratched: \"Ask them how long, and how many.\""
       ]
     },
@@ -36,16 +36,9 @@
         {"speaker": "", "text": "A stout man in spectacles leans out of the page, delighted to be asked anything."},
         "A lending library? I started one myself. In 1731 I set on foot my first project of a public nature, that for a subscription library.",
         "Set on foot. Started, you'd say now. In Philadelphia, in 1731.",
-        "Fifty of us pooled our money for books, and lent them to each other. Best idea I ever had, kites included."
+        "Fifty of us pooled our money for books, and lent them to each other. Best idea I ever had, kites included.",
+        "Four of the dials on that door are mine, I expect. A man should be remembered by the year he began something."
       ]
-    },
-    {
-      "id": "ask_franklin",
-      "repeatable": true,
-      "label": "Ask Franklin about the dials",
-      "requires": ["met_franklin", "read_plates"],
-      "speaker": "franklin",
-      "text": "Four of those dials are mine, I expect. A man should be remembered by the year he began something."
     },
     {
       "id": "open_darwin",
