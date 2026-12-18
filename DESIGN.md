@@ -28,7 +28,7 @@ Which streams use which files:
 | Stream | Interface files it uses |
 | --- | --- |
 | Screen and UI | `core/screen_contract.gd`, `core/events.gd`, `core/game_state.gd` (read), `core/assets.gd` + `core/asset_manifest.json`, `core/content.gd` (character names), `audio/audio.gd` (`play_blip`), input map in `project.godot` |
-| Minigames | `core/minigame.gd`, `core/screen_contract.gd` (`show_text`, `minigame_layer`), `core/game_state.gd` (read), `core/assets.gd`, `audio/audio.gd` (`play_sfx`), [Minigame settings](#minigame-settings), input map |
+| Minigames | `core/minigame.gd`, `core/screen_contract.gd` (`show_text`, `clear_text`, `minigame_layer`), `core/game_state.gd` (read), `core/assets.gd`, `audio/audio.gd` (`play_sfx`), [Minigame settings](#minigame-settings), input map |
 | Rooms and story | [Data files](#data-files), `core/content.gd`, `core/room_logic.gd`, [Minigame settings](#minigame-settings), asset and sound ids in `core/asset_manifest.json`, `core/tools/check_data.gd`, `core/tools/playtest.gd` |
 | Art | `core/asset_manifest.json` (ids, paths, sizes), [Art and audio](#art-and-audio) style notes |
 | Audio | `audio/audio.gd`, `core/asset_manifest.json` (audio ids and paths), `core/events.gd`, `blip_pitch` in `data/characters.json` |
@@ -517,6 +517,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `show_title(title)` coroutine | Title screen; returns when the player starts |
 | `show_background(asset_id)` | Shows a background under the light mask; clears text, menu, and portrait |
 | `show_text(text, speaker, portrait)` coroutine | One text box line, with the speaker's name and portrait asset; returns when the player advances (click, Enter). Plays `Audio.play_blip(speaker)` as letters appear |
+| `clear_text()` | Hides the text box, name tab and portrait. A minigame calls it after its own lines so nothing covers its play area; the next `show_text` brings them back |
 | `shake()` | Jolts the whole screen briefly; returns at once |
 | `cover_room()` coroutine | Covers the screen between rooms: after a room's page, and before the ending |
 | `reveal_room()` coroutine | Uncovers the room once its background, light and overlays are set. Called as every room starts, so it returns at once when nothing is covered |

@@ -26,6 +26,12 @@ func show_text(_text: String, _speaker: String, _portrait: String) -> void:
 	pass
 
 
+## Hides the text box, name tab and portrait, so a minigame that showed a line
+## gets its whole play area back. The next show_text brings them back.
+func clear_text() -> void:
+	pass
+
+
 ## Called just before each choose_action with one Rect2 per label, in screen
 ## pixels (320x180). A label with a nonzero rect is a clickable spot on the
 ## picture instead of a menu row; Rect2() keeps it in the menu. choose_action
