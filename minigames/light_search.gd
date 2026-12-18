@@ -1,7 +1,7 @@
 extends Minigame
 ## Light search: sweep the light circle over the search area with the mouse or
 ## arrow keys, and click (or press Enter) on the hidden target. Clicking a decoy
-## reports a wrong move. Things only show inside the light circle.
+## reports a wrong move. Things only show inside the light circle, fading at its edge.
 ## Settings: target ("key" or "crumbs"), decoys (count), area ([x, y, w, h]),
 ## background (asset id to search over, default the room's), speed (arrow-key
 ## pixels per second, default 90), wrong_cost (read by the game).
@@ -18,7 +18,6 @@ var _target := "key"
 var _target_rect: Rect2
 var _decoys: Array[Rect2] = []
 var _layer: Control
-var _material := ShaderMaterial.new()
 
 
 func begin() -> void:
@@ -27,11 +26,9 @@ func begin() -> void:
 	_target = settings.get("target", "key")
 	_speed = float(settings.get("speed", 90))
 	_light = _area.get_center()
-	_material.shader = preload("res://minigames/reveal.gdshader")
 	_layer = Control.new()
 	_layer.set_anchors_preset(PRESET_FULL_RECT)
 	_layer.mouse_filter = MOUSE_FILTER_IGNORE
-	_layer.material = _material
 	_layer.draw.connect(_draw_things)
 	add_child(_layer)
 	var bg := Assets.texture(settings.get("background", ""))
@@ -70,17 +67,29 @@ func _free_rect(taken: Array[Rect2], size: Vector2) -> Rect2:
 func _draw_things() -> void:
 	for i in _decoys.size():
 		var r := _decoys[i]
-		_layer.draw_rect(r, DECOY_COLORS[i % DECOY_COLORS.size()])
-		_layer.draw_rect(r, Color(0.2, 0.17, 0.12), false)
+		var a := _lit(r)
+		if a > 0.0:
+			_layer.draw_rect(r, Color(DECOY_COLORS[i % DECOY_COLORS.size()], a))
+			_layer.draw_rect(r, Color(0.2, 0.17, 0.12, a), false)
 	var r := _target_rect
+	var alpha := _lit(r)
+	if alpha <= 0.0:
+		return
 	if _target == "crumbs":
 		for i in 6:
-			_layer.draw_circle(r.position + Vector2(3 + i * 7, 5 + (2 if i % 2 else -2)), 1.5, Color(0.85, 0.7, 0.4))
+			_layer.draw_circle(r.position + Vector2(3 + i * 7, 5 + (2 if i % 2 else -2)), 1.5, Color(0.85, 0.7, 0.4, alpha))
 	else:
-		var c := Color(0.95, 0.8, 0.3)
+		var c := Color(0.95, 0.8, 0.3, alpha)
 		_layer.draw_circle(r.position + Vector2(3, 5), 3, c)
 		_layer.draw_line(r.position + Vector2(5, 5), r.position + Vector2(14, 5), c, 2)
 		_layer.draw_line(r.position + Vector2(11, 5), r.position + Vector2(11, 8), c, 1)
+
+
+## How much the light shows a thing: 1 near the center, fading to 0 at the edge.
+func _lit(r: Rect2) -> float:
+	var nearest := _light.clamp(r.position, r.end)
+	var radius := _radius()
+	return 1.0 - smoothstep(radius * 0.6, radius, nearest.distance_to(_light))
 
 
 func _radius() -> float:
@@ -94,8 +103,6 @@ func _move_light(pos: Vector2) -> void:
 	_light = pos.clamp(Vector2.ZERO, MinigameUI.SCREEN)
 	if screen:
 		screen.set_light_center(_light)
-	_material.set_shader_parameter("center", _light)
-	_material.set_shader_parameter("radius", _radius())
 	_layer.queue_redraw()
 
 
