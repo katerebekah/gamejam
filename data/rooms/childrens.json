@@ -30,7 +30,7 @@
   "actions": [
     {
       "id": "shelve_books",
-      "hotspot": [105, 99, 78, 24],
+      "hotspot": [142, 73, 29, 14],
       "label": "Shelve the books",
       "cost": 0,
       "forbids": [
