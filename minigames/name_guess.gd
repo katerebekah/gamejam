@@ -31,7 +31,7 @@ func begin() -> void:
 	_field.custom_minimum_size = Vector2(160, 16)
 	_field.max_length = 32
 	_field.placeholder_text = "Type a name, then Enter"
-	_field.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_field.alignment = HORIZONTAL_ALIGNMENT_LEFT  # The caret starts before the placeholder, not inside it.
 	_field.keep_editing_on_text_submit = true
 	_field.text_submitted.connect(_submit)
 	_box.add_child(_field)

@@ -68,7 +68,13 @@ func begin() -> void:
 	_board.draw.connect(_draw_board)
 	add_child(_board)
 	MinigameUI.label(self, settings.get("prompt", "Clear a walkway to the door."), Vector2(40, 2), Vector2(240, 10))
-	_status = MinigameUI.label(self, "", Vector2(4, 104), Vector2(_origin.x - 8, 12), HORIZONTAL_ALIGNMENT_LEFT)
+	# Under the board, right of Undo and Reset, on a dark tag like the buttons.
+	_status = MinigameUI.label(self, "", Vector2(_origin.x + 84, 104), Vector2(MinigameUI.SCREEN.x - _origin.x - 88, 14), HORIZONTAL_ALIGNMENT_CENTER)
+	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_status.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var tag := StyleBoxFlat.new()
+	tag.bg_color = Color(0.05, 0.05, 0.07, 0.85)
+	_status.add_theme_stylebox_override("normal", tag)
 	for b in [MinigameUI.button(self, "Undo", Vector2(_origin.x, 104), Vector2(36, 14), _undo), MinigameUI.button(self, "Reset", Vector2(_origin.x + 40, 104), Vector2(40, 14), _reset)]:
 		b.focus_mode = FOCUS_NONE
 	MinigameUI.back_button(self)
@@ -176,6 +182,7 @@ func _refresh() -> void:
 	if _selected >= 0:
 		text = "Won't budge." if _locked(_selected) else ("Drag it left or right." if _pieces[_selected].axis == "x" else "Drag it up or down.")
 	_status.text = text
+	_status.visible = not text.is_empty()
 	_board.queue_redraw()
 
 

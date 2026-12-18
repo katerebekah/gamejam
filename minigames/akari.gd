@@ -220,7 +220,11 @@ func _draw_all() -> void:
 					elif gap == 0:
 						cv.draw_polyline(PackedVector2Array([r.end + Vector2(-6, -4), r.end + Vector2(-4, -2), r.end + Vector2(0, -7)]), BRASS, 1.5)
 					elif gap > 0:
-						cv.draw_string(font, r.position + Vector2(13, 8), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, ALARM)
+						# Bottom right, where the check goes, on a dark tag so it reads.
+						var tag := Rect2(r.end - Vector2(8, 11), Vector2(7, 10))
+						cv.draw_rect(tag, Color(0.08, 0.04, 0.03))
+						cv.draw_rect(tag, ALARM, false, 1.0)
+						cv.draw_string(font, tag.position + Vector2(0, 8), "!", HORIZONTAL_ALIGNMENT_CENTER, tag.size.x, 8, ALARM)
 	# Lamps facing each other: the line between them, and a broken halo on each.
 	var clashing := {}
 	for pair in _conflicts():

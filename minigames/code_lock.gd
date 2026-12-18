@@ -7,6 +7,8 @@ extends Minigame
 ## Settings: answer, charset ("digits", default, or "letters"), prompt,
 ## wrong_lines, right_line, speaker (who replies, "" for the narrator),
 ## wrong_cost (read by the game).
+## The prompt sits on a dark strip so it reads over any room art. Look (Tab)
+## hides the dials so the player can reread the room; Dials (Tab) brings them back.
 
 const DIAL := Vector2(18, 26)
 const GAP := 4.0
@@ -22,6 +24,7 @@ var _wrong_count := 0
 var _busy := false
 var _box: Control
 var _back: Button
+var _look: Button
 var _normal := StyleBoxFlat.new()
 var _active := StyleBoxFlat.new()
 
@@ -39,7 +42,16 @@ func begin() -> void:
 	_box = Control.new()
 	_box.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(_box)
-	MinigameUI.label(_box, settings.get("prompt", "Set the dials, then try the lock."), Vector2(40, 34), Vector2(240, 12))
+	var prompt := MinigameUI.label(_box, settings.get("prompt", "Set the dials, then try the lock."), Vector2(40, 34), Vector2(240, 12))
+	prompt.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var strip := StyleBoxFlat.new()
+	strip.bg_color = Color(0.05, 0.04, 0.04, 0.85)
+	strip.content_margin_left = 6
+	strip.content_margin_right = 6
+	prompt.add_theme_stylebox_override("normal", strip)
+	prompt.size = Vector2(0, 12)
+	prompt.reset_size()  # Hug the text, then center it.
+	prompt.position = Vector2((MinigameUI.SCREEN.x - prompt.size.x) / 2.0, 34)
 	var count := _answer.length()
 	var x := (MinigameUI.SCREEN.x - (DIAL.x * count + GAP * (count - 1))) / 2.0
 	for i in count:
@@ -54,6 +66,8 @@ func begin() -> void:
 		_dials.append(d)
 	var try := MinigameUI.button(_box, "Try", Vector2(140, TOP + DIAL.y + 6), Vector2(40, 12), _check)
 	try.focus_mode = FOCUS_NONE
+	_look = MinigameUI.button(self, "Look (Tab)", Vector2(MinigameUI.SCREEN.x - 66, 104), Vector2(62, 12), _toggle_look)
+	_look.focus_mode = FOCUS_NONE
 	_back = MinigameUI.back_button(self)
 	_refresh()
 
@@ -84,6 +98,14 @@ func _refresh() -> void:
 		_dials[i].add_theme_stylebox_override("normal", _active if i == _selected else _normal)
 
 
+## Hides the dials so the room shows, or brings them back.
+func _toggle_look() -> void:
+	if _busy or is_done():
+		return
+	_box.visible = not _box.visible
+	_look.text = "Look (Tab)" if _box.visible else "Dials (Tab)"
+
+
 ## Runs before any focused control, so arrows, Enter, and number keys stay with the lock.
 func _input(event: InputEvent) -> void:
 	if _busy or is_done() or not event is InputEventKey or not event.pressed:
@@ -91,6 +113,10 @@ func _input(event: InputEvent) -> void:
 	var handled := true
 	if event.is_action_pressed("ui_cancel"):
 		finish(false)
+	elif event.is_action_pressed("ui_focus_next") or event.is_action_pressed("ui_focus_prev"):
+		_toggle_look()
+	elif not _box.visible:
+		handled = false
 	elif event.is_action_pressed("confirm"):
 		_check()
 	elif event.is_action_pressed("menu_up") or event.is_action_pressed("ui_up"):
@@ -141,6 +167,7 @@ func _say(text: String) -> void:
 	_busy = true
 	_box.hide()
 	_back.hide()
+	_look.hide()
 	await screen.show_text(text, speaker, Content.portrait(speaker))
 	if not is_done():
 		screen.clear_text()
@@ -148,3 +175,5 @@ func _say(text: String) -> void:
 	if not is_done():
 		_box.show()
 		_back.show()
+		_look.show()
+		_look.text = "Look (Tab)"
