@@ -12,14 +12,14 @@
       "minigame": {
         "type": "shadow_cast",
         "settings": {
-          "picture": "gallery_arches",
+          "picture": "gallery_picture",
           "picture_rect": [
             80,
             6,
             160,
             96
           ],
-          "finished": "gallery_arches_finished",
+          "finished": "gallery_finished",
           "prompt": "Match the shadows to the picture.",
           "cases": [
             {
@@ -28,22 +28,22 @@
               "silhouette": "sil_moon",
               "shadow_rects": [
                 [
-                  205,
-                  18,
-                  16,
-                  20
+                  202,
+                  21,
+                  17,
+                  21
                 ],
                 [
-                  152,
-                  18,
-                  16,
-                  20
+                  150,
+                  21,
+                  17,
+                  21
                 ],
                 [
                   99,
-                  18,
-                  16,
-                  20
+                  21,
+                  17,
+                  21
                 ]
               ],
               "answer": 2,
@@ -55,22 +55,22 @@
               "silhouette": "sil_forest",
               "shadow_rects": [
                 [
-                  195,
-                  40,
-                  36,
-                  34
+                  188,
+                  20,
+                  47,
+                  45
                 ],
                 [
-                  142,
-                  40,
-                  36,
-                  34
+                  136,
+                  20,
+                  47,
+                  45
                 ],
                 [
-                  89,
-                  40,
-                  36,
-                  34
+                  85,
+                  20,
+                  47,
+                  45
                 ]
               ],
               "answer": 1,
@@ -82,22 +82,22 @@
               "silhouette": "sil_cottage",
               "shadow_rects": [
                 [
-                  200,
-                  48,
-                  26,
-                  26
+                  190,
+                  14,
+                  43,
+                  51
                 ],
                 [
-                  147,
-                  48,
-                  26,
-                  26
+                  138,
+                  14,
+                  43,
+                  51
                 ],
                 [
-                  94,
-                  48,
-                  26,
-                  26
+                  86,
+                  14,
+                  43,
+                  51
                 ]
               ],
               "answer": 0,
