@@ -1,0 +1,271 @@
+{
+  "name": "Archives",
+  "background": "bg_archives",
+  "light": "lamp",
+  "candle": 0,
+  "opening": [
+    "Steel shelves, floor to ceiling, packed so close you couldn't fit a hand between them. They stand on rails.",
+    "At the far end, a strip of light shows under a door. There's no way to walk to it.",
+    "By the entrance, a floor plan hangs in a frame. Nearby, a return cart sits loaded with boxes."
+  ],
+  "overlays": [
+    {"art": "ov_archives_aisle_open", "requires": ["aisle_open"]}
+  ],
+  "exit_flag": "door_open",
+  "page": 0,
+  "actions": [
+    {
+      "id": "try_crank",
+      "hotspot": [62, 68, 27, 27],
+      "label": "Turn the nearest crank",
+      "sets": ["tried_crank"],
+      "text": [
+        "The handle is stiff, then gives. A whole bank of shelving rolls one notch along its rails.",
+        "CLUNK. It stops against its neighbor. The bare track behind it shows which way it can go."
+      ]
+    },
+    {
+      "id": "inspect_cart",
+      "hotspot": [5, 95, 78, 29],
+      "label": "Look at the cart",
+      "sets": ["saw_brake"],
+      "text": "A return cart, heavy with boxes. A red lever on its handle is pulled tight: the brake is on."
+    },
+    {
+      "id": "release_brake",
+      "hotspot": [77, 93, 6, 11],
+      "label": "Release the brake",
+      "requires": ["saw_brake"],
+      "sets": ["cart_unbraked"],
+      "text": "You flip the lever up. The cart rolls an inch and stops. It'll move now."
+    },
+    {
+      "id": "study_plan",
+      "hotspot": [10, 30, 30, 48],
+      "label": "Study the floor plan",
+      "requires": ["tried_crank"],
+      "text": "From above, the room is a maze of banks and rails. Somewhere in it there's a way to the door.",
+      "minigame": {
+        "type": "slide_shelves",
+        "settings": {
+          "grid": [
+            8,
+            6
+          ],
+          "walls": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ]
+          ],
+          "start": [
+            0,
+            2
+          ],
+          "exit": [
+            5,
+            0
+          ],
+          "pieces": [
+            {
+              "id": "bank_a",
+              "kind": "shelf",
+              "cells": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "axis": "y"
+            },
+            {
+              "id": "bank_b",
+              "kind": "shelf",
+              "cells": [
+                [
+                  5,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ]
+              ],
+              "axis": "x"
+            },
+            {
+              "id": "cart",
+              "kind": "cart",
+              "cells": [
+                [
+                  4,
+                  1
+                ]
+              ],
+              "axis": "y",
+              "locked_until": "cart_unbraked"
+            },
+            {
+              "id": "bank_c",
+              "kind": "shelf",
+              "cells": [
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "axis": "x"
+            },
+            {
+              "id": "bank_d",
+              "kind": "shelf",
+              "cells": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "axis": "y"
+            }
+          ],
+          "prompt": "Clear a walkway to the door.",
+          "wrong_cost": 0,
+          "locked_line": "The cart won't budge. Its brake is still on."
+        },
+        "sets": ["aisle_open"],
+        "text": [
+          "The last bank rolls clear. Light from under the door runs along the floor, all the way back to where you stand.",
+          "There's an aisle now. Beside the door sits a box marked MANUSCRIPTS."
+        ]
+      }
+    },
+    {
+      "id": "open_box",
+      "hotspot": [196, 86, 14, 11],
+      "label": "Open the manuscript box",
+      "requires": ["aisle_open"],
+      "sets": ["opened_box"],
+      "text": "Under the lid, loose pages in the Librarian's careful hand. On top lies a folded page. You take it."
+    },
+    {
+      "id": "open_door",
+      "hotspot": [160, 42, 38, 54],
+      "label": "Open the door",
+      "requires": ["opened_box"],
+      "sets": ["door_open"],
+      "text": "The door opens onto light."
+    },
+    {
+      "id": "try_door",
+      "hotspot": [160, 42, 38, 54],
+      "label": "Try the door",
+      "forbids": ["aisle_open"],
+      "repeatable": true,
+      "text": "You can see the door, and the light under it. A whole bank of shelving stands in the way."
+    }
+  ]
+}

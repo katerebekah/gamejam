@@ -1,0 +1,141 @@
+{
+  "name": "Exhibition gallery",
+  "background": "bg_gallery",
+  "light": "lamp",
+  "candle": 0,
+  "opening": [
+    "Your lamp finds three pedestals in a row, each under a glass cover, each with a small brass label.",
+    "Behind them hangs one wide frame. The picture inside is pale, as if someone forgot to finish it.",
+    "The door you came through clicks shut. The one across the room doesn't budge."
+  ],
+  "overlays": [
+    {"art": "ov_gallery_door_open", "requires": ["gallery_open"]},
+    {"art": "ov_gallery_frame_open", "requires": ["gallery_open"]}
+  ],
+  "exit_flag": "took_page",
+  "page": 0,
+  "actions": [
+    {
+      "id": "look_saucer",
+      "hotspot": [87, 110, 18, 7],
+      "label": "Read the first label",
+      "sets": ["saw_saucer"],
+      "text": "SAUCER, PORCELAIN. Under the glass sits a plain white saucer with a chipped rim."
+    },
+    {
+      "id": "look_comb",
+      "hotspot": [152, 111, 17, 6],
+      "label": "Read the second label",
+      "sets": ["saw_comb"],
+      "text": "COMB, HORN. A comb with most of its teeth. Nothing anyone would put in a museum."
+    },
+    {
+      "id": "look_key",
+      "hotspot": [216, 110, 17, 7],
+      "label": "Read the third label",
+      "sets": ["saw_key"],
+      "text": "KEY, BRASS. An ordinary door key, laid on velvet as if it were a crown."
+    },
+    {
+      "id": "lift_glass",
+      "hotspot": [75, 67, 171, 36],
+      "label": "Lift a glass cover",
+      "sets": ["tried_glass"],
+      "text": [
+        "You lift. The glass doesn't move. It's sealed to the pedestal.",
+        "At the front of each case, a little lamp sits on a rail. Those slide."
+      ]
+    },
+    {
+      "id": "look_picture",
+      "hotspot": [104, 15, 112, 39],
+      "label": "Look at the picture",
+      "forbids": ["gallery_open"],
+      "text": "A pond, some tree stumps, a path that ends in nothing. Pale shapes, waiting for something to fill them in."
+    },
+    {
+      "id": "play_exhibits",
+      "hotspot": [75, 67, 171, 36],
+      "label": "Slide the case lamps",
+      "requires": ["saw_saucer", "saw_comb", "saw_key", "tried_glass"],
+      "text": "Each little lamp throws its object's shadow onto the picture. The shadows are not the shapes you'd expect.",
+      "minigame": {
+        "type": "shadow_cast",
+        "settings": {
+          "picture": "gallery_picture",
+          "picture_rect": [
+            104,
+            15,
+            112,
+            39
+          ],
+          "finished": "gallery_finished",
+          "prompt": "Slide each lamp until its shadow fits the picture.",
+          "cases": [
+            {
+              "name": "The saucer",
+              "label": "SAUCER, PORCELAIN. A chipped rim.",
+              "silhouette": "sil_moon",
+              "rect": [
+                75,
+                67,
+                43,
+                36
+              ],
+              "shadow_rects": [[185, 15, 9, 13], [150, 15, 9, 13], [116, 15, 9, 13]],
+              "answer": 2
+            },
+            {
+              "name": "The comb",
+              "label": "COMB, HORN. Most of its teeth.",
+              "silhouette": "sil_forest",
+              "rect": [
+                139,
+                67,
+                43,
+                36
+              ],
+              "shadow_rects": [[172, 15, 44, 32], [141, 15, 44, 32], [104, 15, 44, 32]],
+              "answer": 1
+            },
+            {
+              "name": "The key",
+              "label": "KEY, BRASS. An ordinary door key.",
+              "silhouette": "sil_cottage",
+              "rect": [
+                203,
+                67,
+                43,
+                36
+              ],
+              "shadow_rects": [[190, 21, 20, 23], [155, 21, 20, 23], [120, 21, 20, 23]],
+              "answer": 0
+            }
+          ]
+        },
+        "sets": ["gallery_open"],
+        "text": [
+          "A moon in the pond. A forest on the stumps. A cottage at the end of the path.",
+          "The shadows fill with fine dark lines. Smoke curls from the chimney. The cottage door swings open, and across the room, so does yours.",
+          "The frame swings out from the wall on a hinge."
+        ]
+      }
+    },
+    {
+      "id": "take_page",
+      "hotspot": [144, 16, 32, 38],
+      "label": "Look behind the frame",
+      "requires": ["gallery_open"],
+      "sets": ["took_page"],
+      "text": "Tucked into the back of the frame is a folded page. You take it with you through the open door."
+    },
+    {
+      "id": "try_door",
+      "hotspot": [278, 4, 38, 100],
+      "label": "Try the door",
+      "forbids": ["gallery_open"],
+      "repeatable": true,
+      "text": "Locked. No keyhole, either. Just a small brass plate shaped like a picture frame."
+    }
+  ]
+}
