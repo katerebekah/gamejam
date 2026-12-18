@@ -31,6 +31,7 @@
       ],
       "text": "You kneel on the rug. A shelf like this goes in order, A to Z by title.",
       "minigame": {
+        "sfx": "books_shelve",
         "type": "sequence",
         "settings": {
           "items": [
@@ -76,7 +77,7 @@
       "cost": 0,
       "label": "Open the straw book",
       "sets": ["met_rumpel"],
-      "sfx": "book_open",
+      "sfx": "straw_rustle",
       "text": [
         "Straw spills from the pages. A little man hops out, no taller than the chairs, and jingles a key at you.",
         {"speaker": "rumpelstiltskin", "text": "Want this, do you? It's the door key. I'll trade it."},
@@ -105,6 +106,7 @@
       "requires": ["met_gretel"],
       "text": "You lower the candle to the floor and look for the trail.",
       "minigame": {
+        "sfx": "crumbs",
         "type": "light_search",
         "settings": {
           "wrong_cost": 1,
@@ -135,6 +137,7 @@
         {"speaker": "rumpelstiltskin", "text": "Well? What's my name?"}
       ],
       "minigame": {
+        "sfx": "key_toss",
         "flash": "ov_childrens_key_thrown",
         "type": "name_guess",
         "settings": {
@@ -166,7 +169,7 @@
       "requires": ["has_key"],
       "sets": ["door_unlocked", "lamp_offered"],
       "light": "dark",
-      "sfx": "lock_click",
+      "sfx": "door_unlock",
       "text": [
         "You try the door with the little man's key. It turns. The lock gives.",
         "And your candle gutters, shrinks to a blue bead, and goes out.",

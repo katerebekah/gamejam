@@ -63,6 +63,7 @@
     },
     {
       "id": "stand_on_bucket",
+      "sfx": "bucket",
       "hotspot": [16, 104, 44, 16],
       "label": "Stand on the bucket",
       "requires": ["found_bucket", "standing"],
@@ -107,6 +108,7 @@
       "forbids": ["candle_out"],
       "text": "You raise the candle and sweep its light along the shelves.",
       "minigame": {
+        "sfx": "box_open",
         "type": "light_search",
         "settings": {
           "wrong_cost": 1,

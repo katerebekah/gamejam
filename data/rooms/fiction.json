@@ -141,7 +141,7 @@
           ]
         },
         "sets": ["door_open"],
-        "sfx": "lock_click",
+        "sfx": "dial_lock",
         "text": [
           "L. I. G. H. T. The last dial clicks into place, and the lock falls open.",
           {"speaker": "holmes", "text": "Elementary. Though I confess the March girl did most of the work."},

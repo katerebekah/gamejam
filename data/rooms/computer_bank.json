@@ -59,6 +59,7 @@
       "requires": ["found_strip"],
       "text": "Six sockets. More plugs than that lie tangled on the floor. Only the machines that matter should go in.",
       "minigame": {
+        "sfx": "plug_in",
         "type": "plug_cords",
         "settings": {
           "sockets": 6,
@@ -168,6 +169,7 @@
     },
     {
       "id": "try_door",
+      "sfx": "door_buzz",
       "flash": "ov_computer_bank_door_red",
       "hotspot": [264, 31, 45, 50],
       "label": "Try the door",

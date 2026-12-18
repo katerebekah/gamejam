@@ -76,6 +76,7 @@
     },
     {
       "id": "check_cabinet",
+      "sfx": "cabinet_open",
       "sets": ["cabinet_open"],
       "hotspot": [56, 48, 22, 70],
       "label": "Open the filing cabinet",
@@ -105,7 +106,7 @@
           ]
         },
         "sets": ["door_open"],
-        "sfx": "lock_click",
+        "sfx": "keypad_beep",
         "text": [
           "One. Nine. Two. Six. The light turns green and the lock clicks.",
           "Under the newest notice, a folded page has been pinned all this time. You take it with you."

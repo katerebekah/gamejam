@@ -62,7 +62,7 @@
       "hotspot": [88, 19, 47, 61],
       "sets": ["met_audubon"],
       "label": "Open Birds of America",
-      "sfx": "book_open",
+      "sfx": "folio_open",
       "speaker": "audubon",
       "text": [
         {"speaker": "", "text": "The huge folio creaks open on its stand. A man in a frontier coat steps out of a painted marsh."},
@@ -97,7 +97,7 @@
           ]
         },
         "sets": ["door_open"],
-        "sfx": "lock_click",
+        "sfx": "dial_lock",
         "text": [
           "One, seven, three, one. Five. Four. The lock gives with a satisfied clunk.",
           {"speaker": "franklin", "text": "There. Knowledge, lent freely, opens doors. I said that, or I should have."},
