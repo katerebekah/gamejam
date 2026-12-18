@@ -294,7 +294,7 @@
             "mood": "smiling",
             "text": "That's it. That's the whole of it. Thank you."
           },
-          "Above you, one by one, the lights come up.",
+          {"text": "Above you, one by one, the lights come up.", "light": "lit"},
           "Far down the hall, the front doors swing open. Beyond them is not the dark at all."
         ]
       }
