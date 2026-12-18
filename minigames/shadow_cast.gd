@@ -125,6 +125,8 @@ func _read_plaque() -> void:
 	for b in _controls:
 		b.hide()
 	await screen.show_text(text, "", "")
+	if not is_done():
+		screen.clear_text()
 	mouse_filter = MOUSE_FILTER_STOP
 	_busy = false
 	_refresh()

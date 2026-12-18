@@ -191,6 +191,8 @@ func _say(text: String) -> void:
 	_back.hide()
 	mouse_filter = MOUSE_FILTER_IGNORE
 	await screen.show_text(text, "", "")
+	if not is_done():
+		screen.clear_text()
 	mouse_filter = MOUSE_FILTER_STOP
 	_back.show()
 	_busy = false
