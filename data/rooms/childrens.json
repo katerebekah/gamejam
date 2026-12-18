@@ -49,6 +49,7 @@
     },
     {
       "id": "open_gretel",
+      "hotspot": [122, 38, 16, 15],
       "requires": ["shelved"],
       "cost": 0,
       "label": "Open Hansel and Gretel",
@@ -62,6 +63,7 @@
     },
     {
       "id": "open_rumpel",
+      "hotspot": [287, 59, 15, 16],
       "requires": ["shelved"],
       "cost": 0,
       "label": "Open the straw book",
@@ -75,6 +77,7 @@
     },
     {
       "id": "open_nancy",
+      "hotspot": [22, 60, 16, 16],
       "requires": ["shelved"],
       "cost": 0,
       "label": "Open Nancy Drew",
@@ -88,6 +91,7 @@
     },
     {
       "id": "follow_crumbs",
+      "hotspot": [0, 84, 200, 36],
       "cost": 0,
       "label": "Follow the crumbs",
       "requires": ["met_gretel"],
@@ -148,6 +152,7 @@
     },
     {
       "id": "unlock_door",
+      "hotspot": [224, 26, 29, 54],
       "label": "Try the door",
       "requires": ["has_key"],
       "sets": ["door_unlocked", "lamp_offered"],
@@ -165,6 +170,7 @@
     },
     {
       "id": "take_lamp",
+      "hotspot": [293, 103, 26, 16],
       "label": "Take the lamp",
       "requires": ["lamp_offered"],
       "sets": ["took_lamp"],
@@ -178,10 +184,11 @@
     },
     {
       "id": "try_door",
+      "hotspot": [224, 26, 29, 54],
       "label": "Try the door",
       "forbids": ["door_unlocked", "has_key"],
       "repeatable": true,
-      "text": "The door is painted with ducks. It is also locked."
+      "text": "A door built small enough for children. It is also locked."
     }
   ]
 }
