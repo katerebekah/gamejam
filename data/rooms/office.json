@@ -53,6 +53,7 @@
             "check_art": "akari_check"
           },
         "sets": ["model_open"],
+        "sfx": "lock_click",
         "text": [
           "The last aisle lights. Every tiny lamp glows, and under the model something gives a small, satisfied click.",
           "The drawer in its base slides open. Inside lies a single sheet of good paper, perfectly blank. You set it on the desk."
@@ -72,7 +73,7 @@
           "blank": "office_sheet_blank",
           "full": "office_sheet_full",
           "sheet_rect": [80, 16, 160, 100],
-          "regions": [[90, 18, 140, 20], [84, 46, 92, 58], [176, 40, 58, 66]],
+          "regions": [[90, 18, 140, 20], [84, 46, 92, 58], [176, 40, 58, 74]],
           "hint_curl": [[228, 20], [174, 50], [178, 42]],
           "dwell": 1.0,
           "prompt": "Hold the lamp over the sheet."
