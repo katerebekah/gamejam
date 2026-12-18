@@ -12,7 +12,7 @@
     "bg_nonfiction": {"path": "res://assets/art/backgrounds/bg_nonfiction.png", "size": [320, 180], "note": "Non-fiction room (stretch), folio closed"},
     "bg_gallery": {"path": "res://assets/art/backgrounds/bg_gallery.png", "size": [320, 180], "note": "Exhibition gallery: three cases, the framed picture left plain at [104,15,112,39], drawn fully lit"},
     "bg_archives": {"path": "res://assets/art/backgrounds/bg_archives.png", "size": [320, 180], "note": "Archives: compact shelving, one bank slid across the aisle, drawn fully lit"},
-    "bg_office": {"path": "res://assets/art/backgrounds/bg_office.png", "size": [320, 180], "note": "Librarian's office: sloping desk, blotter and blank sheet, brass lamp rest, pigeonholes, door; drawn fully lit"}
+    "bg_office": {"path": "res://assets/art/backgrounds/bg_office.png", "size": [320, 180], "note": "Librarian's office: sloping desk, empty blotter, the library scale model on the desk's right (drawer closed), pigeonholes, door; drawn fully lit"}
   },
   "portraits": {
     "portrait_librarian": {"path": "res://assets/art/portraits/portrait_librarian.png", "size": [64, 64], "note": "The Librarian, neutral"},
@@ -82,7 +82,9 @@
     "ov_office_scrap": {"path": "res://assets/art/overlays/ov_office_scrap.png", "size": [320, 180], "note": "Office: the blotter's corner turned back, a scrap with a scorched half-word, on a transparent 320x180 layer that lines up with bg_office"},
     "ov_office_lamp_rest": {"path": "res://assets/art/overlays/ov_office_lamp_rest.png", "size": [320, 180], "note": "Office: the brass lamp set on the rest, lit, on a transparent 320x180 layer that lines up with bg_office"},
     "ov_office_key": {"path": "res://assets/art/overlays/ov_office_key.png", "size": [320, 180], "note": "Office: the sheet lifted, a flat brass key in a cutout in the blotter, on a transparent 320x180 layer that lines up with bg_office"},
-    "ov_office_door_open": {"path": "res://assets/art/overlays/ov_office_door_open.png", "size": [320, 180], "note": "Office: the door open onto a dim corridor, on a transparent 320x180 layer that lines up with bg_office"}
+    "ov_office_door_open": {"path": "res://assets/art/overlays/ov_office_door_open.png", "size": [320, 180], "note": "Office: the door open onto a dim corridor, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_model_open": {"path": "res://assets/art/overlays/ov_office_model_open.png", "size": [320, 180], "note": "Office: the scale model's drawer ajar, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_sheet": {"path": "res://assets/art/overlays/ov_office_sheet.png", "size": [320, 180], "note": "Office: the blank sheet lying on the blotter, on a transparent 320x180 layer that lines up with bg_office"}
   },
   "pages": {
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
@@ -180,5 +182,20 @@
   "office": {
     "office_sheet_blank": {"path": "res://assets/art/office/office_sheet_blank.png", "size": [160, 100], "note": "The blank-looking sheet, close-up"},
     "office_sheet_full": {"path": "res://assets/art/office/office_sheet_full.png", "size": [160, 100], "note": "The same sheet fully developed: heading, five lines, lamp woodcut"}
+  },
+  "akari": {
+    "akari_frame": {"path": "res://assets/art/akari/akari_frame.png", "size": [102, 102], "note": "Scale model close-up: dark walnut rim around the 90x90 board (6 px border), drawn at (110,14)"},
+    "akari_tile": {"path": "res://assets/art/akari/akari_tile.png", "size": [18, 18], "note": "Parquet floor tile"},
+    "akari_tile_lit": {"path": "res://assets/art/akari/akari_tile_lit.png", "size": [18, 18], "note": "Warm amber wash laid over a lit floor tile, semi-transparent"},
+    "akari_case": {"path": "res://assets/art/akari/akari_case.png", "size": [18, 18], "note": "Bookcase seen from above, no plate (the blank shelf)"},
+    "akari_lamp": {"path": "res://assets/art/akari/akari_lamp.png", "size": [18, 18], "note": "Green-shaded brass lamp, transparent, drawn over a tile"},
+    "akari_plate_0": {"path": "res://assets/art/akari/akari_plate_0.png", "size": [18, 18], "note": "Brass number plate 0 at the case top left, transparent, drawn over akari_case"},
+    "akari_plate_1": {"path": "res://assets/art/akari/akari_plate_1.png", "size": [18, 18], "note": "Brass number plate 1, transparent, drawn over akari_case"},
+    "akari_plate_2": {"path": "res://assets/art/akari/akari_plate_2.png", "size": [18, 18], "note": "Brass number plate 2, transparent, drawn over akari_case"},
+    "akari_plate_3": {"path": "res://assets/art/akari/akari_plate_3.png", "size": [18, 18], "note": "Brass number plate 3, transparent, drawn over akari_case"},
+    "akari_plate_4": {"path": "res://assets/art/akari/akari_plate_4.png", "size": [18, 18], "note": "Brass number plate 4, transparent, drawn over akari_case"},
+    "akari_cross": {"path": "res://assets/art/akari/akari_cross.png", "size": [18, 18], "note": "Pencil cross mark, transparent"},
+    "akari_conflict": {"path": "res://assets/art/akari/akari_conflict.png", "size": [18, 18], "note": "Broken red halo drawn on each lamp in a clash, transparent"},
+    "akari_check": {"path": "res://assets/art/akari/akari_check.png", "size": [18, 18], "note": "Brass check at the bottom right, off the plate, drawn on a case whose quota is met"}
   }
 }
