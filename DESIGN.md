@@ -330,6 +330,7 @@ Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player w
 | Open Treasure Island (repeatable) | forbids `lamp_down` | `met_silver` | FIRE: means nearly the same, one letter short |
 | Open Dracula (repeatable) | forbids `lamp_down` | `at_dracula` | what his kind fears most; put the lamp down |
 | Open Don Quixote (repeatable) | forbids `lamp_down` | | rhymes with NAME |
+| Close the book (repeatable; listed first so Enter after Dracula's text closes it) | `at_dracula` | retires `at_dracula` | he folds back into the pages |
 | Set the lamp down (repeatable) | `at_dracula`; forbids `lamp_down` | `lamp_down`; retires `at_dracula`; light becomes `dark` | Dracula's trap |
 | Pick up the lamp (repeatable) | `lamp_down` | retires `lamp_down` and `at_dracula`; light becomes `lamp` | light back |
 | Turn the dials (minigame `code_lock`, letters, answer FLAME, wrong moves cost 0) | `met_holmes`, `met_jo`, `met_anne`, `met_silver`; forbids `lamp_down` | on success `door_open` (exit flag); sound `dial_lock` | five letters |
