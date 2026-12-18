@@ -3,6 +3,7 @@
   "background": "bg_childrens",
   "light": "candle",
   "candle": 9,
+  "light_ambient": 0.15,
   "opening": [
     "Everything here is shorter than you. Low shelves. Tiny chairs. The smell of crayons.",
     "Your candle finds rows of spines, a rug printed with flowers and stars, a sign in round paint: STORY TIME.",
