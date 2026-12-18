@@ -116,12 +116,14 @@ func _ready() -> void:
 	_background = _add(TextureRect.new(), Vector2.ZERO, SIZE)
 	_background_missing = _add(_label(HORIZONTAL_ALIGNMENT_CENTER), LIGHT_REST - Vector2(60, 4), Vector2(120, 9))
 	_overlays = _add(Control.new(), Vector2.ZERO, SIZE)
+	# Spot halos sit under the light mask, so they glow only where the room is
+	# lit. Their hover label (_spot_tag) stays above it.
+	_spots = _add(Control.new(), Vector2.ZERO, SIZE)
 	_mask = _add(ColorRect.new(), Vector2.ZERO, SIZE)
 	_mask.material = ShaderMaterial.new()
 	_mask.material.shader = load("res://shaders/light_mask.gdshader")
 	_mask.material.set_shader_parameter("rect_size", SIZE)
 	_minigames = _add(Control.new(), Vector2.ZERO, SIZE)
-	_spots = _add(Control.new(), Vector2.ZERO, SIZE)
 
 	# Candle meter and lamp icon, top left. The row closes up when the candle hides.
 	var hud: HBoxContainer = _add(HBoxContainer.new(), Vector2(18, 4), Vector2(40, 48))
