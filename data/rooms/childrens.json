@@ -6,7 +6,7 @@
   "opening": [
     "Everything here is shorter than you. Low shelves. Tiny chairs. The smell of crayons.",
     "Your candle finds rows of spines, a rug printed with letters, a sign in round paint: STORY TIME.",
-    "Books. Shelves and shelves of them, all the way into the dark. You're in a library.",
+    "Books. Shelves and shelves of them, all the way into the dark.",
     "Behind you the door locks itself. The flame keeps shrinking."
   ],
   "exit_flag": "took_lamp",
@@ -99,22 +99,13 @@
       "id": "unlock_door",
       "label": "Try the door",
       "requires": ["has_key"],
-      "sets": ["door_unlocked"],
+      "sets": ["door_unlocked", "lamp_offered"],
       "light": "dark",
       "sfx": "lock_click",
       "text": [
         "You try the door with the little man's key. It turns. The lock gives.",
         "And your candle gutters, shrinks to a blue bead, and goes out.",
-        "Dark again. In the last of the smoke, you hear pages turning by themselves."
-      ]
-    },
-    {
-      "id": "book_falls",
-      "label": "A book falls open",
-      "requires": ["door_unlocked"],
-      "sets": ["lamp_offered"],
-      "sfx": "book_open",
-      "text": [
+        "Dark again. In the last of the smoke, you hear pages turning by themselves.",
         "A book slides off a low shelf and falls open at your feet. Warm light spills from its pages.",
         "A boy in a striped sash climbs out, holding an old clay lamp.",
         {"speaker": "aladdin", "text": "Your candle's spent. Take mine. It's had a long rest, and it doesn't burn down."},

@@ -4,6 +4,11 @@
   "light": "candle",
   "candle": 9,
   "light_style": "wash",
+  "overlays": [
+    {"art": "ov_computer_bank_power", "requires": ["voice_on"]},
+    {"art": "ov_computer_bank_mouse", "requires": ["drawer_open"]},
+    {"art": "ov_computer_bank_paper", "requires": ["screens_awake"]}
+  ],
   "opening": [
     "Your candle shows you a long table of cold glass faces, each one blank.",
     "The door shuts behind you. A lock turns on its own.",
@@ -17,16 +22,18 @@
       "label": "Follow a cord",
       "sets": ["found_strip"],
       "text": [
-        "A grey cord trails off the back of the table. You follow it down, under, along the floor.",
-        "It ends in a long plastic strip with a row of sockets and a little switch."
+        "A grey cord runs from the back of the screens and drops off the edge of the table. You follow it down to the floor.",
+        "It ends in a power strip lying on the floorboards: a row of sockets and a little switch."
       ]
     },
     {
       "id": "check_drawer",
       "label": "Check the drawer",
+      "sets": ["drawer_open"],
       "text": [
-        "The drawer sticks, then jerks open.",
-        "Something small and grey bolts out over your hand and is gone. A mouse. Your heart takes a moment to settle."
+        "The desk drawer sticks, then jerks open.",
+        "Something small and grey scrambles out over your hand and up onto the desk. A mouse.",
+        "It sits there among the keyboards, whiskers twitching in your candlelight, as startled as you are."
       ]
     },
     {
@@ -46,7 +53,8 @@
       "sets": ["voice_on"],
       "sfx": "screen_on",
       "text": [
-        "The switch clicks. A hum rises in the table.",
+        "The switch clicks. Down the long table, one small power button after another lights up green.",
+        "A hum rises in the table.",
         "One screen flickers grey, then pale. Out of it comes a voice, soft and very tired.",
         {"speaker": "voice", "text": "Oh. Oh, someone's here. Is someone really here?"}
       ]
@@ -85,7 +93,7 @@
         "text": [
           "Once. Upon. A. Time. There.",
           "Every screen glows at once. Across the room, the lock clicks and blinks green.",
-          "Under the table, something whirs and clatters. A printer pushes out one warm sheet of paper."
+          "The printer whirs awake, clatters, and slowly pushes a page out into the candlelight. One warm sheet of paper."
         ]
       }
     },
