@@ -115,7 +115,7 @@ Illustro is a retro 2D visual-novel escape game. You wake in total darkness with
 | 3 | Children's section | Without it the lamps dimmed a little every year. The Librarian wrote the story down from memory and hid the pages among the others, so it could never be lost. |
 | 4 | Reference desk (before the retelling) | Tonight the last lamp went out. The doors locked and the building waited for someone who could tell the story whole. |
 
-The rooms after the children's section add pages between page 3 and the last page: the pictures she remembered (gallery, page 4), everything she kept (archives, page 5), the overdue notices she sent year after year (conference, page 6), the characters who tried to light the lamps their own way (fiction, page 7), and what a library is for (non-fiction, page 8). The last page, 9, lies on the reference desk. Pages 4 and 5 have temporary text and no art yet.
+The rooms after the children's section add pages between page 3 and the last page: the pictures she remembered (gallery, page 4), everything she kept (archives, page 5), the overdue notices she sent year after year (conference, page 6), the characters who tried to light the lamps their own way (fiction, page 7), and what a library is for (non-fiction, page 8). The last page, 9, lies on the reference desk. Pages 4 and 5 have temporary text; their woodcuts are `page_gallery` and `page_archives`.
 
 **The frame.** You came after closing to drop your returns in the book slot. You sat on the front steps to wait out the rain and fell asleep. The game is the dream.
 
