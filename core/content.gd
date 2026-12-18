@@ -27,6 +27,7 @@ const ROOM_DEFAULTS := {
 	"page": 0,
 	"candle_out": "restart",
 	"light_style": "circle",
+	"overlays": [],
 	"candle_out_text": [],
 	"actions": [],
 }
@@ -50,6 +51,7 @@ const ACTION_DEFAULTS := {
 	"minigame": null,
 }
 const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "text": [], "sfx": ""}
+const OVERLAY_DEFAULTS := {"art": "", "requires": [], "forbids": []}
 const LINE_DEFAULTS := {"text": "", "speaker": "", "mood": ""}
 const PAGE_DEFAULTS := {"number": 0, "title": "", "text": "", "art": ""}
 const CHARACTER_DEFAULTS := {"name": "", "portraits": {}, "blip_pitch": 1.0}
@@ -104,6 +106,7 @@ func room(id: String) -> Dictionary:
 	r.candle = int(r.candle)
 	r.page = int(r.page)
 	r.opening = lines(r.opening, "", "", where + " opening")
+	r.overlays = r.overlays.map(func(o): return _fill(o, OVERLAY_DEFAULTS, where + " overlay"))
 	r.candle_out_text = lines(r.candle_out_text, "", "", where + " candle_out_text")
 	var actions := []
 	for a in r.actions:
