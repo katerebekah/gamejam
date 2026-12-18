@@ -262,7 +262,7 @@ Opening: "You wake in the dark": no memory, no light.
 
 ### Room 2: Computer bank
 
-The Librarian's voice tells you how the door wakes. Candle room: every action and every wrong screen burns a unit. At zero, the room restarts. Shortest solution: 5 actions, so the budget is 9.
+The Librarian's voice tells you how the door wakes. Candle room with the `wash` light style: the whole room shows and dims as the candle burns. Every action, every wrong plug, and every wrong screen burns a unit. At zero, the room restarts. Shortest solution: 6 actions; the budget is 11, one over the rule, to leave room for the cord decoys.
 
 ![Computer bank choice graph](docs/graphs/room2_computer_bank.png)
 
@@ -270,14 +270,15 @@ Opening: "Cold glass faces": a long table of dead screens.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Follow a cord | | `found_strip` | a power strip |
-| Check the drawer (flavor) | | | a mouse bolts out |
-| Read the sticky notes | | `read_notes` | one word on each screen |
-| Flip the power strip | `found_strip` | `voice_on`; sound `screen_on` | one screen wakes: a voice (speaker `voice`) |
+| Check the drawer (flavor, spot) | | `drawer_open` (shows the mouse overlay) | a mouse leaps out: flash `ov_computer_bank_mouse_leap` for 2 lines, shake, sound `mouse_squeak` |
+| Read the sticky notes (spot) | | `read_notes` | four words, left to right: upon, Once, time, a |
+| Follow a cord (spot) | | `found_strip` | a power strip, every plug pulled |
+| Plug in the cords (spot; minigame `plug_cords`, wrong plug costs 1) | `found_strip` | on success `cords_in` | 6 sockets, 8 plugs: five monitors and the printer go in; the radio and desk fan are decoys |
+| Flip the power strip (spot) | `cords_in` | `voice_on`; sound `screen_on` | the last screen wakes: a voice (speaker `voice`) |
 | Ask who she is (flavor) | `voice_on` | | the Librarian, she thinks |
 | Ask how to get out | `voice_on` | `knows_order` | wake them as a story wakes |
-| Wake the screens (minigame `sequence`, wrong click costs 1) | `knows_order`, `read_notes` | on success `screens_awake` (exit flag); sound `lock_click` | Once, upon, a, time, there |
-| Try the door (repeatable) | | | locked |
+| Wake the screens (spot; minigame `sequence`, wrong click costs 1) | `knows_order`, `read_notes` | on success `screens_awake` (exit flag); sound `lock_click` | Once, upon, a, time; hovering a screen shows its sticky note |
+| Try the door (spot, repeatable) | | | locked: flash `ov_computer_bank_door_red`, sound `door_buzz` |
 
 Exit: the lock clicks green, and the printer prints page 2 (minigame success text; room `page` is 2).
 
