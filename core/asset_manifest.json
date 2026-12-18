@@ -173,11 +173,11 @@
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
   },
   "gallery": {
-    "gallery_picture": {"path": "res://assets/art/gallery/gallery_picture.png", "size": [112, 39], "note": "Gallery picture, pale: pond with the moon's reflection, tree stumps, a path ending at nothing. Fills the frame rect [104,15,112,39]"},
-    "gallery_finished": {"path": "res://assets/art/gallery/gallery_finished.png", "size": [112, 39], "note": "Gallery picture finished, woodcut detail: moon over the pond, pines on the stumps, cottage with chimney smoke"},
-    "sil_moon": {"path": "res://assets/art/gallery/sil_moon.png", "size": [9, 13], "note": "Shadow of the saucer: a crescent moon"},
-    "sil_forest": {"path": "res://assets/art/gallery/sil_forest.png", "size": [44, 32], "note": "Shadow of the comb: a pine forest"},
-    "sil_cottage": {"path": "res://assets/art/gallery/sil_cottage.png", "size": [20, 23], "note": "Shadow of the key: a cottage with chimney smoke"}
+    "gallery_picture": {"path": "res://assets/art/gallery/gallery_picture.png", "size": [160, 96], "note": "Gallery close-up, empty: three carved arches. Left, a pond holding a crescent moon reflection under an empty night sky; center, three stumps under empty sky; right, a path, gate and fence with no house"},
+    "gallery_finished": {"path": "res://assets/art/gallery/gallery_finished.png", "size": [160, 96], "note": "The same close-up finished: crescent moon, three pines on the stumps, cottage with chimney smoke behind the gate"},
+    "sil_moon": {"path": "res://assets/art/gallery/sil_moon.png", "size": [17, 21], "note": "Shadow of the saucer: a crescent moon. Correct at [19,15] in the picture (left arch)"},
+    "sil_forest": {"path": "res://assets/art/gallery/sil_forest.png", "size": [47, 45], "note": "Shadow of the comb: three pines. Correct at [56,14] in the picture (center arch)"},
+    "sil_cottage": {"path": "res://assets/art/gallery/sil_cottage.png", "size": [43, 51], "note": "Shadow of the key: a cottage with chimney smoke. Correct at [110,8] in the picture (right arch)"}
   },
   "office": {
     "office_sheet_blank": {"path": "res://assets/art/office/office_sheet_blank.png", "size": [160, 100], "note": "The blank-looking sheet, close-up"},
