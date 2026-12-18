@@ -4,56 +4,97 @@ extends Node
 ## functions and their meaning. Sounds are looked up by id in core/asset_manifest.json,
 ## and a missing file plays nothing.
 ##
-## PLACEHOLDER: plays whatever files exist, with no layering or crossfades.
+## The theme is four stems that loop in sync from the first set_music_layer call:
+## music_dark, music_candle, music_lamp, music_lit. Each light phase fades in its
+## stem and every stem below it, so the theme builds with the light.
+## The music and rain loop by their import settings. audio/tools/make_audio.py
+## makes every sound file.
 
-var _sfx: AudioStreamPlayer
-var _music: AudioStreamPlayer
+const LAYERS: Array[String] = ["dark", "candle", "lamp", "lit"]
+## Seconds a music layer takes to fade in or out.
+const FADE := 2.0
+const RAIN_VOLUME := 0.6
+## Effects that can sound at once, so a candle tick doesn't cut off a thud.
+const SFX_VOICES := 4
+## Shortest gap between text blips, so a fast typewriter doesn't buzz.
+const BLIP_GAP_MS := 50
+
+## Manifest id -> loaded stream, for every audio file in the manifest.
+var _sounds: Dictionary = {}
+var _sfx: Array[AudioStreamPlayer] = []
+var _next_sfx := 0
+var _music: Array[AudioStreamPlayer] = []
+var _music_fade: Tween
 var _rain: AudioStreamPlayer
 var _blip: AudioStreamPlayer
 var _layer := ""
+var _last_blip_ms := -BLIP_GAP_MS
 
 
 func _ready() -> void:
-	_sfx = _player()
-	_music = _player()
-	_rain = _player()
-	_blip = _player()
-	_rain.stream = Assets.sound("rain")
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Decode every sound now. The web build otherwise decodes each one when it
+	# first plays, which stalls that frame and starts the music stems out of step.
+	for id in Assets.entries:
+		if Assets.path(id).begins_with("res://audio/") and Assets.exists(id):
+			_sounds[id] = Assets.sound(id)
+			AudioServer.register_stream_as_sample(_sounds[id])
+	for i in SFX_VOICES:
+		_sfx.append(_player(null))
+	for layer in LAYERS:
+		var p := _player(_sounds.get("music_" + layer))
+		p.volume_linear = 0.0
+		_music.append(p)
+	_rain = _player(_sounds.get("rain"))
+	_rain.volume_linear = RAIN_VOLUME
 	if _rain.stream:
 		_rain.play()
+	_blip = _player(_sounds.get("blip"))
+	_blip.max_polyphony = 2
 
 
 ## Plays a sound effect by manifest id, such as "match_strike" or "wrong".
 func play_sfx(id: String) -> void:
-	var stream := Assets.sound(id)
-	if stream:
-		_sfx.stream = stream
-		_sfx.play()
+	var stream: AudioStream = _sounds.get(id)
+	if stream == null:
+		return
+	var p := _sfx[_next_sfx]
+	_next_sfx = (_next_sfx + 1) % _sfx.size()
+	p.stream = stream
+	p.play()
 
 
 ## Sets the music for a light phase: "dark", "candle", "lamp", or "lit".
 func set_music_layer(phase: String) -> void:
-	if phase == _layer:
+	if phase == _layer or phase not in LAYERS:
 		return
 	_layer = phase
-	_music.stream = Assets.sound("music_" + phase)
-	if _music.stream:
-		_music.play()
-	else:
-		_music.stop()
+	if not _music[0].playing:
+		for p in _music:
+			if p.stream:
+				p.play()
+	if _music_fade:
+		_music_fade.kill()
+	_music_fade = create_tween().set_parallel()
+	var level := LAYERS.find(phase)
+	for i in _music.size():
+		_music_fade.tween_property(_music[i], "volume_linear", 1.0 if i <= level else 0.0, FADE)
 
 
 ## Plays one text blip for a speaker ("" is the narrator). The screen's
 ## typewriter calls it as letters appear.
 func play_blip(speaker: String) -> void:
-	var stream := Assets.sound("blip")
-	if stream:
-		_blip.stream = stream
-		_blip.pitch_scale = Content.character(speaker).blip_pitch
-		_blip.play()
+	var now := Time.get_ticks_msec()
+	if _blip.stream == null or now - _last_blip_ms < BLIP_GAP_MS:
+		return
+	_last_blip_ms = now
+	_blip.pitch_scale = Content.character(speaker).blip_pitch
+	_blip.play()
 
 
-func _player() -> AudioStreamPlayer:
+func _player(stream: AudioStream) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
+	p.stream = stream
 	add_child(p)
 	return p
+
