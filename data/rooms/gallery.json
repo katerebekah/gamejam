@@ -13,7 +13,7 @@
     {"art": "ov_gallery_frame_open", "requires": ["gallery_open"]}
   ],
   "exit_flag": "took_page",
-  "page": 0,
+  "page": 4,
   "actions": [
     {
       "id": "look_saucer",

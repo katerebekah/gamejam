@@ -10,12 +10,13 @@
     "Books. Shelves and shelves of them, all the way into the dark.",
     "Across the room, against a small door, leans one book bigger than the rest, straw poking from its pages.",
     "Behind you the door locks itself. The flame keeps shrinking.",
-    "Near the shelf, one book already lies open. A young woman with a flashlight leans out of it, as if she'd been waiting for you.",
-    {"speaker": "nancy_drew", "text": "Finally. I'm Nancy. Nancy Drew. Don't mind the flashlight."},
+    "Near the shelf, one book already lies open. A young woman with a magnifying glass leans out of it, as if she'd been waiting for you.",
+    {"speaker": "nancy_drew", "text": "Finally. I'm Nancy. Nancy Drew. Don't mind the magnifying glass."},
     {"speaker": "nancy_drew", "text": "The characters in this room can't step out of a book that's lost. Every story has to be home on its shelf before any of them will wake."},
     {"speaker": "nancy_drew", "text": "That storytime shelf goes in order, A to Z by title. Start there."}
   ],
   "overlays": [
+    {"art": "ov_childrens_nancy_open"},
     {"art": "ov_childrens_books_scattered", "forbids": ["shelved"]},
     {"art": "ov_childrens_books_shelved", "requires": ["shelved"]},
     {"art": "ov_childrens_straw", "requires": ["met_rumpel"]},
@@ -147,7 +148,7 @@
             "Wrong! I only ever sing my name where nobody's listening. Behind the shelves, say.",
             "Ha! Ask the girl from the oven book. She's always following somebody's crumbs.",
             "Wrong again! I'm a hungry little man. Where there's gingerbread, there's me.",
-            "Guessing, guessing! That nosy girl with the flashlight notices everything. Pity you don't.",
+            "Guessing, guessing! That nosy girl with the magnifying glass notices everything. Pity you don't.",
             "Hee! Not even close. Somebody who noticed things would have found my trail by now.",
             "No, no, no! Even the crumbs know more than you do."
           ],
