@@ -66,7 +66,7 @@
       "requires": ["found_shelf"],
       "sets": ["has_candle"],
       "text": [
-        "Bottles. A roll of tape. A stack of something papery.",
+        "Bottles. A stack of something papery. A pile of tiny bent wires that slide through your fingers.",
         "Then a smooth, waxy stick with a stiff thread at one end. A candle, never lit."
       ]
     },
@@ -80,7 +80,7 @@
       "text": [
         "The match scratches, sputters, and flares.",
         "The wick takes the flame. A small amber circle opens around you.",
-        "Cluttered shelves. A mop. A door with a brass lock. Somewhere in all this, there has to be a key."
+        "Cluttered shelves: boxes, bottles, stacked papers, a spill of paper clips, a squat wooden cabinet of little drawers. A door with a brass lock. Somewhere in all this, there has to be a key."
       ]
     },
     {
@@ -93,25 +93,27 @@
         "settings": {"target": "key", "decoys": 3, "wrong_cost": 0},
         "sets": ["has_key"],
         "text": [
-          "There, behind a jar of rusted screws: a small brass key.",
-          "A sheet of paper is folded tight around it."
+          "One of the boxes rattles when the light finds it. A small tin box, dented at one corner.",
+          "You pry up the lid. Inside is a sheet of paper, folded tight around something hard.",
+          "A small brass key."
         ]
       }
     },
     {
       "id": "unlock_door",
-      "label": "Unlock the door",
+      "label": "Try the door",
       "requires": ["has_key"],
       "sets": ["door_open"],
       "sfx": "lock_click",
       "text": [
-        "The key turns with a heavy click. The door sighs open onto more dark.",
+        "You fit the little key to the lock. It turns with a heavy click. The door sighs open onto more dark.",
         "Before you go, you unfold the paper. Old handwriting, careful and small."
       ]
     },
     {
       "id": "try_door",
       "label": "Try the door",
+      "forbids": ["has_key"],
       "repeatable": true,
       "text": "You find the knob and twist. It doesn't give. Locked."
     }
