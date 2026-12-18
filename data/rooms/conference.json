@@ -12,7 +12,7 @@
     {"art": "ov_conference_cabinet_open", "requires": ["cabinet_open"]}
   ],
   "exit_flag": "door_open",
-  "page": 4,
+  "page": 6,
   "actions": [
     {
       "id": "read_board",

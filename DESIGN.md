@@ -81,7 +81,7 @@ Decided by the skeleton thread (Kate can change any of these):
 - **Order of a turn.** Taking an action sets and retires its flags, changes the light, plays its sound, shows its text, shows its page, then burns its cost, then starts its minigame. If the exit flag is set, the room ends even if that last action burned the final unit.
 - **Minigame actions** count as taken only when the minigame succeeds. If the player steps back, the action stays in the menu.
 - **A restart** clears the room's flags and taken actions, refills the candle, and resets the light to the room's starting phase. It does not replay the opening text. Pages already found stay found.
-- **Pages** show at the room's exit (`page` on the room) or mid-room (`page` on an action, for page 4 on the reference desk).
+- **Pages** show at the room's exit (`page` on the room) or mid-room (`page` on an action, for the last page on the reference desk).
 - **Guess his name** needs no minigame: it is a repeatable action that sets a `guessing` flag, and each name is an action that requires `guessing` and retires it. The real name also requires the flag the crumb trail sets. See the children's section graph.
 - **The bodiless Librarian** in the computer bank speaks as the character `voice` ("A voice") so the player recognizes her later; she is `librarian` at the reference desk. **Rumpelstiltskin** shows as "The little man" so the name stays a secret. Both are suggestions for the rooms and story stream.
 
@@ -115,7 +115,7 @@ Illustro is a retro 2D visual-novel escape game. You wake in total darkness with
 | 3 | Children's section | Without it the lamps dimmed a little every year. The Librarian wrote the story down from memory and hid the pages among the others, so it could never be lost. |
 | 4 | Reference desk (before the retelling) | Tonight the last lamp went out. The doors locked and the building waited for someone who could tell the story whole. |
 
-The stretch rooms add bonus pages between pages 3 and 4: the overdue notices the Librarian sent year after year, the characters who tried to light the lamps their own way, and what a library is for. The game makes sense without them.
+The rooms after the children's section add pages between page 3 and the last page: the pictures she remembered (gallery, page 4), everything she kept (archives, page 5), the overdue notices she sent year after year (conference, page 6), the characters who tried to light the lamps their own way (fiction, page 7), and what a library is for (non-fiction, page 8). The last page, 9, lies on the reference desk. Pages 4 and 5 have temporary text and no art yet.
 
 **The frame.** You came after closing to drop your returns in the book slot. You sat on the front steps to wait out the rain and fell asleep. The game is the dream.
 
@@ -150,7 +150,7 @@ The stretch rooms add bonus pages between pages 3 and 4: the overdue notices the
 
 ### Rooms
 
-The order is the supply closet, then the computer bank, then the children's section, then the three stretch rooms, then the reference desk. The core game is rooms 1, 2, 3 and 7, and the stretch rooms (4–6) slot in as a block before the finale.
+The order in `data/game.json` is the supply closet, computer bank, children's section, exhibition gallery, archives, conference room, fiction, non-fiction, then the reference desk. The room design brief adds the Librarian's office before the gallery once its art and minigame land. Whether the conference room, fiction and non-fiction stay is still open with Kate.
 
 **1. Supply closet (core).** Light: dark. Teaches: the action menu, unlocking actions, light search. Opens: "Cold floor. Total dark. You don't remember lying down." Goal: find the candle and a match by touch. Then sweep the candlelight over the cluttered shelves to find the key. Page 1 is folded around the key. The first puzzle has two halves: the candle is on the shelf, and the match is on a top shelf you can only reach from the bucket.
 
@@ -166,7 +166,7 @@ The order is the supply closet, then the computer bank, then the children's sect
 | Fiction | Character dialogue, with harder logic. Characters give conflicting clues, and you work out who to trust. | The characters who tried to light the lamps their own way |
 | Non-fiction | Real authors speak from their own books, and facts from their books form the lock combination. | What a library is for |
 
-**7. Reference desk (core finale).** Light: lamp. Opens: "A ceiling too high for your lamp to find. A long desk. A bell." Goal: ring the bell, and the Librarian appears in person for the first time. You recognize her voice from the computer bank. Page 4 is lying on the desk. She has lost the story and asks you to help her tell it. Minigame (correct the story): she retells each page with one wrong detail. You say "That's not right" and choose the correct detail from three options. A wrong pick costs nothing; she just says "Hm, no..." and goes on. Exit: the story is whole, so the lights come up, the doors open and you walk out into the waking scene. The retelling only opens once you've rung the bell and read page 4, so the player has the whole story fresh before she gets it wrong.
+**7. Reference desk (core finale).** Light: lamp. Opens: "A ceiling too high for your lamp to find. A long desk. A bell." Goal: ring the bell, and the Librarian appears in person for the first time. You recognize her voice from the computer bank. The last page (page 9) is lying on the desk. She has lost the story and asks you to help her tell it. Minigame (correct the story): she retells each page with one wrong detail. You say "That's not right" and choose the correct detail from three options. A wrong pick costs nothing; she just says "Hm, no..." and goes on. Exit: the story is whole, so the lights come up, the doors open and you walk out into the waking scene. The retelling only opens once you've rung the bell and read the last page, so the player has the whole story fresh before she gets it wrong.
 
 | Page | She says | Correct detail |
 | --- | --- | --- |
@@ -291,7 +291,7 @@ Nancy Drew is the room's guide. Her book lies open from the start, and she speak
 
 ### Room 4: Conference room
 
-Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and that date is the door code. Page 4.
+Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and that date is the door code. Page 6.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -307,7 +307,7 @@ Room id `conference`. Lamp, no candle cost. The corkboard holds a century of ove
 
 ### Room 5: Fiction
 
-Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Each book gives one kind of clue, and none is the whole answer: Jo says it begins with F, Holmes says the second dial is worn to L, Anne says it ends with an E, Quixote says it rhymes with FAME, Silver says FIRE (a word that means nearly the same, one letter short), and Dracula says it's what his kind fears most. The answer is FLAME. Page 5. Set the lamp down is offered only right after Dracula asks for it: opening Dracula sets `at_dracula`, and every other action in the room retires it.
+Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Each book gives one kind of clue, and none is the whole answer: Jo says it begins with F, Holmes says the second dial is worn to L, Anne says it ends with an E, Quixote says it rhymes with FAME, Silver says FIRE (a word that means nearly the same, one letter short), and Dracula says it's what his kind fears most. The answer is FLAME. Page 7. Set the lamp down is offered only right after Dracula asks for it: opening Dracula sets `at_dracula`, and every other action in the room retires it.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -322,9 +322,36 @@ Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player w
 | Turn the dials (minigame `code_lock`, letters, answer FLAME, wrong moves cost 0) | `met_holmes`, `met_jo`, `met_anne`, `met_silver`; forbids `lamp_down` | on success `door_open` (exit flag); sound `lock_click` | five letters |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
+### Gallery
+
+Room id `gallery`. Lamp, no candle cost. Temporary story text. Page 4.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Read the first, second, third label | | `saw_saucer`, `saw_comb`, `saw_key` | a saucer, a comb, a key |
+| Lift a glass cover | | `tried_glass` | sealed; the case lamps slide |
+| Look at the picture (flavor) | forbids `gallery_open` | | a pond, stumps, a path ending in nothing |
+| Slide the case lamps (minigame `shadow_cast`) | `saw_saucer`, `saw_comb`, `saw_key`, `tried_glass` | on success `gallery_open` | moon, forest, cottage; door and frame open |
+| Look behind the frame (exit) | `gallery_open` | `took_page` (exit flag) | the page |
+| Try the door (repeatable) | forbids `gallery_open` | | locked |
+
+### Archives
+
+Room id `archives`. Lamp, no candle cost. Temporary story text. Page 5.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Turn the nearest crank | | `tried_crank` | one notch, clunk |
+| Look at the cart | | `saw_brake` | the brake is on |
+| Release the brake | `saw_brake` | `cart_unbraked` | the cart rolls |
+| Study the floor plan (minigame `slide_shelves`, cart `locked_until` `cart_unbraked`) | `tried_crank` | on success `aisle_open` | clear a walkway to the door |
+| Open the manuscript box | `aisle_open` | `opened_box` | the page |
+| Open the door (exit) | `opened_box` | `door_open` (exit flag) | light |
+| Try the door (repeatable) | forbids `aisle_open` | | a bank of shelving in the way |
+
 ### Room 6: Non-fiction
 
-Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 6. The three books, Ask Franklin and the specimen case are repeatable, so a player can reread a clue; each book ends with a line that ties its number to the nameplates' "how long, and how many".
+Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 8. The three books, Ask Franklin and the specimen case are repeatable, so a player can reread a clue; each book ends with a line that ties its number to the nameplates' "how long, and how many".
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -348,7 +375,7 @@ Opening: "A long desk, a bell": the ceiling is out of sight.
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Ring the bell | | `rang_bell`; sound `desk_bell` | the Librarian appears (speaker `librarian`) |
-| Look at the desk | | `read_page_4`; action `page`: 4 | page 4 lies there |
+| Look at the desk | | `read_page_4`; action `page`: 9 | the last page lies there |
 | Read the sign (flavor) | | | RETURNS |
 | Talk to the Librarian | `rang_bell`, `read_page_4` | `asked_to_help` | she has lost the story |
 | Correct the story (minigame `correct_story`, wrong picks cost 0) | `asked_to_help` | on success `story_whole` (exit flag) | one wrong detail per page |
@@ -393,7 +420,7 @@ All game content is JSON in `data/`, loaded by `core/content.gd` (autoload `Cont
 | Field | Meaning |
 | --- | --- |
 | `title` | Shown on the title screen |
-| `rooms` | Room ids in play order, such as `["closet", "computer_bank", "childrens", "reference_desk"]`. Stretch rooms slot in before `reference_desk` |
+| `rooms` | Room ids in play order. The finale `reference_desk` comes last |
 | `candle_out_text` | Text shown when the candle runs out |
 | `ending` | `{background, light, text}`: the ending scene, played after the last room |
 
