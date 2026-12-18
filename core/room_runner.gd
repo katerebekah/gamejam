@@ -4,6 +4,9 @@ extends RefCounted
 ## menu, applies each action, runs minigames, burns candle, and restarts the
 ## room when the candle runs out.
 
+## Flag a "candle_out": "dark" room sets when its candle runs out.
+const CANDLE_OUT_FLAG := "candle_out"
+
 var screen: ScreenContract
 var room: Dictionary
 
@@ -50,6 +53,8 @@ func _take(action: Dictionary) -> void:
 	GameState.apply_flags(action.sets, action.retires)
 	if not action.light.is_empty():
 		GameState.set_light(action.light)
+	if action.refill:
+		GameState.set_candle(GameState.candle_max)
 	if action.lamp:
 		GameState.take_lamp()
 	Events.action_taken.emit(room.id, action.id)
@@ -102,11 +107,20 @@ func _run_minigame(action: Dictionary) -> void:
 	await say(screen, mg.text)
 
 
+## The candle ran out. By default the room starts over. A room with
+## "candle_out": "dark" goes dark instead, keeps its flags, and sets the flag
+## `candle_out`, so an action such as Light another candle can take over.
 func _candle_out() -> void:
 	Events.candle_out.emit(room.id)
 	Audio.play_sfx("wrong")
 	await screen.play_candle_out()
-	await say(screen, Content.game.candle_out_text)
+	var text: Array = room.candle_out_text if not room.candle_out_text.is_empty() else Content.game.candle_out_text
+	if room.candle_out == "dark":
+		GameState.set_light("dark")
+		GameState.apply_flags([CANDLE_OUT_FLAG], [])
+		await say(screen, text)
+		return
+	await say(screen, text)
 	_enter()
 	Events.room_restarted.emit(room.id)
 
