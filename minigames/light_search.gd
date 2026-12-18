@@ -6,9 +6,12 @@ extends Minigame
 ## background (asset id to search over, default the room's), speed (arrow-key
 ## pixels per second, default 90), wrong_cost (read by the game).
 ## spots: optional fixed places to search, [{rect: [x, y, w, h], name, text,
-## target, art}]. When set, they replace target and decoys. A lit spot glows at
-## its outline. Clicking a non-target spot shows its text and is one wrong move,
-## once per spot. Clicking the target spot (target: true) succeeds.
+## target, art}]. When set, they replace target and decoys, and every spot
+## looks the same until it is picked. A lit spot has a soft halo that brightens
+## under the cursor. Picking a spot moves the light onto it and shows its text
+## (for a spot without text, empty_line with {name} filled in). A non-target
+## spot is then one wrong move, once per spot; the target spot (target: true)
+## succeeds. empty_line defaults to "You look at {name}. Nothing there."
 
 const DEFAULT_AREA := [8, 16, 304, 100]
 const DEFAULT_RADIUS := 28.0
@@ -26,6 +29,8 @@ var _layer: Control
 var _spots: Array[Dictionary] = []
 ## True while a spot's text shows, so the screen gets the clicks and Enter.
 var _busy := false
+## The spot under the light's center, or -1.
+var _hover := -1
 
 
 func begin() -> void:
@@ -51,6 +56,7 @@ func begin() -> void:
 			var r: Array = spot.get("rect", [0, 0, 0, 0])
 			_spots.append({
 				"rect": Rect2(r[0], r[1], r[2], r[3]),
+				"name": spot.get("name", ""),
 				"text": spot.get("text", ""),
 				"target": spot.get("target", false),
 				"art": Assets.texture(spot.get("art", "")),
@@ -108,16 +114,26 @@ func _draw_things() -> void:
 
 
 ## Spots are already in the background art: draw their own art if they have
-## any, and an amber outline where the light reaches. Searched spots go dim.
+## any, and a soft amber halo where the light reaches. The halo brightens under
+## the cursor; searched spots go dim. Every unsearched spot looks the same.
 func _draw_spots() -> void:
-	for spot in _spots:
+	for i in _spots.size():
+		var spot: Dictionary = _spots[i]
 		var a := _lit(spot.rect)
 		if a <= 0.0:
 			continue
 		if spot.art:
 			_layer.draw_texture_rect(spot.art, spot.rect, false, Color(1, 1, 1, a))
-		var glow := Color(1.0, 0.8, 0.45, a * (0.25 if spot.searched else 0.8))
-		_layer.draw_rect(spot.rect.grow(1), glow, false)
+		var strength := 0.15 if spot.searched else (1.0 if i == _hover else 0.4)
+		_draw_halo(spot.rect, a * strength)
+
+
+## A glow that fades outward from the rect's edge, with a faint wash inside.
+func _draw_halo(r: Rect2, alpha: float) -> void:
+	_layer.draw_rect(r, Color(1.0, 0.85, 0.55, alpha * 0.18))
+	for ring in 6:
+		var fade := 1.0 - ring / 6.0
+		_layer.draw_rect(r.grow(ring), Color(1.0, 0.78, 0.4, alpha * 0.5 * fade * fade), false)
 
 
 ## How much the light shows a thing: 1 near the center, fading to 0 at the edge.
@@ -136,6 +152,7 @@ func _radius() -> float:
 
 func _move_light(pos: Vector2) -> void:
 	_light = pos.clamp(Vector2.ZERO, MinigameUI.SCREEN)
+	_hover = _spot_at(_light)
 	if screen:
 		screen.set_light_center(_light)
 	_layer.queue_redraw()
@@ -189,18 +206,30 @@ func _look_at(pos: Vector2) -> void:
 			return
 
 
+func _spot_at(pos: Vector2) -> int:
+	for i in _spots.size():
+		if _spots[i].rect.grow(2).has_point(pos):
+			return i
+	return -1
+
+
+## Picks a spot: the light moves onto it, then its line shows.
 func _look_at_spot(pos: Vector2) -> void:
-	for spot in _spots:
-		if not spot.rect.grow(2).has_point(pos):
-			continue
-		if spot.target:
-			finish(true)
-		elif not spot.searched:
-			spot.searched = true
-			_layer.queue_redraw()
-			await _say(spot.text)
-			report_wrong()
+	var i := _spot_at(pos)
+	if i < 0 or _spots[i].searched:
 		return
+	var spot: Dictionary = _spots[i]
+	_move_light(spot.rect.get_center())
+	var line: String = spot.text
+	if line.is_empty() and not spot.target:
+		line = settings.get("empty_line", "You look at {name}. Nothing there.").format({"name": spot.name})
+	if spot.target:
+		await _say(line)
+		finish(true)
+		return
+	spot.searched = true
+	await _say(line)
+	report_wrong()
 
 
 ## Shows a spot's line. The search ignores input meanwhile, so the screen can

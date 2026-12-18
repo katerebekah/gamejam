@@ -3,7 +3,7 @@
   "background": "bg_closet",
   "light": "candle",
   "candle": 6,
-  "opening": "TEST ROOM. Sweep the light over the shelves. Click what glows. The key is in the small box.",
+  "opening": "TEST ROOM. Key in the small box, then crumbs under the gingerbread book.",
   "exit_flag": "found_crumbs",
   "actions": [
     {
@@ -107,15 +107,57 @@
       "minigame": {
         "type": "light_search",
         "settings": {
-          "target": "crumbs",
-          "decoys": 6,
-          "area": [
-            8,
-            40,
-            304,
-            70
-          ],
-          "wrong_cost": 1
+          "wrong_cost": 1,
+          "empty_line": "You look under {name}. No crumbs.",
+          "spots": [
+            {
+              "name": "the reading rug",
+              "rect": [
+                30,
+                80,
+                50,
+                20
+              ]
+            },
+            {
+              "name": "the tiny chairs",
+              "rect": [
+                100,
+                60,
+                40,
+                30
+              ]
+            },
+            {
+              "name": "the gingerbread book",
+              "rect": [
+                160,
+                70,
+                30,
+                20
+              ],
+              "target": true,
+              "text": "You look under the gingerbread book. Crumbs, in a trail toward the back shelves."
+            },
+            {
+              "name": "the toy chest",
+              "rect": [
+                210,
+                55,
+                44,
+                30
+              ]
+            },
+            {
+              "name": "the beanbag",
+              "rect": [
+                262,
+                80,
+                40,
+                24
+              ]
+            }
+          ]
         },
         "sets": [
           "found_crumbs"
