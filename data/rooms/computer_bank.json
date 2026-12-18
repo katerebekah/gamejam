@@ -17,16 +17,17 @@
       "label": "Follow a cord",
       "sets": ["found_strip"],
       "text": [
-        "A grey cord trails off the back of the table. You follow it down, under, along the floor.",
-        "It ends in a long plastic strip with a row of sockets and a little switch."
+        "A grey cord runs from the back of the screens and drops off the edge of the table. You follow it down to the floor.",
+        "It ends in a power strip lying on the floorboards: a row of sockets and a little switch."
       ]
     },
     {
       "id": "check_drawer",
       "label": "Check the drawer",
       "text": [
-        "The drawer sticks, then jerks open.",
-        "Something small and grey bolts out over your hand and is gone. A mouse. Your heart takes a moment to settle."
+        "The desk drawer sticks, then jerks open.",
+        "Something small and grey scrambles out over your hand and up onto the desk. A mouse.",
+        "It sits there among the keyboards, whiskers twitching in your candlelight, as startled as you are."
       ]
     },
     {
