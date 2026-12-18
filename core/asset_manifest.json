@@ -136,7 +136,8 @@
     "folio_open": {"path": "res://audio/sfx/folio_open.wav", "note": "Story overlay: A heavy folio opening flat"},
     "door_buzz": {"path": "res://audio/sfx/door_buzz.wav", "note": "Story overlay: A short red-light denial buzz"},
     "plug_in": {"path": "res://audio/sfx/plug_in.wav", "note": "Story overlay: A plug pushed into a socket"},
-    "books_shelve": {"path": "res://audio/sfx/books_shelve.wav", "note": "Story overlay: Books sliding onto a shelf"}
+    "books_shelve": {"path": "res://audio/sfx/books_shelve.wav", "note": "Story overlay: Books sliding onto a shelf"},
+    "mouse_squeak": {"path": "res://audio/sfx/mouse_squeak.wav", "note": "Computer bank drawer: a startled squeak and claws skittering on wood"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}

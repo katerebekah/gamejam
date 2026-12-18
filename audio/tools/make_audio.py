@@ -391,10 +391,24 @@ def books_shelve():
 	return normalize(mix(*parts), -7)
 
 
+def mouse_squeak():
+	# A startled squeak, a second smaller one, and claws skittering away across wood.
+	def squeak(dur, vol):
+		n = secs(dur)
+		freq = vibrato(np.interp(np.linspace(0, 1, n), [0, 0.3, 1], [2600, 3900, 3100]), 0.02, 38)
+		return lowpass(voice("square", freq, envelope(0.005, dur * 0.5, dur * 0.5 - 0.005), duty=0.25, vol=vol), 6000)
+	parts = [(0, squeak(0.13, 1.0)), (0.16, squeak(0.08, 0.6))]
+	for i in range(14):
+		off = 0.22 + i * 0.035 + rng.uniform(0, 0.01)
+		tick = highpass(voice("noise", 5000, envelope(0.0, 0.002, 0.012), vol=0.5 * (1 - i / 16)), 2500)
+		parts.append((off, tick))
+	return normalize(mix(*parts), -7)
+
+
 OVERLAY_EFFECTS = [
 	"librarian_steps", "lights_up", "book_fall", "crumbs", "door_unlock", "box_open", "bucket",
 	"straw_rustle", "key_toss", "cabinet_open", "keypad_beep", "dial_lock", "folio_open",
-	"door_buzz", "plug_in", "books_shelve",
+	"door_buzz", "plug_in", "books_shelve", "mouse_squeak",
 ]
 
 
