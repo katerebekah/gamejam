@@ -8,7 +8,9 @@ extends Minigame
 ## Settings: picture (asset id), picture_rect [x, y, w, h], finished (asset id
 ## drawn over the picture on success), prompt, cases: [{name, label (the plaque
 ## line), silhouette (asset id), rect (the case in the art), shadow_rects (three
-## rects: where the shadow falls with the lamp left, center, right), answer (0-2)}].
+## rects: where the shadow falls with the lamp left, center, right), answer (0-2),
+## lamps (optional: three [x, y] centers of the lamp sockets in the art; by
+## default they sit just under the case)}].
 ## Missing art is drawn as placeholders, picked by words in the asset ids:
 ## "moon", "tree"/"forest", "cottage"/"house".
 
@@ -48,6 +50,7 @@ func begin() -> void:
 			"silhouette_id": c.get("silhouette", ""), "silhouette": Assets.texture(c.get("silhouette", "")),
 			"rect": _rect(c.get("rect", [0, 0, 0, 0])), "shadows": shadows,
 			"answer": int(c.get("answer", 1)), "lamp": 1, "confirmed": false,
+			"lamps": c.get("lamps", []).map(func(p): return Vector2(p[0], p[1])),
 		})
 	_canvas = Control.new()
 	_canvas.set_anchors_preset(PRESET_FULL_RECT)
@@ -218,17 +221,22 @@ func _draw_all() -> void:
 	for i in _cases.size():
 		var c: Dictionary = _cases[i]
 		var r: Rect2 = c.rect
-		cv.draw_rect(Rect2(r.position + Vector2(-2, r.size.y), Vector2(r.size.x + 4, 4)), Color(0.35, 0.3, 0.26))
-		cv.draw_rect(r, Color(0.75, 0.85, 0.9, 0.12))
-		var inner := Rect2(r.get_center() - r.size * 0.25, r.size * 0.5)
-		if c.silhouette:
-			cv.draw_texture_rect(c.silhouette, inner, false, Color(0.35, 0.33, 0.3))
-		else:
-			_draw_shape(c, inner, Color(0.55, 0.5, 0.42), true)
-		cv.draw_rect(r, AMBER if i == _selected else Color(0.8, 0.88, 0.92, 0.5), false)
+		# With silhouette art, the room art already shows the case, its object,
+		# and the lamp sockets; draw only the selection and the lit lamp.
+		var placeholder: bool = c.silhouette == null
+		if placeholder:
+			cv.draw_rect(Rect2(r.position + Vector2(-2, r.size.y), Vector2(r.size.x + 4, 4)), Color(0.35, 0.3, 0.26))
+			cv.draw_rect(r, Color(0.75, 0.85, 0.9, 0.12))
+			_draw_shape(c, Rect2(r.get_center() - r.size * 0.25, r.size * 0.5), Color(0.55, 0.5, 0.42), true)
+		if placeholder or i == _selected:
+			cv.draw_rect(r, AMBER if i == _selected else Color(0.8, 0.88, 0.92, 0.5), false)
 		for k in 3:
-			var p := Vector2(r.position.x + r.size.x * (0.15 + 0.35 * k), r.end.y + 7)
-			cv.draw_circle(p, 2.0 if k == c.lamp else 1.0, AMBER if k == c.lamp else Color(0.5, 0.45, 0.35))
+			var p: Vector2 = c.lamps[k] if c.lamps.size() == 3 else Vector2(r.position.x + r.size.x * (0.15 + 0.35 * k), r.end.y + 7)
+			if k == c.lamp:
+				cv.draw_circle(p, 5.0, Color(AMBER, 0.25))
+				cv.draw_circle(p, 2.0, AMBER)
+			elif placeholder:
+				cv.draw_circle(p, 1.0, Color(0.5, 0.45, 0.35))
 		cv.draw_string(get_theme_default_font(), r.position + Vector2(2, 8), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.7))
 
 
