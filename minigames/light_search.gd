@@ -16,6 +16,8 @@ extends Minigame
 const DEFAULT_AREA := [8, 16, 304, 100]
 const DEFAULT_RADIUS := 28.0
 const ITEM_SIZE := Vector2(14, 10)
+const HALO_CELL := 2.0
+const HALO_RINGS := 6.0
 const DECOY_COLORS := [Color(0.55, 0.5, 0.42), Color(0.45, 0.38, 0.3), Color(0.6, 0.6, 0.55)]
 
 var _area: Rect2
@@ -125,15 +127,34 @@ func _draw_spots() -> void:
 		if spot.art:
 			_layer.draw_texture_rect(spot.art, spot.rect, false, Color(1, 1, 1, a))
 		var strength := 0.15 if spot.searched else (1.0 if i == _hover else 0.4)
-		_draw_halo(spot.rect, a * strength)
+		_draw_halo(spot.rect, strength)
 
 
 ## A glow that fades outward from the rect's edge, with a faint wash inside.
-func _draw_halo(r: Rect2, alpha: float) -> void:
-	_layer.draw_rect(r, Color(1.0, 0.85, 0.55, alpha * 0.18))
-	for ring in 6:
-		var fade := 1.0 - ring / 6.0
-		_layer.draw_rect(r.grow(ring), Color(1.0, 0.78, 0.4, alpha * 0.5 * fade * fade), false)
+## It is drawn in HALO_CELL squares, each faded by its own distance from the
+## light, so nothing shows past the edge of the light circle.
+func _draw_halo(r: Rect2, strength: float) -> void:
+	var outer := r.grow(HALO_RINGS)
+	var radius := _radius()
+	var y := outer.position.y
+	while y < outer.end.y:
+		var x := outer.position.x
+		while x < outer.end.x:
+			var cell := Rect2(x, y, HALO_CELL, HALO_CELL)
+			var centre := cell.get_center()
+			var lit := 1.0 - smoothstep(radius * 0.6, radius, centre.distance_to(_light))
+			if lit > 0.0:
+				var alpha := 0.0
+				if r.has_point(centre):
+					var edge := minf(minf(centre.x - r.position.x, r.end.x - centre.x), minf(centre.y - r.position.y, r.end.y - centre.y))
+					alpha = 0.5 if edge < HALO_CELL else 0.09
+				else:
+					var fade := 1.0 - centre.distance_to(centre.clamp(r.position, r.end)) / HALO_RINGS
+					alpha = 0.45 * fade * fade
+				if alpha > 0.0:
+					_layer.draw_rect(cell, Color(1.0, 0.8, 0.45, alpha * strength * lit))
+			x += HALO_CELL
+		y += HALO_CELL
 
 
 ## How much the light shows a thing: 1 near the center, fading to 0 at the edge.
