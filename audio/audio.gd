@@ -19,6 +19,8 @@ const SFX_VOICES := 4
 ## Shortest gap between text blips, so a fast typewriter doesn't buzz.
 const BLIP_GAP_MS := 50
 
+## Manifest id -> loaded stream, for every audio file in the manifest.
+var _sounds: Dictionary = {}
 var _sfx: Array[AudioStreamPlayer] = []
 var _next_sfx := 0
 var _music: Array[AudioStreamPlayer] = []
@@ -31,23 +33,29 @@ var _last_blip_ms := -BLIP_GAP_MS
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Decode every sound now. The web build otherwise decodes each one when it
+	# first plays, which stalls that frame and starts the music stems out of step.
+	for id in Assets.entries:
+		if Assets.path(id).begins_with("res://audio/") and Assets.exists(id):
+			_sounds[id] = Assets.sound(id)
+			AudioServer.register_stream_as_sample(_sounds[id])
 	for i in SFX_VOICES:
 		_sfx.append(_player(null))
 	for layer in LAYERS:
-		var p := _player(Assets.sound("music_" + layer))
+		var p := _player(_sounds.get("music_" + layer))
 		p.volume_linear = 0.0
 		_music.append(p)
-	_rain = _player(Assets.sound("rain"))
+	_rain = _player(_sounds.get("rain"))
 	_rain.volume_linear = RAIN_VOLUME
 	if _rain.stream:
 		_rain.play()
-	_blip = _player(Assets.sound("blip"))
+	_blip = _player(_sounds.get("blip"))
 	_blip.max_polyphony = 2
 
 
 ## Plays a sound effect by manifest id, such as "match_strike" or "wrong".
 func play_sfx(id: String) -> void:
-	var stream := Assets.sound(id)
+	var stream: AudioStream = _sounds.get(id)
 	if stream == null:
 		return
 	var p := _sfx[_next_sfx]
