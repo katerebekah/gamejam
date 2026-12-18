@@ -435,7 +435,7 @@ Each action:
 | `lamp` | `false` | Gives the player the lamp |
 | `page` | `0` | Page number shown after the text, 0 for none |
 | `refill` | `false` | Refills the candle to the room's budget (Light another candle) |
-| `flash` | `""` | A transparent 320×180 overlay id shown on top only while this action's text plays, for brief moments such as a gust or a flicker. A minigame object takes `flash` too, shown during its success `text`. Lasting changes use room `overlays` tied to flags |
+| `flash` | `""` | A transparent 320×180 overlay id shown on top only while this action's text plays, for brief moments such as a gust or a flicker. It shows over the room's overlays as they were before the action; overlays the action's flags turn on appear after its text. A minigame object takes `flash` too, shown during its success `text`. Lasting changes use room `overlays` tied to flags |
 | `shake` | `false` | Jolts the screen as the action's text starts, for sudden moments. Pair it with `flash` and `sfx` |
 | `hotspot` | `[]` | `[x, y, width, height]` in screen pixels (320×180). The action becomes a clickable spot on the picture instead of a menu row, shown and hidden by its flags like any action. Leave it empty for actions with nothing to point at, such as talking |
 | `minigame` | `null` | `{type, settings, sets, text, sfx, flash}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets`, plays `sfx`, shows `text` with `flash` on top |

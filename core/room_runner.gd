@@ -69,8 +69,13 @@ func _exited() -> bool:
 func _take(action: Dictionary) -> void:
 	if RoomLogic.taken_on_choose(action):
 		GameState.taken[action.id] = true
+	# A flash shows over the room as it was before the action, so the lasting
+	# overlays its flags turn on appear only after its text.
+	if not action.flash.is_empty():
+		_refresh_overlays(action.flash)
 	GameState.apply_flags(action.sets, action.retires)
-	_refresh_overlays(action.flash)
+	if action.flash.is_empty():
+		_refresh_overlays()
 	if not action.light.is_empty():
 		GameState.set_light(action.light)
 	if action.refill:
