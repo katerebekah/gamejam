@@ -5,27 +5,174 @@
   "candle": 0,
   "opening": [
     "A ceiling too high for your lamp to find. A long desk. A bell.",
-    "Rain ticks somewhere far above, on windows you can't see.",
-    "The front doors stand at the end of the hall, tall and shut."
+    "Wind. A tall window at the end of the hall hangs wide open, and the rain blows straight in.",
+    "The storm has been through everything. Books have slid off a shelf. Chairs lie on their backs. Papers are plastered to the floor. The card catalog lies face down, its drawers spilled.",
+    "The front doors stand at the end of the hall, tall and shut. Nothing here is ready for anyone."
   ],
   "exit_flag": "story_whole",
   "actions": [
     {
+      "id": "close_window",
+      "label": "Close the window",
+      "sets": [
+        "window_closed"
+      ],
+      "sfx": "window_close",
+      "text": [
+        "You lean into the wind and drag the window shut. The latch catches.",
+        "The rain goes back to ticking on the glass. The room is still a wreck, but now it will stay put."
+      ]
+    },
+    {
+      "id": "shelve_books_gust",
+      "label": "Shelve the books",
+      "forbids": [
+        "window_closed"
+      ],
+      "repeatable": true,
+      "cost": 0,
+      "retires": [
+        "books_shelved_rd",
+        "chairs_up",
+        "papers_stacked",
+        "catalog_up"
+      ],
+      "sfx": "wind_gust",
+      "text": "You slide the books back onto the shelf. A gust roars through the open window and rakes them all off again."
+    },
+    {
+      "id": "shelve_books",
+      "label": "Shelve the books",
+      "requires": [
+        "window_closed"
+      ],
+      "sets": [
+        "books_shelved_rd"
+      ],
+      "text": [
+        "You gather the soaked books off the floor and slot them back onto the shelf, spines out."
+      ]
+    },
+    {
+      "id": "pick_up_chairs_gust",
+      "label": "Pick up the chairs",
+      "forbids": [
+        "window_closed"
+      ],
+      "repeatable": true,
+      "cost": 0,
+      "retires": [
+        "books_shelved_rd",
+        "chairs_up",
+        "papers_stacked",
+        "catalog_up"
+      ],
+      "sfx": "wind_gust",
+      "text": "You stand a chair up. The wind slams through the window and knocks it flat, and the others with it."
+    },
+    {
+      "id": "pick_up_chairs",
+      "label": "Pick up the chairs",
+      "requires": [
+        "window_closed"
+      ],
+      "sets": [
+        "chairs_up"
+      ],
+      "text": [
+        "You set the chairs back on their feet and push them in under the tables."
+      ]
+    },
+    {
+      "id": "stack_papers_gust",
+      "label": "Stack the papers",
+      "forbids": [
+        "window_closed"
+      ],
+      "repeatable": true,
+      "cost": 0,
+      "retires": [
+        "books_shelved_rd",
+        "chairs_up",
+        "papers_stacked",
+        "catalog_up"
+      ],
+      "sfx": "wind_gust",
+      "text": "You scoop up an armful of papers. The wind tears them out of your hands and scatters them across the room."
+    },
+    {
+      "id": "stack_papers",
+      "label": "Stack the papers",
+      "requires": [
+        "window_closed"
+      ],
+      "sets": [
+        "papers_stacked"
+      ],
+      "text": [
+        "You chase down the loose papers, tap them square, and weigh the stack down with a stapler."
+      ]
+    },
+    {
+      "id": "lift_catalog_gust",
+      "label": "Lift the card catalog",
+      "forbids": [
+        "window_closed"
+      ],
+      "repeatable": true,
+      "cost": 0,
+      "retires": [
+        "books_shelved_rd",
+        "chairs_up",
+        "papers_stacked",
+        "catalog_up"
+      ],
+      "sfx": "wind_gust",
+      "text": "You hoist the card catalog onto its table. A gust tips it straight back off. Drawers spill everywhere."
+    },
+    {
+      "id": "lift_catalog",
+      "label": "Lift the card catalog",
+      "requires": [
+        "window_closed"
+      ],
+      "sets": [
+        "catalog_up"
+      ],
+      "text": [
+        "You heave the card catalog back onto its table and slide the drawers home, every card still in order."
+      ]
+    },
+    {
       "id": "ring_bell",
       "label": "Ring the bell",
-      "sets": ["rang_bell"],
+      "sets": [
+        "rang_bell"
+      ],
       "sfx": "desk_bell",
       "text": [
         "Ding. The note rings out and keeps ringing, up into the dark.",
         "Your lamplight finds a woman shelving books. She turns, unsurprised, and smiles like you're late for something.",
-        {"speaker": "librarian", "text": "There you are. Overdue, but not lost."},
+        {
+          "speaker": "librarian",
+          "text": "There you are. Overdue, but not lost."
+        },
         "You know that voice. It's the voice from the screens."
+      ],
+      "requires": [
+        "books_shelved_rd",
+        "chairs_up",
+        "papers_stacked",
+        "catalog_up",
+        "window_closed"
       ]
     },
     {
       "id": "look_desk",
       "label": "Look at the desk",
-      "sets": ["read_page_4"],
+      "sets": [
+        "read_page_4"
+      ],
       "page": 4,
       "text": [
         "Stamps, a card file, a cup of pencils. And one sheet of paper, lying face up as if it were left for you.",
@@ -43,8 +190,13 @@
     {
       "id": "talk_librarian",
       "label": "Talk to the Librarian",
-      "requires": ["rang_bell", "read_page_4"],
-      "sets": ["asked_to_help"],
+      "requires": [
+        "rang_bell",
+        "read_page_4"
+      ],
+      "sets": [
+        "asked_to_help"
+      ],
       "speaker": "librarian",
       "text": [
         "I wrote it all down once, so it could never be lost. And then I lost it anyway. Isn't that silly?",
@@ -55,8 +207,13 @@
     {
       "id": "correct_story",
       "label": "Correct the story",
-      "requires": ["asked_to_help"],
-      "text": {"speaker": "librarian", "text": "All right. From the beginning."},
+      "requires": [
+        "asked_to_help"
+      ],
+      "text": {
+        "speaker": "librarian",
+        "text": "All right. From the beginning."
+      },
       "minigame": {
         "type": "correct_story",
         "settings": {
@@ -65,34 +222,56 @@
           "pages": [
             {
               "says": "Once, this place kept a book unlike the others. Its pages held music, and every lamp woke.",
-              "options": ["light", "music", "gold"],
+              "options": [
+                "light",
+                "music",
+                "gold"
+              ],
               "answer": "light",
               "wrong_line": "Hm, no... that doesn't sound right either."
             },
             {
               "says": "One morning the book was stolen, and it never came back.",
-              "options": ["stolen one morning", "burned one night", "lent one evening"],
+              "options": [
+                "stolen one morning",
+                "burned one night",
+                "lent one evening"
+              ],
               "answer": "lent one evening",
               "wrong_line": "Hm, no... I don't think that's it."
             },
             {
               "says": "Without it, the lamps went out all at once.",
-              "options": ["all at once", "a little every year", "only on Sundays"],
+              "options": [
+                "all at once",
+                "a little every year",
+                "only on Sundays"
+              ],
               "answer": "a little every year",
               "wrong_line": "Hm, no... let me think."
             },
             {
               "says": "Tonight the last lamp went out, and the doors locked to keep thieves out.",
-              "options": ["to keep thieves out", "to keep the rain out", "to keep the stories from leaving"],
+              "options": [
+                "to keep thieves out",
+                "to keep the rain out",
+                "to keep the stories from leaving"
+              ],
               "answer": "to keep the stories from leaving",
               "wrong_line": "Hm, no... that's not why."
             }
           ]
         },
-        "sets": ["story_whole"],
+        "sets": [
+          "story_whole"
+        ],
         "sfx": "lock_click",
         "text": [
-          {"speaker": "librarian", "mood": "smiling", "text": "That's it. That's the whole of it. Thank you."},
+          {
+            "speaker": "librarian",
+            "mood": "smiling",
+            "text": "That's it. That's the whole of it. Thank you."
+          },
           "Above you, one by one, the lights come up.",
           "Far down the hall, the front doors swing open. Beyond them is not the dark at all."
         ]
