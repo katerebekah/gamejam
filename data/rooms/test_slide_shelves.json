@@ -1,0 +1,33 @@
+{
+  "name": "Test: slide the shelves",
+  "background": "",
+  "light": "lamp",
+  "opening": "TEST ROOM. Release the cart's brake, then open the floor plan and clear an aisle from the entrance to the door.",
+  "exit_flag": "aisle_open",
+  "actions": [
+    {"id": "brake", "label": "Release the cart's brake", "cost": 0, "sets": ["brake_off"], "text": "The brake lever clanks up. The cart rolls a little."},
+    {
+      "id": "floor_plan", "label": "Open the floor plan", "cost": 0,
+      "minigame": {
+        "type": "slide_shelves",
+        "settings": {
+          "grid": [8, 6],
+          "walls": [[0,0],[1,0],[2,0],[3,0],[4,0],[6,0],[7,0],[0,1],[2,1],[7,1],[7,2],[0,3],[2,3],[7,3],[0,4],[2,4],[7,4],[0,5],[2,5],[3,5],[4,5],[5,5],[6,5],[7,5]],
+          "start": [0, 2],
+          "exit": [5, 0],
+          "pieces": [
+            {"id": "bank_a", "kind": "shelf", "cells": [[1,1],[1,2]], "axis": "y"},
+            {"id": "bank_b", "kind": "shelf", "cells": [[5,1],[6,1]], "axis": "x"},
+            {"id": "cart", "kind": "cart", "cells": [[4,1]], "axis": "y", "locked_until": "brake_off"},
+            {"id": "bank_c", "kind": "shelf", "cells": [[4,3],[5,3]], "axis": "x"},
+            {"id": "bank_d", "kind": "shelf", "cells": [[3,2],[3,3]], "axis": "y"}
+          ],
+          "prompt": "Clear a walkway to the door.",
+          "wrong_cost": 0
+        },
+        "sets": ["aisle_open"],
+        "text": "Light from under the door runs down the open aisle to your feet."
+      }
+    }
+  ]
+}
