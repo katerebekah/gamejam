@@ -1,0 +1,106 @@
+{
+  "name": "Non-fiction",
+  "background": "bg_nonfiction",
+  "light": "lamp",
+  "candle": 0,
+  "opening": [
+    "The shelves here are numbered, not alphabetized. Everything has its place and its decimal.",
+    "Three books lie open on display, as if someone was in the middle of reading all of them.",
+    "The door has six number dials. Below them, three small brass nameplates."
+  ],
+  "exit_flag": "door_open",
+  "page": 6,
+  "actions": [
+    {
+      "id": "read_plates",
+      "label": "Read the nameplates",
+      "sets": ["read_plates"],
+      "text": [
+        "Six dials, and under them, left to right: FRANKLIN · DARWIN · AUDUBON.",
+        "Above the dials, someone has scratched: \"Ask them how long, and how many.\""
+      ]
+    },
+    {
+      "id": "open_franklin",
+      "sets": ["met_franklin"],
+      "label": "Open Franklin's Autobiography",
+      "sfx": "book_open",
+      "speaker": "franklin",
+      "text": [
+        {"speaker": "", "text": "A stout man in spectacles leans out of the page, delighted to be asked anything."},
+        "A lending library? I started one myself. In 1731 I set on foot a subscription library in Philadelphia, my first project of a public nature.",
+        "Fifty of us pooled our money for books, and lent them to each other. Best idea I ever had, kites included."
+      ]
+    },
+    {
+      "id": "ask_franklin",
+      "label": "Ask Franklin about the dials",
+      "requires": ["met_franklin", "read_plates"],
+      "speaker": "franklin",
+      "text": "Four of those dials are mine, I expect. A man should be remembered by the year he began something."
+    },
+    {
+      "id": "open_darwin",
+      "sets": ["met_darwin"],
+      "label": "Open The Voyage of the Beagle",
+      "sfx": "book_open",
+      "speaker": "darwin",
+      "text": [
+        {"speaker": "", "text": "A young man with salt in his hair steps out, a notebook already open."},
+        "We meant to be gone two years. The Beagle kept me at sea for five.",
+        "Five years of finches and barnacles and seasickness. I wouldn't trade a day of it."
+      ]
+    },
+    {
+      "id": "open_audubon",
+      "sets": ["met_audubon"],
+      "label": "Open Birds of America",
+      "sfx": "book_open",
+      "speaker": "audubon",
+      "text": [
+        {"speaker": "", "text": "The huge folio creaks open on its stand. A man in a frontier coat steps out of a painted marsh."},
+        "Every bird life-size, from the hummingbird to the great heron. That is why it took four volumes.",
+        "Four great volumes, the largest book anyone had ever printed. Mind the flamingo."
+      ]
+    },
+    {
+      "id": "look_case",
+      "label": "Look in the specimen case",
+      "text": "Beetles pinned in neat rows, each with a tiny label in faded ink. A single blue feather, labeled only: \"Mine. J.J.A.\""
+    },
+    {
+      "id": "use_lock",
+      "label": "Turn the dials",
+      "requires": ["read_plates", "met_franklin", "met_darwin", "met_audubon"],
+      "text": "Six dials, cold and stiff. FRANKLIN · DARWIN · AUDUBON.",
+      "minigame": {
+        "type": "code_lock",
+        "settings": {
+          "answer": "173154",
+          "charset": "digits",
+          "prompt": "FRANKLIN · DARWIN · AUDUBON",
+          "wrong_cost": 0,
+          "wrong_lines": [
+            "Click. Nothing. The numbers go in the order of the names.",
+            "The dials won't budge. Franklin's year, then how long Darwin sailed, then how many volumes Audubon needed.",
+            "Still shut. Four digits, one, one."
+          ]
+        },
+        "sets": ["door_open"],
+        "sfx": "lock_click",
+        "text": [
+          "One, seven, three, one. Five. Four. The lock gives with a satisfied clunk.",
+          {"speaker": "franklin", "text": "There. Knowledge, lent freely, opens doors. I said that, or I should have."},
+          "Pressed between the pages of the great folio, behind the heron, is a folded page."
+        ]
+      }
+    },
+    {
+      "id": "try_door",
+      "label": "Try the door",
+      "forbids": ["door_open"],
+      "repeatable": true,
+      "text": "Locked. Six dials stare back at you."
+    }
+  ]
+}

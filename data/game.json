@@ -1,6 +1,6 @@
 {
   "title": "Illustro",
-  "rooms": ["closet", "computer_bank", "childrens", "reference_desk"],
+  "rooms": ["closet", "computer_bank", "childrens", "conference", "fiction", "nonfiction", "reference_desk"],
   "candle_out_text": "The flame drowns. You feel your way back to where you came in.",
   "ending": {
     "background": "bg_steps_dawn",
