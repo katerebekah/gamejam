@@ -49,6 +49,8 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 		problems.append("%s: exit_flag is missing" % where)
 	_check_page(content, room.page, where)
 	_check_lines(content, assets, room.opening, where + " opening")
+	for o in room.overlays:
+		_check_asset(assets, o.art, where + " overlay")
 	_check_lines(content, assets, room.candle_out_text, where + " candle_out_text")
 	if room.light_style not in ["circle", "wash"]:
 		problems.append("%s: light_style '%s' must be \"circle\" or \"wash\"" % [where, room.light_style])
@@ -64,6 +66,10 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 		if a.minigame != null:
 			for f in a.minigame.sets:
 				set_somewhere[f] = true
+	for o in room.overlays:
+		for f in o.requires + o.forbids:
+			if not set_somewhere.has(f):
+				problems.append("%s overlay '%s': flag '%s' is never set" % [where, o.art, f])
 	for a in room.actions:
 		var at := "%s action '%s'" % [where, a.id]
 		if a.id.is_empty() or a.label.is_empty():

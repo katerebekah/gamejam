@@ -42,6 +42,16 @@ func _enter() -> void:
 	screen.set_light_style(room.light_style)
 	GameState.enter_room(room)
 	screen.show_background(room.background)
+	_refresh_overlays()
+
+
+## Shows the room's overlays whose flags match right now.
+func _refresh_overlays() -> void:
+	var ids := []
+	for o in room.overlays:
+		if o.requires.all(func(f): return GameState.has_flag(f)) and not o.forbids.any(func(f): return GameState.has_flag(f)):
+			ids.append(o.art)
+	screen.set_overlays(ids)
 
 
 func _exited() -> bool:
@@ -52,6 +62,7 @@ func _take(action: Dictionary) -> void:
 	if RoomLogic.taken_on_choose(action):
 		GameState.taken[action.id] = true
 	GameState.apply_flags(action.sets, action.retires)
+	_refresh_overlays()
 	if not action.light.is_empty():
 		GameState.set_light(action.light)
 	if action.refill:
@@ -103,6 +114,7 @@ func _run_minigame(action: Dictionary) -> void:
 		return
 	GameState.taken[action.id] = true
 	GameState.apply_flags(mg.sets, [])
+	_refresh_overlays()
 	if not mg.sfx.is_empty():
 		Audio.play_sfx(mg.sfx)
 	await say(screen, mg.text)
@@ -119,6 +131,7 @@ func _candle_out() -> void:
 	if room.candle_out == "dark":
 		GameState.set_light("dark")
 		GameState.apply_flags([CANDLE_OUT_FLAG], [])
+		_refresh_overlays()
 		await say(screen, text)
 		return
 	await say(screen, text)

@@ -49,6 +49,13 @@ func set_light(_phase: String, _candle_fraction: float) -> void:
 	pass
 
 
+## Draws full-screen layers (asset ids of 320x180 images with transparency)
+## over the background and under the light mask, in order, replacing any
+## shown before. show_background clears them. [] shows none.
+func set_overlays(_asset_ids: Array) -> void:
+	pass
+
+
 ## How the light is shaped in this room: "circle" (default, a circle around
 ## the light's center) or "wash" (the whole room shows, dimming across the
 ## screen as the candle burns). Called when a room starts, before set_light.

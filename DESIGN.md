@@ -360,6 +360,7 @@ All game content is JSON in `data/`, loaded by `core/content.gd` (autoload `Cont
 | `exit_flag` | `""` | The room ends when this flag is set |
 | `page` | `0` | Page number shown at the exit, 0 for none |
 | `light_style` | `"circle"` | How the light is drawn: `"circle"` around the light's center, or `"wash"`, where the whole room shows and dims across the screen as the candle burns (the computer bank) |
+| `overlays` | `[]` | Layers drawn over the background once their flags match: a list of `{"art", "requires", "forbids"}`, where `art` is a transparent 320×180 image that lines up with the background. They update as flags change and clear on a restart, so a room can show things change (the computer bank's screens powering on, the mouse on the desk) without a new background for every combination |
 | `candle_out` | `"restart"` | What happens when the candle runs out: `"restart"` starts the room over; `"dark"` keeps the room's flags, sets the light to `dark`, and sets the flag `candle_out`, so an action such as Light another candle can take over |
 | `candle_out_text` | `[]` | Text shown when the candle runs out, instead of `game.json`'s `candle_out_text` |
 | `actions` | `[]` | Menu actions, in menu order |
@@ -437,6 +438,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `set_candle(units, max_units)` | Candle meter; `max_units` 0 hides it |
 | `set_lamp(has_lamp)` | Lamp icon |
 | `set_light(phase, candle_fraction)` | Light circle: none in `dark`, a small circle shrinking with `candle_fraction` in `candle`, wide in `lamp`, no mask in `lit` |
+| `set_overlays(asset_ids)` | Draws these transparent full-screen layers over the background and under the light mask, in order, replacing the last set; `show_background` clears them |
 | `set_light_style(style)` | `"circle"` or `"wash"`, from the room's `light_style`; called as each room starts, before `set_light` |
 | `set_light_center(position)` | Moves the light circle's center, in screen pixels; the light search sweeps it. The screen puts it back at rest on `Events.minigame_finished` and `show_background` |
 | `light_radius()` | The light circle's current radius in pixels: 0 when nothing is lit, large in `lit` |
@@ -464,6 +466,7 @@ The rain ambience starts by itself and loops all game. Browsers start audio only
 | Kind | Path | Size | Ids |
 | --- | --- | --- | --- |
 | Backgrounds | `assets/art/backgrounds/<id>.png` | 320×180 | `bg_title`, `bg_closet`, `bg_computer_bank`, `bg_childrens`, `bg_reference_desk`, `bg_steps_dawn` |
+| Overlays (transparent) | `assets/art/overlays/<id>.png` | 320×180 | `ov_computer_bank_power`, `ov_computer_bank_paper`, `ov_computer_bank_mouse` |
 | Portraits | `assets/art/portraits/<id>.png` | 64×64 | `portrait_librarian`, `portrait_librarian_smiling`, `portrait_gretel`, `portrait_rumpelstiltskin`, `portrait_nancy_drew`, `portrait_aladdin` |
 | Page woodcuts | `assets/art/pages/<id>.png` | 128×96 | `page_1` … `page_4` |
 | UI | `assets/art/ui/<id>.png` | text box 312×56, menu 112×96, candle 16×48, lamp 16×16 | `ui_textbox`, `ui_menu`, `ui_candle`, `ui_lamp` |

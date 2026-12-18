@@ -16,6 +16,11 @@
     "portrait_nancy_drew": {"path": "res://assets/art/portraits/portrait_nancy_drew.png", "size": [64, 64], "note": "Nancy Drew, 1930 book look"},
     "portrait_aladdin": {"path": "res://assets/art/portraits/portrait_aladdin.png", "size": [64, 64], "note": "Aladdin, with the terracotta lamp"}
   },
+  "overlays": {
+    "ov_computer_bank_power": {"path": "res://assets/art/overlays/ov_computer_bank_power.png", "size": [320, 180], "note": "Computer bank: the screens' power buttons lit green, on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_paper": {"path": "res://assets/art/overlays/ov_computer_bank_paper.png", "size": [320, 180], "note": "Computer bank: a printed page coming out of the printer, on a transparent 320x180 layer that lines up with bg_computer_bank (whose printer is empty)"},
+    "ov_computer_bank_mouse": {"path": "res://assets/art/overlays/ov_computer_bank_mouse.png", "size": [320, 180], "note": "Computer bank: the drawer pulled open and the mouse on the desk, on a transparent 320x180 layer that lines up with bg_computer_bank"}
+  },
   "pages": {
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
     "page_2": {"path": "res://assets/art/pages/page_2.png", "size": [128, 96], "note": "Woodcut: the book lent one evening"},
