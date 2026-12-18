@@ -13,6 +13,7 @@
   "actions": [
     {
       "id": "read_plates",
+      "hotspot": [240, 47, 35, 27],
       "label": "Read the nameplates",
       "sets": ["read_plates"],
       "text": [
@@ -22,6 +23,7 @@
     },
     {
       "id": "open_franklin",
+      "hotspot": [136, 86, 32, 32],
       "sets": ["met_franklin"],
       "label": "Open Franklin's Autobiography",
       "sfx": "book_open",
@@ -41,6 +43,7 @@
     },
     {
       "id": "open_darwin",
+      "hotspot": [182, 86, 34, 32],
       "sets": ["met_darwin"],
       "label": "Open The Voyage of the Beagle",
       "sfx": "book_open",
@@ -53,6 +56,7 @@
     },
     {
       "id": "open_audubon",
+      "hotspot": [88, 19, 47, 61],
       "sets": ["met_audubon"],
       "label": "Open Birds of America",
       "sfx": "book_open",
@@ -65,11 +69,13 @@
     },
     {
       "id": "look_case",
+      "hotspot": [146, 26, 44, 56],
       "label": "Look in the specimen case",
       "text": "Beetles pinned in neat rows, each with a tiny label in faded ink. A single blue feather, labeled only: \"Mine. J.J.A.\""
     },
     {
       "id": "use_lock",
+      "hotspot": [283, 47, 30, 14],
       "label": "Turn the dials",
       "requires": ["read_plates", "met_franklin", "met_darwin", "met_audubon"],
       "text": "Six dials, cold and stiff. FRANKLIN · DARWIN · AUDUBON.",
@@ -97,6 +103,7 @@
     },
     {
       "id": "try_door",
+      "hotspot": [281, 22, 35, 24],
       "label": "Try the door",
       "forbids": ["door_open"],
       "repeatable": true,

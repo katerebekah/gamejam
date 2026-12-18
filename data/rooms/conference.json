@@ -13,6 +13,7 @@
   "actions": [
     {
       "id": "read_board",
+      "hotspot": [80, 20, 170, 72],
       "label": "Read the corkboard",
       "sets": ["read_board"],
       "text": [
@@ -23,6 +24,7 @@
     },
     {
       "id": "notice_yellow",
+      "hotspot": [90, 40, 28, 35],
       "sets": ["read_yellow"],
       "label": "The yellowed notice",
       "requires": ["read_board"],
@@ -33,12 +35,14 @@
     },
     {
       "id": "notice_bird",
+      "hotspot": [121, 40, 26, 35],
       "label": "The plain notice",
       "requires": ["read_board"],
       "text": "\"Sent 1964. A Field Guide to Eastern Birds. Due March 2, 1963. A fine of twelve cents is owed.\" No red stamp."
     },
     {
       "id": "notice_cream",
+      "hotspot": [152, 40, 27, 35],
       "sets": ["read_cream"],
       "label": "The cream notice",
       "requires": ["read_board"],
@@ -50,12 +54,14 @@
     },
     {
       "id": "notice_pirate",
+      "hotspot": [183, 40, 26, 35],
       "label": "The torn notice",
       "requires": ["read_board"],
       "text": "\"Sent 2003. Treasure Island. Due April 9, 2002. Returned with sand in it.\" Someone has written \"thank you\" underneath. No red stamp."
     },
     {
       "id": "notice_white",
+      "hotspot": [214, 40, 27, 35],
       "sets": ["read_white"],
       "label": "The white notice",
       "requires": ["read_board"],
@@ -67,6 +73,7 @@
     },
     {
       "id": "check_cabinet",
+      "hotspot": [56, 48, 22, 70],
       "label": "Open the filing cabinet",
       "text": [
         "The drawer is stuffed with carbon copies. One for every notice on the wall, in the same careful hand.",
@@ -75,6 +82,7 @@
     },
     {
       "id": "use_keypad",
+      "hotspot": [251, 48, 13, 24],
       "label": "Use the keypad",
       "requires": ["read_yellow", "read_cream", "read_white"],
       "text": "Four keys, worn smooth. A small card above them reads: WHEN WAS IT DUE?",
@@ -101,6 +109,7 @@
     },
     {
       "id": "try_door",
+      "hotspot": [266, 20, 50, 98],
       "label": "Try the door",
       "forbids": ["door_open"],
       "repeatable": true,

@@ -13,6 +13,7 @@
   "actions": [
     {
       "id": "open_holmes",
+      "hotspot": [98, 38, 40, 30],
       "sets": ["met_holmes"],
       "forbids": ["lamp_down"],
       "label": "Open Sherlock Holmes",
@@ -26,6 +27,7 @@
     },
     {
       "id": "open_jo",
+      "hotspot": [212, 74, 32, 32],
       "sets": ["met_jo"],
       "forbids": ["lamp_down"],
       "label": "Open Little Women",
@@ -39,6 +41,7 @@
     },
     {
       "id": "open_anne",
+      "hotspot": [170, 74, 30, 32],
       "sets": ["met_anne"],
       "forbids": ["lamp_down"],
       "label": "Open Anne of Green Gables",
@@ -52,6 +55,7 @@
     },
     {
       "id": "open_silver",
+      "hotspot": [192, 38, 30, 30],
       "forbids": ["lamp_down"],
       "label": "Open Treasure Island",
       "sfx": "book_open",
@@ -64,6 +68,7 @@
     },
     {
       "id": "open_dracula",
+      "hotspot": [124, 74, 30, 32],
       "forbids": ["lamp_down"],
       "sets": ["met_dracula"],
       "label": "Open Dracula",
@@ -77,6 +82,7 @@
     },
     {
       "id": "open_quixote",
+      "hotspot": [80, 74, 32, 32],
       "forbids": ["lamp_down"],
       "label": "Open Don Quixote",
       "sfx": "book_open",
@@ -115,6 +121,7 @@
     },
     {
       "id": "use_lock",
+      "hotspot": [286, 59, 26, 14],
       "requires": ["met_holmes", "met_jo", "met_anne"],
       "label": "Turn the dials",
       "forbids": ["lamp_down"],
@@ -143,6 +150,7 @@
     },
     {
       "id": "try_door",
+      "hotspot": [282, 22, 36, 36],
       "label": "Try the door",
       "forbids": ["door_open"],
       "repeatable": true,
