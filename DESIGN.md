@@ -524,6 +524,8 @@ The rain ambience starts by itself and loops all game. Browsers start audio only
 
 `core/asset_manifest.json` lists every art and audio file by id, with its path and, for art, its size in pixels. Code and room files refer only to ids; `Assets.texture(id)` and `Assets.sound(id)` load them and return null while a file is missing, so the screen shows a placeholder and audio stays silent. Art and audio drop in at their paths without code changes. New ids go through the integration thread.
 
+An art entry can animate. Add `"frames": N` and draw the file as a horizontal strip of N frames, each `size` wide, side by side. `fps` sets the speed (default 6). Anything that draws the id, such as a portrait, background, overlay, or click-spot art, then loops the frames. A character mood that points at an animated id gives an animated portrait.
+
 | Kind | Path | Size | Ids |
 | --- | --- | --- | --- |
 | Backgrounds | `assets/art/backgrounds/<id>.png` | 320×180 | `bg_title`, `bg_closet`, `bg_computer_bank`, `bg_childrens`, `bg_reference_desk`, `bg_steps_dawn` |

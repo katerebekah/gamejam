@@ -29,8 +29,26 @@ func exists(id: String) -> bool:
 	return not p.is_empty() and ResourceLoader.exists(p)
 
 
+## An entry with "frames": N is a horizontal strip of N frames, each "size" wide,
+## and comes back as a texture that loops them at "fps" (default 6).
 func texture(id: String) -> Texture2D:
-	return load(path(id)) if exists(id) else null
+	if not exists(id):
+		return null
+	var tex: Texture2D = load(path(id))
+	var frames := int(entries[id].get("frames", 1))
+	if frames <= 1:
+		return tex
+	var anim := AnimatedTexture.new()
+	anim.frames = frames
+	anim.speed_scale = float(entries[id].get("fps", 6))
+	var w := tex.get_width() / frames
+	for i in frames:
+		var frame := AtlasTexture.new()
+		frame.atlas = tex
+		frame.region = Rect2(i * w, 0, w, tex.get_height())
+		anim.set_frame_texture(i, frame)
+		anim.set_frame_duration(i, 1.0)
+	return anim
 
 
 func sound(id: String) -> AudioStream:
