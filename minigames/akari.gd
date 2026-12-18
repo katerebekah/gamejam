@@ -17,7 +17,8 @@ extends Minigame
 ## check_art (on a numbered bookcase whose quota is met).
 ## Click a floor tile, or move with the arrows and press Enter, to place or
 ## remove a lamp. Mark mode or X toggles a pencil cross. Undo (Backspace),
-## Reset, Back. Back keeps the arrangement for the next visit.
+## Reset, Back. Back keeps the arrangement for the next visit, in
+## GameState.puzzles, which a New Game clears.
 
 const TILE := 18.0
 const ORIGIN := Vector2(116, 20)
@@ -28,9 +29,6 @@ const BRASS := Color(0.85, 0.66, 0.3)
 const AMBER := Color(1.0, 0.75, 0.3)
 const ALARM := Color(0.95, 0.3, 0.2)
 const HOLD := 1.0
-
-## Arrangements kept between visits, by room and board.
-static var _saved: Dictionary = {}
 
 var _rows: Array = []
 var _size := Vector2i.ZERO
@@ -52,7 +50,7 @@ func begin() -> void:
 		_art[key] = Assets.texture(settings.get(key, ""))
 	for n in 5:
 		_art["plate_%d" % n] = Assets.texture(settings.get("plate_art", "") + str(n)) if settings.has("plate_art") else null
-	var saved: Dictionary = _saved.get(_key(), {})
+	var saved: Dictionary = GameState.puzzles.get(_key(), {})
 	for c in saved.get("lamps", []):
 		_lamps[c] = true
 	for c in saved.get("marks", []):
@@ -90,7 +88,7 @@ func _parse(board: Array) -> void:
 
 
 func _key() -> String:
-	return GameState.room_id + ":" + "/".join(_rows)
+	return "akari:" + GameState.room_id + ":" + "/".join(_rows)
 
 
 func _cell(c: Vector2i) -> String:
@@ -249,7 +247,7 @@ func _draw_all() -> void:
 
 func _refresh() -> void:
 	_mark_button.text = "Marking" if _mark_mode else "Mark (X)"
-	_saved[_key()] = {"lamps": _lamps.keys(), "marks": _marks.keys()}
+	GameState.puzzles[_key()] = {"lamps": _lamps.keys(), "marks": _marks.keys()}
 	_canvas.queue_redraw()
 	if _solved() and not _busy:
 		_busy = true

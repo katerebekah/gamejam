@@ -126,6 +126,7 @@ func _make_screens(screens: Array) -> void:
 		_buttons.append(b)
 	_note = MinigameUI.label(self, "", Vector2.ZERO, NOTE_SIZE)
 	_note.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_note.z_index = 10  # Above the screen's candle meter and lamp icon, top left.
 	_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_note.add_theme_font_size_override("font_size", 16)
 	var paper := StyleBoxFlat.new()
