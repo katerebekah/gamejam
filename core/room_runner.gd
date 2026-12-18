@@ -123,10 +123,12 @@ func _run_minigame(action: Dictionary) -> void:
 		return
 	GameState.taken[action.id] = true
 	GameState.apply_flags(mg.sets, [])
-	_refresh_overlays()
+	_refresh_overlays(mg.flash)
 	if not mg.sfx.is_empty():
 		Audio.play_sfx(mg.sfx)
 	await say(screen, mg.text)
+	if not mg.flash.is_empty():
+		_refresh_overlays()
 
 
 ## The candle ran out. By default the room starts over. A room with

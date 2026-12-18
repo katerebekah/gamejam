@@ -435,9 +435,9 @@ Each action:
 | `lamp` | `false` | Gives the player the lamp |
 | `page` | `0` | Page number shown after the text, 0 for none |
 | `refill` | `false` | Refills the candle to the room's budget (Light another candle) |
-| `flash` | `""` | A transparent 320×180 overlay id shown on top only while this action's text plays, for brief moments such as a gust or a flicker. Lasting changes use room `overlays` tied to flags |
+| `flash` | `""` | A transparent 320×180 overlay id shown on top only while this action's text plays, for brief moments such as a gust or a flicker. A minigame object takes `flash` too, shown during its success `text`. Lasting changes use room `overlays` tied to flags |
 | `hotspot` | `[]` | `[x, y, width, height]` in screen pixels (320×180). The action becomes a clickable spot on the picture instead of a menu row, shown and hidden by its flags like any action. Leave it empty for actions with nothing to point at, such as talking |
-| `minigame` | `null` | `{type, settings, sets, text, sfx}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets`, plays `sfx`, shows `text` |
+| `minigame` | `null` | `{type, settings, sets, text, sfx, flash}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets`, plays `sfx`, shows `text` with `flash` on top |
 
 A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood"}` for one line by someone else. Each item is one text box the player advances.
 

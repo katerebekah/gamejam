@@ -52,7 +52,7 @@ const ACTION_DEFAULTS := {
 	"flash": "",
 	"minigame": null,
 }
-const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "text": [], "sfx": ""}
+const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "text": [], "sfx": "", "flash": ""}
 const OVERLAY_DEFAULTS := {"art": "", "requires": [], "forbids": []}
 const LINE_DEFAULTS := {"text": "", "speaker": "", "mood": ""}
 const PAGE_DEFAULTS := {"number": 0, "title": "", "text": "", "art": ""}

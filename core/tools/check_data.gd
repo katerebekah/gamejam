@@ -95,6 +95,8 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 			if not ResourceLoader.exists(path):
 				problems.append("%s: minigame type '%s' has no scene at %s" % [at, a.minigame.type, path])
 			_check_sound(assets, a.minigame.sfx, at + " minigame")
+			if not a.minigame.flash.is_empty():
+				_check_asset(assets, a.minigame.flash, at + " minigame flash")
 			_check_lines(content, assets, a.minigame.text, at + " minigame")
 	if not set_somewhere.has(room.exit_flag):
 		problems.append("%s: no action or minigame sets the exit flag '%s'" % [where, room.exit_flag])
