@@ -25,6 +25,11 @@ const LAMP_FALLOFF := 80.0
 const LAMP_FLOOR := 0.45
 ## Where the lamp light rests until the mouse first moves: the screen's middle.
 const LAMP_REST := Vector2(160, 60)
+## A pinned light (pin_light) is a candle-sized pool from its source, over the
+## room's own light_ambient; free_light grows it to the full lamp over this long.
+const PIN_RADIUS := CANDLE_MAX
+const PIN_FALLOFF := CANDLE_FALLOFF
+const PIN_GROW_TIME := 1.5
 const LIT_RADIUS := 1000.0
 ## Room transition: the iris's open radius (past the screen's corners) and its time each way.
 const IRIS_OPEN := 196.0
@@ -85,6 +90,9 @@ var _style := "circle"
 var _ambient := 0.0
 ## The current light's fade width in pixels.
 var _falloff := CANDLE_FALLOFF
+## The current floor the room shows at past the light.
+var _floor := 0.0
+var _candle_fraction := 1.0
 ## Where the circle is drawn, and where the mouse last asked it to be.
 var _light_pos := LIGHT_REST
 var _light_target := LIGHT_REST
@@ -249,7 +257,9 @@ func _ready() -> void:
 	Events.minigame_started.connect(func(_type): _in_minigame = true)
 	Events.minigame_finished.connect(func(_type, _success):
 		_in_minigame = false
-		_minigame_light = false)
+		_minigame_light = false
+		# The minigame's last prompt doesn't belong to the room's next choice.
+		clear_text())
 	_apply_light_center(LIGHT_REST)
 	set_light("lit", 1.0)
 
@@ -302,6 +312,7 @@ func set_hotspots(rects: Array[Rect2]) -> void:
 ## Hides the text box, name tab, portrait and "more" arrow, so a minigame gets
 ## its whole play area back. The next show_text shows them again.
 func clear_text() -> void:
+	_speaker = ""
 	_text.text = ""
 	_textbox.hide()
 	_name_tab.hide()
@@ -311,7 +322,11 @@ func clear_text() -> void:
 
 func choose_action(labels: Array[String]) -> int:
 	_clear_choices()
-	# The last speaker steps aside so they never cover the room's spots or menu.
+	# The last speaker steps aside so they never cover the room's spots or menu,
+	# and takes their line along, so it never reads as narration. A narrator's
+	# line stays up beside the choices.
+	if not _speaker.is_empty():
+		clear_text()
 	_portrait.hide()
 	_name_tab.hide()
 	for i in labels.size():
@@ -358,11 +373,13 @@ func set_light_style(style: String) -> void:
 ## "dark" phase and the candle running out stay fully black.
 func set_light_ambient(amount: float) -> void:
 	_ambient = clampf(amount, 0.0, 1.0)
-	_mask.material.set_shader_parameter("ambient", _ambient_for(_phase))
+	_set_floor(_ambient_for(_phase))
 
 
 ## How much of the room shows past the light in `phase`.
 func _ambient_for(phase: String) -> float:
+	if _pinned and phase == "lamp":
+		return _ambient
 	match phase:
 		"candle": return maxf(_ambient, CANDLE_FLOOR)
 		"lamp": return maxf(_ambient, LAMP_FLOOR)
@@ -371,10 +388,15 @@ func _ambient_for(phase: String) -> float:
 
 
 func set_light(phase: String, candle_fraction: float) -> void:
+	_apply_light(phase, candle_fraction, 0.6)
+
+
+func _apply_light(phase: String, candle_fraction: float, duration: float) -> void:
 	_phase = phase
+	_candle_fraction = candle_fraction
 	_mask.visible = phase != "lit"
-	_mask.material.set_shader_parameter("ambient", _ambient_for(phase))
 	if _style == "wash":
+		_set_floor(_ambient_for(phase))
 		_set_wash_light(phase, candle_fraction)
 		return
 	var target := 0.0
@@ -386,8 +408,8 @@ func set_light(phase: String, candle_fraction: float) -> void:
 			target = lerpf(CANDLE_MIN, CANDLE_MAX, clampf(candle_fraction, 0.0, 1.0))
 			flicker = 1.5
 		"lamp":
-			target = LAMP_RADIUS
-			falloff = LAMP_FALLOFF
+			target = PIN_RADIUS if _pinned else LAMP_RADIUS
+			falloff = PIN_FALLOFF if _pinned else LAMP_FALLOFF
 			flicker = 0.4
 			tint = LAMP_TINT
 			if not _mouse_moved:
@@ -396,15 +418,32 @@ func set_light(phase: String, candle_fraction: float) -> void:
 					_light_target = LAMP_REST
 		"lit":
 			target = LIT_RADIUS
-	_falloff = falloff
-	_mask.material.set_shader_parameter("softness", falloff)
 	_mask.material.set_shader_parameter("flicker", flicker)
 	_mask.material.set_shader_parameter("tint", tint)
 	if phase == "lit":
+		_set_falloff(falloff)
+		_set_floor(_ambient_for(phase))
 		_tween_radius(target, 0.0)
+		return
+	# Coming out of "lit", start from just past the screen's corner.
+	_tween_radius(target, duration, minf(_radius, 200.0))
+	# The fade and the room's floor move with the radius.
+	if _radius_tween.is_running() and not _covered:
+		_radius_tween.parallel().tween_method(_set_falloff, _falloff, falloff, duration).set_trans(Tween.TRANS_SINE)
+		_radius_tween.parallel().tween_method(_set_floor, _floor, _ambient_for(phase), duration).set_trans(Tween.TRANS_SINE)
 	else:
-		# Coming out of "lit", start from just past the screen's corner.
-		_tween_radius(target, 0.6, minf(_radius, 200.0))
+		_set_falloff(falloff)
+		_set_floor(_ambient_for(phase))
+
+
+func _set_falloff(falloff: float) -> void:
+	_falloff = falloff
+	_mask.material.set_shader_parameter("softness", falloff)
+
+
+func _set_floor(amount: float) -> void:
+	_floor = amount
+	_mask.material.set_shader_parameter("ambient", amount)
 
 
 func play_candle_out() -> void:
@@ -414,7 +453,7 @@ func play_candle_out() -> void:
 	else:
 		_tween_radius(0.0, 1.2)
 		# The dim room around the circle fades out with it.
-		_radius_tween.parallel().tween_method(func(a: float): _mask.material.set_shader_parameter("ambient", a), _ambient_for(_phase), 0.0, 1.2)
+		_radius_tween.parallel().tween_method(_set_floor, _floor, 0.0, 1.2)
 	await _radius_tween.finished
 
 
@@ -510,12 +549,16 @@ func set_light_center(position: Vector2) -> void:
 func pin_light(position: Vector2) -> void:
 	_pinned = true
 	_light_target = position
+	_apply_light(_phase, _candle_fraction, 0.6)
 
 
 ## Lets the mouse move the circle again; it eases back to the pointer.
 func free_light() -> void:
+	var was_pinned := _pinned
 	_pinned = false
 	_light_target = _mouse_target
+	if was_pinned:
+		_apply_light(_phase, _candle_fraction, PIN_GROW_TIME)
 
 
 func _apply_light_center(position: Vector2) -> void:
