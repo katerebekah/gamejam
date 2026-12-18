@@ -12,6 +12,12 @@ extends Minigame
 ## start (0-2, where the lamp begins, default 1 for center),
 ## lamps (optional: three [x, y] centers of the lamp sockets in the art; by
 ## default they sit just under the case)}].
+## closeup: true shows the picture as a close-up over a dark wall instead of
+## over the room art, with the cases as a column of cards on the left (each
+## with its silhouette, name and three lamp dots) and the lamp, Confirm and
+## Plaque buttons on the right; case rect and lamps are then ignored. Use a
+## picture_rect such as [80, 6, 160, 96], with each case's three shadow_rects in
+## the picture's three arches.
 ## Missing art is drawn as placeholders, picked by words in the asset ids:
 ## "moon", "tree"/"forest", "cottage"/"house".
 
@@ -35,10 +41,13 @@ var _status: Label
 var _controls: Array[Button] = []
 var _done_drawing := false
 var _busy := false
+var _closeup := false
+const CARD := Vector2(72, 28)
 
 
 func begin() -> void:
-	_picture_rect = _rect(settings.get("picture_rect", [60, 12, 200, 56]))
+	_closeup = settings.get("closeup", false)
+	_picture_rect = _rect(settings.get("picture_rect", [80, 6, 160, 96] if _closeup else [60, 12, 200, 56]))
 	_picture = Assets.texture(settings.get("picture", ""))
 	_finished_id = settings.get("finished", "")
 	_finished = Assets.texture(_finished_id)
@@ -53,16 +62,22 @@ func begin() -> void:
 			"answer": int(c.get("answer", 1)), "lamp": clampi(int(c.get("start", 1)), 0, 2), "confirmed": false,
 			"lamps": c.get("lamps", []).map(func(p): return Vector2(p[0], p[1])),
 		})
+	if _closeup:
+		for i in _cases.size():
+			_cases[i].rect = Rect2(Vector2(4, 18 + i * (CARD.y + 4)), CARD)
+			_cases[i].lamps = []
 	_canvas = Control.new()
 	_canvas.set_anchors_preset(PRESET_FULL_RECT)
 	_canvas.mouse_filter = MOUSE_FILTER_IGNORE
 	_canvas.draw.connect(_draw_all)
 	add_child(_canvas)
 	# One centered line at the top: the prompt, or the selected case's name.
-	_status = MinigameUI.label(self, "", Vector2(20, 2), Vector2(260, 10))
+	_status = MinigameUI.label(self, "", Vector2(_picture_rect.position.x, 107) if _closeup else Vector2(20, 2), Vector2(_picture_rect.size.x, 10) if _closeup else Vector2(260, 10))
 	var x := 108.0
 	for b in [["< Lamp", _move_lamp.bind(-1), 42], ["Lamp >", _move_lamp.bind(1), 42], ["Confirm", _confirm, 46], ["Plaque", _read_plaque, 40]]:
-		var button := MinigameUI.button(self, b[0], Vector2(x, 106), Vector2(b[2], 12), b[1])
+		var pos := Vector2(_picture_rect.end.x + 8, 22 + _controls.size() * 18) if _closeup else Vector2(x, 106)
+		var size := Vector2(MinigameUI.SCREEN.x - pos.x - 4, 14) if _closeup else Vector2(b[2], 12)
+		var button := MinigameUI.button(self, b[0], pos, size, b[1])
 		button.focus_mode = FOCUS_NONE
 		_controls.append(button)
 		x += b[2] + 4
@@ -194,6 +209,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw_all() -> void:
 	var cv := _canvas
+	if _closeup:
+		cv.draw_rect(Rect2(Vector2.ZERO, MinigameUI.SCREEN), Color(0.11, 0.14, 0.12, 0.96))  # The gallery wall.
 	# The framed picture.
 	cv.draw_rect(_picture_rect.grow(3), Color(0.45, 0.32, 0.16))
 	cv.draw_rect(_picture_rect.grow(1), Color(0.7, 0.55, 0.28))
@@ -201,6 +218,8 @@ func _draw_all() -> void:
 		cv.draw_texture_rect(_picture, _picture_rect, false)
 	else:
 		cv.draw_rect(_picture_rect, PAPER)
+		if _closeup:
+			_draw_arches()
 		for c in _cases:
 			_draw_clue(c)
 	for i in _cases.size():
@@ -220,6 +239,10 @@ func _draw_all() -> void:
 					var a := r.position + Vector2(k, 0)
 					var b := r.position + Vector2(k - r.size.y, r.size.y)
 					cv.draw_line(Vector2(clampf(a.x, r.position.x, r.end.x), a.y + maxf(0, a.x - r.end.x)), Vector2(clampf(b.x, r.position.x, r.end.x), b.y - maxf(0, r.position.x - b.x)), Color(0.55, 0.3, 0.1, 0.6))
+	if _closeup:
+		for i in _cases.size():
+			_draw_card(i)
+		return
 	# The cases, their objects and lamps.
 	for i in _cases.size():
 		var c: Dictionary = _cases[i]
@@ -241,6 +264,40 @@ func _draw_all() -> void:
 			elif placeholder:
 				cv.draw_circle(p, 1.0, Color(0.5, 0.45, 0.35))
 		cv.draw_string(get_theme_default_font(), r.position + Vector2(2, 8), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.7))
+
+
+## Placeholder for carved arches: the picture split into three arched panels.
+func _draw_arches() -> void:
+	var w := _picture_rect.size.x / 3.0
+	for k in 3:
+		var r := Rect2(_picture_rect.position + Vector2(k * w + 2, 2), Vector2(w - 4, _picture_rect.size.y - 4))
+		var top := r.position.y + r.size.x / 2.0
+		var pts := PackedVector2Array([Vector2(r.position.x, r.end.y), Vector2(r.position.x, top)])
+		for a in 9:
+			pts.append(Vector2(r.get_center().x, top) + Vector2(-cos(a * PI / 8.0), -sin(a * PI / 8.0)) * r.size.x / 2.0)
+		pts.append(Vector2(r.end.x, r.end.y))
+		_canvas.draw_polyline(pts, Color(0.55, 0.45, 0.3), 1.0)
+
+
+## A case card in the close-up: number, silhouette, name and the three lamps.
+func _draw_card(i: int) -> void:
+	var cv := _canvas
+	var c: Dictionary = _cases[i]
+	var r: Rect2 = c.rect
+	cv.draw_rect(r, Color(0.2, 0.15, 0.1))
+	cv.draw_rect(r, AMBER if i == _selected else (Color(0.6, 0.8, 0.5) if c.confirmed else Color(0.45, 0.35, 0.2)), false)
+	var icon := Rect2(r.position + Vector2(3, 3), Vector2(16, 16))
+	var size: Vector2 = c.shadows[0].size if not c.shadows.is_empty() else icon.size
+	var fit := minf(icon.size.x / size.x, icon.size.y / size.y)
+	_draw_shape(c, Rect2(icon.get_center() - size * fit / 2.0, size * fit), Color(0.85, 0.8, 0.68), true)
+	var font := get_theme_default_font()
+	cv.draw_string(font, r.position + Vector2(22, 10), "%d %s" % [i + 1, c.name], HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 24, 8, Color(0.95, 0.9, 0.8))
+	for k in 3:
+		var p := r.position + Vector2(30 + k * 12, r.size.y - 6)
+		cv.draw_rect(Rect2(p - Vector2(4, 1), Vector2(8, 2)), Color(0.4, 0.32, 0.22))
+		if k == c.lamp:
+			cv.draw_circle(p + Vector2(0, -2), 4.0, Color(AMBER, 0.3))
+			cv.draw_circle(p + Vector2(0, -2), 1.5, AMBER)
 
 
 ## A shadow: the silhouette art if it exists, else a placeholder shape.
