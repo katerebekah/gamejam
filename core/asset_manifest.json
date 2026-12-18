@@ -33,7 +33,7 @@
     "portrait_rumpelstiltskin_arms": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_arms.png", "size": [64, 64], "frames": 4, "fps": 4, "note": "Rumpelstiltskin, arms crossed, pouting and tapping a foot (animated strip)"},
     "portrait_rumpelstiltskin_gloat": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_gloat.png", "size": [64, 64], "frames": 4, "fps": 6, "note": "Rumpelstiltskin, smug, rocking on his heels and snickering (animated strip)"},
     "portrait_rumpelstiltskin_furious": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_furious.png", "size": [64, 64], "frames": 6, "fps": 8, "note": "Rumpelstiltskin, face going red then purple, stamping with fists clenched (animated strip)"},
-    "portrait_rumpelstiltskin_stomp": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_stomp.png", "size": [64, 64], "frames": 4, "fps": 6, "note": "Rumpelstiltskin, flings the key and stomps away (animated strip)"}
+    "portrait_rumpelstiltskin_stomp": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_stomp.png", "size": [64, 64], "frames": 4, "fps": 6, "note": "Rumpelstiltskin, red-faced, stamping in place and clutching the key to his chest (animated strip, loops)"}
   },
   "overlays": {
     "ov_computer_bank_power": {"path": "res://assets/art/overlays/ov_computer_bank_power.png", "size": [320, 180], "note": "Computer bank: the screens' power buttons lit green, on a transparent 320x180 layer that lines up with bg_computer_bank"},
