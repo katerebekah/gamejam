@@ -95,6 +95,10 @@ func _show_options(on: bool) -> void:
 	_header.visible = on
 	_back.visible = on
 	_read.visible = on
+	if on:
+		# Just under the last option, at its own size, so it never covers an option.
+		_read.position = Vector2(_box.position.x, _box.position.y + _box.get_combined_minimum_size().y + 3)
+		_read.reset_size()
 	_option_count = _box.get_child_count() if on else 0
 
 

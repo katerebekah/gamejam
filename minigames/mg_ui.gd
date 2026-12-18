@@ -13,6 +13,9 @@ static func button(parent: Node, text: String, pos: Vector2, size: Vector2, acti
 	b.custom_minimum_size = size
 	b.pressed.connect(action)
 	parent.add_child(b)
+	# Sized before it joined the screen, it took the default theme's larger font.
+	# Size it again now that it has the screen's 8 px font.
+	b.size = size
 	return b
 
 
