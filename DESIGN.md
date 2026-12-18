@@ -241,7 +241,7 @@ Each table lists the menu actions in the graph. **Requires** and **Sets** use su
 
 ### Room 1: Supply closet
 
-Everything is found by touch until the candle is lit. Dark, no candle cost (budget 0).
+Everything is found by touch until the candle is lit, and every action stays a menu row. Dark until Light the candle; then a 4-unit candle where each action and wrong pick burns one. The closet holds a bundle of candles, so a burnt-out candle (`candle_out: "dark"`) keeps progress and offers Light another candle.
 
 ![Closet choice graph](docs/graphs/room1_closet.png)
 
@@ -256,9 +256,10 @@ Opening: "You wake in the dark": no memory, no light.
 | Feel the walls | `standing` | `found_shelf`, `found_door` | a locked door, a shelf |
 | Search the shelf | `found_shelf` | `has_candle` | an unlit candle |
 | Light the candle | `has_candle`, `has_match` | `candle_lit`; light becomes `candle`; sound `match_strike` | needs candle and match |
-| Light search (minigame `light_search`, wrong moves cost 1) | `candle_lit` | on success `has_key` | find the key in the clutter |
-| Unlock the door (exit) | `has_key` | `door_open` (exit flag); sound `lock_click` | page 1 is wrapped round it; room `page` is 1 |
+| Search by candlelight (minigame `light_search`, wrong moves cost 1) | `candle_lit`; forbids `candle_out` | on success `has_key` | find the key in the small box among seven spots |
+| Light another candle (repeatable) | `candle_out` | retires `candle_out`; refills the candle | the amber circle opens again |
 | Try the door (repeatable) | `found_door`; forbids `has_key` | | locked; offered only once you've felt the door |
+| Try the door, with the key (exit) | `has_key` | `door_open` (exit flag); sound `lock_click`; the light moves to the door while `ov_closet_door_open` flashes | page 1 is wrapped round it; room `page` is 1 |
 
 ### Room 2: Computer bank
 
