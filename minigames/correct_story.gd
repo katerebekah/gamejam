@@ -16,9 +16,9 @@ var _option_count := 0
 
 func begin() -> void:
 	_speaker = settings.get("speaker", "librarian")
-	_header = MinigameUI.label(self, settings.get("prompt", "That's not right. It was..."), Vector2(60, 16), Vector2(200, 12))
+	_header = MinigameUI.label(self, settings.get("prompt", "That's not right. It was..."), Vector2(80, 16), Vector2(200, 12))
 	_box = VBoxContainer.new()
-	_box.position = Vector2(60, 30)
+	_box.position = Vector2(80, 30)
 	_box.size = Vector2(200, 60)
 	_box.add_theme_constant_override("separation", 2)
 	add_child(_box)
