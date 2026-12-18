@@ -26,6 +26,7 @@
     },
     {
       "id": "open_franklin",
+      "repeatable": true,
       "hotspot": [136, 86, 32, 32],
       "sets": ["met_franklin"],
       "label": "Open Franklin's Autobiography",
@@ -33,12 +34,14 @@
       "speaker": "franklin",
       "text": [
         {"speaker": "", "text": "A stout man in spectacles leans out of the page, delighted to be asked anything."},
-        "A lending library? I started one myself. In 1731 I set on foot a subscription library in Philadelphia, my first project of a public nature.",
+        "A lending library? I started one myself. In 1731 I set on foot my first project of a public nature, that for a subscription library.",
+        "Set on foot. Started, you'd say now. In Philadelphia, in 1731.",
         "Fifty of us pooled our money for books, and lent them to each other. Best idea I ever had, kites included."
       ]
     },
     {
       "id": "ask_franklin",
+      "repeatable": true,
       "label": "Ask Franklin about the dials",
       "requires": ["met_franklin", "read_plates"],
       "speaker": "franklin",
@@ -46,6 +49,7 @@
     },
     {
       "id": "open_darwin",
+      "repeatable": true,
       "hotspot": [182, 86, 34, 32],
       "sets": ["met_darwin"],
       "label": "Open The Voyage of the Beagle",
@@ -53,12 +57,14 @@
       "speaker": "darwin",
       "text": [
         {"speaker": "", "text": "A young man with salt in his hair steps out, a notebook already open."},
-        "We meant to be gone two years. The Beagle kept me at sea for five.",
-        "Five years of finches and barnacles and seasickness. I wouldn't trade a day of it."
+        "We meant to be gone two years. The Beagle kept me at sea for FIVE.",
+        "Five years of finches and barnacles and seasickness. I wouldn't trade a day of it.",
+        "Five years. If anyone asks how long, that's the answer."
       ]
     },
     {
       "id": "open_audubon",
+      "repeatable": true,
       "hotspot": [88, 19, 47, 61],
       "sets": ["met_audubon"],
       "label": "Open Birds of America",
@@ -66,12 +72,14 @@
       "speaker": "audubon",
       "text": [
         {"speaker": "", "text": "The huge folio creaks open on its stand. A man in a frontier coat steps out of a painted marsh."},
-        "Every bird life-size, from the hummingbird to the great heron. That is why it took four volumes.",
-        "Four great volumes, the largest book anyone had ever printed. Mind the flamingo."
+        "Every bird life-size, from the hummingbird to the great heron. That is why it took FOUR volumes.",
+        "Four great volumes, the largest book anyone had ever printed. Mind the flamingo.",
+        "Four volumes. If anyone asks how many, that's the answer."
       ]
     },
     {
       "id": "look_case",
+      "repeatable": true,
       "hotspot": [146, 26, 44, 56],
       "label": "Look in the specimen case",
       "text": "Beetles pinned in neat rows, each with a tiny label in faded ink. A single blue feather, labeled only: \"Mine. J.J.A.\""

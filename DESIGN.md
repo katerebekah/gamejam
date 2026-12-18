@@ -325,16 +325,16 @@ Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player w
 
 ### Room 6: Non-fiction
 
-Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 6.
+Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 6. The three books, Ask Franklin and the specimen case are repeatable, so a player can reread a clue; each book ends with a line that ties its number to the nameplates' "how long, and how many".
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Read the nameplates | | `read_plates` | FRANKLIN · DARWIN · AUDUBON; "how long, and how many" |
-| Open Franklin's Autobiography | | `met_franklin` | founded a lending library in 1731 |
-| Ask Franklin about the dials (flavor) | `met_franklin`, `read_plates` | | four dials are his year |
-| Open The Voyage of the Beagle | | `met_darwin` | five years at sea |
-| Open Birds of America | | `met_audubon` | four volumes, every bird life-size |
-| Look in the specimen case (flavor) | | | beetles and a blue feather |
+| Open Franklin's Autobiography (repeatable) | | `met_franklin` | "In 1731 I set on foot ... a subscription library"; set on foot means started |
+| Ask Franklin about the dials (flavor, repeatable) | `met_franklin`, `read_plates` | | four dials are his year |
+| Open The Voyage of the Beagle (repeatable) | | `met_darwin` | FIVE years at sea; "if anyone asks how long" |
+| Open Birds of America (repeatable) | | `met_audubon` | FOUR volumes, every bird life-size; "if anyone asks how many" |
+| Look in the specimen case (flavor, repeatable) | | | beetles and a blue feather |
 | Turn the dials (minigame `code_lock`, digits, answer 173154, wrong moves cost 0) | `read_plates`, `met_franklin`, `met_darwin`, `met_audubon` | on success `door_open` (exit flag); sound `lock_click` | six dials |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
