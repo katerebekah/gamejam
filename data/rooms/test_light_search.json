@@ -14,6 +14,7 @@
       "minigame": {
         "type": "light_search",
         "settings": {
+          "prompt": "Look around. Back when you're done.",
           "wrong_cost": 1,
           "spots": [
             {

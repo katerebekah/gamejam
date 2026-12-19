@@ -102,7 +102,7 @@ func begin() -> void:
 				sp.searched = sp.name in seen or (sp.target and not sets.is_empty() and sets.all(func(f): return GameState.has_flag(f)))
 	else:
 		_place_things(int(settings.get("decoys", 3)))
-	MinigameUI.label(self, "Sweep the light. Click what you find.", Vector2(40, 2), Vector2(240, 10))  # Top centre, clear of the shelves.
+	MinigameUI.label(self, settings.get("prompt", "Sweep the light. Click what you find."), Vector2(40, 2), Vector2(240, 10))  # Top centre, clear of the shelves.
 	MinigameUI.back_button(self)
 	mouse_filter = MOUSE_FILTER_STOP
 	_move_light(_light)
