@@ -1,0 +1,103 @@
+{
+  "name": "Test: crumbs search",
+  "background": "bg_closet",
+  "light": "candle",
+  "candle": 6,
+  "opening": "TEST ROOM. Bear (Nancy speaks), beanbag (again line), rug (mid-block flash), shelf (a choice ends the search).",
+  "exit_flag": "found_crumbs",
+  "actions": [
+    {
+      "id": "search",
+      "label": "Follow the crumbs",
+      "cost": 0,
+      "minigame": {
+        "type": "light_search",
+        "settings": {
+          "wrong_cost": 1,
+          "spots": [
+            {
+              "name": "the bear",
+              "rect": [
+                58,
+                50,
+                34,
+                29
+              ],
+              "text": [
+                "A worn teddy bear. Sawdust trickles from a seam.",
+                {
+                  "text": "Sawdust... not crumbs.",
+                  "speaker": "nancy_drew",
+                  "mood": "",
+                  "sfx": "sawdust_patter"
+                }
+              ]
+            },
+            {
+              "name": "the beanbag",
+              "rect": [
+                93,
+                55,
+                28,
+                24
+              ],
+              "text": "You sink into the beanbag. Comfortable.",
+              "sfx": "beanbag_whump",
+              "again": {
+                "text": "Perhaps just another minute.",
+                "sfx": "beanbag_settle"
+              }
+            },
+            {
+              "name": "the rug",
+              "rect": [
+                77,
+                85,
+                60,
+                26
+              ],
+              "text": [
+                "A sock under the rug.",
+                {
+                  "text": "A glint. Footprints in the dust!",
+                  "flash": "ov_childrens_crumb_trail",
+                  "sfx": "lens_glint"
+                },
+                {
+                  "text": "Small ones.",
+                  "speaker": "nancy_drew"
+                }
+              ]
+            },
+            {
+              "name": "the low bookshelf",
+              "rect": [
+                122,
+                61,
+                25,
+                18
+              ],
+              "text": "One of the books has slipped out of place...",
+              "choices": [
+                {
+                  "label": "Open the book",
+                  "text": "Hansel and Gretel. Someone has drawn a trail of crumbs in the margin."
+                },
+                {
+                  "label": "Look beneath the shelf",
+                  "text": "A trail of crumbs leads under the shelf.",
+                  "target": true
+                }
+              ]
+            }
+          ]
+        },
+        "sets": [
+          "found_crumbs"
+        ],
+        "sfx": "crumbs",
+        "text": "The crumbs lead on."
+      }
+    }
+  ]
+}
