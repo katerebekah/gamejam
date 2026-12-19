@@ -363,8 +363,8 @@ Room id `office`. Lamp, no candle cost. Temporary story text. One logic puzzle: 
 | Read the page | `sheet_developed` | `read_page`; action `page`: 7 | it stops mid-sentence |
 | Lift the sheet | `read_page` | `lifted_sheet` | a flat brass key in a cutout in the blotter |
 | Take the key | `lifted_sheet` | `has_key` | |
-| Try the door, with the key (exit; action `unlock_door`) | `has_key` | `door_open` (exit flag); sound `door_unlock` | the flat key fits; the door swings open |
-| Try the door (repeatable) | forbids `has_key` | | locked; a narrow keyhole |
+| Try the door, with the key (exit; action `unlock_door`; hover shape `mask_office_door`) | `has_key` | `door_open` (exit flag); sound `door_unlock` | the flat key fits; the door swings open |
+| Try the door (repeatable; hover shape `mask_office_door`) | forbids `has_key` | | locked; a narrow keyhole |
 
 ### Gallery
 
