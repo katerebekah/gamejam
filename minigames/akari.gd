@@ -5,7 +5,10 @@ extends Minigame
 ## beside it, and no two lamps shine on each other. Checked by these rules,
 ## never against a stored answer. No wrong moves, cost or timer.
 ## Settings: board (row strings: "." floor, "#" blank bookcase, "0"-"4"
-## numbered bookcase), rules (the text inside the lid), hints (lines shown in
+## numbered bookcase), rules (the text inside the lid; omit or "" to hide the
+## lid), card (a line or lines the "Read the card" button shows in the text box,
+## as often as the player likes), lamps (optional count: a "Lamps to set: N"
+## tag counts down as lamps are placed), hints (lines shown in
 ## order from the Hint button; the last repeats), speaker (who says the hints,
 ## "" for the narrator), prompt (the line above the board), and art ids, each
 ## drawn as a placeholder when missing: frame_art (the base and board frame,
@@ -16,7 +19,8 @@ extends Minigame
 ## cross), conflict_art (the broken halo on a lamp that sees another), and
 ## check_art (on a numbered bookcase whose quota is met).
 ## Click a floor tile, or move with the arrows and press Enter, to place or
-## remove a lamp. Mark mode or X toggles a pencil cross. Undo (Backspace),
+## remove a lamp. Mark mode or X toggles a pencil cross. C reads the card, H
+## shows a hint. Undo (Backspace),
 ## Reset, Back. Back keeps the arrangement for the next visit, in
 ## GameState.puzzles, which a New Game clears.
 
@@ -38,6 +42,7 @@ var _undo: Array = []
 var _cursor := Vector2i.ZERO
 var _mark_mode := false
 var _hint := 0
+var _counter: Label
 var _busy := false
 var _canvas: Control
 var _mark_button: Button
@@ -61,17 +66,26 @@ func begin() -> void:
 	_canvas.draw.connect(_draw_all)
 	add_child(_canvas)
 	MinigameUI.label(self, settings.get("prompt", "Light every aisle."), Vector2(40, 2), Vector2(240, 10))
-	var lid := MinigameUI.label(self, settings.get("rules", ""), Vector2(10, 20), Vector2(96, 96), HORIZONTAL_ALIGNMENT_LEFT)
-	lid.add_theme_color_override("font_color", Color(0.25, 0.17, 0.08))
-	lid.size = Vector2(96, 96)  # Again, now that it has the screen's font.
+	if _has_lid():
+		var lid := MinigameUI.label(self, settings.rules, Vector2(10, 20), Vector2(96, 96), HORIZONTAL_ALIGNMENT_LEFT)
+		lid.add_theme_color_override("font_color", Color(0.25, 0.17, 0.08))
+		lid.size = Vector2(96, 96)  # Again, now that it has the screen's font.
 	var x := ORIGIN.x + _size.x * TILE + 12
 	var buttons: Array[Button] = [
 		MinigameUI.button(self, "Mark (X)", Vector2(x, 20), Vector2(56, 12), _toggle_mark_mode),
 		MinigameUI.button(self, "Undo", Vector2(x, 36), Vector2(56, 12), _undo_move),
 		MinigameUI.button(self, "Reset", Vector2(x, 52), Vector2(56, 12), _reset),
 	]
+	var y := 68.0
+	if not _card().is_empty():
+		buttons.append(MinigameUI.button(self, "Read the card", Vector2(x, y), Vector2(72, 12), _read_card))
+		y += 16
 	if not settings.get("hints", []).is_empty():
-		buttons.append(MinigameUI.button(self, "Hint", Vector2(x, 68), Vector2(56, 12), _show_hint))
+		buttons.append(MinigameUI.button(self, "Hint", Vector2(x, y), Vector2(56, 12), _show_hint))
+		y += 16
+	if settings.has("lamps"):
+		_counter = MinigameUI.label(self, "", Vector2(x, y + 4), Vector2(80, 10), HORIZONTAL_ALIGNMENT_LEFT)
+		_counter.add_theme_color_override("font_color", AMBER)
 	buttons.append(MinigameUI.back_button(self))
 	for b in buttons:
 		b.focus_mode = FOCUS_NONE
@@ -167,8 +181,9 @@ func _tile_rect(c: Vector2i) -> Rect2:
 func _draw_all() -> void:
 	var cv := _canvas
 	# The lid, with the rules inside.
-	cv.draw_rect(Rect2(6, 16, 104, 102), Color(0.36, 0.22, 0.12))
-	cv.draw_rect(Rect2(8, 18, 100, 98), Color(0.9, 0.84, 0.7))
+	if _has_lid():
+		cv.draw_rect(Rect2(6, 16, 104, 102), Color(0.36, 0.22, 0.12))
+		cv.draw_rect(Rect2(8, 18, 100, 98), Color(0.9, 0.84, 0.7))
 	var board := Rect2(ORIGIN, Vector2(_size) * TILE)
 	if _art.frame_art:
 		cv.draw_texture_rect(_art.frame_art, board.grow(6), false)
@@ -251,6 +266,9 @@ func _draw_all() -> void:
 
 func _refresh() -> void:
 	_mark_button.text = "Marking" if _mark_mode else "Mark (X)"
+	if _counter:
+		var left := int(settings.lamps) - _lamps.size()
+		_counter.text = "Lamps to set: %d" % left if left >= 0 else "Lamps to set: 0 (%d too many)" % -left
 	GameState.puzzles[_key()] = {"lamps": _lamps.keys(), "marks": _marks.keys()}
 	_canvas.queue_redraw()
 	if _solved() and not _busy:
@@ -308,6 +326,30 @@ func _reset() -> void:
 	_lamps.clear()
 	_marks.clear()
 	_refresh()
+
+
+func _has_lid() -> bool:
+	return not str(settings.get("rules", "")).is_empty()
+
+
+func _card() -> Array:
+	var card = settings.get("card", [])
+	return card if card is Array else ([card] if not str(card).is_empty() else [])
+
+
+## Shows the card's lines in the text box; it can be reread any time.
+func _read_card() -> void:
+	if _busy or not screen:
+		return
+	_busy = true
+	mouse_filter = MOUSE_FILTER_IGNORE
+	for line in _card():
+		await screen.show_text(line, "", "")
+		if is_done():
+			return
+	mouse_filter = MOUSE_FILTER_STOP
+	_busy = false
+	screen.clear_text()
 
 
 func _show_hint() -> void:
@@ -371,6 +413,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle_mark(_cursor)
 	elif event is InputEventKey and event.pressed and event.keycode == KEY_BACKSPACE:
 		_undo_move()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C and not _card().is_empty():
+		_read_card()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_H:
+		_show_hint()
 	else:
 		return
 	get_viewport().set_input_as_handled()

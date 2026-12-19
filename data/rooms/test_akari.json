@@ -19,7 +19,11 @@
             ".1...",
             "..#.0"
           ],
-          "rules": "Light every square of floor. Lamps shine straight along the aisles until a bookcase stops them. No two lamps may shine on each other. Each brass number tells you exactly how many lamps belong beside that bookcase. Diagonals don't count.",
+          "lamps": 6,
+          "card": [
+            "A card is tucked inside the lid: Light every square. Lamps shine along the aisles until a bookcase stops them, and no lamp may light another.",
+            "A brass number says how many lamps touch that bookcase."
+          ],
           "hints": [
             "How many sides of the corner bookcase marked 2 can you reach?",
             "The little aisle at the bottom left is boxed in. What has to light it?"
