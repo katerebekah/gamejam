@@ -691,6 +691,44 @@ CRUMBS_EFFECTS = [
 ]
 
 
+# Computer bank power panel (balance_power).
+
+def selector_click():
+	# A chunky rotary selector snapping into its detent.
+	snap = lowpass(voice("square", slide(700, 400, 100), envelope(0.0, 0.006, 0.04), duty=0.3, vol=0.6), 2200)
+	body = lowpass(ding(180, 0.08, 0.7, ((1, 1.0), (2.2, 0.3)), "tri"), 1000)
+	detent = highpass(voice("noise", 4000, envelope(0.0, 0.002, 0.008), vol=0.3), 2000)
+	return normalize(mix((0, detent), (0, snap), (0.004, body)), -11)
+
+
+def contact_dry():
+	# A dry, dead click on a broken contact: no spark, no hum.
+	click = lowpass(voice("noise", 1500, envelope(0.0, 0.003, 0.02), vol=0.7), 2000)
+	tick = lowpass(voice("square", 500, envelope(0.0, 0.003, 0.015), duty=0.2, vol=0.3), 1500)
+	return normalize(mix((0, click), (0, tick)), -14)
+
+
+def breaker_trip():
+	# The breaker kicking back on an overload: a firm clack and a low clunk, then a short power-down sag.
+	clack = mix((0, lowpass(voice("square", slide(900, 500, 100), envelope(0.0, 0.005, 0.03), duty=0.25, vol=0.6), 2000)),
+		(0, highpass(voice("noise", 4000, envelope(0.0, 0.002, 0.01), vol=0.3), 2000)))
+	clunk = mix((0, lowpass(voice("noise", 250, envelope(0.0, 0.02, 0.12), vol=0.9), 450)),
+		(0, voice("sine", slide(120, 60, 100), envelope(0.0, 0.03, 0.15), vol=0.6)))
+	sag = lowpass(voice("square", slide(100, 50, 100, 0.6), envelope(0.0, 0.05, 0.25), duty=0.5, vol=0.12), 400)
+	return normalize(mix((0, clack), (0.01, clunk), (0.03, sag)), -9)
+
+
+def panel_hum():
+	# The panel settling into balance: a low, steady mains hum that swells and fades.
+	n = secs(0.9)
+	env = envelope(0.2, 0.4, 0.3)
+	hum = voice("square", np.full(n, 60.0), env, duty=0.5, vol=0.5) + voice("sine", np.full(n, 120.0), env, vol=0.4)
+	return normalize(lowpass(hum, 500), -12)
+
+
+POWER_EFFECTS = ["selector_click", "contact_dry", "breaker_trip", "panel_hum"]
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
@@ -716,7 +754,7 @@ EFFECTS = {
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
 	"wind_gust": wind_gust, "window_close": window_close,
-	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS},
+	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS},
 }
 
 

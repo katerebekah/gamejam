@@ -199,7 +199,11 @@
     "beanbag_whump": {"path": "res://audio/sfx/beanbag_whump.wav", "note": "Follow the Crumbs: sinking into the beanbag, beads settling"},
     "beanbag_settle": {"path": "res://audio/sfx/beanbag_settle.wav", "note": "Follow the Crumbs: the beanbag's repeat visit, a small rustle"},
     "rug_scrape": {"path": "res://audio/sfx/rug_scrape.wav", "note": "Follow the Crumbs: the rug corner folding back"},
-    "lens_glint": {"path": "res://audio/sfx/lens_glint.wav", "note": "Follow the Crumbs: Nancy's lens glinting as the footprints appear"}
+    "lens_glint": {"path": "res://audio/sfx/lens_glint.wav", "note": "Follow the Crumbs: Nancy's lens glinting as the footprints appear"},
+    "selector_click": {"path": "res://audio/sfx/selector_click.wav", "note": "Power panel: a chunky selector switch snapping to a position"},
+    "contact_dry": {"path": "res://audio/sfx/contact_dry.wav", "note": "Power panel: a dry, dead click on the printer's snapped-off contact"},
+    "breaker_trip": {"path": "res://audio/sfx/breaker_trip.wav", "note": "Power panel: the breaker kicking back on an overload (firm, not alarming)"},
+    "panel_hum": {"path": "res://audio/sfx/panel_hum.wav", "note": "Power panel: a short low hum as the needles settle on success"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
