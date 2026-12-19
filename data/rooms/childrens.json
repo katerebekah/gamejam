@@ -49,7 +49,7 @@
             "The Velveteen Rabbit"
           ],
           "layout": ["Grimm's Fairy Tales", "Aesop's Fables", "The Velveteen Rabbit", "Mother Goose", "Thumbelina"],
-          "screens": [[5, 105, 22, 13], [29, 102, 20, 17], [61, 101, 11, 18], [82, 98, 10, 19], [93, 100, 11, 18]],
+          "screens": [[1, 103, 21, 13], [15, 93, 11, 11], [71, 86, 9, 15], [70, 103, 11, 11], [117, 103, 10, 11]],
           "mask": "ov_childrens_books_scattered",
           "closeup": "spine",
           "shelf": true,
