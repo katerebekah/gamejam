@@ -75,8 +75,9 @@ func begin() -> void:
 		var rect := TextureRect.new()
 		rect.texture = bg
 		rect.mouse_filter = MOUSE_FILTER_IGNORE
-		_layer.add_child(rect)
-		_layer.move_child(rect, 0)
+		# Behind _layer, not in it: a node's children draw over its own draw calls.
+		add_child(rect)
+		move_child(rect, 0)
 	if settings.has("spots"):
 		for spot in settings.spots:
 			var r: Array = spot.get("rect", [0, 0, 0, 0])
@@ -102,7 +103,7 @@ func begin() -> void:
 				sp.searched = sp.name in seen or (sp.target and not sets.is_empty() and sets.all(func(f): return GameState.has_flag(f)))
 	else:
 		_place_things(int(settings.get("decoys", 3)))
-	MinigameUI.label(self, "Sweep the light. Click what you find.", Vector2(40, 2), Vector2(240, 10))  # Top centre, clear of the shelves.
+	MinigameUI.label(self, settings.get("prompt", "Sweep the light. Click what you find."), Vector2(40, 2), Vector2(240, 10))  # Top centre, clear of the shelves.
 	MinigameUI.back_button(self)
 	mouse_filter = MOUSE_FILTER_STOP
 	_move_light(_light)
