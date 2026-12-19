@@ -38,6 +38,8 @@ var _press := Vector2(-1, -1)
 var _tilt := Vector2.ZERO  # The tray's tip, drawn as a small offset.
 var _nudge := Vector2.ZERO
 var _caught := 0.0  # Flash when the magnet frees the ring.
+var _shake := 0.0  # The ring rattles in place after a tilt that moves nothing.
+var _shake_dir := Vector2.RIGHT
 var _busy := false
 var _out := false  # The key is sliding out.
 var _open := false
@@ -149,7 +151,8 @@ func _tip(d: Vector2i) -> void:
 	Audio.play_sfx("tray_tilt")
 	var path := _path(d) if _free else ([] as Array[Vector2i])
 	if path.is_empty():
-		_nudge = Vector2(d) * 2.0  # The ring rattles in place.
+		_shake = 0.4
+		_shake_dir = Vector2(d)
 		Audio.play_sfx("ring_stop")
 		if settings.get("wrong_tilt", false):
 			report_wrong()
@@ -238,7 +241,10 @@ func _process(delta: float) -> void:
 	if is_done():
 		return
 	_caught = maxf(0.0, _caught - delta)
-	if not _busy:
+	if _shake > 0.0:
+		_shake = maxf(0.0, _shake - delta)
+		_nudge = _shake_dir * sin(_shake * 70.0) * 2.0 * (_shake / 0.4 + 0.3)
+	elif not _busy:
 		_nudge = _nudge.move_toward(Vector2.ZERO, delta * 16.0)
 	# The key hangs from the ring and trails it, turning at bends.
 	var trail := _key_px - _ring_px
@@ -273,11 +279,6 @@ func _draw_all() -> void:
 		# The slot through the frame at the exit.
 		var e := _center(_exit) + off
 		cv.draw_rect(Rect2(e + Vector2(_cell * 0.3, -2), Vector2(_cell * 0.2 + _frame, 4)), Color(0.05, 0.03, 0.02))
-	# Sticky spots: a rough, darker patch in the groove.
-	for c in _sticky:
-		var p: Vector2 = _center(c) + off
-		for k in 5:
-			cv.draw_rect(Rect2(p + Vector2(-4 + k * 2, -2 + (k % 2) * 3), Vector2(1, 1)), Color(0.5, 0.36, 0.22, 0.8))
 	if _open:
 		var under := Rect2(tray.position + Vector2(0, tray.size.y + 4), Vector2(tray.size.x, 40))
 		if _art.open_art:
@@ -296,10 +297,17 @@ func _draw_all() -> void:
 		cv.draw_circle(Vector2(5, 0), 3.0, BRASS)
 	cv.draw_set_transform(Vector2.ZERO)
 	var ring := _ring_px + _nudge + off
+	if _free or _out:  # Lying flat, a shadow under it.
+		cv.draw_circle(ring + Vector2(1, 2), 5.5, Color(0, 0, 0, 0.35))
+		cv.draw_set_transform(ring)
+	else:  # Wedged: tipped on edge into the groove wall, half sunk in a dark gap.
+		cv.draw_rect(Rect2(ring + Vector2(-6, 1), Vector2(12, 4)), Color(0.04, 0.02, 0.01, 0.85))
+		cv.draw_set_transform(ring + Vector2(0, 1), -0.45, Vector2(1.0, 0.5))
 	if _art.ring_art:
-		cv.draw_texture_rect(_art.ring_art, Rect2(ring - Vector2(6, 6), Vector2(12, 12)), false)
+		cv.draw_texture_rect(_art.ring_art, Rect2(Vector2(-6, -6), Vector2(12, 12)), false)
 	else:
-		cv.draw_arc(ring, 4.5, 0, TAU, 16, STEEL, 2.0)
+		cv.draw_arc(Vector2.ZERO, 4.5, 0, TAU, 16, STEEL, 2.0)
+	cv.draw_set_transform(Vector2.ZERO)
 	if _caught > 0.0:
 		cv.draw_circle(ring, 8.0, Color(1, 1, 0.9, _caught))
 	# The glass over it all, its reflection along the frame clear of the grooves.
