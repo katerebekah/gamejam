@@ -78,7 +78,7 @@
             {"id": "bank_2", "kind": "shelf", "cells": [[3, 2], [3, 3], [3, 4]], "axis": "y"},
             {"id": "bank_3", "kind": "shelf", "cells": [[4, 2], [5, 2]], "axis": "x"},
             {"id": "bank_4", "kind": "shelf", "cells": [[6, 1], [6, 2], [6, 3]], "axis": "y"},
-            {"id": "cart", "kind": "cart", "cells": [[6, 4]], "axis": "x", "locked_until": "cart_unbraked"},
+            {"id": "cart", "kind": "cart", "cells": [[6, 4]], "axis": "xy", "locked_until": "cart_unbraked"},
             {"id": "bank_6", "kind": "shelf", "cells": [[7, 1], [8, 1], [9, 1]], "axis": "x", "locked_until": "crank_oiled"},
             {"id": "bank_7", "kind": "shelf", "cells": [[6, 5], [7, 5]], "axis": "x"},
             {"id": "bank_8", "kind": "shelf", "cells": [[3, 5], [4, 5]], "axis": "x"},
