@@ -1,0 +1,24 @@
+{
+  "name": "Test: magnet maze",
+  "background": "bg_closet",
+  "light": "candle",
+  "candle": 4,
+  "candle_out": "restart",
+  "opening": "TEST ROOM. Guide the key out of the maze.",
+  "exit_flag": "has_key",
+  "actions": [
+    {
+      "id": "guide_key",
+      "label": "Guide the key",
+      "cost": 0,
+      "minigame": {
+        "type": "magnet_maze",
+        "settings": {},
+        "sets": [
+          "has_key"
+        ],
+        "text": "The key slides out of the slot."
+      }
+    }
+  ]
+}

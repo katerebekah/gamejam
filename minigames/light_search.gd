@@ -12,6 +12,18 @@ extends Minigame
 ## (for a spot without text, empty_line with {name} filled in). A non-target
 ## spot is then one wrong move, once per spot; the target spot (target: true)
 ## succeeds. empty_line defaults to "You look at {name}. Nothing there."
+## Several finds (a target spot with `sets`, or more than one target): every
+## target must be found, in any order. A target calls set_flags(sets) when first
+## found and stays found (by its flags) through Back and relights; the search
+## succeeds when the last one is found. Dead ends cost one wrong move once per
+## room (kept in GameState.puzzles); revisiting anything is free.
+## Per spot, in any mode: text may be a list of lines; lines_if {flag: line}
+## adds a line when the flag is set, lines_unless when it is unset; wrong: false
+## makes a dead end free; flash: an art id drawn over the screen during its
+## lines; sfx: a sound played as its lines appear; art_if {flag: art} replaces art while the flag is set; choices:
+## [{label, text, lines_if, lines_unless, flash, sfx, sets, requires, forbids}]
+## offered as buttons after its lines (free, repeatable), with a `leave` row
+## (default "Step back") that returns to the search.
 
 const DEFAULT_AREA := [8, 16, 304, 100]
 const DEFAULT_RADIUS := 28.0
@@ -31,6 +43,13 @@ var _layer: Control
 var _spots: Array[Dictionary] = []
 ## True while a spot's text shows, so the screen gets the clicks and Enter.
 var _busy := false
+## True when the search needs every target (see the header).
+var _hunt := false
+var _flash: TextureRect
+var _choice_box: VBoxContainer
+
+## A row of the choices was picked.
+signal _picked(i: int)
 ## The spot under the light's center, or -1.
 var _hover := -1
 
@@ -56,14 +75,26 @@ func begin() -> void:
 	if settings.has("spots"):
 		for spot in settings.spots:
 			var r: Array = spot.get("rect", [0, 0, 0, 0])
+			var art_if := {}
+			for flag in spot.get("art_if", {}):
+				art_if[flag] = Assets.texture(spot.art_if[flag])
 			_spots.append({
 				"rect": Rect2(r[0], r[1], r[2], r[3]),
 				"name": spot.get("name", ""),
 				"text": spot.get("text", ""),
 				"target": spot.get("target", false),
 				"art": Assets.texture(spot.get("art", "")),
+				"art_if": art_if,
+				"data": spot,
 				"searched": false,
 			})
+		var targets := _spots.filter(func(sp): return sp.target)
+		_hunt = targets.size() > 1 or targets.any(func(sp): return sp.data.has("sets"))
+		if _hunt:
+			var seen: Array = GameState.puzzles.get(_key(), [])
+			for sp in _spots:
+				var sets: Array = sp.data.get("sets", [])
+				sp.searched = sp.name in seen or (sp.target and not sets.is_empty() and sets.all(func(f): return GameState.has_flag(f)))
 	else:
 		_place_things(int(settings.get("decoys", 3)))
 	MinigameUI.label(self, "Sweep the light. Click what you find.", Vector2(40, 2), Vector2(240, 10))  # Top centre, clear of the shelves.
@@ -124,8 +155,12 @@ func _draw_spots() -> void:
 		var a := _lit(spot.rect)
 		if a <= 0.0:
 			continue
-		if spot.art:
-			_layer.draw_texture_rect(spot.art, spot.rect, false, Color(1, 1, 1, a))
+		var art: Texture2D = spot.art
+		for flag in spot.art_if:
+			if GameState.has_flag(flag) and spot.art_if[flag]:
+				art = spot.art_if[flag]
+		if art:
+			_layer.draw_texture_rect(art, spot.rect, false, Color(1, 1, 1, a))
 		var strength := 0.15 if spot.searched else (1.0 if i == _hover else 0.4)
 		_draw_halo(spot.rect, strength)
 
@@ -199,7 +234,18 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_done() or _busy:
+	if is_done():
+		return
+	if _choice_box:
+		var count := _choice_box.get_child_count()
+		var k := MinigameUI.chosen_index(event, count)
+		if event.is_action_pressed("ui_cancel"):
+			k = count - 1  # Step back.
+		if k >= 0:
+			get_viewport().set_input_as_handled()
+			_picked.emit(k)
+		return
+	if _busy:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -234,33 +280,124 @@ func _spot_at(pos: Vector2) -> int:
 	return -1
 
 
-## Picks a spot: the light moves onto it, then its line shows.
+func _key() -> String:
+	return "light_search:%s:%s" % [GameState.room_id, ",".join(_spots.map(func(sp): return sp.name))]
+
+
+func _all_found() -> bool:
+	return _spots.all(func(sp): return not sp.target or sp.searched)
+
+
+## Picks a spot: the light moves onto it, then its lines show, then its choices.
 func _look_at_spot(pos: Vector2) -> void:
 	var i := _spot_at(pos)
-	if i < 0 or _spots[i].searched:
+	if i < 0:
 		return
 	var spot: Dictionary = _spots[i]
+	var has_choices: bool = not spot.data.get("choices", []).is_empty()
+	if spot.searched and not _hunt and not has_choices:
+		return
 	_move_light(spot.rect.get_center())
-	var line: String = spot.text
-	if line.is_empty() and not spot.target:
-		line = settings.get("empty_line", "You look at {name}. Nothing there.").format({"name": spot.name})
-	if spot.target:
-		await _say(line)
+	var first: bool = not spot.searched
+	spot.searched = true
+	if _hunt:
+		var seen: Array = GameState.puzzles.get(_key(), [])
+		if not spot.name in seen:
+			seen.append(spot.name)
+		GameState.puzzles[_key()] = seen
+	if spot.target and first:
+		set_flags(spot.data.get("sets", []))
+	var lines := _lines(spot.data)
+	if lines.is_empty() and not spot.target:
+		lines = [settings.get("empty_line", "You look at {name}. Nothing there.").format({"name": spot.name})]
+	await _say_lines(lines, spot.data.get("flash", ""), spot.data.get("sfx", ""))
+	if spot.target and not _hunt:
 		finish(true)
 		return
-	spot.searched = true
-	await _say(line)
-	report_wrong()
-
-
-## Shows a spot's line. The search ignores input meanwhile, so the screen can
-## advance the text.
-func _say(text: String) -> void:
-	if text.is_empty() or not screen:
+	if not spot.target and first and spot.data.get("wrong", true):
+		report_wrong()
+	if is_done():
 		return
+	await _offer_choices(spot.data)
+	if spot.target and first and _all_found() and not is_done():
+		finish(true)
+
+
+## A spot's or choice's lines: its text, then lines_if and lines_unless by flag.
+func _lines(d: Dictionary) -> Array:
+	var out: Array = []
+	var text = d.get("text", "")
+	if text is Array:
+		out.append_array(text)
+	elif not str(text).is_empty():
+		out.append(text)
+	var lines_if: Dictionary = d.get("lines_if", {})
+	for flag in lines_if:
+		if GameState.has_flag(flag):
+			out.append(lines_if[flag])
+	var lines_unless: Dictionary = d.get("lines_unless", {})
+	for flag in lines_unless:
+		if not GameState.has_flag(flag):
+			out.append(lines_unless[flag])
+	return out
+
+
+## Offers a spot's choices as buttons until the player steps back.
+func _offer_choices(d: Dictionary) -> void:
+	if d.get("choices", []).is_empty():
+		return
+	while not is_done():
+		var shown: Array = d.choices.filter(func(c): return c.get("requires", []).all(func(f): return GameState.has_flag(f)) and not c.get("forbids", []).any(func(f): return GameState.has_flag(f)))
+		var labels: Array = shown.map(func(c): return c.get("label", "?"))
+		labels.append(d.get("leave", "Step back"))
+		var pick: int = await _choose(labels)
+		if pick < 0 or pick >= shown.size():
+			return
+		var c: Dictionary = shown[pick]
+		set_flags(c.get("sets", []))
+		await _say_lines(_lines(c), c.get("flash", ""), c.get("sfx", ""))
+
+
+## Shows labeled rows at the top of the screen; returns the picked index.
+func _choose(labels: Array) -> int:
+	_busy = true
+	_choice_box = VBoxContainer.new()
+	_choice_box.add_theme_constant_override("separation", 2)
+	add_child(_choice_box)
+	_choice_box.position = Vector2(100, 16)
+	for k in labels.size():
+		var b := MinigameUI.button(_choice_box, "%d  %s" % [k + 1, labels[k]], Vector2.ZERO, Vector2(120, 12), func(): _picked.emit(k))
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	(_choice_box.get_child(0) as Button).grab_focus()
+	var pick: int = await _picked
+	_choice_box.queue_free()
+	_choice_box = null
+	_busy = false
+	return pick
+
+
+## Shows lines one at a time, with `flash` art over the screen meanwhile and
+## `sfx` played as they appear. The search ignores input meanwhile, so the
+## screen can advance the text.
+func _say_lines(lines: Array, flash: String = "", sfx: String = "") -> void:
+	if lines.is_empty() or not screen:
+		return
+	Audio.play_sfx(sfx)
 	_busy = true
 	mouse_filter = MOUSE_FILTER_IGNORE
-	await screen.show_text(text, "", "")
+	var art := Assets.texture(flash)
+	if art:
+		_flash = TextureRect.new()
+		_flash.texture = art
+		_flash.mouse_filter = MOUSE_FILTER_IGNORE
+		add_child(_flash)
+	for line in lines:
+		await screen.show_text(line, "", "")
+		if is_done():
+			break
+	if _flash:
+		_flash.queue_free()
+		_flash = null
 	if not is_done():
 		screen.clear_text()
 	mouse_filter = MOUSE_FILTER_STOP

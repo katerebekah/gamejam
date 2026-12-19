@@ -1,0 +1,242 @@
+{
+  "name": "Test: closet puzzles",
+  "background": "bg_closet",
+  "light": "dark",
+  "candle": 4,
+  "candle_out": "dark",
+  "candle_out_text": [
+    "TEST: the candle is out. Light another."
+  ],
+  "opening": "TEST ROOM. Light the candle, find the small box and the large box in either order, then guide the key.",
+  "exit_flag": "has_key",
+  "overlays": [
+    {
+      "art": "ov_closet_box_open",
+      "requires": [
+        "found_maze"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "light_candle",
+      "label": "Light the candle",
+      "forbids": [
+        "candle_lit"
+      ],
+      "cost": 0,
+      "minigame": {
+        "type": "strike_match",
+        "settings": {
+          "glint": [
+            134,
+            66
+          ]
+        },
+        "sets": [
+          "candle_lit"
+        ],
+        "text": [
+          {
+            "text": "The wick catches. The candle's light spreads over the shelves.",
+            "light": "candle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "search",
+      "label": "Search by candlelight",
+      "requires": [
+        "candle_lit"
+      ],
+      "forbids": [
+        "candle_out"
+      ],
+      "repeatable": true,
+      "cost": 0,
+      "minigame": {
+        "type": "light_search",
+        "settings": {
+          "wrong_cost": 1,
+          "spots": [
+            {
+              "name": "the small box",
+              "rect": [
+                122,
+                61,
+                25,
+                18
+              ],
+              "target": true,
+              "sets": [
+                "found_maze"
+              ],
+              "text": [
+                "Under the felt: a glass-covered wooden maze. A brass key hangs from a steel ring inside.",
+                "No latch. Just a narrow slot at the far end."
+              ],
+              "lines_unless": {
+                "found_magnet": "The ring gives a little twitch as the large box beside it shifts."
+              }
+            },
+            {
+              "name": "the large box",
+              "rect": [
+                58,
+                50,
+                34,
+                29
+              ],
+              "target": true,
+              "sets": [
+                "found_magnet"
+              ],
+              "flash": "ov_closet_magnet",
+              "text": [
+                "A dead flashlight, rubber bands, and a slender tool with a metal tip. Paper clips jump onto it.",
+                "A magnet."
+              ],
+              "lines_unless": {
+                "found_maze": "Something glints on the lid of the small box."
+              },
+              "choices": [
+                {
+                  "label": "Try the switch",
+                  "text": "A weak beam flickers across the small box, then dies.",
+                  "flash": "ov_closet_flashlight"
+                }
+              ]
+            },
+            {
+              "name": "the medium box",
+              "rect": [
+                93,
+                55,
+                28,
+                24
+              ],
+              "text": "A shoebox full of pencil stubs."
+            },
+            {
+              "name": "the card catalog",
+              "rect": [
+                182,
+                14,
+                64,
+                29
+              ],
+              "text": "A squat cabinet of little drawers.",
+              "leave": "Close the cabinet",
+              "choices": [
+                {
+                  "label": "Drawer E",
+                  "text": "ECHOES. See ECHOES."
+                },
+                {
+                  "label": "Drawer L",
+                  "text": "LOST PROPERTY. Drawer missing."
+                },
+                {
+                  "label": "Drawer S",
+                  "text": "SILENCE. Please return in the condition received."
+                }
+              ]
+            },
+            {
+              "name": "the papers",
+              "rect": [
+                186,
+                52,
+                53,
+                27
+              ],
+              "text": "A stack of papers.",
+              "choices": [
+                {
+                  "label": "Fan the papers",
+                  "text": [
+                    "An old order form. A receipt for twelve buckets.",
+                    "A note: \"Who keeps standing on the buckets?\""
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "the bottles",
+              "rect": [
+                77,
+                85,
+                60,
+                26
+              ],
+              "text": "Spray bottles.",
+              "choices": [
+                {
+                  "label": "Squeeze the trigger",
+                  "text": "Fine mist sparkles amber in the beam, then it's gone.",
+                  "flash": "ov_closet_mist"
+                }
+              ]
+            },
+            {
+              "name": "the paper clips",
+              "rect": [
+                190,
+                97,
+                46,
+                13
+              ],
+              "wrong": false,
+              "lines_unless": {
+                "found_magnet": "You scatter the clips. A few slide back toward the large box."
+              },
+              "lines_if": {
+                "found_magnet": "You lower the magnet. A dangling chain of clips lifts with it."
+              }
+            }
+          ]
+        },
+        "sets": [
+          "searched"
+        ],
+        "text": "Both boxes found."
+      }
+    },
+    {
+      "id": "guide_key",
+      "label": "Guide the key",
+      "requires": [
+        "found_maze",
+        "found_magnet"
+      ],
+      "forbids": [
+        "candle_out"
+      ],
+      "cost": 0,
+      "minigame": {
+        "type": "magnet_maze",
+        "settings": {},
+        "sets": [
+          "has_key"
+        ],
+        "text": "The key slides out of the slot. Under it, the false bottom clicks open: a folded page."
+      }
+    },
+    {
+      "id": "light_another",
+      "label": "Light another candle",
+      "requires": [
+        "candle_out"
+      ],
+      "retires": [
+        "candle_out"
+      ],
+      "repeatable": true,
+      "refill": true,
+      "light": "candle",
+      "cost": 0,
+      "text": "TEST: another candle."
+    }
+  ]
+}
