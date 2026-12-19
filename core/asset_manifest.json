@@ -147,7 +147,11 @@
     "ui_textbox": {"path": "res://assets/art/ui/ui_textbox.png", "size": [312, 56], "note": "Text box frame"},
     "ui_menu": {"path": "res://assets/art/ui/ui_menu.png", "size": [112, 96], "note": "Action menu frame"},
     "ui_candle": {"path": "res://assets/art/ui/ui_candle.png", "size": [16, 48], "note": "Candle meter, full candle; the UI crops it as the candle burns"},
-    "ui_lamp": {"path": "res://assets/art/ui/ui_lamp.png", "size": [16, 16], "note": "Lamp icon, shown once you carry the lamp"}
+    "ui_lamp": {"path": "res://assets/art/ui/ui_lamp.png", "size": [16, 16], "note": "Lamp icon, shown once you carry the lamp"},
+    "ui_cursor_candle": {"path": "res://assets/art/ui/ui_cursor_candle.png", "size": [32, 32], "note": "Mouse cursor in dark rooms before the player has the lamp: a flame on a candle stub. Hotspot (12, 0), the flame tip"},
+    "ui_cursor_flame": {"path": "res://assets/art/ui/ui_cursor_flame.png", "size": [32, 32], "note": "Mouse cursor in dark rooms once the player has the lamp: the bare flame. Hotspot (14, 0), the flame tip"},
+    "ui_cursor_arrow": {"path": "res://assets/art/ui/ui_cursor_arrow.png", "size": [32, 32], "note": "Mouse cursor everywhere without a flame (title, lit rooms, minigames, menus, the storage room without a flame): engraved brown-and-beige arrow. Hotspot (0, 0), the tip"},
+    "ui_cursor_hand": {"path": "res://assets/art/ui/ui_cursor_hand.png", "size": [32, 32], "note": "Mouse cursor over anything clickable, in every mode: pointing hand in the yellow raincoat cuff. Hotspot (6, 4), the fingertip"}
   },
   "music": {
     "music_dark": {"path": "res://audio/music/music_dark.ogg", "note": "Theme layer for the dark: a quiet, muffled lo-fi tune. music_<layer> is the default version, for rooms without their own"},
