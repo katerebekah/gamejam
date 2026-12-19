@@ -659,13 +659,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle_sound()
 
 
+## Enter, Space and click advance text. Number keys don't, so a digit typed
+## into a code lock right after a line is never swallowed by that line.
 func _is_advance(event: InputEvent) -> bool:
-	if event.is_action_pressed("confirm") or event.is_action_pressed("click") or event.is_action_pressed("ui_accept"):
-		return true
-	for i in 9:
-		if event.is_action_pressed("choose_%d" % (i + 1)):
-			return true
-	return false
+	return event.is_action_pressed("confirm") or event.is_action_pressed("click") or event.is_action_pressed("ui_accept")
 
 
 func _wait_for_advance() -> void:
