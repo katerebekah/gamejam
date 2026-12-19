@@ -102,6 +102,7 @@
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
     "page_2": {"path": "res://assets/art/pages/page_2.png", "size": [128, 96], "note": "Woodcut: the book lent one evening"},
     "page_3": {"path": "res://assets/art/pages/page_3.png", "size": [128, 96], "note": "Woodcut: the lamps dimming, pages hidden among stories"},
+    "page_childrens": {"path": "res://assets/art/pages/page_childrens.png", "size": [128, 96], "note": "Woodcut, page 3: an open book with its worlds lit inside, a hearth fire, stars, and a lantern leading two children home"},
     "page_4": {"path": "res://assets/art/pages/page_4.png", "size": [128, 96], "note": "Woodcut: the last lamp out, the doors locked"},
     "page_overdue": {"path": "res://assets/art/pages/page_overdue.png", "size": [128, 96], "note": "Woodcut: a century of overdue notices"},
     "page_lamplighters": {"path": "res://assets/art/pages/page_lamplighters.png", "size": [128, 96], "note": "Woodcut: the characters who tried to light the lamps"},
