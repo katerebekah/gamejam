@@ -2,8 +2,9 @@ extends Minigame
 ## Correct the story: the speaker retells each page with one wrong detail, and
 ## the player picks the right detail from the options. A wrong pick shows the
 ## page's wrong_line, reports a wrong move, and lets the player pick again.
-## Settings: speaker (default librarian), prompt (the line above the options),
-## pages: [{says, options, answer, wrong_line, right_line}], wrong_cost (read by the game).
+## Settings: speaker (default librarian), prompt (the line above the options;
+## a page's own prompt overrides it for that page),
+## pages: [{says, options, answer, wrong_line, right_line, prompt}], wrong_cost (read by the game).
 ## While the options show, "Read the pages" opens a small book of the story
 ## pages found so far (GameState.pages_found, by number). Click the page or
 ## use the arrows to turn it; Close, Enter, or Escape shuts the book.
@@ -49,6 +50,7 @@ func _run() -> void:
 			return
 		while true:
 			var options: Array = page.get("options", [])
+			_header.text = page.get("prompt", settings.get("prompt", "That's not right. It was..."))
 			var choice: int = await _choose(options)
 			if is_done():
 				return
