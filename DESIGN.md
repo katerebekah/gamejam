@@ -344,7 +344,7 @@ Room id `office`. Lamp, no candle cost. Temporary story text. One logic puzzle: 
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
-| Look at the model (minigame `akari`, the brief's board, lid rules as `rules`, the first hint in `hints`) | forbids `model_open`, `saw_model` | `saw_model`; on success `model_open`; sound `lock_click` | the drawer catches, the rules are in the lid; light every aisle; the drawer opens on a blank sheet |
+| Look at the model (minigame `akari`, the brief's board, no lid text, the rules as a rereadable `card`, `lamps` 6, the first hint in `hints`) | forbids `model_open`, `saw_model` | `saw_model`; on success `model_open`; sound `lock_click` | the drawer catches; a card tucked in the lid gives the rules; light every aisle; the drawer opens on a blank sheet |
 | Look at the model, again (the same minigame, no intro lines) | `saw_model`; forbids `model_open` | on success `model_open`; sound `lock_click` | straight back to the board |
 | Hold your lamp over the sheet (minigame `develop_ink`, three regions) | `model_open`; forbids `sheet_developed` | on success `sheet_developed` | ink develops where the glow rests |
 | Read the page | `sheet_developed` | `read_page`; action `page`: 4 | read it once |
