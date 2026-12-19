@@ -286,5 +286,8 @@
     "akari_cross": {"path": "res://assets/art/akari/akari_cross.png", "size": [18, 18], "note": "Pencil cross mark, transparent"},
     "akari_conflict": {"path": "res://assets/art/akari/akari_conflict.png", "size": [18, 18], "note": "Broken red halo drawn on each lamp in a clash, transparent"},
     "akari_check": {"path": "res://assets/art/akari/akari_check.png", "size": [18, 18], "note": "Brass check at the bottom right, off the plate, drawn on a case whose quota is met"}
+  },
+  "masks": {
+    "mask_office_door": {"path": "res://assets/art/masks/mask_office_door.png", "size": [320, 180], "note": "Office: the door leaf in bg_office, its outline included, opaque white on a transparent 320x180 layer; the door's hover shape"}
   }
 }
