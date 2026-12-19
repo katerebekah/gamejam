@@ -351,7 +351,7 @@ Dewey, Head of Circulation (Kate's spec: https://ampcode.com/artifacts/dewey-hea
 | Set the lamp down (repeatable) | `at_dracula`; forbids `lamp_down`, `met_dewey` | `lamp_down`; retires `at_dracula`; light becomes `dark` | Dracula's trap |
 | Set the lamp down, Dewey met (repeatable) | `at_dracula`, `met_dewey`; forbids `lamp_down` | `lamp_down`; retires `at_dracula`; light becomes `dark` | only his eyes in the dark; one quiet meow |
 | Pick up the lamp (repeatable) | `lamp_down` | retires `lamp_down` and `at_dracula`; light becomes `lamp` | light back |
-| Turn the dials (minigame `code_lock`, letters, answer FLAME, wrong moves cost 0) | `met_holmes`, `met_jo`, `met_anne`, `met_silver`; forbids `lamp_down` | on success `door_open` (exit flag); sound `dial_lock` | five letters |
+| Turn the dials (minigame `code_lock`, letters, answer FLAME, wrong moves cost 0; open from the start, no clues needed) | forbids `lamp_down` | on success `door_open` (exit flag); sound `dial_lock` | five letters |
 | Climb the ladder (ladder hotspot, first time) | forbids `met_dewey`, `lamp_down` | `met_dewey`, `on_ladder` | the scare, then the close-up |
 | Climb the ladder (ladder hotspot, repeatable) | `met_dewey`; forbids `lamp_down`, `on_ladder` | `on_ladder` | "Dewey has moved approximately three inches." |
 | Pet the cat (repeatable) | `on_ladder` | | purrs; chin up, kneading (`dewey_purr`) |
