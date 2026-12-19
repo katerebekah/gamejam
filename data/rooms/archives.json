@@ -9,7 +9,8 @@
     "By the entrance, a floor plan hangs in a frame. Nearby, a return cart sits loaded with boxes."
   ],
   "overlays": [
-    {"art": "ov_archives_aisle_open", "requires": ["aisle_open"]}
+    {"art": "ov_archives_aisle_open", "requires": ["aisle_open"]},
+    {"art": "ov_archives_crank_seized", "forbids": ["crank_oiled"]}
   ],
   "exit_flag": "door_open",
   "page": 9,
@@ -51,8 +52,19 @@
       ]
     },
     {
+      "id": "check_crank_6",
+      "hotspot": [249, 66, 28, 38],
+      "label": "Turn crank 6",
+      "forbids": ["read_note"],
+      "repeatable": true,
+      "text": [
+        "Crank 6 won't move an inch. Rust crusts the hub, and a red tag hangs from the rim: OUT OF ORDER. SEE NOTE.",
+        "Forcing it would only strip it. Someone must have left word about how to fix it."
+      ]
+    },
+    {
       "id": "oil_crank",
-      "hotspot": [249, 66, 28, 30],
+      "hotspot": [249, 66, 28, 38],
       "label": "Oil the seized crank",
       "requires": ["read_note"],
       "sets": ["crank_oiled"],
@@ -65,7 +77,7 @@
       "id": "study_plan",
       "hotspot": [10, 30, 30, 48],
       "label": "Study the floor plan",
-      "text": "From above, the room is a maze of banks and rails. Somewhere in it there's a way to the door.",
+      "text": "From above, the room is a maze of banks and rails. Your lamplight stops at the first shelf. Clear a way, and it can reach the door.",
       "minigame": {
         "type": "slide_shelves",
         "settings": {
@@ -84,13 +96,13 @@
             {"id": "bank_8", "kind": "shelf", "cells": [[3, 5], [4, 5]], "axis": "x"},
             {"id": "bank_9", "kind": "shelf", "cells": [[5, 3], [5, 4]], "axis": "y"}
           ],
-          "prompt": "Clear a walkway to the door.",
+          "prompt": "Let the light reach the door.",
           "wrong_cost": 0,
           "locked_line": "It won't budge. Something holds it fast: a brake, or a seized crank."
         },
         "sets": ["aisle_open"],
         "text": [
-          "The last bank rolls clear. Light from under the door runs along the floor, all the way back to where you stand.",
+          "The last bank rolls clear. Your lamplight runs down the new aisle, all the way to the door.",
           "There's an aisle now. Beside the door sits a box marked MANUSCRIPTS."
         ]
       }

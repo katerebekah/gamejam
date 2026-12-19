@@ -416,8 +416,9 @@ Room id `archives`, room 9, just before the reference desk. Lamp, no candle cost
 | Look at the cart | | `saw_brake` | the brake is on |
 | Release the brake | `saw_brake` | `cart_unbraked` | the cart rolls |
 | Read the maintenance note (spot under the floor plan) | | `read_note` | bank 6's crank is seized; oil can on the cart |
+| Turn crank 6 (repeatable, same spot as oiling) | forbids `read_note` | | seized: rust and a red tag, SEE NOTE; it does not oil it. The tag overlay `ov_archives_crank_seized` (forbids `crank_oiled`) shows bank 6 is stuck from the start |
 | Oil the seized crank (spot on the crank under plate 6; the stacks carry plates 1–4 and 6–9 matching the floor plan, the cart is 5) | `read_note` | `crank_oiled` | it grinds, then turns |
-| Study the floor plan (minigame `slide_shelves`; cart `axis` `xy` (once unbraked it rolls one cell up, down, left or right) and `locked_until` `cart_unbraked`, bank 6 `locked_until` `crank_oiled`) | | on success `aisle_open` | clear a walkway to the door; both the cart and bank 6 must move, so the brake and the oil are needed; shortest solve 20 one-cell moves |
+| Study the floor plan (minigame `slide_shelves`; cart `axis` `xy` (once unbraked it rolls one cell up, down, left or right) and `locked_until` `cart_unbraked`, bank 6 `locked_until` `crank_oiled`) | | on success `aisle_open` | let the light reach the door: lamplight spreads from the entrance over the open floor; no shelf or cart can roll onto the door or the entrance; both the cart and bank 6 must move, so the brake and the oil are needed; shortest solve 20 one-cell moves |
 | Open the manuscript box | `aisle_open` | `opened_box` | the page |
 | Try the door (exit, action `open_door`) | `opened_box` | `door_open` (exit flag) | light |
 | Try the door (repeatable) | forbids `aisle_open` | | a bank of shelving in the way |

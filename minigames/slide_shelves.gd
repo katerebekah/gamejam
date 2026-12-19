@@ -8,8 +8,11 @@ extends Minigame
 ## moves it there. By keyboard: pick a piece with Tab, its number, or an arrow,
 ## then move it with the arrows. A locked piece wears a red padlock; trying to
 ## move it rattles it and shows locked_line. A piece blocked by walls or other
-## pieces only bumps softly. When open floor joins `start` to `exit`, light
-## traces the walkway back to the entrance and the minigame succeeds.
+## pieces only bumps softly. Light spreads from the entrance (`start`), where
+## the player's lamp is, over every open cell it can reach, and grows as the
+## plan opens up; the closed door stays dark. No piece can roll onto the door
+## or the entrance. When the light reaches the door, it opens and the minigame
+## succeeds.
 ## Undo and Reset; no move limit and no wrong moves.
 ## Settings: grid [w, h], walls [[x, y], ...], start [x, y], exit [x, y],
 ## pieces [{id, kind: "shelf" or "cart", cells: [[x, y], ...], axis: "x", "y"
@@ -48,7 +51,9 @@ var _drag := -1
 var _drag_from := Vector2.ZERO
 var _drag_offset := Vector2i.ZERO
 var _drag_before: Array = []
-var _trace: Array[Vector2i] = []
+## The open cells the light reaches from the entrance (cell -> true).
+var _lit := {}
+var _door_open := false
 var _tracing := false
 var _drag_moved := false
 var _drag_bumped := false
@@ -81,7 +86,7 @@ func begin() -> void:
 	_board.gui_input.connect(_board_input)
 	_board.draw.connect(_draw_board)
 	add_child(_board)
-	MinigameUI.label(self, settings.get("prompt", "Clear a walkway to the door."), Vector2(40, 2), Vector2(240, 10))
+	MinigameUI.label(self, settings.get("prompt", "Let the light reach the door."), Vector2(40, 2), Vector2(240, 10))
 	# Under the board, right of Undo and Reset, on a dark tag like the buttons.
 	_status = MinigameUI.label(self, "", Vector2(_origin.x + 84, 104), Vector2(MinigameUI.SCREEN.x - _origin.x - 88, 14), HORIZONTAL_ALIGNMENT_CENTER)
 	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -135,7 +140,7 @@ func _can_move(i: int, dir: Vector2i) -> bool:
 		return false
 	var blocked := _occupied(i)
 	for c in _cells_at(i, _offsets[i] + dir):
-		if c.x < 0 or c.y < 0 or c.x >= _w or c.y >= _h or blocked.has(c):
+		if c.x < 0 or c.y < 0 or c.x >= _w or c.y >= _h or blocked.has(c) or c == _exit or c == _start:
 			return false
 	return true
 
@@ -156,9 +161,8 @@ func move(i: int, dir: Vector2i) -> bool:
 	_roll_sound(i)
 	_settle_sound(i)
 	_refresh()
-	var path := _walkway()
-	if not path.is_empty():
-		_celebrate(path)
+	if _lit.has(_exit):
+		_celebrate()
 	return true
 
 
@@ -269,43 +273,34 @@ func _refresh() -> void:
 		text = "Locked." if _locked(_selected) else ("Rolls any way." if axis == "xy" else ("Slides left or right." if axis == "x" else "Slides up or down."))
 	_status.text = text
 	_status.visible = not text.is_empty()
+	_lit = _light()
 	_board.queue_redraw()
 
 
-## The open walkway from start to exit as a list of cells, or [] when blocked.
-func _walkway() -> Array[Vector2i]:
+## Every open cell the light reaches from the entrance, the door included
+## once the way to it is clear.
+func _light() -> Dictionary:
 	var blocked := _occupied()
-	var none: Array[Vector2i] = []
-	if blocked.has(_start) or blocked.has(_exit):
-		return none
-	var prev := {_start: _start}
+	var lit := {_start: true}
 	var queue: Array[Vector2i] = [_start]
 	while not queue.is_empty():
 		var c: Vector2i = queue.pop_front()
-		if c == _exit:
-			var path: Array[Vector2i] = [c]
-			while c != _start:
-				c = prev[c]
-				path.append(c)
-			return path  # From the exit back to the entrance.
 		for d in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]:
 			var n: Vector2i = c + d
-			if n.x >= 0 and n.y >= 0 and n.x < _w and n.y < _h and not blocked.has(n) and not prev.has(n):
-				prev[n] = c
+			if n.x >= 0 and n.y >= 0 and n.x < _w and n.y < _h and not blocked.has(n) and not lit.has(n):
+				lit[n] = true
 				queue.append(n)
-	return none
+	return lit
 
 
-## Light runs from under the door back to the entrance, then the room goes on.
-func _celebrate(path: Array[Vector2i]) -> void:
+## The light reaches the door: it swings open onto light, then the room goes on.
+func _celebrate() -> void:
 	_tracing = true
 	_selected = -1
 	_refresh()
-	for c in path:
-		_trace.append(c)
-		_board.queue_redraw()
-		await get_tree().create_timer(0.07).timeout
-	await get_tree().create_timer(0.5).timeout
+	_door_open = true
+	_board.queue_redraw()
+	await get_tree().create_timer(0.9).timeout
 	finish(true)
 
 
@@ -395,11 +390,10 @@ func _drag_to(pos: Vector2) -> void:
 		_drag_bumped = false
 		_roll_sound(_drag)
 		_refresh()
-		var path := _walkway()
-		if not path.is_empty():
+		if _lit.has(_exit):
 			_settle_sound(_drag)
 			_drag = -1
-			_celebrate(path)
+			_celebrate()
 
 
 func _end_drag() -> void:
@@ -450,12 +444,19 @@ func _draw_board() -> void:
 			b.draw_rect(_rect(c), WALL if _walls.has(c) else FLOOR)
 			if not _walls.has(c):
 				b.draw_rect(_rect(c), Color(1, 1, 1, 0.04), false)
-	for c in _trace:
-		b.draw_rect(_rect(c), Color(AMBER, 0.55))
-	# The entrance and the door, with light under it.
+	# Lamplight from the entrance over the open floor it reaches.
+	for c in _lit:
+		if c != _exit:
+			b.draw_rect(_rect(c), Color(AMBER, 0.55 if _door_open else 0.32))
+	# The entrance, and the door: dark while shut, light once open.
 	b.draw_rect(_rect(_start).grow(-3), Color(0.35, 0.7, 0.45, 0.8), false)
-	b.draw_rect(Rect2(_rect(_exit).position + Vector2(1, 1), Vector2(CELL - 2, CELL - 3)), Color(0.42, 0.26, 0.14))
-	b.draw_rect(Rect2(_rect(_exit).position + Vector2(1, CELL - 3), Vector2(CELL - 2, 2)), AMBER)
+	var door := Rect2(_rect(_exit).position + Vector2(1, 1), Vector2(CELL - 2, CELL - 2))
+	if _door_open:
+		b.draw_rect(door, AMBER)
+		b.draw_rect(Rect2(door.position, Vector2(3, door.size.y)), Color(0.42, 0.26, 0.14))
+	else:
+		b.draw_rect(door, Color(0.3, 0.19, 0.11))
+		b.draw_rect(Rect2(door.position + Vector2(door.size.x - 4, door.size.y / 2), Vector2(2, 1)), Color(0.55, 0.45, 0.3))
 	var font := get_theme_default_font()
 	for i in _pieces.size():
 		var p: Dictionary = _pieces[i]
