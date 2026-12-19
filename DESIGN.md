@@ -326,9 +326,9 @@ Room id `conference`. Lamp, no candle cost. The corkboard holds a century of ove
 | Use the keypad (minigame `code_lock`, digits, answer 1926, wrong moves cost 0) | | on success `door_open` (exit flag); sound `keypad_beep`; flashes the keypad green | "When was it due?"; the page was pinned under the newest notice |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
-### Room 5: Fiction
+### Room 6: Fiction
 
-Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Each book gives one kind of clue, and none is the whole answer: Jo says it begins with F, Holmes says the second dial is worn to L, Anne says it ends with an E, Quixote says it rhymes with NAME, Silver says FIRE (a word that means nearly the same, one letter short), and Dracula says it's what his kind fears most. The answer is FLAME. Page 8. Every book can be reopened to reread its clue. Set the lamp down is offered only right after Dracula asks for it: opening Dracula sets `at_dracula`, and every other action in the room retires it.
+Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Each book gives one kind of clue, and none is the whole answer: Jo says it begins with F, Holmes says the second dial is worn to L, Anne says it ends with an E, Quixote says it rhymes with NAME, Silver says FIRE (a word that means nearly the same, one letter short), and Dracula says it's what his kind fears most. The answer is FLAME. Page 6 (art `page_fiction`). Every book can be reopened to reread its clue. Set the lamp down is offered only right after Dracula asks for it: opening Dracula sets `at_dracula`, and every other action in the room retires it.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
