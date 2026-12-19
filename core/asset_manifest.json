@@ -150,7 +150,16 @@
     "music_fiction_lamp": {"path": "res://audio/music/music_fiction_lamp.ogg", "note": "Fiction (stretch): down a minor third, a sly buzzy lead; lamp layer (no lit layer: the room never reaches it)"},
     "music_nonfiction_dark": {"path": "res://audio/music/music_nonfiction_dark.ogg", "note": "Non-fiction (stretch): up a major third, a clear triangle lead; dark layer (no lit layer: the room never reaches it)"},
     "music_nonfiction_candle": {"path": "res://audio/music/music_nonfiction_candle.ogg", "note": "Non-fiction (stretch): up a major third, a clear triangle lead; candle layer (no lit layer: the room never reaches it)"},
-    "music_nonfiction_lamp": {"path": "res://audio/music/music_nonfiction_lamp.ogg", "note": "Non-fiction (stretch): up a major third, a clear triangle lead; lamp layer (no lit layer: the room never reaches it)"}
+    "music_nonfiction_lamp": {"path": "res://audio/music/music_nonfiction_lamp.ogg", "note": "Non-fiction (stretch): up a major third, a clear triangle lead; lamp layer (no lit layer: the room never reaches it)"},
+    "music_gallery_dark": {"path": "res://audio/music/music_gallery_dark.ogg", "note": "Gallery (stretch): down a fourth and slow, a soft round pulse; dark layer (no lit layer: the room never reaches it)"},
+    "music_gallery_candle": {"path": "res://audio/music/music_gallery_candle.ogg", "note": "Gallery (stretch): down a fourth and slow, a soft round pulse; candle layer (no lit layer: the room never reaches it)"},
+    "music_gallery_lamp": {"path": "res://audio/music/music_gallery_lamp.ogg", "note": "Gallery (stretch): down a fourth and slow, a soft round pulse; lamp layer (no lit layer: the room never reaches it)"},
+    "music_office_dark": {"path": "res://audio/music/music_office_dark.ogg", "note": "Office (stretch): up a half step and brisk, a thin pulse; dark layer (no lit layer: the room never reaches it)"},
+    "music_office_candle": {"path": "res://audio/music/music_office_candle.ogg", "note": "Office (stretch): up a half step and brisk, a thin pulse; candle layer (no lit layer: the room never reaches it)"},
+    "music_office_lamp": {"path": "res://audio/music/music_office_lamp.ogg", "note": "Office (stretch): up a half step and brisk, a thin pulse; lamp layer (no lit layer: the room never reaches it)"},
+    "music_archives_dark": {"path": "res://audio/music/music_archives_dark.ogg", "note": "Archives (stretch): down a major third, a muffled low saw; dark layer (no lit layer: the room never reaches it)"},
+    "music_archives_candle": {"path": "res://audio/music/music_archives_candle.ogg", "note": "Archives (stretch): down a major third, a muffled low saw; candle layer (no lit layer: the room never reaches it)"},
+    "music_archives_lamp": {"path": "res://audio/music/music_archives_lamp.ogg", "note": "Archives (stretch): down a major third, a muffled low saw; lamp layer (no lit layer: the room never reaches it)"}
   },
   "ambience": {
     "rain": {"path": "res://audio/ambience/rain.ogg", "note": "Rain on the windows, faint and muffled, loops all game"}
