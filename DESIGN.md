@@ -378,6 +378,20 @@ Room id `office`. Lamp, no candle cost. Temporary story text. One logic puzzle: 
 | Try the door, with the key (exit; action `unlock_door`; hover shape `mask_office_door`) | `has_key` | `door_open` (exit flag); sound `door_unlock` | the flat key fits; the door swings open |
 | Try the door (repeatable; hover shape `mask_office_door`) | forbids `has_key` | | locked; a narrow keyhole |
 
+Five optional discoveries (Kate's brief: https://ampcode.com/artifacts/office-discoveries-9cf58432-acaf-478f-a925-5b72132f6d62?version=1). None is needed for the key and none costs candle. Each verb is its own click spot on part of the object. The room always shows the mouse's ears (`ov_office_ears`), the stamp (`ov_office_stamp`) and Gerald's label and watering can (`ov_office_gerald`), plus `ov_office_flower` once `gerald_watered` and `ov_office_glow` (the model's windows) once `model_open`. The two close-ups are `light_search` scenes with a `background`, no target, every spot `wrong: false`; Back leaves them, and a choice with `target: true` ends them.
+
+| Action | Requires | Sets | Gist |
+| --- | --- | --- | --- |
+| Look at the cardigan, then Try on the cardigan (shoulders) | then `saw_cardigan` | `saw_cardigan`; sound `cloth_rustle` | patched elbows; old paper and peppermint |
+| Check the left pocket | | `found_sweet`; sound `clips_rummage` | paper clips, a butterscotch, a pencil stub |
+| Check the right pocket, then Try on the glasses (repeatable) | then `found_glasses` | `found_glasses`; flash `ov_office_blur` for one line; sound `glasses_unfold` | "Good heavens."; the room blurs, then sharpens |
+| Look at the plant, then Talk to Gerald (repeatable; leaves) | then `met_gerald` | `met_gerald`; sound `leaf_rustle` | the GERALD label; an excellent listener; after watering, "looking much better" |
+| Feel the soil (pot) | forbids `gerald_watered` | | "Dry as dust." |
+| Water the plant (can) | forbids `gerald_watered` | `gerald_watered`; sounds `water_trickle`, `bloom_flourish` | the flower opens on the second line; again: "Let's not drown Gerald." |
+| Press the stamp (`stamp_1` … `stamp_10`, then `stamp_more`, repeatable) | the previous press | `stamp_N`; sound `stamp_kachunk` | three remarks, six quiet presses, the cross mouse (flash `ov_office_mouse_cross`) on the tenth, then quiet. The tenth press overall, not ten in a row |
+| Move the envelopes (close-up `office_mouse_home`, or `office_mouse_home_sweet` once fed) | forbids / requires `fed_mouse` | the Offer choice sets `fed_mouse` | The Daily Squeak (`run_cb_drawer_opened` from the Computer Bank drawer gives LOCAL MOUSE STARTLED BY GIANT HAND, otherwise CHEESE PRICES CONTINUE TO RISE); Knock politely; Offer the butterscotch (needs `found_sweet`, ends the close-up) |
+| Look inside the model (close-up `office_mini`; first visit adds "Every room is here") | `model_open` | `looked_inside`; the Wave choice sets `mini_waved` | tiny desk; tiny plant with `office_mini_flower` once watered; tiny pigeonholes with `office_mini_speck` once fed; the figure: Wave (music box `music_box_wave`, flash `office_mini_wave`), later "This time, it waves first" and Wave back |
+
 ### Gallery
 
 Room id `gallery`. Lamp, no candle cost. Temporary story text. Page 5.
