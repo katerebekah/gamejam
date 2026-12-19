@@ -93,7 +93,9 @@ func _take(action: Dictionary) -> void:
 		screen.shake()
 	var flash_lines: int = action.flash_lines if action.flash_lines > 0 else action.text.size()
 	await say(screen, action.text.slice(0, flash_lines))
-	if not action.flash.is_empty():
+	# The action that exits the room keeps its flash up through the page and
+	# the transition, so the room never snaps back to how it looked before.
+	if not action.flash.is_empty() and not _exited():
 		_refresh_overlays()
 	await say(screen, action.text.slice(flash_lines))
 	if action.page > 0:
@@ -148,7 +150,7 @@ func _run_minigame(action: Dictionary) -> void:
 	await say(screen, mg.text)
 	if hold:
 		node.queue_free()
-	if not mg.flash.is_empty():
+	if not mg.flash.is_empty() and not _exited():
 		_refresh_overlays()
 
 
