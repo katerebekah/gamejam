@@ -28,6 +28,9 @@
         "sets": ["aisle_open"],
         "text": "Light from under the door runs down the open aisle to your feet."
       }
-    }
+    },
+    {"id": "unbrake_cart", "label": "Archives: release the cart brake", "cost": 0, "sets": ["cart_unbraked"], "text": "TEST: the cart's brake is off."},
+    {"id": "oil_crank", "label": "Archives: oil the crank", "cost": 0, "sets": ["crank_oiled"], "text": "TEST: bank 6's crank turns."},
+    {"id": "archives_plan", "label": "Archives floor plan", "cost": 0, "repeatable": true, "minigame": {"type": "slide_shelves", "settings": {"grid": [10, 6], "walls": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [8, 0], [9, 0], [0, 1], [0, 2], [2, 2], [9, 2], [0, 3], [9, 3], [0, 4], [7, 4], [8, 4], [9, 5]], "start": [0, 5], "exit": [7, 0], "pieces": [{"id": "bank_1", "kind": "shelf", "cells": [[1, 3], [1, 4], [1, 5]], "axis": "y"}, {"id": "bank_2", "kind": "shelf", "cells": [[3, 2], [3, 3], [3, 4]], "axis": "y"}, {"id": "bank_3", "kind": "shelf", "cells": [[4, 2], [5, 2]], "axis": "x"}, {"id": "bank_4", "kind": "shelf", "cells": [[6, 1], [6, 2], [6, 3]], "axis": "y"}, {"id": "cart", "kind": "cart", "cells": [[6, 4]], "axis": "xy", "locked_until": "cart_unbraked"}, {"id": "bank_6", "kind": "shelf", "cells": [[7, 1], [8, 1], [9, 1]], "axis": "x", "locked_until": "crank_oiled"}, {"id": "bank_7", "kind": "shelf", "cells": [[6, 5], [7, 5]], "axis": "x"}, {"id": "bank_8", "kind": "shelf", "cells": [[3, 5], [4, 5]], "axis": "x"}, {"id": "bank_9", "kind": "shelf", "cells": [[5, 3], [5, 4]], "axis": "y"}], "prompt": "Clear a walkway to the door.", "wrong_cost": 0, "locked_line": "It won't budge. Something holds it fast: a brake, or a seized crank."}, "sets": ["archives_plan_done"], "text": ["The last bank rolls clear. Light from under the door runs along the floor, all the way back to where you stand.", "There's an aisle now. Beside the door sits a box marked MANUSCRIPTS."]}}
   ]
 }
