@@ -532,23 +532,10 @@ def magnet_tick():
 	return normalize(lowpass(mix((0, tick), (0, tap)), 4500), -16)
 
 
-def ring_slide():
-	# The ring sliding one cell along a wooden groove; repeats, so it's very soft.
-	glide = lowpass(highpass(voice("noise", 1000, envelope(0.01, 0.04, 0.03), vol=0.5), 400), 1800)
-	return normalize(glide, -18)
-
-
 def ring_stop():
 	# The ring stopping against a wooden divider: a dull knock.
 	knock = lowpass(ding(260, 0.07, 1.0, ((1, 1.0), (2.1, 0.3)), "tri"), 1200)
 	return normalize(knock, -12)
-
-
-def ring_detach():
-	# The ring dropping off the magnet onto the tray: a small clink and a settle.
-	clink = ding(1900, 0.12, 0.8, ((1, 1.0), (2.6, 0.3)), "sine")
-	settle = lowpass(voice("noise", 400, envelope(0.0, 0.01, 0.04), vol=0.4), 800)
-	return normalize(mix((0, clink), (0.02, settle), (0.07, clink * 0.3)), -17)
 
 
 def key_slide():
@@ -770,7 +757,7 @@ def ring_roll():
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
-	"ring_slide", "ring_stop", "ring_detach", "key_slide", "false_bottom", "page_unfold", "clips_rummage", "magnet_pull", "tray_tilt", "ring_roll",
+	"ring_stop", "key_slide", "false_bottom", "page_unfold", "clips_rummage", "magnet_pull", "tray_tilt", "ring_roll",
 	"specimen_tick", "lid_latch", "lid_spring",
 ]
 
