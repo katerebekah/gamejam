@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chatal3sq1rf7"
-path="res://.godot/imported/end_doors.png-bd0fd6ecd68cf04db3d3820493113f59.ctex"
+uid="uid://bdopwa1eqr774"
+path="res://.godot/imported/end_dawn.png-2af3a492614e969a83adc9404ec37edb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ending/end_doors.png"
-dest_files=["res://.godot/imported/end_doors.png-bd0fd6ecd68cf04db3d3820493113f59.ctex"]
+source_file="res://assets/art/ending/end_dawn.png"
+dest_files=["res://.godot/imported/end_dawn.png-2af3a492614e969a83adc9404ec37edb.ctex"]
 
 [params]
 
