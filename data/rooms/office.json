@@ -166,8 +166,8 @@
     },
     {
       "id": "unlock_door",
-      "hotspot": [280, 18, 32, 102],
-      "label": "Unlock the door",
+      "hotspot": [281, 25, 30, 94],
+      "label": "Try the door",
       "requires": ["has_key"],
       "sets": ["door_open"],
       "sfx": "door_unlock",
@@ -175,7 +175,7 @@
     },
     {
       "id": "try_door",
-      "hotspot": [280, 18, 32, 102],
+      "hotspot": [281, 25, 30, 94],
       "label": "Try the door",
       "forbids": ["has_key"],
       "repeatable": true,
