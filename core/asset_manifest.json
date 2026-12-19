@@ -316,7 +316,8 @@
     "akari_check": {"path": "res://assets/art/akari/akari_check.png", "size": [18, 18], "note": "Brass check at the bottom right, off the plate, drawn on a case whose quota is met"}
   },
   "masks": {
-    "mask_office_door": {"path": "res://assets/art/masks/mask_office_door.png", "size": [320, 180], "note": "Office: the door leaf in bg_office, its outline included, opaque white on a transparent 320x180 layer; the door's hover shape"}
+    "mask_office_door": {"path": "res://assets/art/masks/mask_office_door.png", "size": [320, 180], "note": "Office: the door leaf in bg_office, its outline included, opaque white on a transparent 320x180 layer; the door's hover shape"},
+    "mask_childrens_lamp": {"path": "res://assets/art/masks/mask_childrens_lamp.png", "size": [320, 180], "note": "Children's: Aladdin's open book and lamp from ov_childrens_aladdin_book, its outline included, opaque white on a transparent 320x180 layer; take_lamp's hover shape"}
   },
   "ending": {
     "end_doors": {"path": "res://assets/art/ending/end_doors.png", "size": [320, 180], "frames": 12, "fps": 6, "loop": false, "note": "Ending 1: pushing through the open library doors; the dim library palette eases into dawn"},
