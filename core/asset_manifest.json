@@ -186,6 +186,7 @@
     "wick_catch": {"path": "res://audio/sfx/wick_catch.wav", "note": "Strike the match: the wick taking the flame"},
     "clips_scatter": {"path": "res://audio/sfx/clips_scatter.wav", "note": "Closet search: paper clips scattered by a fingertip"},
     "clips_snap": {"path": "res://audio/sfx/clips_snap.wav", "note": "Closet search: clips jumping onto the magnet"},
+    "clips_rummage": {"path": "res://audio/sfx/clips_rummage.wav", "note": "Closet search: digging through the paper-clip heap to find the magnet"},
     "spray_mist": {"path": "res://audio/sfx/spray_mist.wav", "note": "Closet search: one squeeze of the spray bottle"},
     "bucket_tip": {"path": "res://audio/sfx/bucket_tip.wav", "note": "Closet search: the bucket tipped over to read its label, then set back upright"},
     "candles_knock": {"path": "res://audio/sfx/candles_knock.wav", "note": "Closet search: wax candles knocking together"},

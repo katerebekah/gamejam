@@ -729,10 +729,21 @@ def panel_hum():
 POWER_EFFECTS = ["selector_click", "contact_dry", "breaker_trip", "panel_hum"]
 
 
+def clips_rummage():
+	# Fingers digging through a heap of paper clips: a soft shuffle with clusters of tiny metal ticks.
+	bed = lowpass(highpass(voice("noise", 1500, envelope(0.05, 0.35, 0.15), vol=0.18), 600), 2500)
+	parts = [(0, bed)]
+	for burst in [0.0, 0.18, 0.36]:
+		for _ in range(6):
+			parts.append((burst + rng.uniform(0, 0.12), ding(rng.uniform(2800, 4200), 0.05, rng.uniform(0.2, 0.6),
+				((1, 1.0), (2.6, 0.3)), "sine")))
+	return normalize(lowpass(mix(*parts), 4500), -15)
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
-	"ring_slide", "ring_stop", "ring_detach", "key_slide", "false_bottom", "page_unfold",
+	"ring_slide", "ring_stop", "ring_detach", "key_slide", "false_bottom", "page_unfold", "clips_rummage",
 	"specimen_tick", "lid_latch", "lid_spring",
 ]
 
