@@ -9,7 +9,7 @@
     "Somewhere a page turns. In here, the stories talk back, and each one has something to say about that lock."
   ],
   "exit_flag": "door_open",
-  "page": 8,
+  "page": 6,
   "actions": [
     {
       "id": "open_holmes",

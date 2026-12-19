@@ -1,14 +1,14 @@
 {
   "pages": [
-    {"number": 1, "title": "The Book of Lamps", "art": "page_1", "text": "Once, this place kept a book unlike the others. Its pages held light, and each night the Librarian read one aloud, and every lamp woke."},
-    {"number": 2, "title": "The Book of Lamps", "art": "page_2", "text": "A library lends what it keeps. One evening the book was lent, and its due date came and went."},
-    {"number": 3, "title": "The Book of Lamps", "art": "page_3", "text": "Without it the lamps dimmed a little every year. The Librarian wrote the story down from memory and hid the pages among the others, so it could never be lost."},
-    {"number": 4, "title": "The Book of Lamps", "art": "page_office", "text": "She built a little copy of the library, every shelf and every lamp, and some nights she lit it by hand, aisle by aisle, so she would not forget how the real one had looked. What she wrote there, she wrote in ink that shows only when it is warm."},
-    {"number": 5, "title": "The Book of Lamps", "art": "page_gallery", "text": "She remembered its pictures best: a moon on still water, a dark wood, a cottage with a light in its window at the end of the path. She hung them where anyone could see, so no one would forget what the book had shown."},
-    {"number": 6, "title": "The Book of Lamps", "art": "page_archives", "text": "She kept everything. Every draft, every letter, every card, boxed and filed and rolled into the stacks, until the shelves pressed so close together that no one could walk between them."},
-    {"number": 7, "title": "The Book of Lamps", "art": "page_overdue", "text": "Every year the Librarian sent a notice, and every year no answer came. She pinned a copy of each one to the wall, so the building would remember too."},
-    {"number": 8, "title": "The Book of Lamps", "art": "page_lamplighters", "text": "Others tried to light the lamps their own way. A detective reasoned at them, a pirate offered them gold, a knight charged them with his lance. The lamps stayed dark. Light, it seemed, had to be read."},
-    {"number": 9, "title": "The Book of Lamps", "art": "page_purpose", "text": "A library is not a vault. It keeps things so it can give them away, and trusts that they will come home again, carrying someone with them."},
-    {"number": 10, "title": "The Book of Lamps", "art": "page_4", "text": "Tonight the last lamp went out. The doors locked and the building waited for someone who could tell the story whole."}
+    {"number": 1, "title": "The Book of Lamps", "art": "page_1", "text": "Once, there was a place that kept a book unlike any other. Its pages held light."},
+    {"number": 2, "title": "The Book of Lamps", "art": "page_1", "text": "Each evening, the Librarian would open The Book of Lamps and read aloud. With every word she spoke, another lamp would light."},
+    {"number": 3, "title": "The Book of Lamps", "art": "page_archives", "text": "The light reached even the worlds inside the books. It lit the fires in their hearths, the stars in their skies, and the lanterns that led lost children home."},
+    {"number": 4, "title": "The Book of Lamps", "art": "page_purpose", "text": "A library is not a vault. It keeps things so that it may lend them, trusting that they will find their way home again.\nThere was only one book that no one had ever asked to borrow."},
+    {"number": 5, "title": "The Book of Lamps", "art": "page_2", "text": "One rainy evening, a visitor asked to borrow The Book of Lamps.\n“How will I find my way back in the dark?”\n“I'll leave a light on for you,” promised the Librarian."},
+    {"number": 6, "title": "The Book of Lamps", "art": "page_lamplighters", "text": "The due date came and went. And each year, despite the Librarian's best efforts, the lamps grew a little dimmer.\nOne by one, the stars disappeared from the stories."},
+    {"number": 7, "title": "The Book of Lamps", "art": "page_office", "text": "When the last lamp went out, the Librarian set about writing the book from memory.\nShe was halfway through the first page when she realized how much she had forgotten."},
+    {"number": 8, "title": "The Book of Lamps", "art": "page_overdue", "text": "Every year, the Librarian sent an overdue notice. Every year, it went unanswered.\nThere were a hundred notices on the wall."},
+    {"number": 9, "title": "The Book of Lamps", "art": "page_3", "text": "Whatever she could remember, she wrote down. She entrusted the pages to the other stories, so that no one would ever have to remember the whole of it alone."},
+    {"number": 10, "title": "The Book of Lamps", "art": "page_4", "text": "The library locked its doors to keep the stories from wandering out into the dark.\nAnd there the Librarian waited, for someone who could tell the story whole."}
   ]
 }

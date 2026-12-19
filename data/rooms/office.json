@@ -144,7 +144,7 @@
       "requires": ["sheet_developed"],
       "forbids": ["read_page"],
       "sets": ["read_page"],
-      "page": 4,
+      "page": 7,
       "text": "You read it once, all the way through."
     },
     {

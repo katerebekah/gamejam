@@ -1,19 +1,42 @@
 {
   "title": "Illustro",
-  "rooms": ["closet", "computer_bank", "childrens", "office", "gallery", "archives", "conference", "fiction", "nonfiction", "reference_desk"],
+  "rooms": [
+    "closet",
+    "computer_bank",
+    "childrens",
+    "nonfiction",
+    "gallery",
+    "fiction",
+    "office",
+    "conference",
+    "archives",
+    "reference_desk"
+  ],
   "candle_out_text": "The flame drowns. You feel your way back to where you came in.",
   "ending": {
     "background": "bg_steps_dawn",
     "light": "lit",
     "text": [
-      "You step through the doors, and into daylight.",
-      "Cold stone under you. Pink dawn. The rain has stopped.",
-      "You're sitting on the front steps of the public library, your library, a stack of returns beside you. You must have fallen asleep waiting out the rain.",
-      "Keys jingle behind you. A woman in a cardigan is unlocking the door. Glasses on a chain. Tired, kind eyes.",
-      {"speaker": "librarian", "mood": "smiling", "text": "Long night? The book slot's right there, dear."},
+      "You step through the doors and into daylight.",
+      "Cold stone beneath you. Pink dawn. The rain has stopped.",
+      "You're sitting on the front steps of the public library. Your library. A stack of returns beside you.",
+      "You must have fallen asleep waiting out the rain.",
+      "Keys jingle behind you.",
+      {
+        "speaker": "librarian",
+        "text": "Long night?"
+      },
+      {
+        "speaker": "librarian",
+        "mood": "smiling",
+        "text": "The book slot's right there, dear."
+      },
       "You know that face. You're sure of it.",
-      "You pick up your returns. On the bottom of the stack is a thin, old book you don't remember borrowing.",
-      "The Book of Lamps. Inside the cover, a faded stamp: DUE 1926."
+      "You gather your books. At the bottom of the stack is a thin, old volume you don't remember borrowing.",
+      "The Book of Lamps.",
+      "Inside the cover is a borrowing card. A single name, in unmistakably familiar handwriting.",
+      "Yours.",
+      "DUE 1926"
     ]
   }
 }

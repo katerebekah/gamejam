@@ -163,7 +163,7 @@ The rooms after the children's section add pages between page 3 and the last pag
 
 ### Rooms
 
-The order in `data/game.json` is the supply closet, computer bank, children's section, Librarian's office, exhibition gallery, archives, conference room, fiction, non-fiction, then the reference desk: ten rooms, each with a real puzzle.
+The order in `data/game.json` is the supply closet, computer bank, children's section, non-fiction, exhibition gallery, fiction, Librarian's office, conference room, archives, then the reference desk: ten rooms, each with a real puzzle. Each room shows the page of The Book of Lamps with its number (the office's page 7 appears mid-room, from the developed ink). The page copy in `data/pages.json`, the final exchange and the ending in `data/game.json` follow Kate's approved story plan (https://ampcode.com/artifacts/illustro-story-plan-e8e48f51-a55b-44a4-b072-b25ed2388176?version=2) word for word.
 
 **1. Supply closet (core).** Light: dark. Teaches: the action menu, unlocking actions, light search. Opens: "Cold floor. Total dark. You don't remember lying down." Goal: find the candle and a match by touch. Then sweep the candlelight over the cluttered shelves to find the key. Page 1 is folded around the key. The first puzzle has two halves: the candle is on the shelf, and the match is on a top shelf you can only reach from the bucket.
 
