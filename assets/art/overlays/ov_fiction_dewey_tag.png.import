@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chatal3sq1rf7"
-path="res://.godot/imported/end_doors.png-bd0fd6ecd68cf04db3d3820493113f59.ctex"
+uid="uid://0vx352erox4d"
+path="res://.godot/imported/ov_fiction_dewey_tag.png-7db66dd8aad46d61047651ac9525ffd9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ending/end_doors.png"
-dest_files=["res://.godot/imported/end_doors.png-bd0fd6ecd68cf04db3d3820493113f59.ctex"]
+source_file="res://assets/art/overlays/ov_fiction_dewey_tag.png"
+dest_files=["res://.godot/imported/ov_fiction_dewey_tag.png-7db66dd8aad46d61047651ac9525ffd9.ctex"]
 
 [params]
 

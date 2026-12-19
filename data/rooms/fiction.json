@@ -10,6 +10,14 @@
   ],
   "exit_flag": "door_open",
   "page": 6,
+  "overlays": [
+    {"art": "ov_fiction_dewey_nap", "requires": ["met_dewey"], "forbids": ["on_ladder", "lamp_down"]},
+    {"art": "ov_fiction_dewey_blackout", "requires": ["met_dewey", "lamp_down"]},
+    {"art": "ov_fiction_dewey_closeup", "requires": ["on_ladder"]},
+    {"art": "ov_fiction_dewey_blink", "requires": ["on_ladder"]},
+    {"art": "ov_fiction_dewey_ear", "requires": ["on_ladder"]},
+    {"art": "ov_fiction_dewey_yawn", "requires": ["on_ladder"]}
+  ],
   "actions": [
     {
       "id": "open_holmes",
@@ -17,7 +25,7 @@
       "retires": ["at_dracula"],
       "hotspot": [98, 38, 40, 30],
       "sets": ["met_holmes"],
-      "forbids": ["lamp_down"],
+      "forbids": ["lamp_down", "on_ladder"],
       "label": "Open Sherlock Holmes",
       "sfx": "book_open",
       "speaker": "holmes",
@@ -33,7 +41,7 @@
       "retires": ["at_dracula"],
       "hotspot": [212, 74, 32, 32],
       "sets": ["met_jo"],
-      "forbids": ["lamp_down"],
+      "forbids": ["lamp_down", "on_ladder"],
       "label": "Open Little Women",
       "sfx": "book_open",
       "speaker": "jo_march",
@@ -49,7 +57,7 @@
       "retires": ["at_dracula"],
       "hotspot": [170, 74, 30, 32],
       "sets": ["met_anne"],
-      "forbids": ["lamp_down"],
+      "forbids": ["lamp_down", "on_ladder"],
       "label": "Open Anne of Green Gables",
       "sfx": "book_open",
       "speaker": "anne_shirley",
@@ -65,7 +73,7 @@
       "sets": ["met_silver"],
       "retires": ["at_dracula"],
       "hotspot": [192, 38, 30, 30],
-      "forbids": ["lamp_down"],
+      "forbids": ["lamp_down", "on_ladder"],
       "label": "Open Treasure Island",
       "sfx": "book_open",
       "speaker": "long_john_silver",
@@ -78,7 +86,7 @@
     {
       "id": "open_dracula",
       "hotspot": [124, 74, 30, 32],
-      "forbids": ["lamp_down"],
+      "forbids": ["lamp_down", "on_ladder"],
       "sets": ["at_dracula"],
       "repeatable": true,
       "label": "Open Dracula",
@@ -95,7 +103,7 @@
       "repeatable": true,
       "retires": ["at_dracula"],
       "hotspot": [80, 74, 32, 32],
-      "forbids": ["lamp_down"],
+      "forbids": ["lamp_down", "on_ladder"],
       "label": "Open Don Quixote",
       "sfx": "book_open",
       "speaker": "don_quixote",
@@ -122,7 +130,7 @@
       "label": "Set the lamp down",
       "requires": ["at_dracula"],
       "retires": ["at_dracula"],
-      "forbids": ["lamp_down"],
+      "forbids": ["lamp_down", "on_ladder", "met_dewey"],
       "sets": ["lamp_down"],
       "light": "dark",
       "repeatable": true,
@@ -130,6 +138,22 @@
         "You set the lamp on the floor and turn the wick down. Dark rushes in.",
         {"speaker": "dracula", "text": "Ahh. Much better. Now we can be friends."},
         "Something cold brushes your neck."
+      ]
+    },
+    {
+      "id": "lamp_down_dewey",
+      "label": "Set the lamp down",
+      "requires": ["at_dracula", "met_dewey"],
+      "retires": ["at_dracula"],
+      "forbids": ["lamp_down", "on_ladder"],
+      "sets": ["lamp_down"],
+      "light": "dark",
+      "repeatable": true,
+      "text": [
+        "You set the lamp on the floor and turn the wick down. Dark rushes in.",
+        {"speaker": "dracula", "text": "Ahh. Much better. Now we can be friends."},
+        "Something cold brushes your neck.",
+        {"text": "High on the top shelf, two eyes. Then one small, quiet meow.", "sfx": "dewey_meow_quiet"}
       ]
     },
     {
@@ -150,7 +174,7 @@
       "hotspot": [286, 59, 26, 14],
       "requires": ["met_holmes", "met_jo", "met_anne", "met_silver"],
       "label": "Turn the dials",
-      "forbids": ["lamp_down"],
+      "forbids": ["lamp_down", "on_ladder"],
       "text": "Five brass dials, each stamped with the alphabet.",
       "minigame": {
         "flash": "ov_fiction_lock_open",
@@ -176,11 +200,94 @@
       }
     },
     {
+      "id": "climb_ladder",
+      "label": "Climb the ladder",
+      "hotspot": [250, 16, 26, 78],
+      "forbids": ["met_dewey", "lamp_down", "on_ladder"],
+      "sets": ["met_dewey", "on_ladder"],
+      "retires": ["at_dracula"],
+      "flash": "ov_fiction_dewey_climb",
+      "flash_lines": 3,
+      "text": [
+        {"text": "You climb the ladder.", "sfx": "ladder_rattle", "light_at": [60, 110]},
+        {"text": "The higher shelves are thick with dust.", "sfx": "ladder_creak"},
+        "Something brushes against your hand.",
+        {"text": "Two enormous eyes open in the darkness.", "flash": "ov_fiction_dewey_eyes", "light": "dark"},
+        {"text": "MEOW!", "flash": "ov_fiction_dewey_lunge", "sfx": "dewey_yowl", "shake": true},
+        {"text": "A cat.", "light": "lamp", "light_free": true},
+        "A very large, very orange cat.",
+        "You appear to have interrupted something important.",
+        {"text": "A nap, apparently.", "flash": "ov_fiction_dewey_settle"}
+      ]
+    },
+    {
+      "id": "climb_again",
+      "label": "Climb the ladder",
+      "hotspot": [250, 16, 26, 78],
+      "requires": ["met_dewey"],
+      "forbids": ["lamp_down", "on_ladder"],
+      "sets": ["on_ladder"],
+      "retires": ["at_dracula"],
+      "repeatable": true,
+      "sfx": "ladder_creak",
+      "text": "Dewey has moved approximately three inches."
+    },
+    {
+      "id": "pet_dewey",
+      "label": "Pet the cat",
+      "requires": ["on_ladder"],
+      "repeatable": true,
+      "text": [
+        {"text": "He leans into your hand, closes his eyes and begins to purr.", "flash": "ov_fiction_dewey_pet", "sfx": "dewey_purr"}
+      ]
+    },
+    {
+      "id": "dewey_collar",
+      "label": "Examine his collar",
+      "requires": ["on_ladder"],
+      "repeatable": true,
+      "text": [
+        {"text": "A little brass tag hangs from a worn red collar.", "flash": "ov_fiction_dewey_collar", "sfx": "tag_jingle"},
+        {"text": "DEWEY\nHead of Circulation", "flash": "ov_fiction_dewey_tag"}
+      ]
+    },
+    {
+      "id": "ask_dewey",
+      "label": "Ask him how to get out",
+      "requires": ["on_ladder"],
+      "repeatable": true,
+      "text": [
+        {"text": "He considers your question carefully.", "flash": "ov_fiction_dewey_ask"},
+        {"text": "He opens his mouth.", "flash": "ov_fiction_dewey_meow", "sfx": "dewey_meow"},
+        {"text": "If only you understood.", "flash": "ov_fiction_dewey_ask_end"}
+      ]
+    },
+    {
+      "id": "scratch_dewey",
+      "label": "Scratch behind his ears",
+      "requires": ["on_ladder"],
+      "repeatable": true,
+      "text": [
+        {"text": "His eyes close. His head gradually tips farther and farther to one side.", "flash": "ov_fiction_dewey_scratch", "sfx": "dewey_purr_soft"},
+        {"text": "You are now supporting the entire weight of his head.", "flash": "ov_fiction_dewey_scratch_hold"}
+      ]
+    },
+    {
+      "id": "climb_down",
+      "label": "Climb back down",
+      "requires": ["on_ladder"],
+      "retires": ["on_ladder"],
+      "repeatable": true,
+      "escape": true,
+      "sfx": "ladder_creak",
+      "text": "You leave him to his very demanding work."
+    },
+    {
       "id": "try_door",
       "retires": ["at_dracula"],
       "hotspot": [282, 22, 36, 36],
       "label": "Try the door",
-      "forbids": ["door_open"],
+      "forbids": ["door_open", "on_ladder"],
       "repeatable": true,
       "text": "The door won't move until the five dials agree."
     }
