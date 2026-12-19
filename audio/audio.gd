@@ -19,7 +19,8 @@ const LAYERS: Array[String] = ["dark", "candle", "lamp", "lit"]
 const FADE := 2.0
 const RAIN_VOLUME := 0.5
 ## The ending's birdsong is the moment the rain stops ("The rain has stopped."),
-## so playing it fades the rain out. The next game brings the rain back.
+## so playing it fades the rain out. It fades back in with the title song on
+## game_ended, since the title screen shows rain.
 const RAIN_STOPS_WITH := "end_birdsong"
 ## Effects that can sound at once, so a candle tick doesn't cut off a thud.
 const SFX_VOICES := 4
@@ -68,6 +69,7 @@ func _ready() -> void:
 	Events.game_started.connect(_play_title.bind(false))
 	Events.game_started.connect(_set_rain.bind(true))
 	Events.game_ended.connect(_play_title.bind(true))
+	Events.game_ended.connect(_set_rain.bind(true))
 	Events.room_entered.connect(_set_version)
 
 

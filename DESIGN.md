@@ -610,7 +610,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `set_music_layer(phase)` | `core/main.gd` | Every light phase change: `dark`, `candle`, `lamp`, `lit` |
 | `play_blip(speaker)` | The screen's typewriter | As letters appear; `speaker` is a character id, `""` for the narrator |
 
-The rain ambience starts by itself and loops all game, until a line plays `end_birdsong` (the ending's "The rain has stopped."), which fades it out over 2 s; the next `game_started` fades it back in. Browsers start audio only after the first click or key press, which the title screen provides. The audio stream may also connect to `Events`. It plays `music_title` from startup until `game_started` and again from `game_ended`, and swaps in a room's music version on `room_entered`. `play_sfx` restarts a sound that is still playing instead of layering a second copy, so rapid repeats never stack.
+The rain ambience starts by itself and loops all game, until a line plays `end_birdsong` (the ending's "The rain has stopped."), which fades it out over 2 s; `game_ended` fades it back in with the title song, since the title screen shows rain. Browsers start audio only after the first click or key press, which the title screen provides. The audio stream may also connect to `Events`. It plays `music_title` from startup until `game_started` and again from `game_ended`, and swaps in a room's music version on `room_entered`. `play_sfx` restarts a sound that is still playing instead of layering a second copy, so rapid repeats never stack.
 
 ### Asset manifest
 
