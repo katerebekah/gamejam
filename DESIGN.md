@@ -337,6 +337,8 @@ Room id `conference`. Lamp, no candle cost. The corkboard holds a century of ove
 
 Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Each book gives one kind of clue, and none is the whole answer: Jo says it begins with F, Holmes says the second dial is worn to L, Anne says it ends with an E, Quixote says it rhymes with NAME, Silver says FIRE (a word that means nearly the same, one letter short), and Dracula says it's what his kind fears most. The answer is FLAME. Page 6 (art `page_fiction`). Every book can be reopened to reread its clue. Set the lamp down is offered only right after Dracula asks for it: opening Dracula sets `at_dracula`, and every other action in the room retires it.
 
+Dewey, Head of Circulation (Kate's spec: https://ampcode.com/artifacts/dewey-head-of-circulation-14887144-6379-4ffa-aa01-81ee8bada037?version=1), is an optional orange library cat on the top shelf by the rolling ladder. He gives no clues and changes no progress; skipping him changes nothing. The first climb plays the scare once: the dark shelf with Dewey out of the light (flash `ov_fiction_dewey_climb`, the lamp pinned low), total dark and two eyes opening (`ov_fiction_dewey_eyes`, drawn above the light), the lunge with `dewey_yowl`, a shake and a jolt in the art (`ov_fiction_dewey_lunge`, above the light, ending on black), then the lamplit close-up and his settling yawn, stretch and turn (`ov_fiction_dewey_settle`). While `on_ladder` is set, the close-up shows four layered loops (body breathing and tail, blinks, ear twitch, yawn), and his eyes follow the light (manifest `watch` on `ov_fiction_dewey_yawn`); every other room action forbids `on_ladder`. Each reaction is a one-shot flash that ends back on the idle loop. Afterwards the small napping Dewey (`ov_fiction_dewey_nap`, eyes open under the lamp with its `watch`) lies beside the ladder. With Dewey met, Set the lamp down goes fully dark as before, but his two eyes (`ov_fiction_dewey_blackout`, drawn above the light) stay on the top shelf, and its last line plays one `dewey_meow_quiet`. The meow is on a text line, so nothing is left pending to cancel.
+
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Open Sherlock Holmes (repeatable) | forbids `lamp_down` | `met_holmes` | second letter L |
@@ -346,10 +348,20 @@ Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player w
 | Open Dracula (repeatable) | forbids `lamp_down` | `at_dracula` | what his kind fears most; put the lamp down |
 | Open Don Quixote (repeatable) | forbids `lamp_down` | | rhymes with NAME |
 | Close the book (repeatable; listed first so Enter after Dracula's text closes it) | `at_dracula` | retires `at_dracula` | he folds back into the pages |
-| Set the lamp down (repeatable) | `at_dracula`; forbids `lamp_down` | `lamp_down`; retires `at_dracula`; light becomes `dark` | Dracula's trap |
+| Set the lamp down (repeatable) | `at_dracula`; forbids `lamp_down`, `met_dewey` | `lamp_down`; retires `at_dracula`; light becomes `dark` | Dracula's trap |
+| Set the lamp down, Dewey met (repeatable) | `at_dracula`, `met_dewey`; forbids `lamp_down` | `lamp_down`; retires `at_dracula`; light becomes `dark` | only his eyes in the dark; one quiet meow |
 | Pick up the lamp (repeatable) | `lamp_down` | retires `lamp_down` and `at_dracula`; light becomes `lamp` | light back |
 | Turn the dials (minigame `code_lock`, letters, answer FLAME, wrong moves cost 0) | `met_holmes`, `met_jo`, `met_anne`, `met_silver`; forbids `lamp_down` | on success `door_open` (exit flag); sound `dial_lock` | five letters |
+| Climb the ladder (ladder hotspot, first time) | forbids `met_dewey`, `lamp_down` | `met_dewey`, `on_ladder` | the scare, then the close-up |
+| Climb the ladder (ladder hotspot, repeatable) | `met_dewey`; forbids `lamp_down`, `on_ladder` | `on_ladder` | "Dewey has moved approximately three inches." |
+| Pet the cat (repeatable) | `on_ladder` | | purrs; chin up, kneading (`dewey_purr`) |
+| Examine his collar (repeatable) | `on_ladder` | | the tag swings (`tag_jingle`): DEWEY / Head of Circulation |
+| Ask him how to get out (repeatable) | `on_ladder` | | a long meow (`dewey_meow`); "If only you understood." |
+| Scratch behind his ears (repeatable) | `on_ladder` | | his head tips over into your hand (`dewey_purr_soft`) |
+| Climb back down (repeatable, Escape) | `on_ladder` | retires `on_ladder` | back to the room |
 | Try the door (repeatable) | forbids `door_open` | | locked |
+
+The books, the dials and the door also forbid `on_ladder`.
 
 ### Librarian's office
 
