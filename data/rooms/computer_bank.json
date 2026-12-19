@@ -5,7 +5,7 @@
   "candle": 11,
   "light_style": "wash",
   "overlays": [
-    {"art": "ov_computer_bank_cords_plugged", "requires": ["cords_in"]},
+    {"art": "ov_computer_bank_panel_ready", "requires": ["cords_in"]},
     {"art": "ov_computer_bank_voice_screen", "requires": ["voice_on"]},
     {"art": "ov_computer_bank_screens_awake", "requires": ["screens_awake"]},
     {"art": "ov_computer_bank_power", "requires": ["voice_on"]},
@@ -52,89 +52,48 @@
       "label": "Follow a cord",
       "sets": ["found_strip"],
       "text": [
-        "Behind the screens, a grey cord trails from every machine. They drop off the edge of the table in a tangle.",
-        "You follow the tangle down to the floor. The cords lie loose around a power strip, every plug pulled out. Someone unplugged everything before they left."
+        "Behind the screens, a cord trails from every machine. They drop off the edge of the table in a tangle.",
+        "Every cord disappears into a metal box bolted beneath the desk. Three little needles rest at zero. Someone has taped a note across the switch.",
+        "\"DO NOT ATTEMPT TO REPAIR.\" Under it, in another hand: \"Again.\""
       ]
     },
     {
-      "id": "plug_cords",
-      "label": "Plug in the cords",
-      "hotspot": [130, 104, 38, 8],
+      "id": "balance_power",
+      "label": "Balance the power",
+      "hotspot": [126, 95, 48, 19],
       "requires": ["found_strip"],
-      "text": "Six sockets. More plugs than that lie tangled on the floor. Only the machines that matter should go in.",
+      "text": "You lift the lid. Three gauges, five chunky switches, and a master switch held down by a red safety catch.",
       "minigame": {
-        "sfx": "plug_in",
-        "type": "plug_cords",
+        "type": "balance_power",
         "settings": {
-          "sockets": 6,
-          "cords": [
-            {
-              "name": "the radio",
-              "rect": [241, 37, 21, 15],
-              "needed": false,
-              "text": "The little radio by the door crackles to life: static, then a dance band from very far away. Not what the door wants. You pull the plug back out.",
-              "lit": "ov_computer_bank_lit_radio"
-            },
-            {
-              "name": "monitor 1",
-              "rect": [24, 51, 33, 26],
-              "needed": true,
-              "lit": "ov_computer_bank_lit_monitor1"
-            },
-            {
-              "name": "monitor 2",
-              "rect": [66, 51, 33, 26],
-              "needed": true,
-              "lit": "ov_computer_bank_lit_monitor2"
-            },
-            {
-              "name": "the desk fan",
-              "rect": [196, 30, 16, 22],
-              "needed": false,
-              "text": "The desk fan on the shelf stutters and spins, and the sticky notes flutter. Not what the door wants. You unplug it.",
-              "lit": "ov_computer_bank_lit_fan"
-            },
-            {
-              "name": "the printer",
-              "rect": [230, 65, 38, 18],
-              "needed": true,
-              "lit": "ov_computer_bank_lit_printer"
-            },
-            {
-              "name": "monitor 3",
-              "rect": [108, 51, 33, 26],
-              "needed": true,
-              "lit": "ov_computer_bank_lit_monitor3"
-            },
-            {
-              "name": "monitor 4",
-              "rect": [150, 51, 33, 26],
-              "needed": true,
-              "lit": "ov_computer_bank_lit_monitor4"
-            },
-            {
-              "name": "monitor 5",
-              "rect": [192, 51, 31, 26],
-              "needed": true,
-              "lit": "ov_computer_bank_lit_monitor5"
-            }
+          "prompt": "Connect all six machines. Keep each needle at or below its limit.",
+          "capacities": {"A": 6, "B": 7, "C": 5},
+          "rows": [
+            {"name": "monitors 1 + 2", "devices": ["monitor 1 (2)", "monitor 2 (3)"], "load": 5, "linked": true},
+            {"name": "monitor 3", "devices": ["monitor 3 (2)"], "load": 2},
+            {"name": "monitor 4", "devices": ["monitor 4 (4)"], "load": 4},
+            {"name": "monitor 5", "devices": ["monitor 5 (3)"], "load": 3},
+            {"name": "the printer", "devices": ["printer (4)"], "load": 4, "broken": ["A"]}
           ],
-          "prompt": "Plug in the cords that matter.",
-          "wrong_cost": 1
+          "broken_line": "The printer's A contact has snapped clean off.",
+          "hints": [
+            "Those first two screens draw five together. If you put them on six, what could you do with the last unit?",
+            "Try putting them on seven. Which machine would fill the gap, and what would that leave for five?"
+          ]
         },
         "sets": ["cords_in"],
-        "text": "Six plugs, six sockets. Every screen and the printer are connected now."
+        "text": "Three needles settle on their marks. The safety catch on the master switch lifts."
       }
     },
     {
-      "id": "flip_strip",
-      "hotspot": [130, 104, 38, 8],
-      "label": "Flip the power strip",
+      "id": "flip_master",
+      "hotspot": [126, 95, 48, 19],
+      "label": "Flip the master switch",
       "requires": ["cords_in"],
       "sets": ["voice_on"],
       "sfx": "screen_on",
       "text": [
-        "The switch clicks. Down the long table, one small power button after another lights up green.",
+        "You throw the master switch. It clunks home. Down the long table, one small power button after another lights up green.",
         "A hum rises in the table.",
         "The last screen at the end of the table, the one by the printer, flickers grey, then pale. Out of it comes a voice, soft and very tired.",
         {"speaker": "voice", "text": "Oh. Oh, someone's here. Is someone really here?"}

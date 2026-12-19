@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnx5th4u71b4j"
-path="res://.godot/imported/ov_computer_bank_cords_plugged.png-42a07ed69f4af78251551c485d8127ab.ctex"
+uid="uid://dotwcfgdidq7x"
+path="res://.godot/imported/power_handle.png-1f25774d4a63d76b377a7a68c715b896.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/overlays/ov_computer_bank_cords_plugged.png"
-dest_files=["res://.godot/imported/ov_computer_bank_cords_plugged.png-42a07ed69f4af78251551c485d8127ab.ctex"]
+source_file="res://assets/art/power/power_handle.png"
+dest_files=["res://.godot/imported/power_handle.png-1f25774d4a63d76b377a7a68c715b896.ctex"]
 
 [params]
 
