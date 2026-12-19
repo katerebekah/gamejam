@@ -100,6 +100,7 @@
     "page_purpose": {"path": "res://assets/art/pages/page_purpose.png", "size": [128, 96], "note": "Woodcut: what a library is for"},
     "page_gallery": {"path": "res://assets/art/pages/page_gallery.png", "size": [128, 96], "note": "Woodcut: the Librarian hanging the remembered pictures: moon on still water, a dark wood, a lit cottage"},
     "page_archives": {"path": "res://assets/art/pages/page_archives.png", "size": [128, 96], "note": "Woodcut: everything she kept, boxed and filed, the stacks pressed shut"},
+    "page_computer_bank": {"path": "res://assets/art/pages/page_computer_bank.png", "size": [128, 96], "note": "Woodcut: the Librarian reading aloud from the open Book of Lamps as lamps light one by one along the shelves"},
     "page_office": {"path": "res://assets/art/pages/page_office.png", "size": [128, 96], "note": "Woodcut: the Librarian writing late at her sloping desk by lamplight"}
   },
   "ui": {
