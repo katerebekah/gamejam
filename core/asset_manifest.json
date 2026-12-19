@@ -184,7 +184,10 @@
     "ring_detach": {"path": "res://audio/sfx/ring_detach.wav", "note": "Magnet maze: the ring dropping off the magnet"},
     "key_slide": {"path": "res://audio/sfx/key_slide.wav", "note": "Magnet maze: the key sliding out of the slot"},
     "false_bottom": {"path": "res://audio/sfx/false_bottom.wav", "note": "Magnet maze: the false bottom clicking open"},
-    "page_unfold": {"path": "res://audio/sfx/page_unfold.wav", "note": "Magnet maze: the folded page lifted out"}
+    "page_unfold": {"path": "res://audio/sfx/page_unfold.wav", "note": "Magnet maze: the folded page lifted out"},
+    "specimen_tick": {"path": "res://audio/sfx/specimen_tick.wav", "note": "Whitmore sorting puzzle: a specimen settling into a tray or rack hole"},
+    "lid_latch": {"path": "res://audio/sfx/lid_latch.wav", "note": "Whitmore sorting puzzle: the glass lid closing and latching on the right arrangement"},
+    "lid_spring": {"path": "res://audio/sfx/lid_spring.wav", "note": "Whitmore sorting puzzle: the lid springing back open on a wrong arrangement"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
