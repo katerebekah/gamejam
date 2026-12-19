@@ -13,6 +13,7 @@ static func button(parent: Node, text: String, pos: Vector2, size: Vector2, acti
 	b.position = pos
 	b.size = size
 	b.custom_minimum_size = size
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.pressed.connect(action)
 	parent.add_child(b)
 	# Sized before it joined the screen, it took the default theme's larger font.
