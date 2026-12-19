@@ -223,7 +223,15 @@
     "selector_click": {"path": "res://audio/sfx/selector_click.wav", "note": "Power panel: a chunky selector switch snapping to a position"},
     "contact_dry": {"path": "res://audio/sfx/contact_dry.wav", "note": "Power panel: a dry, dead click on the printer's snapped-off contact"},
     "breaker_trip": {"path": "res://audio/sfx/breaker_trip.wav", "note": "Power panel: the breaker kicking back on an overload (firm, not alarming)"},
-    "panel_hum": {"path": "res://audio/sfx/panel_hum.wav", "note": "Power panel: a short low hum as the needles settle on success"}
+    "panel_hum": {"path": "res://audio/sfx/panel_hum.wav", "note": "Power panel: a short low hum as the needles settle on success"},
+    "ladder_rattle": {"path": "res://audio/sfx/ladder_rattle.wav", "note": "Fiction: the library ladder's wheels rolling on its rail"},
+    "ladder_creak": {"path": "res://audio/sfx/ladder_creak.wav", "note": "Fiction: ladder rungs creaking under weight"},
+    "dewey_yowl": {"path": "res://audio/sfx/dewey_yowl.wav", "note": "Fiction: Dewey's startled, indignant MEOW (cut clean)"},
+    "dewey_meow": {"path": "res://audio/sfx/dewey_meow.wav", "note": "Fiction: Dewey's long, emphatic, conversational meow"},
+    "dewey_meow_quiet": {"path": "res://audio/sfx/dewey_meow_quiet.wav", "note": "Fiction: one small, soft meow from the dark"},
+    "dewey_purr": {"path": "res://audio/sfx/dewey_purr.wav", "note": "Fiction: Dewey purring as you pet him, fades out on its own"},
+    "dewey_purr_soft": {"path": "res://audio/sfx/dewey_purr_soft.wav", "note": "Fiction: a softer purr for scratching his ears"},
+    "tag_jingle": {"path": "res://audio/sfx/tag_jingle.wav", "note": "Fiction: Dewey's brass collar tag jingling"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}

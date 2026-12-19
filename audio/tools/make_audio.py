@@ -754,6 +754,103 @@ def ring_roll():
 	return normalize(lowpass(mix((0, glide), *jingle), 4000), -15)
 
 
+# Fiction: Dewey, the library cat, and the rolling ladder.
+
+def sweep_lowpass(x, cutoff):
+	"""A one-pole low-pass whose cutoff (Hz, per sample) moves, for vowel-like meows."""
+	a = np.exp(-2 * np.pi * np.asarray(cutoff, dtype=float) / SR)
+	y = np.empty_like(x)
+	acc = 0.0
+	for i, v in enumerate(x):
+		acc = (1 - a[i]) * v + a[i] * acc
+		y[i] = acc
+	return y
+
+
+def meow(dur, pitch, bright, vol=1.0):
+	"""A cat's meow: pitch and brightness (Hz) follow contours of (time 0..1, value) points."""
+	n = secs(dur)
+	t = np.linspace(0, 1, n)
+	f = np.interp(t, *zip(*pitch))
+	f = f * (1 + 0.015 * np.sin(2 * np.pi * 7 * np.arange(n) / SR))
+	tone = osc("saw", f, n) * 0.7 + osc("square", f * 2, n, 0.3) * 0.3
+	shaped = sweep_lowpass(sweep_lowpass(tone, np.interp(t, *zip(*bright))), np.interp(t, *zip(*bright)))
+	env = np.minimum(1, t * dur / 0.03) * np.clip((1 - t) * dur / 0.06, 0, 1)
+	return shaped * env * vol
+
+
+def ladder_rattle():
+	# The library ladder's wheels rolling a short way along the rail.
+	n = secs(0.6)
+	roll = lowpass(highpass(osc("noise", 900, n), 250), 1500) * envelope(0.06, 0.4, 0.14)[:n] * 0.5
+	clicks = [(0.03 + i * 0.055, lowpass(voice("square", 1200, envelope(0.0, 0.002, 0.012), duty=0.2, vol=0.3), 2500))
+		for i in range(10)]
+	stop = lowpass(ding(300, 0.1, 0.6, ((1, 1.0), (2.2, 0.3)), "tri"), 1200)
+	return normalize(mix((0, roll), *clicks, (0.52, stop)), -10)
+
+
+def ladder_creak():
+	# Wooden rungs creaking under weight: two slow creaks.
+	parts = []
+	for off, f0, f1, dur in [(0.0, 140, 190, 0.35), (0.4, 170, 120, 0.38)]:
+		n = secs(dur)
+		freq = slide(f0, f1, n) * (1 + 0.3 * (np.sin(2 * np.pi * 22 * np.arange(n) / SR) > 0.2))
+		parts.append((off, lowpass(voice("square", freq, envelope(0.05, dur - 0.15, 0.1), duty=0.15, vol=0.5), 1100)))
+	return normalize(mix(*parts), -11)
+
+
+def dewey_yowl():
+	# A startled, indignant MEOW: sudden, sharp, and cut clean so silence follows.
+	x = meow(0.6, [(0, 600), (0.15, 950), (0.6, 880), (1, 620)], [(0, 1500), (0.12, 4200), (0.7, 3500), (1, 1800)])
+	hiss = highpass(lowpass(voice("noise", 5000, envelope(0.0, 0.03, 0.08), vol=0.12), 6000), 2000)
+	return normalize(mix((0, x), (0, hiss)), -9)
+
+
+def dewey_meow():
+	# A long, emphatic, conversational "mrrrRAOWW".
+	pitch = [(0, 330), (0.3, 360), (0.55, 620), (0.75, 580), (1, 420)]
+	bright = [(0, 500), (0.3, 700), (0.55, 3200), (0.8, 2000), (1, 900)]
+	x = meow(1.4, pitch, bright)
+	roll = 1 + 0.5 * (np.arange(len(x)) < secs(0.4)) * np.sin(2 * np.pi * 28 * np.arange(len(x)) / SR)
+	return normalize(x * roll, -8)
+
+
+def dewey_meow_quiet():
+	# One small, soft meow from the dark.
+	x = meow(0.5, [(0, 520), (0.4, 640), (1, 480)], [(0, 700), (0.4, 1800), (1, 900)])
+	return normalize(x, -18)
+
+
+def purr(dur, peak_db):
+	# A low, rhythmic purr (in on the breath in, out on the breath out), fading out on its own.
+	n = secs(dur)
+	t = np.arange(n) / SR
+	rumble = lowpass(lowpass(osc("noise", 600, n), 120), 160) + 0.4 * osc("tri", 26, n)
+	pulse = 0.25 + 0.75 * (np.sin(2 * np.pi * 26 * t) > 0)
+	breath = 0.55 + 0.45 * np.sin(2 * np.pi * t / 0.9 - np.pi / 2) ** 2
+	fade = np.minimum(1, t / 0.15) * np.clip((dur - t) / 0.8, 0, 1)
+	return normalize(lowpass(rumble * pulse, 400) * breath * fade, peak_db)
+
+
+def dewey_purr():
+	return purr(2.5, -11)
+
+
+def dewey_purr_soft():
+	return purr(2.2, -16)
+
+
+def tag_jingle():
+	# A tiny brass tag jingling on a collar.
+	parts = [(off, ding(f, 0.2, v, ((1, 1.0), (2.76, 0.4), (5.4, 0.15)), "sine"))
+		for off, f, v in [(0.0, 3100, 1.0), (0.06, 3600, 0.7), (0.13, 3300, 0.5), (0.2, 3500, 0.3)]]
+	return normalize(lowpass(mix(*parts), 6000), -14)
+
+
+DEWEY_EFFECTS = ["ladder_rattle", "ladder_creak", "dewey_yowl", "dewey_meow", "dewey_meow_quiet", "dewey_purr",
+	"dewey_purr_soft", "tag_jingle"]
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
@@ -779,7 +876,7 @@ EFFECTS = {
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
 	"wind_gust": wind_gust, "window_close": window_close,
-	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS},
+	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS + DEWEY_EFFECTS},
 }
 
 
