@@ -29,11 +29,13 @@ func play(room_data: Dictionary) -> void:
 			return
 		var labels: Array[String] = []
 		var rects: Array[Rect2] = []
+		var masks: Array = []
 		for a in actions:
 			labels.append(a.label)
 			var h: Array = a.hotspot
 			rects.append(Rect2(h[0], h[1], h[2], h[3]) if h.size() == 4 else Rect2())
-		screen.set_hotspots(rects)
+			masks.append(a.hotspot_mask)
+		screen.set_hotspots(rects, masks)
 		var chosen: int = await screen.choose_action(labels)
 		await _take(actions[chosen])
 		if not _exited() and GameState.candle_is_out():
@@ -172,6 +174,8 @@ func _candle_out() -> void:
 ## Coroutine. Shows lines from Content.lines() in the text box, one at a time.
 static func say(target: ScreenContract, lines: Array) -> void:
 	for line in lines:
+		if not line.art.is_empty():
+			target.show_background(line.art)
 		if not line.light.is_empty():
 			GameState.set_light(line.light)
 		if line.light_at.size() == 2:

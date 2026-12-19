@@ -37,7 +37,8 @@ func clear_text() -> void:
 ## picture instead of a menu row; Rect2() keeps it in the menu. choose_action
 ## still returns the index into the full label list. A screen that ignores
 ## this shows every label in the menu.
-func set_hotspots(_rects: Array[Rect2]) -> void:
+## `masks` (optional) holds one manifest id per label, "" for a plain rectangle.
+func set_hotspots(_rects: Array[Rect2], _masks: Array = []) -> void:
 	pass
 
 
