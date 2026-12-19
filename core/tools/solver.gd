@@ -63,7 +63,9 @@ static func solve(room: Dictionary, max_states := 20000) -> Dictionary:
 
 static func _take(room: Dictionary, state: Dictionary, action: Dictionary) -> Dictionary:
 	var next := {"flags": state.flags.duplicate(), "taken": state.taken.duplicate(), "light": state.light}
-	next.taken[action.id] = true
+	# Only non-repeatable actions leave the menu once taken, so only they change the state.
+	if not action.repeatable:
+		next.taken[action.id] = true
 	RoomLogic.apply_flags(action.sets + action.remember, action.retires, next.flags)
 	if not action.light.is_empty():
 		next.light = action.light

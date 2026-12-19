@@ -65,7 +65,8 @@ func reveal_room() -> void:
 
 ## Coroutine. Shows the action menu and returns the index of the chosen label.
 ## Players click, use up/down and Enter, or press a number key (1 is the first label).
-func choose_action(_labels: Array[String]) -> int:
+## `escape` is the label Escape picks, or -1 when Escape picks nothing.
+func choose_action(_labels: Array[String], _escape: int = -1) -> int:
 	return 0
 
 

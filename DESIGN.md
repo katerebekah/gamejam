@@ -314,7 +314,7 @@ Nancy Drew is the room's guide. Her book lies open from the start, and she speak
 | Follow the crumbs (minigame `light_search`, a dead end's first visit costs 1) | `met_gretel` | on success `heard_name` | five spots with follow-ups: toy chest (duck, bear's sawdust), puppet theater (three strings; the Wolf drops gingerbread), beanbag (another line on revisit), rug (sock, then footprints under Nancy's lens); the low book shelf offers the misplaced guide or Look beneath the shelf, which alone ends the search: hear him sing his name; Nancy: go see if he's still waiting |
 | Guess his name (minigame `name_guess`, wrong moves cost 1, `wrong_mood` gloat, `right_mood` furious) | `met_rumpel` | on success `has_key` | he flings the key; Nancy: a little key for a little door |
 | Unlock the door | `has_key` | `door_unlocked`, `lamp_offered`; sound `door_unlock` | the candle goes out on its own line; Aladdin's book lights the room and he offers his lamp (speaker `aladdin`) |
-| Take the lamp (exit) | `lamp_offered` | `took_lamp` (exit flag); `lamp`: true; light becomes `lamp` | yours to keep; page 3 inside (room `page` is 3) |
+| Take the lamp (exit; hover shape `mask_childrens_lamp`) | `lamp_offered` | `took_lamp` (exit flag); `lamp`: true; light becomes `lamp` | yours to keep; page 3 inside (room `page` is 3) |
 | Try the door (repeatable) | forbids `door_unlocked`, `has_key` | | locked |
 
 ### Room 4: Conference room
@@ -337,6 +337,8 @@ Room id `conference`. Lamp, no candle cost. The corkboard holds a century of ove
 
 Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player weighs the clues. Each book gives one kind of clue, and none is the whole answer: Jo says it begins with F, Holmes says the second dial is worn to L, Anne says it ends with an E, Quixote says it rhymes with NAME, Silver says FIRE (a word that means nearly the same, one letter short), and Dracula says it's what his kind fears most. The answer is FLAME. Page 6 (art `page_fiction`). Every book can be reopened to reread its clue. Set the lamp down is offered only right after Dracula asks for it: opening Dracula sets `at_dracula`, and every other action in the room retires it.
 
+Dewey, Head of Circulation (Kate's spec: https://ampcode.com/artifacts/dewey-head-of-circulation-14887144-6379-4ffa-aa01-81ee8bada037?version=1), is an optional orange library cat on the top shelf by the rolling ladder. He gives no clues and changes no progress; skipping him changes nothing. The first climb plays the scare once: the dark shelf with Dewey out of the light (flash `ov_fiction_dewey_climb`, the lamp pinned low), total dark and two eyes opening (`ov_fiction_dewey_eyes`, drawn above the light), the lunge with `dewey_yowl`, a shake and a jolt in the art (`ov_fiction_dewey_lunge`, above the light, ending on black), then the lamplit close-up and his settling yawn, stretch and turn (`ov_fiction_dewey_settle`). While `on_ladder` is set, the close-up shows four layered loops (body breathing and tail, blinks, ear twitch, yawn), and his eyes follow the light (manifest `watch` on `ov_fiction_dewey_yawn`); every other room action forbids `on_ladder`. Each reaction is a one-shot flash that ends back on the idle loop. Afterwards the small napping Dewey (`ov_fiction_dewey_nap`, eyes open under the lamp with its `watch`) lies beside the ladder. With Dewey met, Set the lamp down goes fully dark as before, but his two eyes (`ov_fiction_dewey_blackout`, drawn above the light) stay on the top shelf, and its last line plays one `dewey_meow_quiet`. The meow is on a text line, so nothing is left pending to cancel.
+
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Open Sherlock Holmes (repeatable) | forbids `lamp_down` | `met_holmes` | second letter L |
@@ -346,10 +348,20 @@ Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player w
 | Open Dracula (repeatable) | forbids `lamp_down` | `at_dracula` | what his kind fears most; put the lamp down |
 | Open Don Quixote (repeatable) | forbids `lamp_down` | | rhymes with NAME |
 | Close the book (repeatable; listed first so Enter after Dracula's text closes it) | `at_dracula` | retires `at_dracula` | he folds back into the pages |
-| Set the lamp down (repeatable) | `at_dracula`; forbids `lamp_down` | `lamp_down`; retires `at_dracula`; light becomes `dark` | Dracula's trap |
+| Set the lamp down (repeatable) | `at_dracula`; forbids `lamp_down`, `met_dewey` | `lamp_down`; retires `at_dracula`; light becomes `dark` | Dracula's trap |
+| Set the lamp down, Dewey met (repeatable) | `at_dracula`, `met_dewey`; forbids `lamp_down` | `lamp_down`; retires `at_dracula`; light becomes `dark` | only his eyes in the dark; one quiet meow |
 | Pick up the lamp (repeatable) | `lamp_down` | retires `lamp_down` and `at_dracula`; light becomes `lamp` | light back |
 | Turn the dials (minigame `code_lock`, letters, answer FLAME, wrong moves cost 0) | `met_holmes`, `met_jo`, `met_anne`, `met_silver`; forbids `lamp_down` | on success `door_open` (exit flag); sound `dial_lock` | five letters |
+| Climb the ladder (ladder hotspot, first time) | forbids `met_dewey`, `lamp_down` | `met_dewey`, `on_ladder` | the scare, then the close-up |
+| Climb the ladder (ladder hotspot, repeatable) | `met_dewey`; forbids `lamp_down`, `on_ladder` | `on_ladder` | "Dewey has moved approximately three inches." |
+| Pet the cat (repeatable) | `on_ladder` | | purrs; chin up, kneading (`dewey_purr`) |
+| Examine his collar (repeatable) | `on_ladder` | | the tag swings (`tag_jingle`): DEWEY / Head of Circulation |
+| Ask him how to get out (repeatable) | `on_ladder` | | a long meow (`dewey_meow`); "If only you understood." |
+| Scratch behind his ears (repeatable) | `on_ladder` | | his head tips over into your hand (`dewey_purr_soft`) |
+| Climb back down (repeatable, Escape) | `on_ladder` | retires `on_ladder` | back to the room |
 | Try the door (repeatable) | forbids `door_open` | | locked |
+
+The books, the dials and the door also forbid `on_ladder`.
 
 ### Librarian's office
 
@@ -523,9 +535,12 @@ Each action:
 | `shake` | `false` | Jolts the screen as the action's text starts, for sudden moments. Pair it with `flash` and `sfx` |
 | `hotspot` | `[]` | `[x, y, width, height]` in screen pixels (320×180). The action becomes a clickable spot on the picture instead of a menu row, shown and hidden by its flags like any action. Leave it empty for actions with nothing to point at, such as talking |
 | `hotspot_mask` | `""` | Manifest art id of a transparent 320×180 layer lined up with the background. Its opaque pixels inside `hotspot` are the spot's true shape: the halo traces them, and hover and clicks count only there. Use it for shapes a rectangle can't follow, such as an arched door. Needs `hotspot` |
+| `escape` | `false` | Escape picks this action while it is in the menu, such as Climb back down |
 | `minigame` | `null` | `{type, settings, sets, retires, text, sfx, flash}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets` and clears `retires`, plays `sfx`, shows `text` with `flash` on top. On the action that exits the room, an action's or minigame's `flash` stays up through the page and the transition |
 
-A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood", "light", "sfx", "shake", "light_at", "light_free", "art"}` for one line by someone else. Each item is one text box the player advances. A line's optional `light` (`dark`, `candle`, `lamp`, or `lit`) changes the light as that line appears, so a room can go dark or light up partway through an action's text. A line's `sfx` plays a sound id and `shake: true` jolts the screen as that line appears, for moments inside an action's or minigame's text. A line's `light_at: [x, y]` holds the light circle on that spot, so the mouse stops moving it, for light that comes from something in the room; a later line with `light_free: true` lets the mouse move it again, and every room starts free. A line's `art` swaps the full-screen picture to that asset id as the line appears and clears overlays. The ending uses it to play the finale beat by beat; a strip with `"loop": false` plays once and holds its last frame.
+An overlay entry can also watch the light. `"watch": {"art", "area", "seconds"}` adds a layer over that overlay that shows while the light (which follows the mouse) moves inside `area` (`[x, y, w, h]`, default the whole screen), for up to `seconds` (default 2); then it looks away until the light rests for a second or leaves the area. `art` is a 320×180 strip of 1 frame, or of 3 frames (looking left, ahead and right) picked by where the light is across the area. Fiction's Dewey uses it for eyes that follow the cursor and open under the lamp.
+
+A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood", "light", "sfx", "shake", "light_at", "light_free", "art", "flash"}` for one line by someone else. Each item is one text box the player advances. A line's optional `light` (`dark`, `candle`, `lamp`, or `lit`) changes the light as that line appears, so a room can go dark or light up partway through an action's text. A line's `sfx` plays a sound id and `shake: true` jolts the screen as that line appears, for moments inside an action's or minigame's text. A line's `light_at: [x, y]` holds the light circle on that spot, so the mouse stops moving it, for light that comes from something in the room; a later line with `light_free: true` lets the mouse move it again, and every room starts free. A line's `flash` shows that overlay over the room while that line is up (actions' and minigames' text only), so beats inside one action land on their own lines. A line's `art` swaps the full-screen picture to that asset id as the line appears and clears overlays. The ending uses it to play the finale beat by beat; a strip with `"loop": false` plays once and holds its last frame.
 
 ```json
 "text": [
@@ -586,7 +601,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `cover_room()` coroutine | Covers the screen between rooms: after a room's page, and before the ending |
 | `reveal_room()` coroutine | Uncovers the room once its background, light and overlays are set. Called as every room starts, so it returns at once when nothing is covered |
 | `set_hotspots(rects, masks)` | Called before each `choose_action` with one `Rect2` per label; `masks` optionally gives one mask id per label. A nonzero rect makes that label a clickable spot on the picture: a soft halo like the light search's, brighter on hover, with the label shown near it. `Rect2()` keeps it in the menu, and the menu hides when it has no rows. Keyboard players can still reach every spot |
-| `choose_action(labels)` coroutine | Shows the menu and returns the chosen index. Click, up/down and Enter, or number keys (1 is the first label) |
+| `choose_action(labels, escape)` coroutine | Shows the menu and returns the chosen index. Click, up/down and Enter, or number keys (1 is the first label). Escape picks label `escape` (the action with `escape: true`), or does nothing when it is -1 |
 | `set_candle(units, max_units)` | Candle meter; `max_units` 0 hides it |
 | `set_lamp(has_lamp)` | Lamp icon |
 | `set_light(phase, candle_fraction)` | Light circle: none in `dark`, a small circle shrinking with `candle_fraction` in `candle`, wide in `lamp`, no mask in `lit` |
@@ -617,7 +632,7 @@ The rain ambience starts by itself and loops all game, until a line plays `end_b
 
 `core/asset_manifest.json` lists every art and audio file by id, with its path and, for art, its size in pixels. Code and room files refer only to ids; `Assets.texture(id)` and `Assets.sound(id)` load them and return null while a file is missing, so the screen shows a placeholder and audio stays silent. Art and audio drop in at their paths without code changes. New ids go through the integration thread.
 
-An art entry can animate. Add `"frames": N` and draw the file as a horizontal strip of N frames, each `size` wide, side by side. `fps` sets the speed (default 6). Anything that draws the id, such as a portrait, background, overlay, or click-spot art, then loops the frames. Add `"loop": false` to play the frames once and hold the last one, such as the Wolf dropping his gingerbread. A character mood that points at an animated id gives an animated portrait.
+An art entry can animate. Add `"frames": N` and draw the file as a horizontal strip of N frames, each `size` wide, side by side. `fps` sets the speed (default 6). Anything that draws the id, such as a portrait, background, overlay, or click-spot art, then loops the frames. Add `"loop": false` to play the frames once and hold the last one, such as the Wolf dropping his gingerbread. A character mood that points at an animated id gives an animated portrait. An overlay entry with `"above_light": true` draws over the light mask, so it shows in the dark, such as eyes in a blackout.
 
 | Kind | Path | Size | Ids |
 | --- | --- | --- | --- |

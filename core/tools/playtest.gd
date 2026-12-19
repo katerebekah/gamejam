@@ -46,7 +46,7 @@ class Bot extends ScreenContract:
 		print("    %s%s" % ["" if speaker.is_empty() else speaker + ": ", text])
 		await get_tree().process_frame
 
-	func choose_action(labels: Array[String]) -> int:
+	func choose_action(labels: Array[String], _escape: int = -1) -> int:
 		await get_tree().process_frame
 		var actions := RoomLogic.available(room, state.flags, state.taken)
 		var index := -1
