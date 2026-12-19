@@ -389,10 +389,10 @@ Room id `archives`, room 9, just before the reference desk. Lamp, no candle cost
 | Look at the cart | | `saw_brake` | the brake is on |
 | Release the brake | `saw_brake` | `cart_unbraked` | the cart rolls |
 | Read the maintenance note (spot under the floor plan) | | `read_note` | bank 6's crank is seized; oil can on the cart |
-| Oil the seized crank (spot on the big right-hand crank) | `read_note` | `crank_oiled` | it grinds, then turns |
+| Oil the seized crank (spot on the crank under plate 6; the stacks carry plates 1–4 and 6–9 matching the floor plan, the cart is 5) | `read_note` | `crank_oiled` | it grinds, then turns |
 | Study the floor plan (minigame `slide_shelves`; cart `locked_until` `cart_unbraked`, bank 6 `locked_until` `crank_oiled`) | | on success `aisle_open` | clear a walkway to the door; both the cart and bank 6 must move, so the brake and the oil are needed |
 | Open the manuscript box | `aisle_open` | `opened_box` | the page |
-| Open the door (exit) | `opened_box` | `door_open` (exit flag) | light |
+| Try the door (exit, action `open_door`) | `opened_box` | `door_open` (exit flag) | light |
 | Try the door (repeatable) | forbids `aisle_open` | | a bank of shelving in the way |
 
 ### Room 4: Non-fiction
