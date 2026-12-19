@@ -40,6 +40,28 @@
       "text": "You flip the lever up. The cart rolls an inch and stops. It'll move now."
     },
     {
+      "id": "read_note",
+      "hotspot": [14, 80, 13, 14],
+      "label": "Read the maintenance note",
+      "sets": ["read_note"],
+      "text": [
+        "A card pinned under the floor plan, in a tidy hand:",
+        "\"BANK 6: crank seized. Oil before use. Can is on the return cart. Do NOT force.\"",
+        "On the plan, the banks are numbered."
+      ]
+    },
+    {
+      "id": "oil_crank",
+      "hotspot": [256, 66, 28, 30],
+      "label": "Oil the seized crank",
+      "requires": ["read_note"],
+      "sets": ["crank_oiled"],
+      "text": [
+        "You take the oil can from the cart and find the wheel stenciled 6. Its hub is brown with rust.",
+        "A few drops, a slow push. It grinds, then turns. Bank 6 will move now."
+      ]
+    },
+    {
       "id": "study_plan",
       "hotspot": [10, 30, 30, 48],
       "label": "Study the floor plan",
@@ -47,193 +69,24 @@
       "minigame": {
         "type": "slide_shelves",
         "settings": {
-          "grid": [
-            8,
-            6
-          ],
-          "walls": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              0
-            ],
-            [
-              2,
-              0
-            ],
-            [
-              3,
-              0
-            ],
-            [
-              4,
-              0
-            ],
-            [
-              6,
-              0
-            ],
-            [
-              7,
-              0
-            ],
-            [
-              0,
-              1
-            ],
-            [
-              2,
-              1
-            ],
-            [
-              7,
-              1
-            ],
-            [
-              7,
-              2
-            ],
-            [
-              0,
-              3
-            ],
-            [
-              2,
-              3
-            ],
-            [
-              7,
-              3
-            ],
-            [
-              0,
-              4
-            ],
-            [
-              2,
-              4
-            ],
-            [
-              7,
-              4
-            ],
-            [
-              0,
-              5
-            ],
-            [
-              2,
-              5
-            ],
-            [
-              3,
-              5
-            ],
-            [
-              4,
-              5
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              5
-            ],
-            [
-              7,
-              5
-            ]
-          ],
-          "start": [
-            0,
-            2
-          ],
-          "exit": [
-            5,
-            0
-          ],
+          "grid": [10, 6],
+          "walls": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [8, 0], [9, 0], [0, 1], [0, 2], [2, 2], [9, 2], [0, 3], [9, 3], [0, 4], [7, 4], [8, 4], [9, 5]],
+          "start": [0, 5],
+          "exit": [7, 0],
           "pieces": [
-            {
-              "id": "bank_a",
-              "kind": "shelf",
-              "cells": [
-                [
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2
-                ]
-              ],
-              "axis": "y"
-            },
-            {
-              "id": "bank_b",
-              "kind": "shelf",
-              "cells": [
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ]
-              ],
-              "axis": "x"
-            },
-            {
-              "id": "cart",
-              "kind": "cart",
-              "cells": [
-                [
-                  4,
-                  1
-                ]
-              ],
-              "axis": "y",
-              "locked_until": "cart_unbraked"
-            },
-            {
-              "id": "bank_c",
-              "kind": "shelf",
-              "cells": [
-                [
-                  4,
-                  3
-                ],
-                [
-                  5,
-                  3
-                ]
-              ],
-              "axis": "x"
-            },
-            {
-              "id": "bank_d",
-              "kind": "shelf",
-              "cells": [
-                [
-                  3,
-                  2
-                ],
-                [
-                  3,
-                  3
-                ]
-              ],
-              "axis": "y"
-            }
+            {"id": "bank_1", "kind": "shelf", "cells": [[1, 3], [1, 4], [1, 5]], "axis": "y"},
+            {"id": "bank_2", "kind": "shelf", "cells": [[3, 2], [3, 3], [3, 4]], "axis": "y"},
+            {"id": "bank_3", "kind": "shelf", "cells": [[4, 2], [5, 2]], "axis": "x"},
+            {"id": "bank_4", "kind": "shelf", "cells": [[6, 1], [6, 2], [6, 3]], "axis": "y"},
+            {"id": "cart", "kind": "cart", "cells": [[6, 4]], "axis": "x", "locked_until": "cart_unbraked"},
+            {"id": "bank_6", "kind": "shelf", "cells": [[7, 1], [8, 1], [9, 1]], "axis": "x", "locked_until": "crank_oiled"},
+            {"id": "bank_7", "kind": "shelf", "cells": [[6, 5], [7, 5]], "axis": "x"},
+            {"id": "bank_8", "kind": "shelf", "cells": [[3, 5], [4, 5]], "axis": "x"},
+            {"id": "bank_9", "kind": "shelf", "cells": [[5, 3], [5, 4]], "axis": "y"}
           ],
           "prompt": "Clear a walkway to the door.",
           "wrong_cost": 0,
-          "locked_line": "The cart won't budge. Its brake is on, and the lever is on the cart itself, by the entrance."
+          "locked_line": "It won't budge. Something holds it fast: a brake, or a seized crank."
         },
         "sets": ["aisle_open"],
         "text": [
