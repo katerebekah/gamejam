@@ -490,7 +490,7 @@ func _draw_board() -> void:
 					_chevron(mid + along * s * reach, along * s, Color(0.88, 0.92, 0.98))
 		b.draw_string(font, Vector2(box.position.x, mid.y + 3), str(i + 1), HORIZONTAL_ALIGNMENT_CENTER, box.size.x, 8, Color(1, 1, 1, 0.95))
 		if locked and p.kind == "cart":
-			_padlock(box.position + Vector2(box.size.x - 1, 2))
+			_padlock(box.position + Vector2(box.size.x - 1, 4))
 		if i == _selected:
 			b.draw_rect(box.grow(1), AMBER, false, 1.0)
 		elif i == _hover:
@@ -510,7 +510,17 @@ func _chevron(at: Vector2, d: Vector2, color: Color, size := 2.0) -> void:
 
 
 ## A red padlock: a shackle over a body with a keyhole.
+## Drawn in whole pixels with the shackle closed: both legs run into the body.
 func _padlock(at: Vector2) -> void:
-	_board.draw_arc(at + Vector2(0, -1.5), 2.2, PI, TAU, 8, LOCK, 1.2)
-	_board.draw_rect(Rect2(at + Vector2(-3, -1), Vector2(6, 5)), LOCK)
-	_board.draw_rect(Rect2(at + Vector2(-0.5, 0.5), Vector2(1, 2)), Color(0.2, 0.03, 0.02))
+	var o := at.floor()
+	var dark := Color(0.12, 0.02, 0.02)
+	# A dark outline so it reads on steel and on wood.
+	_board.draw_rect(Rect2(o + Vector2(-3, -5), Vector2(6, 3)), dark)
+	_board.draw_rect(Rect2(o + Vector2(-4, -2), Vector2(8, 7)), dark)
+	# Shackle: a top bar and two legs down into the body.
+	_board.draw_rect(Rect2(o + Vector2(-2, -4), Vector2(4, 1)), LOCK)
+	_board.draw_rect(Rect2(o + Vector2(-2, -4), Vector2(1, 3)), LOCK)
+	_board.draw_rect(Rect2(o + Vector2(1, -4), Vector2(1, 3)), LOCK)
+	# Body with a keyhole.
+	_board.draw_rect(Rect2(o + Vector2(-3, -1), Vector2(6, 5)), LOCK)
+	_board.draw_rect(Rect2(o + Vector2(-1, 0), Vector2(1, 2)), dark)
