@@ -14,19 +14,46 @@
       "minigame": {
         "type": "magnet_maze",
         "settings": {
-          "tray_art": "closet_maze_tray",
-          "glass_art": "closet_maze_glass",
+          "grid": [
+            "S........",
+            ".#.#.#..#",
+            "...#.####",
+            "###.....#",
+            "##..#####",
+            ".#...#..#",
+            ".###...#.",
+            "...#.....",
+            "......#.E"
+          ],
+          "snags": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "cell": 11,
+          "frame": 6,
           "ring_art": "closet_maze_ring",
           "key_art": "closet_maze_key",
           "magnet_art": "closet_magnet",
           "glint_art": "closet_glint",
-          "open_art": "closet_maze_drawer",
-          "sticky": [
-            [
-              2,
-              3
-            ]
-          ]
+          "open_art": "closet_maze_drawer"
         },
         "sets": [
           "has_key"
