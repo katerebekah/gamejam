@@ -904,6 +904,56 @@ def end_stamp():
 ENDING_EFFECTS = ["end_birdsong", "end_keys", "end_books_gather", "end_cover_open", "end_stamp"]
 
 
+# Archives floor plan (slide_shelves).
+
+def shelf_roll():
+	# A heavy shelving bank rolling one notch on its rail: a low rumble and a detent tick.
+	rumble = lowpass(highpass(voice("noise", 300, envelope(0.02, 0.12, 0.1), vol=0.8), 60), 400)
+	body = voice("square", slide(55, 48, 100), envelope(0.02, 0.12, 0.1), duty=0.5, vol=0.12)
+	tick = lowpass(voice("square", 900, envelope(0.0, 0.003, 0.02), duty=0.25, vol=0.25), 2000)
+	return normalize(mix((0, rumble), (0, lowpass(body, 300)), (0.2, tick)), -12)
+
+
+def shelf_clunk():
+	# The bank coming to rest: a deep, solid clunk with a faint rattle of its shelves.
+	thud = voice("sine", slide(100, 45, 100, 0.6), envelope(0.0, 0.04, 0.22))
+	knock = lowpass(voice("noise", 250, envelope(0.0, 0.02, 0.1), vol=0.7), 450)
+	rattle = [(0.03 + i * 0.035, ding(rng.uniform(900, 1300), 0.05, 0.15 - i * 0.03, ((1, 1.0), (2.4, 0.3)), "sine"))
+		for i in range(4)]
+	return normalize(mix((0, thud), (0, knock), *rattle), -8)
+
+
+def cart_roll():
+	# A small cart rolling one cell: light wheels on a hard floor.
+	roll = lowpass(highpass(voice("noise", 900, envelope(0.01, 0.08, 0.06), vol=0.6), 300), 1800)
+	clicks = [(i * 0.04, lowpass(voice("square", 1400, envelope(0.0, 0.002, 0.01), duty=0.2, vol=0.2), 2500)) for i in range(4)]
+	return normalize(mix((0, roll), *clicks), -14)
+
+
+def cart_squeak():
+	# The same roll with a squeaky caster.
+	squeak = lowpass(voice("square", vibrato(slide(1700, 2100, secs(0.12), 0.5), 0.03, 40),
+		envelope(0.01, 0.06, 0.05), duty=0.3, vol=0.35), 3500)
+	return normalize(mix((0, cart_roll()), (0.03, squeak)), -13)
+
+
+def piece_bump():
+	# A piece blocked by a wall or another piece: a soft, dull bump.
+	return normalize(lowpass(mix((0, voice("noise", 250, envelope(0.0, 0.015, 0.07), vol=0.8)),
+		(0, ding(180, 0.08, 0.5, ((1, 1.0), (2.1, 0.3)), "tri"))), 700), -12)
+
+
+def piece_rattle():
+	# A braked or seized piece shaking: a metallic rattle for about 0.4 s.
+	parts = [(i * 0.03 + rng.uniform(0, 0.008), ding(rng.uniform(1100, 1700), 0.06, 0.6 * (1 - i / 14),
+		((1, 1.0), (2.6, 0.4)), "sine")) for i in range(12)]
+	grind = lowpass(highpass(voice("noise", 1500, envelope(0.01, 0.25, 0.12), vol=0.15), 500), 2500)
+	return normalize(lowpass(mix((0, grind), *parts), 4000), -11)
+
+
+ARCHIVES_EFFECTS = ["shelf_roll", "shelf_clunk", "cart_roll", "cart_squeak", "piece_bump", "piece_rattle"]
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
@@ -929,7 +979,7 @@ EFFECTS = {
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
 	"wind_gust": wind_gust, "window_close": window_close,
-	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS + DEWEY_EFFECTS + ENDING_EFFECTS},
+	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS + DEWEY_EFFECTS + ENDING_EFFECTS + ARCHIVES_EFFECTS},
 }
 
 

@@ -236,7 +236,13 @@
     "end_keys": {"path": "res://audio/sfx/end_keys.wav", "note": "Ending: a key ring jingling, then a lock turning"},
     "end_books_gather": {"path": "res://audio/sfx/end_books_gather.wav", "note": "Ending: a small stack of books lifted and tapped square"},
     "end_cover_open": {"path": "res://audio/sfx/end_cover_open.wav", "note": "Ending: an old thin book's cover creaking open"},
-    "end_stamp": {"path": "res://audio/sfx/end_stamp.wav", "note": "Ending: one firm rubber-stamp thump (DUE 1926)"}
+    "end_stamp": {"path": "res://audio/sfx/end_stamp.wav", "note": "Ending: one firm rubber-stamp thump (DUE 1926)"},
+    "shelf_roll": {"path": "res://audio/sfx/shelf_roll.wav", "note": "Archives floor plan: a shelving bank rolling one notch (repeats per notch)"},
+    "shelf_clunk": {"path": "res://audio/sfx/shelf_clunk.wav", "note": "Archives floor plan: the bank coming to rest"},
+    "cart_roll": {"path": "res://audio/sfx/cart_roll.wav", "note": "Archives floor plan: a small cart rolling one cell (repeats per cell)"},
+    "cart_squeak": {"path": "res://audio/sfx/cart_squeak.wav", "note": "Archives floor plan: the cart roll with a squeaky caster"},
+    "piece_bump": {"path": "res://audio/sfx/piece_bump.wav", "note": "Archives floor plan: a piece blocked by a wall or another piece"},
+    "piece_rattle": {"path": "res://audio/sfx/piece_rattle.wav", "note": "Archives floor plan: a braked or seized piece rattling"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
