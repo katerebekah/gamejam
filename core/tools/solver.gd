@@ -78,6 +78,9 @@ static func _take(room: Dictionary, state: Dictionary, action: Dictionary) -> Di
 			for spot in action.minigame.settings.get("spots", []):
 				if spot.get("target", false):
 					RoomLogic.apply_flags(spot.get("sets", []), [], next.flags)
+				for choice in spot.get("choices", []):
+					if choice.get("target", false):
+						RoomLogic.apply_flags(choice.get("sets", []), [], next.flags)
 		else:
 			next.taken.erase(action.id)  # It stays in the menu, as after a failed try.
 	return next

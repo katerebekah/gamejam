@@ -30,6 +30,9 @@ class Bot extends ScreenContract:
 			for spot in node.settings.get("spots", []):
 				if spot.get("target", false):
 					node.set_flags.call_deferred(spot.get("sets", []))
+				for choice in spot.get("choices", []):
+					if choice.get("target", false):
+						node.set_flags.call_deferred(choice.get("sets", []))
 			node.finish.call_deferred(true))
 
 	func show_title(title: String) -> void:
