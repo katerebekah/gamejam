@@ -507,6 +507,7 @@ Each action:
 | `forbids` | `[]` | Flags that must all be unset for the action to show (closes it off) |
 | `sets` | `[]` | Flags set when taken |
 | `retires` | `[]` | Flags cleared when taken (after `sets`) |
+| `remember` | `[]` | Flags to set now and keep for the rest of the run: every later room starts with them set, so a room can call back to something the player did earlier (Office's newspaper reads the Computer Bank drawer). Name them so they can't clash with another room's flags, such as `run_opened_cb_drawer`. A restart keeps them |
 | `cost` | `1` | Candle units burned, only under candle pressure |
 | `repeatable` | `false` | Stays in the menu after it's taken (Try the door, Guess his name) |
 | `text` | `[]` | Text shown when taken |

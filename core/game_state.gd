@@ -24,6 +24,9 @@ var has_lamp := false
 ## Saved progress inside minigames, such as a half-solved board: key -> any value.
 ## The one field minigames may write. Cleared by new_game, kept through room restarts.
 var puzzles: Dictionary = {}
+## Flags remembered for the rest of the run (an action's `remember`): flag -> true.
+## Every later room starts with them set, so one room can call back to another.
+var memory: Dictionary = {}
 
 
 func new_game() -> void:
@@ -35,6 +38,7 @@ func new_game() -> void:
 	pages_found.clear()
 	has_lamp = false
 	puzzles.clear()
+	memory.clear()
 	light_phase = ""  # So set_light always announces "dark", even on the first run.
 	set_light("dark")
 
@@ -42,12 +46,19 @@ func new_game() -> void:
 ## Starts (or restarts) a room: clears its flags, refills the candle, sets its light.
 func enter_room(room: Dictionary) -> void:
 	room_id = room.id
-	flags.clear()
+	flags = memory.duplicate()
 	taken.clear()
 	Events.flags_changed.emit(flags.keys())
 	candle_max = room.candle
 	set_light(room.light)
 	set_candle(candle_max)
+
+
+## Sets flags now and keeps them for every later room this run.
+func remember(names: Array) -> void:
+	for f in names:
+		memory[f] = true
+	apply_flags(names, [])
 
 
 func has_flag(flag: String) -> bool:

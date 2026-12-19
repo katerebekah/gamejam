@@ -39,6 +39,7 @@ const ACTION_DEFAULTS := {
 	"forbids": [],
 	"sets": [],
 	"retires": [],
+	"remember": [],
 	"cost": 1,
 	"repeatable": false,
 	"text": [],

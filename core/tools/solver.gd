@@ -64,7 +64,7 @@ static func solve(room: Dictionary, max_states := 20000) -> Dictionary:
 static func _take(room: Dictionary, state: Dictionary, action: Dictionary) -> Dictionary:
 	var next := {"flags": state.flags.duplicate(), "taken": state.taken.duplicate(), "light": state.light}
 	next.taken[action.id] = true
-	RoomLogic.apply_flags(action.sets, action.retires, next.flags)
+	RoomLogic.apply_flags(action.sets + action.remember, action.retires, next.flags)
 	if not action.light.is_empty():
 		next.light = action.light
 	var pressure: bool = next.light == "candle" and room.candle > 0

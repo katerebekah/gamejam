@@ -78,6 +78,7 @@ func _take(action: Dictionary) -> void:
 	if not action.flash.is_empty():
 		_refresh_overlays(action.flash)
 	GameState.apply_flags(action.sets, action.retires)
+	GameState.remember(action.remember)
 	if action.flash.is_empty():
 		_refresh_overlays()
 	if not action.light.is_empty():

@@ -10,6 +10,8 @@ const Solver := preload("res://core/tools/solver.gd")
 const PHASES := ["dark", "candle", "lamp", "lit"]
 
 var problems: Array[String] = []
+## Flags some action remembers for the rest of the run: later rooms may use them.
+var remembered := {}
 
 
 func _initialize() -> void:
@@ -28,6 +30,10 @@ func _initialize() -> void:
 	for id in content.characters:
 		for mood in content.characters[id].portraits:
 			_check_asset(assets, content.characters[id].portraits[mood], "characters.json %s %s" % [id, mood])
+	for id in content.room_ids_on_disk():
+		for a in content.room(id).actions:
+			for f in a.remember:
+				remembered[f] = true
 	for id in content.room_ids_on_disk():
 		_check_room(content, assets, content.room(id))
 	problems.append_array(content.problems)
@@ -60,6 +66,7 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 	if room.candle_out == "dark":
 		set_somewhere["candle_out"] = true  # The game sets it when the candle runs out.
 	var ids := {}
+	set_somewhere.merge(remembered)
 	for a in room.actions:
 		for f in a.sets:
 			set_somewhere[f] = true
