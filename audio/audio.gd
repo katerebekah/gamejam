@@ -71,6 +71,12 @@ func play_sfx(id: String) -> void:
 	var stream: AudioStream = _sounds.get(id)
 	if stream == null:
 		return
+	# The same sound fired again while it still plays restarts instead of
+	# stacking, so rapid repeats never pile up over the dialogue.
+	for playing in _sfx:
+		if playing.playing and playing.stream == stream:
+			playing.play()
+			return
 	var p := _sfx[_next_sfx]
 	_next_sfx = (_next_sfx + 1) % _sfx.size()
 	p.stream = stream

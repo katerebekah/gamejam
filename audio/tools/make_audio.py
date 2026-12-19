@@ -601,6 +601,96 @@ def lid_spring():
 	return normalize(mix((0, knock), (0.03, boing), *rattle), -12)
 
 
+# Children's section: Follow the Crumbs spots.
+
+def chest_creak():
+	# A wooden toy-chest hinge creaking as the lid rises.
+	n = secs(0.5)
+	freq = slide(180, 260, n, 0.7) * (1 + 0.3 * (np.sin(2 * np.pi * 26 * np.arange(n) / SR) > 0.2))
+	creak = lowpass(voice("square", freq, envelope(0.05, 0.3, 0.15), duty=0.15, vol=0.5), 1400)
+	return normalize(creak, -11)
+
+
+def duck_squeak():
+	# A rubber duck squeezed (squeak up) and released (squeak down), with a short echo.
+	def squeak(f0, f1, dur):
+		return lowpass(voice("square", vibrato(slide(f0, f1, secs(dur), 0.6), 0.03, 30), envelope(0.01, dur * 0.6, dur * 0.4 - 0.01),
+			duty=0.35, vol=1.0), 3500)
+	dry = mix((0, squeak(900, 1500, 0.16)), (0.2, squeak(1400, 800, 0.14)))
+	return normalize(mix((0, dry), (0.12, dry * 0.35), (0.24, dry * 0.12)), -9)
+
+
+def sawdust_patter():
+	# A soft, dry patter of sawdust falling from the bear.
+	parts = [(rng.uniform(0, 0.35) ** 1.2, lowpass(voice("noise", 2500, envelope(0.0, 0.003, 0.015),
+		vol=rng.uniform(0.3, 0.8)), 3500)) for _ in range(22)]
+	return normalize(mix(*parts), -15)
+
+
+def curtain_swish():
+	# The puppet-theater curtains swishing apart.
+	swish = lowpass(highpass(voice("noise", slide(700, 1500, 100, 0.6), envelope(0.08, 0.1, 0.18), vol=0.6), 300), 2500)
+	return normalize(swish, -12)
+
+
+def puppet_clack(freq):
+	# A wooden puppet clacking on its string.
+	return normalize(mix((0, lowpass(ding(freq, 0.08, 1.0, ((1, 1.0), (2.4, 0.35)), "tri"), 2500)),
+		(0.045, lowpass(ding(freq * 1.12, 0.06, 0.5, ((1, 1.0), (2.4, 0.3)), "tri"), 2500))), -11)
+
+
+def puppet_clack_wolf():
+	return puppet_clack(330)
+
+
+def puppet_clack_red():
+	return puppet_clack(880)
+
+
+def puppet_clack_grandma():
+	return puppet_clack(560)
+
+
+def gingerbread_plink():
+	# A crumb of gingerbread landing: one tiny plink.
+	return normalize(ding(2400, 0.12, 1.0, ((1, 1.0), (2.7, 0.2)), "sine"), -15)
+
+
+def beanbag_whump():
+	# Sinking into the beanbag: a soft whump, then beads trickling and settling.
+	whump = lowpass(voice("noise", 200, envelope(0.02, 0.06, 0.25), vol=1.0), 350)
+	body = voice("sine", slide(90, 50, 100), envelope(0.01, 0.05, 0.2), vol=0.5)
+	beads = [(0.15 + rng.uniform(0, 0.6) ** 1.5, lowpass(voice("noise", 3000, envelope(0.0, 0.002, 0.01),
+		vol=rng.uniform(0.15, 0.4)), 3000)) for _ in range(40)]
+	return normalize(mix((0, whump), (0, body), *beads), -9)
+
+
+def beanbag_settle():
+	# A small rustle of beads settling around you.
+	beads = [(rng.uniform(0, 0.4) ** 1.3, lowpass(voice("noise", 3000, envelope(0.0, 0.002, 0.01),
+		vol=rng.uniform(0.2, 0.5)), 3000)) for _ in range(18)]
+	return normalize(mix(*beads), -16)
+
+
+def rug_scrape():
+	# A heavy rug corner dragged and folded back.
+	scrape = lowpass(highpass(voice("noise", 900, envelope(0.05, 0.2, 0.12), vol=0.7), 200), 1400)
+	flop = lowpass(voice("noise", 250, envelope(0.0, 0.02, 0.08), vol=0.5), 500)
+	return normalize(mix((0, scrape), (0.33, flop)), -11)
+
+
+def lens_glint():
+	# The magnifying glass catching the light: two bright notes.
+	glint = lambda m: ding(hz(m), 0.3, 0.6, ((1, 1.0), (2, 0.2)), "sine")
+	return normalize(mix((0, glint(88)), (0.09, glint(95))), -14)
+
+
+CRUMBS_EFFECTS = [
+	"chest_creak", "duck_squeak", "sawdust_patter", "curtain_swish", "puppet_clack_wolf", "puppet_clack_red",
+	"puppet_clack_grandma", "gingerbread_plink", "beanbag_whump", "beanbag_settle", "rug_scrape", "lens_glint",
+]
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
@@ -626,7 +716,7 @@ EFFECTS = {
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
 	"wind_gust": wind_gust, "window_close": window_close,
-	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS},
+	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS},
 }
 
 

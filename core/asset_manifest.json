@@ -187,7 +187,19 @@
     "page_unfold": {"path": "res://audio/sfx/page_unfold.wav", "note": "Magnet maze: the folded page lifted out"},
     "specimen_tick": {"path": "res://audio/sfx/specimen_tick.wav", "note": "Whitmore sorting puzzle: a specimen settling into a tray or rack hole"},
     "lid_latch": {"path": "res://audio/sfx/lid_latch.wav", "note": "Whitmore sorting puzzle: the glass lid closing and latching on the right arrangement"},
-    "lid_spring": {"path": "res://audio/sfx/lid_spring.wav", "note": "Whitmore sorting puzzle: the lid springing back open on a wrong arrangement"}
+    "lid_spring": {"path": "res://audio/sfx/lid_spring.wav", "note": "Whitmore sorting puzzle: the lid springing back open on a wrong arrangement"},
+    "chest_creak": {"path": "res://audio/sfx/chest_creak.wav", "note": "Follow the Crumbs: the toy-chest hinge creaking open"},
+    "duck_squeak": {"path": "res://audio/sfx/duck_squeak.wav", "note": "Follow the Crumbs: the rubber duck squeezed and released, with a short echo"},
+    "sawdust_patter": {"path": "res://audio/sfx/sawdust_patter.wav", "note": "Follow the Crumbs: sawdust falling from the teddy bear"},
+    "curtain_swish": {"path": "res://audio/sfx/curtain_swish.wav", "note": "Follow the Crumbs: the puppet-theater curtains parting"},
+    "puppet_clack_wolf": {"path": "res://audio/sfx/puppet_clack_wolf.wav", "note": "Follow the Crumbs: the Wolf puppet's string (low clack)"},
+    "puppet_clack_red": {"path": "res://audio/sfx/puppet_clack_red.wav", "note": "Follow the Crumbs: Red Riding Hood's string (high clack)"},
+    "puppet_clack_grandma": {"path": "res://audio/sfx/puppet_clack_grandma.wav", "note": "Follow the Crumbs: Grandmother's string (middle clack)"},
+    "gingerbread_plink": {"path": "res://audio/sfx/gingerbread_plink.wav", "note": "Follow the Crumbs: gingerbread falling from the Wolf's mouth"},
+    "beanbag_whump": {"path": "res://audio/sfx/beanbag_whump.wav", "note": "Follow the Crumbs: sinking into the beanbag, beads settling"},
+    "beanbag_settle": {"path": "res://audio/sfx/beanbag_settle.wav", "note": "Follow the Crumbs: the beanbag's repeat visit, a small rustle"},
+    "rug_scrape": {"path": "res://audio/sfx/rug_scrape.wav", "note": "Follow the Crumbs: the rug corner folding back"},
+    "lens_glint": {"path": "res://audio/sfx/lens_glint.wav", "note": "Follow the Crumbs: Nancy's lens glinting as the footprints appear"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
