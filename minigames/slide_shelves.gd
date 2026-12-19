@@ -1,16 +1,20 @@
 extends Minigame
-## Slide shelves: a top-down plan of compact shelving on rails. Press a bank or
-## the cart and drag it along its track: it moves one notch, with a clunk, each
-## time the pointer passes a notch, stops at anything in its way, and snaps on
-## release. By keyboard: pick a piece with Tab, its number, or an arrow, then
-## move it with the arrows. A locked piece shows locked_line instead of moving.
-## Walls and other pieces block it. When open floor joins `start` to `exit`,
-## light traces the walkway back to the entrance and the minigame succeeds.
+## Slide shelves: a top-down plan of compact shelving and a cart. Each shelf
+## shows its number and chevrons for its one axis; a cart with axis "xy" shows
+## wheels and four-way arrows and rolls one cell any way into free floor. Press
+## a piece and drag it: it moves one notch each time the pointer passes a notch
+## and stops at anything in its way. Selecting a piece outlines it in amber and
+## puts gold arrows on the cells it can move into right now; clicking an arrow
+## moves it there. By keyboard: pick a piece with Tab, its number, or an arrow,
+## then move it with the arrows. A locked piece wears a red padlock; trying to
+## move it rattles it and shows locked_line. A piece blocked by walls or other
+## pieces only bumps softly. When open floor joins `start` to `exit`, light
+## traces the walkway back to the entrance and the minigame succeeds.
 ## Undo and Reset; no move limit and no wrong moves.
 ## Settings: grid [w, h], walls [[x, y], ...], start [x, y], exit [x, y],
-## pieces [{id, kind: "shelf" or "cart", cells: [[x, y], ...], axis: "x" or "y",
-## locked_until: a flag that must be set before it moves}], prompt,
-## locked_line (shown when a locked piece is picked), wrong_cost (unused).
+## pieces [{id, kind: "shelf" or "cart", cells: [[x, y], ...], axis: "x", "y"
+## or "xy", locked_until: a flag that must be set before it moves}], prompt,
+## locked_line (shown when a locked piece is picked or pushed), wrong_cost (unused).
 
 const CELL := 14.0
 const BOARD_TOP := 16.0
@@ -19,6 +23,9 @@ const FLOOR := Color(0.16, 0.15, 0.14)
 const WALL := Color(0.05, 0.05, 0.06)
 const STEEL := Color(0.45, 0.5, 0.56)
 const CART := Color(0.55, 0.36, 0.2)
+const GOLD := Color(1.0, 0.8, 0.42)
+const LOCK := Color(0.85, 0.15, 0.12)
+const DIRS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
 var _w := 8
 var _h := 6
@@ -43,6 +50,13 @@ var _drag_offset := Vector2i.ZERO
 var _drag_before: Array = []
 var _trace: Array[Vector2i] = []
 var _tracing := false
+var _drag_moved := false
+var _drag_bumped := false
+## A piece shaking in place: rattling when locked, a soft bump when blocked.
+var _shake_i := -1
+var _shake_t := 0.0
+var _shake_dir := Vector2.ZERO
+var _rattle := false
 
 
 func begin() -> void:
@@ -110,8 +124,14 @@ func _locked(i: int) -> bool:
 	return not flag.is_empty() and not GameState.has_flag(flag)
 
 
+## Whether the piece's axis lets it go `dir` at all.
+func _allows(i: int, dir: Vector2i) -> bool:
+	var axis: String = _pieces[i].axis
+	return axis == "xy" or (dir.x != 0) == (axis == "x")
+
+
 func _can_move(i: int, dir: Vector2i) -> bool:
-	if _locked(i) or (dir.x != 0) != (_pieces[i].axis == "x"):
+	if _locked(i) or not _allows(i, dir):
 		return false
 	var blocked := _occupied(i)
 	for c in _cells_at(i, _offsets[i] + dir):
@@ -120,18 +140,83 @@ func _can_move(i: int, dir: Vector2i) -> bool:
 	return true
 
 
-## Moves a piece one cell. Returns false when it can't go that way.
+## Moves a piece one cell. Returns false when it can't go that way: a locked
+## piece rattles and says why, a blocked one bumps.
 func move(i: int, dir: Vector2i) -> bool:
-	if _tracing or is_done() or not _can_move(i, dir):
+	if _tracing or is_done():
+		return false
+	if _locked(i):
+		_rattle_locked(i, dir)
+		return false
+	if not _can_move(i, dir):
+		_bump(i, dir)
 		return false
 	_history.append(_offsets.duplicate())
 	_offsets[i] += dir
-	Audio.play_sfx("lock_click")  # The heavy clunk of a bank settling.
+	_roll_sound(i)
+	_settle_sound(i)
 	_refresh()
 	var path := _walkway()
 	if not path.is_empty():
 		_celebrate(path)
 	return true
+
+
+## The sound of one notch: a heavy roll for a shelf, light wheels for a cart
+## with now and then a squeaky caster.
+func _roll_sound(i: int) -> void:
+	if _pieces[i].kind == "cart":
+		Audio.play_sfx("cart_squeak" if randi() % 4 == 0 else "cart_roll")
+	else:
+		Audio.play_sfx("shelf_roll")
+
+
+## A shelf comes to rest with a clunk; a cart just stops.
+func _settle_sound(i: int) -> void:
+	if _pieces[i].kind != "cart":
+		Audio.play_sfx("shelf_clunk")
+
+
+func _shake(i: int, dir: Vector2i, rattle: bool) -> void:
+	_shake_i = i
+	_shake_t = 0.4 if rattle else 0.18
+	_shake_dir = Vector2(dir) if dir != Vector2i.ZERO else Vector2.RIGHT
+	_rattle = rattle
+
+
+func _bump(i: int, dir: Vector2i) -> void:
+	Audio.play_sfx("piece_bump")
+	_shake(i, dir, false)
+
+
+func _rattle_locked(i: int, dir: Vector2i) -> void:
+	Audio.play_sfx("piece_rattle")
+	_shake(i, dir, true)
+	_say(settings.get("locked_line", "The brake is on."))
+
+
+func _process(delta: float) -> void:
+	if _shake_t > 0.0:
+		_shake_t = maxf(0.0, _shake_t - delta)
+		_board.queue_redraw()
+
+
+## The cells the selected piece can move into right now, each with its
+## direction: one past its leading edge.
+func _arrows() -> Dictionary:
+	var out := {}
+	if _selected < 0 or _tracing or _locked(_selected):
+		return out
+	var cells := _cells_of(_selected)
+	for d in DIRS:
+		if not _can_move(_selected, d):
+			continue
+		var lead: Vector2i = cells[0]
+		for c in cells:
+			if c.x * d.x + c.y * d.y > lead.x * d.x + lead.y * d.y:
+				lead = c
+		out[lead + d] = d
+	return out
 
 
 func _move_selected(dir: Vector2i) -> void:
@@ -160,7 +245,7 @@ func _select(i: int) -> void:
 	_selected = i
 	_refresh()
 	if _locked(i):
-		_say(settings.get("locked_line", "The brake is on."))
+		_rattle_locked(i, Vector2i.ZERO)
 
 
 ## Shows a line; the plan ignores input meanwhile, so the screen can advance it.
@@ -180,7 +265,8 @@ func _say(text: String) -> void:
 func _refresh() -> void:
 	var text := ""
 	if _selected >= 0:
-		text = "Won't budge." if _locked(_selected) else ("Drag it left or right." if _pieces[_selected].axis == "x" else "Drag it up or down.")
+		var axis: String = _pieces[_selected].axis
+		text = "Locked." if _locked(_selected) else ("Rolls any way." if axis == "xy" else ("Slides left or right." if axis == "x" else "Slides up or down."))
 	_status.text = text
 	_status.visible = not text.is_empty()
 	_board.queue_redraw()
@@ -223,8 +309,12 @@ func _celebrate(path: Array[Vector2i]) -> void:
 	finish(true)
 
 
+func _cell_at(pos: Vector2) -> Vector2i:
+	return Vector2i((pos / CELL).floor())
+
+
 func _piece_at(pos: Vector2) -> int:
-	var c := Vector2i((pos / CELL).floor())
+	var c := _cell_at(pos)
 	for i in _pieces.size():
 		if c in _cells_of(i):
 			return i
@@ -238,9 +328,10 @@ func _board_input(event: InputEvent) -> void:
 		if _drag >= 0:
 			_drag_to(event.position)
 		var over := _piece_at(event.position)
+		var cursor := CURSOR_POINTING_HAND if _arrows().has(_cell_at(event.position)) else (CURSOR_DRAG if over >= 0 else CURSOR_ARROW)
+		_board.mouse_default_cursor_shape = cursor
 		if over != _hover:
 			_hover = over
-			_board.mouse_default_cursor_shape = CURSOR_DRAG if over >= 0 else CURSOR_ARROW
 			_board.queue_redraw()
 		return
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
@@ -248,6 +339,10 @@ func _board_input(event: InputEvent) -> void:
 	_board.accept_event()
 	if not event.pressed:
 		_end_drag()
+		return
+	var arrows := _arrows()
+	if arrows.has(_cell_at(event.position)):
+		move(_selected, arrows[_cell_at(event.position)])
 		return
 	var i := _piece_at(event.position)
 	if i < 0:
@@ -258,32 +353,58 @@ func _board_input(event: InputEvent) -> void:
 		_drag_from = event.position
 		_drag_offset = _offsets[i]
 		_drag_before = _offsets.duplicate()
+		_drag_moved = false
+		_drag_bumped = false
 
 
-## Moves the dragged piece a notch at a time toward the pointer, stopping at
-## the first thing in its way.
+## Moves the dragged piece a notch at a time toward the pointer, along its axis
+## (a cart along either, the farther one first), stopping at the first thing in
+## its way with one soft bump.
 func _drag_to(pos: Vector2) -> void:
-	var axis_x: bool = _pieces[_drag].axis == "x"
-	var along := (pos - _drag_from).x if axis_x else (pos - _drag_from).y
-	var want := roundi(along / CELL)
-	var now := (_offsets[_drag] - _drag_offset).x if axis_x else (_offsets[_drag] - _drag_offset).y
-	while now != want and not _tracing:
-		var dir := (Vector2i.RIGHT if axis_x else Vector2i.DOWN) * signi(want - now)
-		if not _can_move(_drag, dir):
+	var axis: String = _pieces[_drag].axis
+	var want := Vector2i(((pos - _drag_from) / CELL).round())
+	if axis == "x":
+		want.y = 0
+	elif axis == "y":
+		want.x = 0
+	while not _tracing and _drag >= 0:
+		var left := want - (_offsets[_drag] - _drag_offset)
+		if left == Vector2i.ZERO:
+			return
+		var steps: Array[Vector2i] = []
+		var dx := Vector2i(signi(left.x), 0)
+		var dy := Vector2i(0, signi(left.y))
+		if absi(left.x) >= absi(left.y):
+			steps = [dx, dy]
+		else:
+			steps = [dy, dx]
+		var dir := Vector2i.ZERO
+		for d in steps:
+			if d != Vector2i.ZERO and _can_move(_drag, d):
+				dir = d
+				break
+		if dir == Vector2i.ZERO:
+			if not _drag_bumped:
+				_drag_bumped = true
+				_bump(_drag, steps[0])
 			return
 		if _offsets == _drag_before:
 			_history.append(_drag_before.duplicate())
 		_offsets[_drag] += dir
-		now += signi(want - now)
-		Audio.play_sfx("lock_click")  # The heavy clunk of a bank settling.
+		_drag_moved = true
+		_drag_bumped = false
+		_roll_sound(_drag)
 		_refresh()
 		var path := _walkway()
 		if not path.is_empty():
+			_settle_sound(_drag)
 			_drag = -1
 			_celebrate(path)
 
 
 func _end_drag() -> void:
+	if _drag >= 0 and _drag_moved:
+		_settle_sound(_drag)
 	_drag = -1
 	_refresh()
 
@@ -329,18 +450,13 @@ func _draw_board() -> void:
 			b.draw_rect(_rect(c), WALL if _walls.has(c) else FLOOR)
 			if not _walls.has(c):
 				b.draw_rect(_rect(c), Color(1, 1, 1, 0.04), false)
-	# Rails: each piece's track across every cell it could ever cover.
-	for i in _pieces.size():
-		var p: Dictionary = _pieces[i]
-		for c in p.cells:
-			var line := Rect2(Vector2(0, (c.y + _offsets[i].y) * CELL + CELL / 2 - 1), Vector2(_w * CELL, 2)) if p.axis == "x" else Rect2(Vector2((c.x + _offsets[i].x) * CELL + CELL / 2 - 1, 0), Vector2(2, _h * CELL))
-			b.draw_rect(line, Color(0.5, 0.45, 0.35, 0.35))
 	for c in _trace:
 		b.draw_rect(_rect(c), Color(AMBER, 0.55))
 	# The entrance and the door, with light under it.
 	b.draw_rect(_rect(_start).grow(-3), Color(0.35, 0.7, 0.45, 0.8), false)
 	b.draw_rect(Rect2(_rect(_exit).position + Vector2(1, 1), Vector2(CELL - 2, CELL - 3)), Color(0.42, 0.26, 0.14))
 	b.draw_rect(Rect2(_rect(_exit).position + Vector2(1, CELL - 3), Vector2(CELL - 2, 2)), AMBER)
+	var font := get_theme_default_font()
 	for i in _pieces.size():
 		var p: Dictionary = _pieces[i]
 		var cells := _cells_of(i)
@@ -348,24 +464,53 @@ func _draw_board() -> void:
 		for c in cells:
 			box = box.merge(_rect(c))
 		box = box.grow(-1)
+		if i == _shake_i and _shake_t > 0.0:
+			var amp := 1.5 if _rattle else 1.0
+			box.position += _shake_dir * roundf(sin(_shake_t * (60.0 if _rattle else 35.0)) * amp)
+		var mid := box.get_center()
+		var locked := _locked(i)
 		if p.kind == "cart":
-			b.draw_rect(box.grow(-2), CART)
-			b.draw_rect(Rect2(box.position + Vector2(3, 4), Vector2(box.size.x - 6, 1)), Color(0.75, 0.55, 0.3))
-			for w in [Vector2(2, 1), Vector2(box.size.x - 3, 1), Vector2(2, box.size.y - 2), Vector2(box.size.x - 3, box.size.y - 2)]:
-				b.draw_circle(box.position + w, 1.5, Color(0.1, 0.1, 0.1))
-			if _locked(i):
-				b.draw_rect(Rect2(box.get_center() - Vector2(2, 2), Vector2(4, 4)), Color(0.85, 0.15, 0.12))
+			b.draw_rect(box.grow(-1), CART)
+			b.draw_rect(box.grow(-1), Color(0.8, 0.58, 0.34), false)
+			for w in [Vector2(1, 1), Vector2(box.size.x - 2, 1), Vector2(1, box.size.y - 2), Vector2(box.size.x - 2, box.size.y - 2)]:
+				b.draw_circle(box.position + w, 1.6, Color(0.08, 0.08, 0.08))
+			if p.axis == "xy" and not locked:
+				var arrow := Color(1.0, 0.9, 0.6)
+				for d in DIRS:
+					_chevron(mid + Vector2(d) * 5.0, Vector2(d), arrow)
 		else:
 			b.draw_rect(box, STEEL)
-			var long := box.size.x > box.size.y
-			for k in range(3, int(box.size.x if long else box.size.y) - 2, 4):
-				if long:
-					b.draw_line(box.position + Vector2(k, 2), box.position + Vector2(k, box.size.y - 2), Color(0.3, 0.33, 0.38))
-				else:
-					b.draw_line(box.position + Vector2(2, k), box.position + Vector2(box.size.x - 2, k), Color(0.3, 0.33, 0.38))
 			b.draw_rect(box, Color(0.25, 0.27, 0.3), false)
+			var along := Vector2.RIGHT if p.axis == "x" else Vector2.DOWN
+			var reach := (box.size.x if p.axis == "x" else box.size.y) / 2.0 - 3.0
+			for s in [-1.0, 1.0]:
+				if locked and s > 0:
+					_padlock(mid + along * reach)  # In place of one chevron.
+				else:
+					_chevron(mid + along * s * reach, along * s, Color(0.88, 0.92, 0.98))
+		b.draw_string(font, Vector2(box.position.x, mid.y + 3), str(i + 1), HORIZONTAL_ALIGNMENT_CENTER, box.size.x, 8, Color(1, 1, 1, 0.95))
+		if locked and p.kind == "cart":
+			_padlock(box.position + Vector2(box.size.x - 1, 2))
 		if i == _selected:
-			b.draw_rect(box.grow(1), AMBER, false)
+			b.draw_rect(box.grow(1), AMBER, false, 1.0)
 		elif i == _hover:
 			b.draw_rect(box.grow(1), Color(AMBER, 0.45), false)
-		b.draw_string(get_theme_default_font(), box.position + Vector2(1, 7), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.8))
+	# Gold arrows on the cells the selected piece can move into now.
+	var arrows := _arrows()
+	for c in arrows:
+		var r := _rect(c).grow(-2)
+		b.draw_rect(r, Color(GOLD, 0.9))
+		_chevron(r.get_center(), Vector2(arrows[c]), Color(0.16, 0.1, 0.04), 3.0)
+
+
+## A small solid arrowhead at `at` pointing along `d`.
+func _chevron(at: Vector2, d: Vector2, color: Color, size := 2.0) -> void:
+	var side := Vector2(-d.y, d.x)
+	_board.draw_colored_polygon(PackedVector2Array([at + d * size, at - d * size * 0.5 + side * size, at - d * size * 0.5 - side * size]), color)
+
+
+## A red padlock: a shackle over a body with a keyhole.
+func _padlock(at: Vector2) -> void:
+	_board.draw_arc(at + Vector2(0, -1.5), 2.2, PI, TAU, 8, LOCK, 1.2)
+	_board.draw_rect(Rect2(at + Vector2(-3, -1), Vector2(6, 5)), LOCK)
+	_board.draw_rect(Rect2(at + Vector2(-0.5, 0.5), Vector2(1, 2)), Color(0.2, 0.03, 0.02))
