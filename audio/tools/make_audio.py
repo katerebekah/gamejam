@@ -954,6 +954,94 @@ def piece_rattle():
 ARCHIVES_EFFECTS = ["shelf_roll", "shelf_clunk", "cart_roll", "cart_squeak", "piece_bump", "piece_rattle"]
 
 
+# Librarian's Office discoveries.
+
+def stamp_kachunk():
+	# A wooden-handled rubber stamp: KA (pressed down) then CHUNK (springing back up).
+	ka = mix((0, lowpass(voice("noise", 300, envelope(0.0, 0.015, 0.07, punch=0.6)), 500)),
+		(0, voice("sine", slide(160, 90, 100), envelope(0.0, 0.02, 0.06), vol=0.6)))
+	chunk = mix((0, lowpass(voice("square", slide(500, 320, 100), envelope(0.0, 0.006, 0.05), duty=0.3, vol=0.45), 1500)),
+		(0, lowpass(ding(280, 0.08, 0.5, ((1, 1.0), (2.2, 0.3)), "tri"), 1200)))
+	return normalize(mix((0, ka), (0.13, chunk)), -7)
+
+
+def cloth_rustle():
+	# A soft cardigan rustle.
+	parts = [(off, lowpass(highpass(voice("noise", 1200, envelope(dur * 0.4, dur * 0.2, dur * 0.4), vol=v), 300), 1800))
+		for off, dur, v in [(0.0, 0.18, 0.7), (0.14, 0.22, 1.0), (0.32, 0.16, 0.5)]]
+	return normalize(mix(*parts), -15)
+
+
+def glasses_unfold():
+	# Reading glasses: two small hinge clicks as the arms unfold, and a faint chain tinkle.
+	click = lambda f: lowpass(voice("square", f, envelope(0.0, 0.003, 0.015), duty=0.2, vol=0.5), 3500)
+	tinkle = [(0.08 + i * 0.05, ding(rng.uniform(4200, 5200), 0.1, 0.25 - i * 0.04, ((1, 1.0), (2.6, 0.3)), "sine"))
+		for i in range(5)]
+	return normalize(mix((0, click(1800)), (0.16, click(2000)), *tinkle), -15)
+
+
+def wood_knock():
+	# A tiny, polite knock on a mouse-sized door: three small taps.
+	tap = lambda v: lowpass(ding(900, 0.05, v, ((1, 1.0), (2.3, 0.3)), "tri"), 2500)
+	return normalize(mix((0, tap(1.0)), (0.12, tap(0.85)), (0.24, tap(0.9))), -14)
+
+
+def wrapper_crinkle():
+	# A sweet wrapper crinkling: a cluster of crisp, bright crackles.
+	parts = [(rng.uniform(0, 0.4) ** 1.2, highpass(lowpass(voice("noise", 6000, envelope(0.0, 0.003, rng.uniform(0.01, 0.03)),
+		vol=rng.uniform(0.3, 1.0)), 7000), 2500)) for _ in range(30)]
+	return normalize(mix(*parts), -16)
+
+
+def mouse_scurry():
+	# Tiny feet scurrying away, without a squeak.
+	parts = [(i * 0.03 + rng.uniform(0, 0.008), highpass(voice("noise", 5000, envelope(0.0, 0.002, 0.01),
+		vol=0.6 * (1 - i / 22)), 2500)) for i in range(20)]
+	return normalize(mix(*parts), -15)
+
+
+def leaf_rustle():
+	# A houseplant's leaves brushing together: soft and papery.
+	parts = [(off, highpass(lowpass(voice("noise", 2500, envelope(0.03, 0.05, 0.1), vol=v), 4000), 900))
+		for off, v in [(0.0, 0.6), (0.08, 1.0), (0.2, 0.7), (0.3, 0.4)]]
+	return normalize(mix(*parts), -15)
+
+
+def water_trickle():
+	# A small watering can: a thin trickle with droplets, about a second.
+	n = secs(1.0)
+	stream = lowpass(highpass(osc("noise", 3000, n), 800), 2500) * np.pad(envelope(0.08, 0.7, 0.22), (0, n))[:n] * 0.3
+	drops = [(rng.uniform(0.05, 0.95), ding(rng.uniform(900, 1700), 0.06, rng.uniform(0.2, 0.5), ((1, 1.0),), "sine"))
+		for _ in range(14)]
+	return normalize(lowpass(mix((0, stream), *drops), 4000), -14)
+
+
+def bloom_flourish():
+	# A flower opening: a quick ascending chiptune run ending on a bright sparkle.
+	notes = [69, 72, 76, 81, 84, 88]
+	parts = [(i * 0.09, voice("square", hz(m), envelope(0.003, 0.06, 0.1), duty=0.25, vol=0.5)) for i, m in enumerate(notes)]
+	parts.append((0.55, ding(hz(93), 0.45, 0.4, ((1, 1.0), (2, 0.2)), "sine")))
+	return normalize(lowpass(mix(*parts), 5000), -12)
+
+
+def music_box_wave():
+	# A faint music-box take on the office version's opening bars (its key and tempo).
+	style = VERSIONS["office"]
+	eighth = 60 / style["bpm"] / 2
+	parts, pos = [], 0.0
+	for name, length in MELODY[0] + MELODY[1][:1]:
+		m = midi(name) + 12 + style["key"]
+		parts.append((pos * eighth, ding(hz(m), 0.5, 0.5, ((1, 1.0), (3, 0.15), (5.4, 0.05)), "sine")))
+		pos += length
+	for k, m in enumerate(chord_notes(0, 4)):
+		parts.append((k * 0.06, ding(hz(m + style["key"]), 1.2, 0.15, ((1, 1.0), (3, 0.1)), "sine")))
+	return normalize(lowpass(mix(*parts), 5000), -16)
+
+
+OFFICE_EFFECTS = ["stamp_kachunk", "cloth_rustle", "glasses_unfold", "wood_knock", "wrapper_crinkle", "mouse_scurry",
+	"leaf_rustle", "water_trickle", "bloom_flourish", "music_box_wave"]
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
@@ -979,7 +1067,7 @@ EFFECTS = {
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
 	"wind_gust": wind_gust, "window_close": window_close,
-	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS + DEWEY_EFFECTS + ENDING_EFFECTS + ARCHIVES_EFFECTS},
+	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS + DEWEY_EFFECTS + ENDING_EFFECTS + ARCHIVES_EFFECTS + OFFICE_EFFECTS},
 }
 
 
