@@ -375,7 +375,9 @@ Room id `archives`. Lamp, no candle cost. Temporary story text. Page 6.
 | Turn the nearest crank (flavor) | | `tried_crank` | one notch, clunk; the floor plan would show which banks to move |
 | Look at the cart | | `saw_brake` | the brake is on |
 | Release the brake | `saw_brake` | `cart_unbraked` | the cart rolls |
-| Study the floor plan (minigame `slide_shelves`, cart `locked_until` `cart_unbraked`) | | on success `aisle_open` | clear a walkway to the door; the cart must move, so the brake is needed |
+| Read the maintenance note (spot under the floor plan) | | `read_note` | bank 6's crank is seized; oil can on the cart |
+| Oil the seized crank (spot on the big right-hand crank) | `read_note` | `crank_oiled` | it grinds, then turns |
+| Study the floor plan (minigame `slide_shelves`; cart `locked_until` `cart_unbraked`, bank 6 `locked_until` `crank_oiled`) | | on success `aisle_open` | clear a walkway to the door; both the cart and bank 6 must move, so the brake and the oil are needed |
 | Open the manuscript box | `aisle_open` | `opened_box` | the page |
 | Open the door (exit) | `opened_box` | `door_open` (exit flag) | light |
 | Try the door (repeatable) | forbids `aisle_open` | | a bank of shelving in the way |
