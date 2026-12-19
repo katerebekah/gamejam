@@ -740,10 +740,37 @@ def clips_rummage():
 	return normalize(lowpass(mix(*parts), 4500), -15)
 
 
+def magnet_pull():
+	# The magnet straining at the stuck ring: a jittery metal rattle for about
+	# 0.36 s (the on-screen shudder), then a small clink as it pulls free.
+	n = secs(0.36)
+	jitter = (np.sin(2 * np.pi * 38 * np.arange(n) / SR) > 0.3) * np.linspace(0.5, 1, n)
+	rattle = highpass(lowpass(osc("noise", 2500, n), 3500), 1000) * jitter * 0.25
+	strain = lowpass(voice("square", slide(90, 140, n, 0.7), envelope(0.04, 0.26, 0.06), duty=0.3, vol=0.15), 500)
+	free = ding(2300, 0.2, 0.7, ((1, 1.0), (2.7, 0.3)), "sine")
+	return normalize(lowpass(mix((0, rattle), (0, strain), (0.36, free)), 4500), -14)
+
+
+def tray_tilt():
+	# The wooden tray tipping in its frame: a short, low creak.
+	n = secs(0.22)
+	freq = slide(150, 110, n) * (1 + 0.25 * (np.sin(2 * np.pi * 34 * np.arange(n) / SR) > 0))
+	return normalize(lowpass(voice("square", freq, envelope(0.02, 0.12, 0.08), duty=0.15, vol=0.5), 1000), -15)
+
+
+def ring_roll():
+	# The steel ring and key sliding along a groove, front-loaded so a short
+	# 1-cell slide still reads, with a natural tail for 4 cells.
+	glide = lowpass(highpass(voice("noise", 1500, envelope(0.01, 0.2, 0.3), vol=0.5), 500), 2200)
+	jingle = [(off, ding(rng.uniform(2600, 3400), 0.08, v, ((1, 1.0), (2.6, 0.3)), "sine"))
+		for off, v in [(0.02, 0.3), (0.14, 0.2), (0.27, 0.12)]]
+	return normalize(lowpass(mix((0, glide), *jingle), 4000), -15)
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
-	"ring_slide", "ring_stop", "ring_detach", "key_slide", "false_bottom", "page_unfold", "clips_rummage",
+	"ring_slide", "ring_stop", "ring_detach", "key_slide", "false_bottom", "page_unfold", "clips_rummage", "magnet_pull", "tray_tilt", "ring_roll",
 	"specimen_tick", "lid_latch", "lid_spring",
 ]
 
