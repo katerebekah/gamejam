@@ -17,14 +17,32 @@
     "background": "bg_steps_dawn",
     "light": "lit",
     "text": [
-      "You step through the doors and into daylight.",
-      "Cold stone beneath you. Pink dawn. The rain has stopped.",
-      "You're sitting on the front steps of the public library. Your library. A stack of returns beside you.",
-      "You must have fallen asleep waiting out the rain.",
-      "Keys jingle behind you.",
+      {
+        "text": "You step through the doors and into daylight.",
+        "art": "end_doors"
+      },
+      {
+        "text": "Cold stone beneath you. Pink dawn. The rain has stopped.",
+        "art": "end_rain_stops",
+        "sfx": "end_birdsong"
+      },
+      {
+        "text": "You're sitting on the front steps of the public library. Your library. A stack of returns beside you.",
+        "art": "end_asleep"
+      },
+      {
+        "text": "You must have fallen asleep waiting out the rain.",
+        "art": "end_wake"
+      },
+      {
+        "text": "Keys jingle behind you.",
+        "art": "end_keys",
+        "sfx": "end_keys"
+      },
       {
         "speaker": "librarian",
-        "text": "Long night?"
+        "text": "Long night?",
+        "art": "end_unlock"
       },
       {
         "speaker": "librarian",
@@ -32,11 +50,29 @@
         "text": "The book slot's right there, dear."
       },
       "You know that face. You're sure of it.",
-      "You gather your books. At the bottom of the stack is a thin, old volume you don't remember borrowing.",
-      "The Book of Lamps.",
-      "Inside the cover is a borrowing card. A single name, in unmistakably familiar handwriting.",
-      "Yours.",
-      "DUE 1926"
+      {
+        "text": "You gather your books. At the bottom of the stack is a thin, old volume you don't remember borrowing.",
+        "art": "end_gather",
+        "sfx": "end_books_gather"
+      },
+      {
+        "text": "The Book of Lamps.",
+        "art": "end_book"
+      },
+      {
+        "text": "Inside the cover is a borrowing card. A single name, in unmistakably familiar handwriting.",
+        "art": "end_card",
+        "sfx": "end_cover_open"
+      },
+      {
+        "text": "Yours.",
+        "art": "end_card_close"
+      },
+      {
+        "text": "DUE 1926",
+        "art": "end_stamp",
+        "sfx": "end_stamp"
+      }
     ]
   }
 }
