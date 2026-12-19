@@ -98,7 +98,6 @@
     "page_3": {"path": "res://assets/art/pages/page_3.png", "size": [128, 96], "note": "Woodcut: the lamps dimming, pages hidden among stories"},
     "page_4": {"path": "res://assets/art/pages/page_4.png", "size": [128, 96], "note": "Woodcut: the last lamp out, the doors locked"},
     "page_overdue": {"path": "res://assets/art/pages/page_overdue.png", "size": [128, 96], "note": "Woodcut: a century of overdue notices"},
-    "page_lamplighters": {"path": "res://assets/art/pages/page_lamplighters.png", "size": [128, 96], "note": "Woodcut: the characters who tried to light the lamps"},
     "page_fiction": {"path": "res://assets/art/pages/page_fiction.png", "size": [128, 96], "note": "Woodcut: open storybooks losing their stars under dimming lamps (page 6, fiction)"},
     "page_purpose": {"path": "res://assets/art/pages/page_purpose.png", "size": [128, 96], "note": "Woodcut: what a library is for"},
     "page_gallery": {"path": "res://assets/art/pages/page_gallery.png", "size": [128, 96], "note": "Woodcut: the Librarian hanging the remembered pictures: moon on still water, a dark wood, a lit cottage"},
