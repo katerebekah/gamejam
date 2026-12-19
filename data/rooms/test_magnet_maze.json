@@ -13,7 +13,21 @@
       "cost": 0,
       "minigame": {
         "type": "magnet_maze",
-        "settings": {},
+        "settings": {
+          "tray_art": "closet_maze_tray",
+          "glass_art": "closet_maze_glass",
+          "ring_art": "closet_maze_ring",
+          "key_art": "closet_maze_key",
+          "magnet_art": "closet_magnet",
+          "glint_art": "closet_glint",
+          "open_art": "closet_maze_drawer",
+          "sticky": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
         "sets": [
           "has_key"
         ],
