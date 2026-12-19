@@ -380,7 +380,7 @@ Room id `gallery`. Lamp, no candle cost. Temporary story text. Page 5.
 
 ### Archives
 
-Room id `archives`. Lamp, no candle cost. Temporary story text. Page 6.
+Room id `archives`, room 9, just before the reference desk. Lamp, no candle cost. Page 9 (art `page_3`, her shelving pages): the manuscript box by the door holds it.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
