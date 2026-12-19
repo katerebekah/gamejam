@@ -314,7 +314,7 @@ Nancy Drew is the room's guide. Her book lies open from the start, and she speak
 | Follow the crumbs (minigame `light_search`, a dead end's first visit costs 1) | `met_gretel` | on success `heard_name` | five spots with follow-ups: toy chest (duck, bear's sawdust), puppet theater (three strings; the Wolf drops gingerbread), beanbag (another line on revisit), rug (sock, then footprints under Nancy's lens); the low book shelf offers the misplaced guide or Look beneath the shelf, which alone ends the search: hear him sing his name; Nancy: go see if he's still waiting |
 | Guess his name (minigame `name_guess`, wrong moves cost 1, `wrong_mood` gloat, `right_mood` furious) | `met_rumpel` | on success `has_key` | he flings the key; Nancy: a little key for a little door |
 | Unlock the door | `has_key` | `door_unlocked`, `lamp_offered`; sound `door_unlock` | the candle goes out on its own line; Aladdin's book lights the room and he offers his lamp (speaker `aladdin`) |
-| Take the lamp (exit) | `lamp_offered` | `took_lamp` (exit flag); `lamp`: true; light becomes `lamp` | yours to keep; page 3 inside (room `page` is 3) |
+| Take the lamp (exit; hover shape `mask_childrens_lamp`) | `lamp_offered` | `took_lamp` (exit flag); `lamp`: true; light becomes `lamp` | yours to keep; page 3 inside (room `page` is 3) |
 | Try the door (repeatable) | forbids `door_unlocked`, `has_key` | | locked |
 
 ### Room 4: Conference room

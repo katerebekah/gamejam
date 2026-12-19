@@ -341,7 +341,8 @@
     },
     {
       "id": "take_lamp",
-      "hotspot": [293, 103, 26, 16],
+      "hotspot": [293, 103, 26, 17],
+      "hotspot_mask": "mask_childrens_lamp",
       "label": "Take the lamp",
       "requires": ["lamp_offered"],
       "sets": ["took_lamp"],
