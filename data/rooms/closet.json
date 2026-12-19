@@ -92,7 +92,8 @@
       "minigame": {
         "type": "strike_match",
         "settings": {
-          "glint": [134, 66],
+          "glint": [134, 66], "striker": [87, 88, 54, 8],
+          "tray_art": "closet_matchbox_tray", "tray_closed": [38, 5], "tray_open": [2, 5], "match_spots": [[3, 17], [5, 12], [4, 7]],
           "box_art": "closet_matchbox", "match_art": "closet_match", "spent_art": "closet_match_spent",
           "flame_art": "closet_match_flame", "candle_art": "closet_wick_candle", "glint_art": "closet_glint"
         },
@@ -122,7 +123,7 @@
                 "A brass key hangs from a steel ring inside. No latch. Just a narrow slot at the far end."
               ],
               "lines_unless": {"found_magnet": "The ring gives a little twitch, as if something in the heap of paper clips below were calling it."}},
-            {"name": "the large box", "rect": [58, 50, 34, 29], "sfx": "box_open", "text": "A big cardboard box. Rubber bands, and a dead flashlight.", "lines_unless": {"found_maze": "Something on the lid of the small box glints back at you."}, "choices": [{"label": "Try the switch", "sets": ["large_box_open"], "sfx": "flashlight_click", "flash": "ov_closet_flashlight", "text": "You thumb the flashlight's switch. A weak beam flickers across the small box, then dies."}]},
+            {"name": "the large box", "rect": [58, 50, 34, 29], "sfx": "box_open", "text": "A big cardboard box. Rubber bands, and a dead flashlight.", "lines_unless": {"found_maze": "Something on the lid of the small box glints back at you."}, "choices": [{"label": "Try the flashlight", "sets": ["large_box_open"], "sfx": "flashlight_click", "flash": "ov_closet_flashlight", "text": "You thumb the flashlight's switch. A weak beam flickers across the small box, then dies."}]},
             {"name": "the medium box", "rect": [93, 55, 28, 24], "text": "A shoebox full of pencil stubs. Nothing else."},
             {"name": "the card catalog", "rect": [182, 14, 64, 29], "sfx": "cabinet_open", "leave": "Close the cabinet",
               "text": "A wooden cabinet of little drawers, each with a faded label in a brass frame.",
@@ -181,7 +182,8 @@
       "minigame": {
         "type": "strike_match",
         "settings": {
-          "glint": [134, 66],
+          "glint": [134, 66], "striker": [87, 88, 54, 8],
+          "tray_art": "closet_matchbox_tray", "tray_closed": [38, 5], "tray_open": [2, 5], "match_spots": [[3, 17], [5, 12], [4, 7]],
           "box_art": "closet_matchbox", "match_art": "closet_match", "spent_art": "closet_match_spent",
           "flame_art": "closet_match_flame", "candle_art": "closet_wick_candle", "glint_art": "closet_glint"
         },
