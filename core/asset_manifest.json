@@ -335,6 +335,10 @@
     "closet_maze_key": {"path": "res://assets/art/closet/closet_maze_key.png", "size": [14, 8], "note": "magnet_maze: the brass key pointing left, bow at the right (hangs from the ring)"},
     "closet_magnet": {"path": "res://assets/art/closet/closet_magnet.png", "size": [16, 32], "note": "magnet_maze: the magnetic tool, steel tip at the bottom center (8, 31)"},
     "closet_maze_drawer": {"path": "res://assets/art/closet/closet_maze_drawer.png", "size": [112, 112], "note": "magnet_maze: the false bottom open below the tray, folded page inside; lines up with closet_maze_tray"},
+    "closet_maze_tray9": {"path": "res://assets/art/closet/closet_maze_tray9.png", "size": [111, 111], "note": "magnet_maze: the closet's harder 9x9 tray, cells of 11 px inside a 6 px frame, grooves 7 px wide cut to the grid, exit slot through the right frame on the bottom row; no snags painted in"},
+    "closet_maze_glass9": {"path": "res://assets/art/closet/closet_maze_glass9.png", "size": [111, 111], "note": "magnet_maze: glass sheen over the 9x9 tray, kept off the grooves"},
+    "closet_maze_drawer9": {"path": "res://assets/art/closet/closet_maze_drawer9.png", "size": [111, 111], "note": "magnet_maze: the false bottom open below the 9x9 tray, folded page inside"},
+    "closet_maze_snag": {"path": "res://assets/art/closet/closet_maze_snag.png", "size": [11, 11], "note": "magnet_maze: one snag, a splintered gouge in the groove floor, dark pit with pale splinters; drawn centred on each snag cell"},
     "closet_folded_page": {"path": "res://assets/art/closet/closet_folded_page.png", "size": [20, 14], "note": "magnet_maze: the folded first page"}
   },
   "akari": {

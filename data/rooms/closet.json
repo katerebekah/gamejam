@@ -145,7 +145,7 @@
                 {"label": "Squeeze the trigger", "sfx": "spray_mist", "flash": "ov_closet_mist",
                   "text": "A puff of fine mist sparkles amber in the candle beam, then it's gone."}
               ]},
-            {"name": "the paper clips", "rect": [190, 97, 46, 13], "target": true, "sets": ["found_magnet"], "flash": "ov_closet_magnet", "sfx": "clips_rummage", "text": ["You dig into the heap. The clips won't come apart: they've clumped around something hard.", "A slender tool with a metal tip, bristling with clips. A magnet."], "lines_unless": {"found_maze": "Up on the shelf, something in the small box gives a faint tick."}, "choices": [{"label": "Lift them with the magnet", "sfx": "clips_snap", "text": "You lower the magnet. A dangling chain of clips lifts with it, swaying in the light."}]}
+            {"name": "the paper clips", "rect": [190, 97, 46, 13], "target": true, "sets": ["found_magnet"], "flash": "ov_closet_magnet", "sfx": "clips_rummage", "text": ["You dig into the heap. The clips won't come apart: they've clumped around something hard.", "A slender tool with a metal tip, bristling with clips. A magnet."], "lines_unless": {"found_maze": "Up on the shelf, something in the small box gives a faint tick."}, "choices": [{"label": "Lift clips with the magnet", "sfx": "clips_snap", "text": "You lower the magnet. A dangling chain of clips lifts with it, swaying in the light."}]}
           ]
         },
         "text": "The magnet and the maze. Now to get the key out."
@@ -153,7 +153,7 @@
     },
     {
       "id": "guide_key",
-      "label": "Guide the key",
+      "label": "Investigate the maze",
       "requires": ["found_maze", "found_magnet"],
       "forbids": ["candle_out", "has_key"],
       "cost": 0,
@@ -161,8 +161,11 @@
       "minigame": {
         "type": "magnet_maze",
         "settings": {
-          "tray_art": "closet_maze_tray", "glass_art": "closet_maze_glass", "ring_art": "closet_maze_ring", "key_art": "closet_maze_key",
-          "magnet_art": "closet_magnet", "glint_art": "closet_glint", "open_art": "closet_maze_drawer"
+          "grid": ["S........", ".#.#.#..#", "...#.####", "###.....#", "##..#####", ".#...#..#", ".###...#.", "...#.....", "......#.E"],
+          "snags": [[0, 1], [2, 8], [4, 0], [7, 3], [7, 7]],
+          "cell": 11, "frame": 6,
+          "tray_art": "closet_maze_tray9", "glass_art": "closet_maze_glass9", "ring_art": "closet_maze_ring", "key_art": "closet_maze_key",
+          "magnet_art": "closet_magnet", "glint_art": "closet_glint", "open_art": "closet_maze_drawer9", "snag_art": "closet_maze_snag"
         },
         "sets": ["has_key"],
         "text": [
