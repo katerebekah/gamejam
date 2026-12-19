@@ -340,7 +340,25 @@
       "forbids": [
         "gerald_watered"
       ],
+      "sets": [
+        "felt_soil"
+      ],
       "text": "Dry as dust."
+    },
+    {
+      "id": "look_can",
+      "hotspot": [
+        33,
+        76,
+        17,
+        12
+      ],
+      "label": "Look at the watering can",
+      "forbids": [
+        "felt_soil"
+      ],
+      "repeatable": true,
+      "text": "A little tin watering can, half full. Better check whether Gerald needs it first."
     },
     {
       "id": "water_gerald",
@@ -351,6 +369,9 @@
         12
       ],
       "label": "Water the plant",
+      "requires": [
+        "felt_soil"
+      ],
       "forbids": [
         "gerald_watered"
       ],
