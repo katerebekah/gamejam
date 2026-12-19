@@ -9,7 +9,9 @@
 ##   stuck: Array of paths (action ids) that reach a state the exit can no longer be reached from,
 ##   states: number of states explored,
 ## }
-static func solve(room: Dictionary, max_states := 20000) -> Dictionary:
+static func solve(full_room: Dictionary, max_states := 20000) -> Dictionary:
+	var room := full_room.duplicate()
+	room.actions = _relevant(full_room)
 	var start := {"flags": {}, "taken": {}, "light": room.light}
 	var start_key := _key(start)
 	var states := {start_key: start}
@@ -86,6 +88,48 @@ static func _take(room: Dictionary, state: Dictionary, action: Dictionary) -> Di
 		else:
 			next.taken.erase(action.id)  # It stays in the menu, as after a failed try.
 	return next
+
+
+## The actions that can matter to reaching the exit or getting stuck: those
+## that change a flag the exit depends on (directly or through other such
+## actions' requires and forbids), or the light. Optional side
+## actions, such as examining things, touch none of these, so leaving them out
+## changes no answer and keeps their flags from multiplying the states.
+static func _relevant(room: Dictionary) -> Array:
+	var flags := {room.exit_flag: true}
+	var keep := {}
+	var changed := true
+	while changed:
+		changed = false
+		for a in room.actions:
+			if keep.has(a.id):
+				continue
+			# Candle cost alone never matters: an extra action only adds burn.
+			if a.light.is_empty() and not _changes(a).any(func(f): return flags.has(f)):
+				continue
+			keep[a.id] = true
+			changed = true
+			for f in a.requires + a.forbids:
+				flags[f] = true
+			if a.minigame != null:
+				var needs: String = str(a.minigame.settings.get("answer_requires", ""))
+				if not needs.is_empty():
+					flags[needs] = true
+	return room.actions.filter(func(a): return keep.has(a.id))
+
+
+## Every flag an action can set or clear, the way _take applies them.
+static func _changes(a: Dictionary) -> Array:
+	var out: Array = a.sets + a.retires + a.remember
+	if a.minigame != null:
+		out += a.minigame.sets + a.minigame.retires
+		for spot in a.minigame.settings.get("spots", []):
+			if spot.get("target", false):
+				out += spot.get("sets", [])
+			for choice in spot.get("choices", []):
+				if choice.get("target", false):
+					out += choice.get("sets", [])
+	return out
 
 
 static func _key(state: Dictionary) -> String:
