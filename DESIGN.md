@@ -181,18 +181,19 @@ The order in `data/game.json` is the supply closet, computer bank, children's se
 
 | Room | Mechanic | Bonus page |
 | --- | --- | --- |
-| Conference room | Wall of clues: the Librarian's corkboard of a century of overdue notices. Find the notices that share a detail to get the door code. | The notices she sent year after year |
-| Fiction | Character dialogue, with harder logic. Characters give conflicting clues, and you work out who to trust. | The characters who tried to light the lamps their own way |
-| Non-fiction | Real authors speak from their own books, and facts from their books form the lock combination. | What a library is for |
+| Conference room (room 8) | Wall of clues: the Librarian's corkboard of a century of overdue notices. Find the notices that share a detail to get the door code. | Page 8: a hundred unanswered notices |
+| Fiction (room 6) | Character dialogue, with harder logic. Characters give clues of different reliability toward one word. | Page 6: the stars disappear from the stories |
+| Non-fiction (room 4) | Real authors speak from their own books, and facts from their books form the lock combination. | Page 4: a library is not a vault |
 
 **7. Reference desk (core finale).** Light: lamp. Opens: "A ceiling too high for your lamp to find. A long desk. A bell." Goal: ring the bell, and the Librarian appears in person for the first time. You recognize her voice from the computer bank. The last page (page 10) is lying on the desk. She has lost the story and asks you to help her tell it. Minigame (correct the story): she retells each page with one wrong detail. You say "That's not right" and choose the correct detail from three options. A wrong pick costs nothing; she just says "Hm, no..." and goes on. Exit: the story is whole, so the lights come up, the doors open and you walk out into the waking scene. The retelling only opens once you've rung the bell and read the last page, so the player has the whole story fresh before she gets it wrong.
 
 | Page | She says | Correct detail |
 | --- | --- | --- |
-| 1 | Its pages held *music* | light |
-| 2 | One morning the book was *stolen* | lent, one evening |
-| 3 | The lamps went out *all at once* | dimmed a little every year |
-| 4 | The doors locked *to keep thieves out* | to keep the stories from leaving |
+| 1 | One sunny morning, a visitor *stole* the book | borrowed it one rainy evening |
+| 2 | Every lamp went out *at once* | grew a little dimmer each year |
+| 3 | She *locked the pages away in her desk* | entrusted them to the other stories |
+| 4 | The doors locked *to keep thieves out* | to keep the stories from wandering into the dark |
+| 5 | "What was it I said?" | I'll leave a light on for you. |
 
 ### Characters
 
