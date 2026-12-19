@@ -322,7 +322,8 @@
     "office_mini_speck": {"path": "res://assets/art/office/office_mini_speck.png", "size": [104, 37], "note": "A gold speck in a miniature pigeonhole (spot [126, 43, 104, 37] in office_mini)"}
   },
   "closet": {
-    "closet_matchbox": {"path": "res://assets/art/closet/closet_matchbox.png", "size": [96, 40], "note": "strike_match: a matchbox, tray slid out with three match heads; striker strip at [39, 29, 54, 8] inside the image"},
+    "closet_matchbox": {"path": "res://assets/art/closet/closet_matchbox.png", "size": [96, 40], "note": "strike_match: the matchbox sleeve, drawn over the tray; open end at the left (x 38), striker strip at [39, 28, 54, 8] inside the image"},
+    "closet_matchbox_tray": {"path": "res://assets/art/closet/closet_matchbox_tray.png", "size": [56, 32], "note": "strike_match: the matchbox's drawer tray, empty, drawn under the sleeve; floor x 2-53, y 7-21"},
     "closet_match": {"path": "res://assets/art/closet/closet_match.png", "size": [32, 5], "note": "strike_match: one loose match, head at the right"},
     "closet_match_spent": {"path": "res://assets/art/closet/closet_match_spent.png", "size": [32, 5], "note": "strike_match: a burnt match"},
     "closet_match_flame": {"path": "res://assets/art/closet/closet_match_flame.png", "size": [10, 14], "frames": 3, "fps": 8, "note": "strike_match: the match flame, its base at the bottom center (animated strip)"},
