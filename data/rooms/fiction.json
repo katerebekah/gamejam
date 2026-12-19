@@ -172,7 +172,6 @@
       "id": "use_lock",
       "retires": ["at_dracula"],
       "hotspot": [286, 59, 26, 14],
-      "requires": ["met_holmes", "met_jo", "met_anne", "met_silver"],
       "label": "Turn the dials",
       "forbids": ["lamp_down", "on_ladder"],
       "text": "Five brass dials, each stamped with the alphabet.",
@@ -185,7 +184,7 @@
           "prompt": "Five letters.",
           "wrong_cost": 0,
           "wrong_lines": [
-            "The dials stick. Five dials, and some of the words you've heard only fill four of them.",
+            "The dials stick. Five dials want five letters, and a four-letter word leaves one turning loose.",
             "Nothing. Set the clues side by side. Which ones agree?",
             "The lock stays shut. A first letter, a second letter, a rhyme, a last letter, and a word that means nearly the same."
           ]
@@ -194,7 +193,7 @@
         "sfx": "dial_lock",
         "text": [
           "F. L. A. M. E. The last dial clicks into place, and the lock falls open.",
-          {"speaker": "holmes", "text": "Elementary. Though I confess the March girl did most of the work."},
+          {"speaker": "holmes", "text": "Elementary. Five letters, and every one of them in its place."},
           "Tucked into the lock's housing is a folded page."
         ]
       }
