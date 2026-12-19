@@ -254,6 +254,8 @@ Everything is found by touch until the candle is lit, and every action stays a m
 
 Opening: "You wake in the dark": no memory, no light.
 
+Menu order is the room file's action order: Try the door (with the key) first, then Investigate the maze (once both finds are made, until the key is out), then Search by candlelight, then Call out; in the dark, Feel the floor, Call out, Stand up.
+
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Feel the floor | | `found_bucket` | a bucket |
@@ -263,9 +265,9 @@ Opening: "You wake in the dark": no memory, no light.
 | Feel the walls | `standing` | `found_shelf`, `found_door` | a locked door, a shelf |
 | Search the shelf | `found_shelf` | `has_candle` | the candle bundle |
 | Light the candle (minigame `strike_match`, cost 0) | `has_candle`, `has_match` | on success `candle_lit`; its first success line turns the light to `candle` | strike the match, carry the flame to the wick; Back keeps everything |
-| Search by candlelight (minigame `light_search`, repeatable, cost 0, dead ends 1) | `candle_lit`; forbids `candle_out` | small box spot `found_maze`, paper-clip spot `found_magnet` (the magnet is buried in the heap), each set as found | either order; the large box is a dead end with a flashlight and rubber bands; follow-ups: Lift clips with the magnet (clips), Squeeze the trigger (`ov_closet_mist`), Try the flashlight (`ov_closet_flashlight`, sets `large_box_open`), Fan the papers, three catalog drawers and Close the cabinet. Stays in the menu after both finds |
+| Search by candlelight (minigame `light_search`, repeatable, cost 0, dead ends 1) | `candle_lit`; forbids `candle_out` | small box spot `found_maze` (the close-up `closet_maze_closeup` of the maze in its box while its lines show), paper-clip spot `found_magnet` (the magnet is buried in the heap), each set as found | either order; the large box is a dead end with a flashlight and rubber bands; follow-ups: Shake the maze (small box; `closet_maze_shake` plays once with a screen shake and `piece_rattle`, the key stays caught, and the last line points at a tool that could draw the ring from outside the glass, worded by `found_magnet`), Lift clips with the magnet (clips), Squeeze the trigger (`ov_closet_mist`), Try the flashlight (`ov_closet_flashlight`, sets `large_box_open`), Fan the papers, three catalog drawers and Close the cabinet. Stays in the menu after both finds |
 | Investigate the maze (action `guide_key`, minigame `magnet_maze`, cost 0) | `found_maze`, `found_magnet`; forbids `candle_out`, `has_key` | on success `has_key` | the harder 9×9 tilting tray (`cell` 11, `frame` 6, art `closet_maze_tray9`, `closet_maze_glass9`, `closet_maze_drawer9`, `closet_maze_snag`): free the ring with the magnet, then tilt it to the slot past five visible snags, 13 tilts on the shortest route, wedging in the snags at (4, 0) and (7, 7); the false bottom gives the folded page (`page_unfold`) |
-| Tip the bucket over (cost 0) | `has_match`, `candle_lit`; forbids `candle_out`, `bucket_tipped` | `bucket_tipped` | "HOLLOWAY METALWORKS · NOT A STEP." (`ov_closet_bucket_tipped`) |
+| Tip the bucket over (cost 0) | `has_match`, `candle_lit`; forbids `candle_out`, `bucket_tipped` | `bucket_tipped` | the pail lies on its side on the floor (`ov_closet_bucket_tipped`); the plate line shows the close-up `closet_bucket_plate`: "HOLLOWAY METALWORKS · NOT A STEP." |
 | Set the bucket upright (cost 0) | `bucket_tipped` | retires `bucket_tipped` | back on its bottom |
 | Count the candles (cost 0) | `candle_lit`; forbids `candle_out` | | four more, another bundle behind them |
 | Light another candle (minigame `strike_match`, repeatable, cost 0) | `candle_out` | refills the candle; on success retires `candle_out` and its first success line turns the light to `candle` | strike a fresh match each time; the room stays dark until the wick catches, and Back leaves it dark with this row still offered |

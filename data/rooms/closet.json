@@ -23,6 +23,92 @@
   "page": 1,
   "actions": [
     {
+      "id": "unlock_door",
+      "flash": "ov_closet_door_open",
+      "label": "Try the door",
+      "requires": ["has_key"],
+      "sets": ["door_open"],
+      "sfx": "lock_click",
+      "text": [
+        {"text": "You fit the little key to the lock. It turns with a heavy click. The door sighs open onto more dark.", "light_at": [290, 70]},
+        "Before you go, you unfold the paper. Old handwriting, careful and small."
+      ]
+    },
+    {
+      "id": "guide_key",
+      "label": "Investigate the maze",
+      "requires": ["found_maze", "found_magnet"],
+      "forbids": ["candle_out", "has_key"],
+      "cost": 0,
+      "text": "You lift the glass maze in both hands, the magnet ready. Somewhere inside, the key ring is stuck fast.",
+      "minigame": {
+        "type": "magnet_maze",
+        "settings": {
+          "grid": ["S........", ".#.#.#..#", "...#.####", "###.....#", "##..#####", ".#...#..#", ".###...#.", "...#.....", "......#.E"],
+          "snags": [[0, 1], [2, 8], [4, 0], [7, 3], [7, 7]],
+          "cell": 11, "frame": 6,
+          "tray_art": "closet_maze_tray9", "glass_art": "closet_maze_glass9", "ring_art": "closet_maze_ring", "key_art": "closet_maze_key",
+          "magnet_art": "closet_magnet", "glint_art": "closet_glint", "open_art": "closet_maze_drawer9", "snag_art": "closet_maze_snag"
+        },
+        "sets": ["has_key"],
+        "text": [
+          "The key slides out through the slot and drops into your palm.",
+          {"text": "Under the tray, a false bottom clicks open. Inside lies a sheet of paper, folded small. You take it with the key.", "sfx": "page_unfold"}
+        ]
+      }
+    },
+    {
+      "id": "search_for_key",
+      "label": "Search by candlelight",
+      "requires": ["candle_lit"],
+      "forbids": ["candle_out"],
+      "repeatable": true,
+      "cost": 0,
+      "text": "You raise the candle and sweep its light along the shelves.",
+      "minigame": {
+        "type": "light_search",
+        "settings": {
+          "wrong_cost": 1,
+          "spots": [
+            {"name": "the small box", "rect": [122, 61, 25, 18], "target": true, "sets": ["found_maze"], "sfx": "box_open", "flash": "closet_maze_closeup",
+              "text": [
+                "You lift the cardboard lid. On a scrap of felt sits a glass-covered wooden maze, a brass key caught inside.",
+                "No lid, no latch. The only way out is the narrow slot at the far end."
+              ],
+              "lines_unless": {"found_magnet": "The ring gives a little twitch, as if something in the heap of paper clips below were calling it."},
+              "choices": [{"label": "Shake the maze", "flash": "closet_maze_shake", "sfx": "piece_rattle",
+                "text": [{"text": "You give the maze a hard shake. The key jumps and rattles against the glass, then drops back into the same groove.", "shake": true}],
+                "lines_unless": {"found_magnet": "It's caught fast. Shaking won't free it. Something would have to draw that steel ring along from outside the glass."},
+                "lines_if": {"found_magnet": "It's caught fast. Shaking won't free it. But the tool from the clip heap dragged a whole chain of steel clips after it."}}]},
+            {"name": "the large box", "rect": [58, 50, 34, 29], "sfx": "box_open", "text": "A big cardboard box. Rubber bands, and a dead flashlight.", "lines_unless": {"found_maze": "Something on the lid of the small box glints back at you."}, "choices": [{"label": "Try the flashlight", "sets": ["large_box_open"], "sfx": "flashlight_click", "flash": "ov_closet_flashlight", "text": "You thumb the flashlight's switch. A weak beam flickers across the small box, then dies."}]},
+            {"name": "the medium box", "rect": [93, 55, 28, 24], "text": "A shoebox full of pencil stubs. Nothing else."},
+            {"name": "the card catalog", "rect": [182, 14, 64, 29], "sfx": "cabinet_open", "leave": "Close the cabinet",
+              "text": "A wooden cabinet of little drawers, each with a faded label in a brass frame.",
+              "choices": [
+                {"label": "Open ECHOES", "sfx": "drawer_slide", "text": "One yellowed card: \"ECHOES. See ECHOES.\""},
+                {"label": "Open LOST PROPERTY", "sfx": "drawer_slide", "text": "One yellowed card: \"LOST PROPERTY. Drawer missing.\""},
+                {"label": "Open SILENCE", "sfx": "drawer_slide", "text": "One yellowed card: \"SILENCE. Please return in the condition received.\""}
+              ]},
+            {"name": "the stack of papers", "rect": [186, 52, 53, 27], "text": "Folders and loose papers, soft with damp.",
+              "choices": [
+                {"label": "Fan the papers", "sfx": "papers_fan",
+                  "text": [
+                    "An old order form. A receipt for twelve buckets.",
+                    "And a note in pencil, underlined twice: \"Who keeps standing on the buckets?\""
+                  ]}
+              ]},
+            {"name": "the bottles", "rect": [77, 85, 60, 26], "text": "Two spray bottles and a jug. They slosh. Just cleaner.",
+              "choices": [
+                {"label": "Squeeze the trigger", "sfx": "spray_mist", "flash": "ov_closet_mist",
+                  "text": "A puff of fine mist sparkles amber in the candle beam, then it's gone."}
+              ]},
+            {"name": "the paper clips", "rect": [190, 97, 46, 13], "target": true, "sets": ["found_magnet"], "flash": "ov_closet_magnet", "sfx": "clips_rummage", "text": ["You dig into the heap. The clips won't come apart: they've clumped around something hard.", "A slender tool with a metal tip, bristling with clips. A magnet."], "lines_unless": {"found_maze": "Up on the shelf, something in the small box gives a faint tick."}, "choices": [{"label": "Lift clips with the magnet", "sfx": "clips_snap", "text": "You lower the magnet. A dangling chain of clips lifts with it, swaying in the light."}]}
+          ]
+        },
+        "text": "The magnet and the maze. Now to get the key out."
+      }
+    },
+    {
       "id": "feel_floor",
       "label": "Feel the floor",
       "sets": ["found_bucket"],
@@ -105,76 +191,6 @@
       }
     },
     {
-      "id": "search_for_key",
-      "label": "Search by candlelight",
-      "requires": ["candle_lit"],
-      "forbids": ["candle_out"],
-      "repeatable": true,
-      "cost": 0,
-      "text": "You raise the candle and sweep its light along the shelves.",
-      "minigame": {
-        "type": "light_search",
-        "settings": {
-          "wrong_cost": 1,
-          "spots": [
-            {"name": "the small box", "rect": [122, 61, 25, 18], "target": true, "sets": ["found_maze"], "sfx": "box_open",
-              "text": [
-                "You lift the cardboard lid. Under a scrap of felt sits a glass-covered wooden maze.",
-                "A brass key hangs from a steel ring inside. No latch. Just a narrow slot at the far end."
-              ],
-              "lines_unless": {"found_magnet": "The ring gives a little twitch, as if something in the heap of paper clips below were calling it."}},
-            {"name": "the large box", "rect": [58, 50, 34, 29], "sfx": "box_open", "text": "A big cardboard box. Rubber bands, and a dead flashlight.", "lines_unless": {"found_maze": "Something on the lid of the small box glints back at you."}, "choices": [{"label": "Try the flashlight", "sets": ["large_box_open"], "sfx": "flashlight_click", "flash": "ov_closet_flashlight", "text": "You thumb the flashlight's switch. A weak beam flickers across the small box, then dies."}]},
-            {"name": "the medium box", "rect": [93, 55, 28, 24], "text": "A shoebox full of pencil stubs. Nothing else."},
-            {"name": "the card catalog", "rect": [182, 14, 64, 29], "sfx": "cabinet_open", "leave": "Close the cabinet",
-              "text": "A wooden cabinet of little drawers, each with a faded label in a brass frame.",
-              "choices": [
-                {"label": "Open ECHOES", "sfx": "drawer_slide", "text": "One yellowed card: \"ECHOES. See ECHOES.\""},
-                {"label": "Open LOST PROPERTY", "sfx": "drawer_slide", "text": "One yellowed card: \"LOST PROPERTY. Drawer missing.\""},
-                {"label": "Open SILENCE", "sfx": "drawer_slide", "text": "One yellowed card: \"SILENCE. Please return in the condition received.\""}
-              ]},
-            {"name": "the stack of papers", "rect": [186, 52, 53, 27], "text": "Folders and loose papers, soft with damp.",
-              "choices": [
-                {"label": "Fan the papers", "sfx": "papers_fan",
-                  "text": [
-                    "An old order form. A receipt for twelve buckets.",
-                    "And a note in pencil, underlined twice: \"Who keeps standing on the buckets?\""
-                  ]}
-              ]},
-            {"name": "the bottles", "rect": [77, 85, 60, 26], "text": "Two spray bottles and a jug. They slosh. Just cleaner.",
-              "choices": [
-                {"label": "Squeeze the trigger", "sfx": "spray_mist", "flash": "ov_closet_mist",
-                  "text": "A puff of fine mist sparkles amber in the candle beam, then it's gone."}
-              ]},
-            {"name": "the paper clips", "rect": [190, 97, 46, 13], "target": true, "sets": ["found_magnet"], "flash": "ov_closet_magnet", "sfx": "clips_rummage", "text": ["You dig into the heap. The clips won't come apart: they've clumped around something hard.", "A slender tool with a metal tip, bristling with clips. A magnet."], "lines_unless": {"found_maze": "Up on the shelf, something in the small box gives a faint tick."}, "choices": [{"label": "Lift clips with the magnet", "sfx": "clips_snap", "text": "You lower the magnet. A dangling chain of clips lifts with it, swaying in the light."}]}
-          ]
-        },
-        "text": "The magnet and the maze. Now to get the key out."
-      }
-    },
-    {
-      "id": "guide_key",
-      "label": "Investigate the maze",
-      "requires": ["found_maze", "found_magnet"],
-      "forbids": ["candle_out", "has_key"],
-      "cost": 0,
-      "text": "You lift the glass maze in both hands, the magnet ready. Somewhere inside, the key ring is stuck fast.",
-      "minigame": {
-        "type": "magnet_maze",
-        "settings": {
-          "grid": ["S........", ".#.#.#..#", "...#.####", "###.....#", "##..#####", ".#...#..#", ".###...#.", "...#.....", "......#.E"],
-          "snags": [[0, 1], [2, 8], [4, 0], [7, 3], [7, 7]],
-          "cell": 11, "frame": 6,
-          "tray_art": "closet_maze_tray9", "glass_art": "closet_maze_glass9", "ring_art": "closet_maze_ring", "key_art": "closet_maze_key",
-          "magnet_art": "closet_magnet", "glint_art": "closet_glint", "open_art": "closet_maze_drawer9", "snag_art": "closet_maze_snag"
-        },
-        "sets": ["has_key"],
-        "text": [
-          "The key slides out through the slot and drops into your palm.",
-          {"text": "Under the tray, a false bottom clicks open. Inside lies a sheet of paper, folded small. You take it with the key.", "sfx": "page_unfold"}
-        ]
-      }
-    },
-    {
       "id": "light_another",
       "label": "Light another candle",
       "requires": ["candle_out"],
@@ -206,7 +222,7 @@
       "sfx": "bucket_tip",
       "text": [
         "You tip the bucket onto its side. Its bottom catches the candlelight: a stamped tin plate.",
-        "HOLLOWAY METALWORKS · NOT A STEP."
+        {"text": "HOLLOWAY METALWORKS · NOT A STEP.", "flash": "closet_bucket_plate"}
       ]
     },
     {
@@ -226,18 +242,6 @@
       "cost": 0,
       "sfx": "candles_knock",
       "text": "Four more tied together. Another bundle behind them. Whoever stocked this shelf expected long nights."
-    },
-    {
-      "id": "unlock_door",
-      "flash": "ov_closet_door_open",
-      "label": "Try the door",
-      "requires": ["has_key"],
-      "sets": ["door_open"],
-      "sfx": "lock_click",
-      "text": [
-        {"text": "You fit the little key to the lock. It turns with a heavy click. The door sighs open onto more dark.", "light_at": [290, 70]},
-        "Before you go, you unfold the paper. Old handwriting, careful and small."
-      ]
     },
     {
       "id": "try_door",
