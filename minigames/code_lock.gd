@@ -40,6 +40,8 @@ func begin() -> void:
 	_active.bg_color = _normal.bg_color
 	_active.border_color = AMBER
 	_active.set_border_width_all(1)
+	if screen:
+		screen.clear_text()  # The action's line is read; don't leave it under the dials.
 	_box = Control.new()
 	_box.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(_box)
