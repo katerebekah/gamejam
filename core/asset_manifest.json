@@ -340,16 +340,16 @@
     "mask_childrens_lamp": {"path": "res://assets/art/masks/mask_childrens_lamp.png", "size": [320, 180], "note": "Children's: Aladdin's open book and lamp from ov_childrens_aladdin_book, its outline included, opaque white on a transparent 320x180 layer; take_lamp's hover shape"}
   },
   "ending": {
-    "end_doors": {"path": "res://assets/art/ending/end_doors.png", "size": [320, 180], "frames": 12, "fps": 6, "loop": false, "note": "Ending 1: pushing through the open library doors; the dim library palette eases into dawn"},
-    "end_rain_stops": {"path": "res://assets/art/ending/end_rain_stops.png", "size": [320, 180], "frames": 12, "fps": 5, "loop": false, "note": "Ending 2: the empty front steps at pink dawn; the rain thins and stops, two birds cross"},
-    "end_asleep": {"path": "res://assets/art/ending/end_asleep.png", "size": [320, 180], "frames": 6, "fps": 3, "note": "Ending 3: the player asleep on the top step beside the returns, breathing, dust twinkling (loops)"},
-    "end_wake": {"path": "res://assets/art/ending/end_wake.png", "size": [320, 180], "frames": 12, "fps": 5, "loop": false, "note": "Ending 4: the player lifts their head, stretches with a yawn and rubs an eye"},
-    "end_keys": {"path": "res://assets/art/ending/end_keys.png", "size": [320, 180], "frames": 10, "fps": 8, "loop": false, "note": "Ending 5: the Librarian's hand at the lock; the key ring swings and settles"},
-    "end_unlock": {"path": "res://assets/art/ending/end_unlock.png", "size": [320, 180], "frames": 10, "fps": 4, "loop": false, "note": "Ending 6-8: the Librarian, from behind, unlocks the doors and the right door eases open"},
+    "end_dawn": {"path": "res://assets/art/ending/end_dawn.png", "size": [320, 180], "frames": 12, "fps": 6, "loop": false, "note": "Ending 1: the front steps in the rain, the player asleep at the doors; dim library tones ease into dawn"},
+    "end_rain_stops": {"path": "res://assets/art/ending/end_rain_stops.png", "size": [320, 180], "frames": 12, "fps": 5, "loop": false, "note": "Ending 2: same shot; the rain thins and stops over the sleeping player, two birds cross"},
+    "end_asleep": {"path": "res://assets/art/ending/end_asleep.png", "size": [320, 180], "frames": 6, "fps": 3, "note": "Ending 3: same shot; the player asleep on the top step, breathing, dust twinkling (loops)"},
+    "end_wake": {"path": "res://assets/art/ending/end_wake.png", "size": [320, 180], "frames": 12, "fps": 5, "loop": false, "note": "Ending 4: same shot; the player lifts their head, stretches with a yawn, sits up"},
+    "end_keys": {"path": "res://assets/art/ending/end_keys.png", "size": [320, 180], "frames": 10, "fps": 8, "loop": false, "note": "Ending 5: the Librarian's hand holds up her key ring; the keys swing and settle"},
+    "end_unlock": {"path": "res://assets/art/ending/end_unlock.png", "size": [320, 180], "frames": 12, "fps": 4, "loop": false, "note": "Ending 6-8: same shot; the Librarian, from behind, turns the key on her ring and the right door swings inward, away from the player"},
     "end_gather": {"path": "res://assets/art/ending/end_gather.png", "size": [320, 180], "frames": 12, "fps": 6, "loop": false, "note": "Ending 9: hands lift the stack of returns, leaving the thin old book on the step"},
     "end_book": {"path": "res://assets/art/ending/end_book.png", "size": [320, 180], "frames": 6, "fps": 5, "note": "Ending 10: The Book of Lamps in hand, its lamp flame flickering (loops)"},
-    "end_card": {"path": "res://assets/art/ending/end_card.png", "size": [320, 180], "frames": 10, "fps": 10, "loop": false, "note": "Ending 11: the cover swings open onto the borrowing card"},
-    "end_card_close": {"path": "res://assets/art/ending/end_card_close.png", "size": [320, 180], "note": "Ending 12: the borrowing card close up, one handwritten name"},
-    "end_stamp": {"path": "res://assets/art/ending/end_stamp.png", "size": [320, 180], "frames": 6, "fps": 10, "loop": false, "note": "Ending 13: DUE 1926 stamped onto the card"}
+    "end_card": {"path": "res://assets/art/ending/end_card.png", "size": [320, 180], "frames": 10, "fps": 10, "loop": false, "note": "Ending 11: the cover swings open onto the borrowing card, signed in an illegible scrawl"},
+    "end_card_close": {"path": "res://assets/art/ending/end_card_close.png", "size": [320, 180], "note": "Ending 12: the borrowing card close up, a familiar but unreadable signature"},
+    "end_stamp": {"path": "res://assets/art/ending/end_stamp.png", "size": [320, 180], "frames": 6, "fps": 10, "loop": false, "note": "Ending 13: OCT 31 1926 stamped in violet into the next empty row of a DATE DUE slip"}
   }
 }

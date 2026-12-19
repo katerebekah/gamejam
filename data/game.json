@@ -14,12 +14,12 @@
   ],
   "candle_out_text": "The flame drowns. You feel your way back to where you came in.",
   "ending": {
-    "background": "bg_steps_dawn",
+    "background": "end_dawn",
     "light": "lit",
     "text": [
       {
         "text": "You step through the doors and into daylight.",
-        "art": "end_doors"
+        "art": "end_dawn"
       },
       {
         "text": "Cold stone beneath you. Pink dawn. The rain has stopped.",
