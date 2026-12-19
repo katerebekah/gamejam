@@ -18,6 +18,10 @@ const LAYERS: Array[String] = ["dark", "candle", "lamp", "lit"]
 ## Seconds a music layer takes to fade in or out.
 const FADE := 2.0
 const RAIN_VOLUME := 0.5
+## The ending's birdsong is the moment the rain stops ("The rain has stopped."),
+## so playing it fades the rain out. It fades back in with the title song on
+## game_ended, since the title screen shows rain.
+const RAIN_STOPS_WITH := "end_birdsong"
 ## Effects that can sound at once, so a candle tick doesn't cut off a thud.
 const SFX_VOICES := 4
 ## Shortest gap between text blips, so a fast typewriter doesn't buzz.
@@ -34,6 +38,7 @@ var _version := ""
 var _title: AudioStreamPlayer
 var _title_fade: Tween
 var _rain: AudioStreamPlayer
+var _rain_fade: Tween
 var _blip: AudioStreamPlayer
 var _layer := ""
 var _last_blip_ms := -BLIP_GAP_MS
@@ -62,7 +67,9 @@ func _ready() -> void:
 	_title = _player(_sounds.get("music_title"))
 	_play_title(true)
 	Events.game_started.connect(_play_title.bind(false))
+	Events.game_started.connect(_set_rain.bind(true))
 	Events.game_ended.connect(_play_title.bind(true))
+	Events.game_ended.connect(_set_rain.bind(true))
 	Events.room_entered.connect(_set_version)
 
 
@@ -71,6 +78,8 @@ func play_sfx(id: String) -> void:
 	var stream: AudioStream = _sounds.get(id)
 	if stream == null:
 		return
+	if id == RAIN_STOPS_WITH:
+		_set_rain(false)
 	# The same sound fired again while it still plays restarts instead of
 	# stacking, so rapid repeats never pile up over the dialogue.
 	for playing in _sfx:
@@ -109,6 +118,23 @@ func play_blip(speaker: String) -> void:
 	_last_blip_ms = now
 	_blip.pitch_scale = Content.character(speaker).blip_pitch
 	_blip.play()
+
+
+## Fades the rain in or out.
+func _set_rain(on: bool) -> void:
+	if _rain.stream == null:
+		return
+	if _rain_fade:
+		_rain_fade.kill()
+	_rain_fade = create_tween()
+	if on:
+		if not _rain.playing:
+			_rain.volume_linear = 0.0
+			_rain.play()
+		_rain_fade.tween_property(_rain, "volume_linear", RAIN_VOLUME, FADE)
+	else:
+		_rain_fade.tween_property(_rain, "volume_linear", 0.0, FADE)
+		_rain_fade.tween_callback(_rain.stop)
 
 
 ## Fades the title song in and the theme out, or the other way round.

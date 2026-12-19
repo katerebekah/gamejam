@@ -754,6 +754,206 @@ def ring_roll():
 	return normalize(lowpass(mix((0, glide), *jingle), 4000), -15)
 
 
+# Fiction: Dewey, the library cat, and the rolling ladder.
+
+def sweep_lowpass(x, cutoff):
+	"""A one-pole low-pass whose cutoff (Hz, per sample) moves, for vowel-like meows."""
+	a = np.exp(-2 * np.pi * np.asarray(cutoff, dtype=float) / SR)
+	y = np.empty_like(x)
+	acc = 0.0
+	for i, v in enumerate(x):
+		acc = (1 - a[i]) * v + a[i] * acc
+		y[i] = acc
+	return y
+
+
+def meow(dur, pitch, bright, vol=1.0):
+	"""A cat's meow: pitch and brightness (Hz) follow contours of (time 0..1, value) points."""
+	n = secs(dur)
+	t = np.linspace(0, 1, n)
+	f = np.interp(t, *zip(*pitch))
+	f = f * (1 + 0.015 * np.sin(2 * np.pi * 7 * np.arange(n) / SR))
+	tone = osc("saw", f, n) * 0.7 + osc("square", f * 2, n, 0.3) * 0.3
+	shaped = sweep_lowpass(sweep_lowpass(tone, np.interp(t, *zip(*bright))), np.interp(t, *zip(*bright)))
+	env = np.minimum(1, t * dur / 0.03) * np.clip((1 - t) * dur / 0.06, 0, 1)
+	return shaped * env * vol
+
+
+def ladder_rattle():
+	# The library ladder's wheels rolling a short way along the rail.
+	n = secs(0.6)
+	roll = lowpass(highpass(osc("noise", 900, n), 250), 1500) * envelope(0.06, 0.4, 0.14)[:n] * 0.5
+	clicks = [(0.03 + i * 0.055, lowpass(voice("square", 1200, envelope(0.0, 0.002, 0.012), duty=0.2, vol=0.3), 2500))
+		for i in range(10)]
+	stop = lowpass(ding(300, 0.1, 0.6, ((1, 1.0), (2.2, 0.3)), "tri"), 1200)
+	return normalize(mix((0, roll), *clicks, (0.52, stop)), -10)
+
+
+def ladder_creak():
+	# Wooden rungs creaking under weight: two slow creaks.
+	parts = []
+	for off, f0, f1, dur in [(0.0, 140, 190, 0.35), (0.4, 170, 120, 0.38)]:
+		n = secs(dur)
+		freq = slide(f0, f1, n) * (1 + 0.3 * (np.sin(2 * np.pi * 22 * np.arange(n) / SR) > 0.2))
+		parts.append((off, lowpass(voice("square", freq, envelope(0.05, dur - 0.15, 0.1), duty=0.15, vol=0.5), 1100)))
+	return normalize(mix(*parts), -11)
+
+
+def dewey_yowl():
+	# A startled, indignant MEOW: sudden, sharp, and cut clean so silence follows.
+	x = meow(0.6, [(0, 600), (0.15, 950), (0.6, 880), (1, 620)], [(0, 1500), (0.12, 4200), (0.7, 3500), (1, 1800)])
+	hiss = highpass(lowpass(voice("noise", 5000, envelope(0.0, 0.03, 0.08), vol=0.12), 6000), 2000)
+	return normalize(mix((0, x), (0, hiss)), -9)
+
+
+def dewey_meow():
+	# A long, emphatic, conversational "mrrrRAOWW".
+	pitch = [(0, 330), (0.3, 360), (0.55, 620), (0.75, 580), (1, 420)]
+	bright = [(0, 500), (0.3, 700), (0.55, 3200), (0.8, 2000), (1, 900)]
+	x = meow(1.4, pitch, bright)
+	roll = 1 + 0.5 * (np.arange(len(x)) < secs(0.4)) * np.sin(2 * np.pi * 28 * np.arange(len(x)) / SR)
+	return normalize(x * roll, -8)
+
+
+def dewey_meow_quiet():
+	# One small, soft meow from the dark.
+	x = meow(0.5, [(0, 520), (0.4, 640), (1, 480)], [(0, 700), (0.4, 1800), (1, 900)])
+	return normalize(x, -18)
+
+
+def purr(dur, peak_db):
+	# A low, rhythmic purr (in on the breath in, out on the breath out), fading out on its own.
+	n = secs(dur)
+	t = np.arange(n) / SR
+	rumble = lowpass(lowpass(osc("noise", 600, n), 120), 160) + 0.4 * osc("tri", 26, n)
+	pulse = 0.25 + 0.75 * (np.sin(2 * np.pi * 26 * t) > 0)
+	breath = 0.55 + 0.45 * np.sin(2 * np.pi * t / 0.9 - np.pi / 2) ** 2
+	fade = np.minimum(1, t / 0.15) * np.clip((dur - t) / 0.8, 0, 1)
+	return normalize(lowpass(rumble * pulse, 400) * breath * fade, peak_db)
+
+
+def dewey_purr():
+	return purr(2.5, -11)
+
+
+def dewey_purr_soft():
+	return purr(2.2, -16)
+
+
+def tag_jingle():
+	# A tiny brass tag jingling on a collar.
+	parts = [(off, ding(f, 0.2, v, ((1, 1.0), (2.76, 0.4), (5.4, 0.15)), "sine"))
+		for off, f, v in [(0.0, 3100, 1.0), (0.06, 3600, 0.7), (0.13, 3300, 0.5), (0.2, 3500, 0.3)]]
+	return normalize(lowpass(mix(*parts), 6000), -14)
+
+
+DEWEY_EFFECTS = ["ladder_rattle", "ladder_creak", "dewey_yowl", "dewey_meow", "dewey_meow_quiet", "dewey_purr",
+	"dewey_purr_soft", "tag_jingle"]
+
+
+# Ending at dawn: short and bright.
+
+def end_birdsong():
+	# Morning birds as the rain stops: a few chirps and a two-note call.
+	def chirp(f0, f1, dur, vol):
+		n = secs(dur)
+		return voice("sine", slide(f0, f1, n, 0.6), envelope(0.005, dur * 0.4, dur * 0.6 - 0.005), vol=vol)
+	parts = []
+	for off, f0, f1, dur, vol in [(0.0, 3200, 4200, 0.06, 0.6), (0.09, 3300, 4400, 0.06, 0.5), (0.18, 3400, 4600, 0.07, 0.6),
+			(0.55, 2600, 2500, 0.16, 0.5), (0.75, 2100, 2000, 0.2, 0.5),
+			(1.1, 4800, 3600, 0.05, 0.35), (1.17, 4800, 3600, 0.05, 0.3), (1.24, 4800, 3600, 0.05, 0.25)]:
+		parts.append((off, chirp(f0, f1, dur, vol)))
+	return normalize(mix(*parts), -12)
+
+
+def end_keys():
+	# A ring of keys jingling, then a lock turning over with a bright clack.
+	jingle = [(rng.uniform(0, 0.3), ding(rng.uniform(2600, 4200), 0.18, rng.uniform(0.3, 0.7), ((1, 1.0), (2.7, 0.35)), "sine"))
+		for _ in range(9)]
+	turn = lowpass(highpass(voice("noise", 1500, envelope(0.02, 0.1, 0.03), vol=0.25), 600), 3000)
+	clack = mix((0, lowpass(voice("square", slide(1300, 800, 100), envelope(0.0, 0.004, 0.03), duty=0.25, vol=0.5), 2500)),
+		(0, lowpass(voice("noise", 400, envelope(0.0, 0.015, 0.07), vol=0.5), 800)))
+	return normalize(mix(*jingle, (0.45, turn), (0.6, clack)), -8)
+
+
+def end_books_gather():
+	# A small stack of books lifted, then tapped square twice on the step.
+	lift = lowpass(highpass(voice("noise", 800, envelope(0.03, 0.08, 0.06), vol=0.3), 250), 1500)
+	tap = lambda v: lowpass(mix((0, voice("noise", 300, envelope(0.0, 0.012, 0.05), vol=v)),
+		(0, ding(260, 0.06, v * 0.6, ((1, 1.0), (2.2, 0.3)), "tri"))), 900)
+	return normalize(mix((0, lift), (0.22, tap(0.9)), (0.36, tap(0.6))), -8)
+
+
+def end_cover_open():
+	# An old, thin book's cover creaking open, lighter than a heavy folio.
+	n = secs(0.35)
+	freq = slide(260, 200, n) * (1 + 0.25 * (np.sin(2 * np.pi * 30 * np.arange(n) / SR) > 0.2))
+	creak = lowpass(voice("square", freq, envelope(0.03, 0.22, 0.1), duty=0.15, vol=0.4), 1500)
+	flap = highpass(lowpass(voice("noise", 1500, envelope(0.02, 0.04, 0.1), vol=0.3), 3000), 600)
+	return normalize(mix((0, creak), (0.3, flap)), -10)
+
+
+def end_stamp():
+	# One firm rubber stamp: a soft press and a solid thump on paper.
+	thump = lowpass(voice("noise", 250, envelope(0.0, 0.02, 0.1, punch=0.6)), 450)
+	body = voice("sine", slide(150, 80, 100), envelope(0.0, 0.02, 0.1), vol=0.6)
+	pad = lowpass(highpass(voice("noise", 1200, envelope(0.0, 0.01, 0.04), vol=0.25), 500), 2000)
+	return normalize(mix((0, thump), (0, body), (0.005, pad)), -6)
+
+
+ENDING_EFFECTS = ["end_birdsong", "end_keys", "end_books_gather", "end_cover_open", "end_stamp"]
+
+
+# Archives floor plan (slide_shelves).
+
+def shelf_roll():
+	# A heavy shelving bank rolling one notch on its rail: a low rumble and a detent tick.
+	rumble = lowpass(highpass(voice("noise", 300, envelope(0.02, 0.12, 0.1), vol=0.8), 60), 400)
+	body = voice("square", slide(55, 48, 100), envelope(0.02, 0.12, 0.1), duty=0.5, vol=0.12)
+	tick = lowpass(voice("square", 900, envelope(0.0, 0.003, 0.02), duty=0.25, vol=0.25), 2000)
+	return normalize(mix((0, rumble), (0, lowpass(body, 300)), (0.2, tick)), -12)
+
+
+def shelf_clunk():
+	# The bank coming to rest: a deep, solid clunk with a faint rattle of its shelves.
+	thud = voice("sine", slide(100, 45, 100, 0.6), envelope(0.0, 0.04, 0.22))
+	knock = lowpass(voice("noise", 250, envelope(0.0, 0.02, 0.1), vol=0.7), 450)
+	rattle = [(0.03 + i * 0.035, ding(rng.uniform(900, 1300), 0.05, 0.15 - i * 0.03, ((1, 1.0), (2.4, 0.3)), "sine"))
+		for i in range(4)]
+	return normalize(mix((0, thud), (0, knock), *rattle), -8)
+
+
+def cart_roll():
+	# A small cart rolling one cell: light wheels on a hard floor.
+	roll = lowpass(highpass(voice("noise", 900, envelope(0.01, 0.08, 0.06), vol=0.6), 300), 1800)
+	clicks = [(i * 0.04, lowpass(voice("square", 1400, envelope(0.0, 0.002, 0.01), duty=0.2, vol=0.2), 2500)) for i in range(4)]
+	return normalize(mix((0, roll), *clicks), -14)
+
+
+def cart_squeak():
+	# The same roll with a squeaky caster.
+	squeak = lowpass(voice("square", vibrato(slide(1700, 2100, secs(0.12), 0.5), 0.03, 40),
+		envelope(0.01, 0.06, 0.05), duty=0.3, vol=0.35), 3500)
+	return normalize(mix((0, cart_roll()), (0.03, squeak)), -13)
+
+
+def piece_bump():
+	# A piece blocked by a wall or another piece: a soft, dull bump.
+	return normalize(lowpass(mix((0, voice("noise", 250, envelope(0.0, 0.015, 0.07), vol=0.8)),
+		(0, ding(180, 0.08, 0.5, ((1, 1.0), (2.1, 0.3)), "tri"))), 700), -12)
+
+
+def piece_rattle():
+	# A braked or seized piece shaking: a metallic rattle for about 0.4 s.
+	parts = [(i * 0.03 + rng.uniform(0, 0.008), ding(rng.uniform(1100, 1700), 0.06, 0.6 * (1 - i / 14),
+		((1, 1.0), (2.6, 0.4)), "sine")) for i in range(12)]
+	grind = lowpass(highpass(voice("noise", 1500, envelope(0.01, 0.25, 0.12), vol=0.15), 500), 2500)
+	return normalize(lowpass(mix((0, grind), *parts), 4000), -11)
+
+
+ARCHIVES_EFFECTS = ["shelf_roll", "shelf_clunk", "cart_roll", "cart_squeak", "piece_bump", "piece_rattle"]
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
@@ -779,7 +979,7 @@ EFFECTS = {
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
 	"wind_gust": wind_gust, "window_close": window_close,
-	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS},
+	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS + DEWEY_EFFECTS + ENDING_EFFECTS + ARCHIVES_EFFECTS},
 }
 
 
