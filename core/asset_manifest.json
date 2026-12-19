@@ -15,8 +15,8 @@
     "bg_office": {"path": "res://assets/art/backgrounds/bg_office.png", "size": [320, 180], "note": "Librarian's office: sloping desk, empty blotter, the library scale model on the desk's right (drawer closed), pigeonholes, door; drawn fully lit"}
   },
   "portraits": {
-    "portrait_librarian": {"path": "res://assets/art/portraits/portrait_librarian.png", "size": [64, 64], "note": "The Librarian, neutral", "frames": 12, "fps": 6},
-    "portrait_librarian_smiling": {"path": "res://assets/art/portraits/portrait_librarian_smiling.png", "size": [64, 64], "note": "The Librarian, smiling", "frames": 12, "fps": 6},
+    "portrait_librarian": {"path": "res://assets/art/portraits/portrait_librarian.png", "size": [64, 64], "note": "The Librarian, neutral", "frames": 12, "fps": 4},
+    "portrait_librarian_smiling": {"path": "res://assets/art/portraits/portrait_librarian_smiling.png", "size": [64, 64], "note": "The Librarian, smiling", "frames": 12, "fps": 4},
     "portrait_gretel": {"path": "res://assets/art/portraits/portrait_gretel.png", "size": [64, 64], "note": "Gretel (with Hansel)", "frames": 12, "fps": 6},
     "portrait_rumpelstiltskin": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin.png", "size": [64, 64], "note": "Rumpelstiltskin, from the Grimm tale, not the film versions", "frames": 12, "fps": 6},
     "portrait_nancy_drew": {"path": "res://assets/art/portraits/portrait_nancy_drew.png", "size": [64, 64], "note": "Nancy Drew, 1930 book look", "frames": 12, "fps": 6},
