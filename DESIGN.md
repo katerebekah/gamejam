@@ -319,12 +319,12 @@ Nancy Drew is the room's guide. Her book lies open from the start, and she speak
 
 ### Room 4: Conference room
 
-Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and its year is the door code. Only the oldest prints the year; the other two give how many years overdue they were when sent, so the year checks out by subtraction. Page 8 (`page_overdue`).
+Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and its year is the door code. No notice prints the year: each gives the year it was sent and how many years overdue it was, so the player works out 1926 by subtraction. Page 8 (`page_overdue`).
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Read the corkboard | | `read_board` | notices a century deep; some stamped THE BOOK OF LAMPS |
-| The yellowed notice (repeatable) | `read_board` | | red stamp: sent 1951, twenty-five years overdue, due the last day of October 1926 (the only notice that prints the year) |
+| The yellowed notice (repeatable) | `read_board` | | red stamp: sent 1951, twenty-five years overdue, due the last day of October |
 | The plain notice (repeatable, flavor) | `read_board` | | a bird guide, due 1963 |
 | The cream notice (repeatable) | `read_board` | | red stamp: sent 1987, sixty-one years overdue, due the last day of October |
 | The torn notice (repeatable, flavor) | `read_board` | | Treasure Island, due 2002 |
