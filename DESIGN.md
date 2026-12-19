@@ -312,7 +312,7 @@ Nancy Drew is the room's guide. Her book lies open from the start, and she speak
 
 ### Room 4: Conference room
 
-Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and its year is the door code. Only the oldest prints the year; the other two give how many years overdue they were when sent, so the year checks out by subtraction. Page 7.
+Room id `conference`. Lamp, no candle cost. The corkboard holds a century of overdue notices. The red-stamped ones share a due date, and its year is the door code. Only the oldest prints the year; the other two give how many years overdue they were when sent, so the year checks out by subtraction. Page 8 (`page_overdue`).
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
