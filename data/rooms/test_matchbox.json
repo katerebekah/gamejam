@@ -1,0 +1,63 @@
+{
+  "name": "Test: matchbox tray",
+  "background": "bg_closet",
+  "light": "lamp",
+  "opening": "TEST ROOM. The matchbox opens, then strike a match.",
+  "exit_flag": "candle_lit",
+  "actions": [
+    {
+      "id": "light_candle",
+      "label": "Light the candle",
+      "cost": 0,
+      "repeatable": true,
+      "minigame": {
+        "type": "strike_match",
+        "settings": {
+          "glint": [
+            134,
+            66
+          ],
+          "box_art": "closet_matchbox",
+          "tray_art": "closet_matchbox_tray",
+          "tray_closed": [
+            38,
+            5
+          ],
+          "tray_open": [
+            2,
+            5
+          ],
+          "match_spots": [
+            [
+              3,
+              17
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "striker": [
+            87,
+            88,
+            54,
+            8
+          ],
+          "match_art": "closet_match",
+          "spent_art": "closet_match_spent",
+          "flame_art": "closet_match_flame",
+          "candle_art": "closet_wick_candle",
+          "glint_art": "closet_glint"
+        },
+        "sets": [
+          "candle_lit"
+        ],
+        "text": "TEST: the wick catches."
+      }
+    }
+  ]
+}
