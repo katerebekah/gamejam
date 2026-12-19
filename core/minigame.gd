@@ -15,6 +15,8 @@ extends Control
 signal wrong_move
 ## Fired once when the minigame ends. Use finish() instead of emitting it.
 signal finished(success: bool)
+## Fired when the minigame sets flags before it ends. Use set_flags() instead.
+signal flags_set(sets: Array)
 
 ## This minigame's settings from the room file, such as sequence length,
 ## decoy count, search area, and wrong_cost.
@@ -37,6 +39,14 @@ func begin() -> void:
 func report_wrong() -> void:
 	if not _done:
 		wrong_move.emit()
+
+
+## Sets flags right away, before the minigame ends, such as one find in a
+## search with several targets. The game applies them and refreshes overlays;
+## they stay set if the player backs out or the candle runs out.
+func set_flags(sets: Array) -> void:
+	if not _done:
+		flags_set.emit(sets)
 
 
 ## Ends the minigame. Pass false when the player steps back without solving it;

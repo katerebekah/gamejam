@@ -123,6 +123,9 @@ func _run_minigame(action: Dictionary) -> void:
 		Events.wrong_move.emit(_burn(wrong_cost))
 		if GameState.candle_is_out():
 			node.finish(false))
+	node.flags_set.connect(func(sets: Array):
+		GameState.apply_flags(sets, [])
+		_refresh_overlays())
 	screen.minigame_layer().add_child(node)
 	Events.minigame_started.emit(mg.type)
 	node.begin()

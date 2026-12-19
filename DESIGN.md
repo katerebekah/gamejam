@@ -525,7 +525,7 @@ A **text** field is one string or a list. Each list item is a string (shown with
 2. set its `settings` (from the room file, whole numbers as ints) and `screen` (for `screen.show_text()` lines);
 3. add it to `screen.minigame_layer()`, which covers the room above the light mask and below the text box, and call `begin()`.
 
-The minigame calls `report_wrong()` for each wrong move and `finish(true)` on success, or `finish(false)` when the player steps back. The game burns `settings.wrong_cost` units (default 1) per wrong move while the room has candle pressure, plays the `wrong` sound, and ends the minigame with `finish(false)` if the candle runs out. On success it sets the minigame's flags. A minigame reads `GameState` for the light phase and candle, handles its own mouse and keyboard input, and plays its own sounds with `Audio.play_sfx`.
+The minigame calls `report_wrong()` for each wrong move and `finish(true)` on success, or `finish(false)` when the player steps back. The game burns `settings.wrong_cost` units (default 1) per wrong move while the room has candle pressure, plays the `wrong` sound, and ends the minigame with `finish(false)` if the candle runs out. On success it sets the minigame's flags. A minigame may also call `set_flags(sets)` before it ends, for a find that must stick even if the player backs out or the candle runs out (such as one target in a two-find search); the game applies those flags and refreshes overlays at once. A minigame reads `GameState` for the light phase and candle, handles its own mouse and keyboard input, and plays its own sounds with `Audio.play_sfx`.
 
 #### Minigame settings
 
