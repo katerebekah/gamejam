@@ -225,7 +225,6 @@
       "id": "use_lock",
       "hotspot": [283, 47, 30, 14],
       "label": "Turn the dials",
-      "requires": ["read_plates", "met_franklin", "met_darwin", "met_audubon"],
       "text": "Six dials, cold and stiff. FRANKLIN · DARWIN · AUDUBON.",
       "minigame": {
         "flash": "ov_nonfiction_lock_open",

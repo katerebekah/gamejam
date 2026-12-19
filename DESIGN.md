@@ -425,7 +425,7 @@ Room id `archives`, room 9, just before the reference desk. Lamp, no candle cost
 
 ### Room 4: Non-fiction
 
-Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 4. Audubon won't talk until the player restores the Whitmore Collection, his specimen cabinet (Kate's spec: https://ampcode.com/artifacts/the-whitmore-collection-3140aaa0-a780-450a-8e00-86de8dd05254). Either the folio or the case can come first. Only his answer about the volumes sets `met_audubon`; the note, the refusal and the cabinet never say four. Franklin's and Darwin's books, the volumes question and the solved case are repeatable, so a player can reread a clue.
+Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 4. Audubon won't talk until the player restores the Whitmore Collection, his specimen cabinet (Kate's spec: https://ampcode.com/artifacts/the-whitmore-collection-3140aaa0-a780-450a-8e00-86de8dd05254). Either the folio or the case can come first. Only his answer about the volumes gives the last digit; the note, the refusal and the cabinet never say four. The dials can be tried from the start, so a player who knows the code can skip the books. Franklin's and Darwin's books, the volumes question and the solved case are repeatable, so a player can reread a clue.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
@@ -439,7 +439,7 @@ Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the comb
 | Look in the specimen case: solved (repeatable, case hotspot) | `collection_sorted` | | the sorted collection under glass (flash `ov_nonfiction_case_solved`) |
 | Open Birds of America: Audubon (folio hotspot) | `collection_sorted` | `audubon_here` | the folio opens on the heron (overlay `ov_nonfiction_folio_heron`), Audubon steps out: "Every barb in its place" |
 | How many volumes did it take? (repeatable) | `audubon_here` | `met_audubon` | FOUR volumes, every bird life-size; "if anyone asks how many" |
-| Turn the dials (minigame `code_lock`, digits, answer 173154, wrong moves cost 0) | `read_plates`, `met_franklin`, `met_darwin`, `met_audubon` | on success `door_open` (exit flag); sound `dial_lock` | six dials |
+| Turn the dials (minigame `code_lock`, digits, answer 173154, wrong moves cost 0; open from the start) | | on success `door_open` (exit flag); sound `dial_lock` | six dials |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
 ### Room 7: Reference desk
