@@ -1,48 +1,61 @@
 extends Minigame
-## Shadow cast: three glass cases, each with a lamp that sits left, center, or
-## right. Select a case (click it, or press 1-3), move its lamp (arrow keys or
-## the Lamp buttons) and watch its shadow slide the opposite way across the
-## framed picture. Confirm (Enter) leaves the outline on the picture; select the
-## case again to reposition it. When every case is confirmed in its `answer`
-## position, the finished picture shows and the minigame succeeds. No wrong moves.
+## Shadow cast: three glass cases, each with a lamp whose shadow falls on a
+## framed picture. Each case has a slider with a handle: drag it (or pick a
+## slider with up/down or 1-3 and move it with left/right) and the case's shadow
+## slides the same way across the picture. The handle snaps to the case's three
+## shadow positions. When every case's shadow is at its `answer`, the finished
+## picture shows and the minigame succeeds. No wrong moves. A click on a case
+## (not its slider), or Enter, shows its plaque line in the text box.
 ## Settings: picture (asset id), picture_rect [x, y, w, h], finished (asset id
 ## drawn over the picture on success), prompt, cases: [{name, label (the plaque
 ## line), silhouette (asset id), rect (the case in the art), shadow_rects (three
-## rects: where the shadow falls with the lamp left, center, right), answer (0-2),
-## start (0-2, where the lamp begins, default 1 for center),
-## lamps (optional: three [x, y] centers of the lamp sockets in the art; by
-## default they sit just under the case)}].
+## rects: where the shadow falls with the lamp in each of its three places),
+## answer (0-2, an index into shadow_rects), start (0-2, default 1)}].
+## The slider's stops run left to right by where each shadow falls, whatever
+## the order of shadow_rects.
 ## closeup: true shows the picture as a close-up over a dark wall instead of
-## over the room art, with the cases as a column of cards on the left (each
-## with its silhouette, name and three lamp dots) and the lamp, Confirm and
-## Plaque buttons on the right; case rect and lamps are then ignored. Use a
+## over the room art, with the cases as a column of cards on the left, each
+## with its silhouette, name and slider; case rect is then ignored. Use a
 ## picture_rect such as [80, 6, 160, 96], with each case's three shadow_rects in
-## the picture's three arches.
+## the picture's three arches. Without closeup, each slider sits under its case.
 ## Missing art is drawn as placeholders, picked by words in the asset ids:
 ## "moon", "tree"/"forest", "cottage"/"house".
 
 const AMBER := Color(1.0, 0.8, 0.45)
 const PAPER := Color(0.86, 0.82, 0.7)
 const INK := Color(0.12, 0.1, 0.09)
+const CARD := Vector2(72, 28)
+const GRAB := 6.0
+## Draws with the draw call's color, shaped by the texture's alpha, added to
+## what is below: dark silhouette art becomes light.
+const LIGHT_SHADER := """shader_type canvas_item;
+render_mode blend_add;
+varying vec4 tint;
+void vertex() { tint = COLOR; }
+void fragment() { COLOR = vec4(tint.rgb * tint.a, 1.0) * texture(TEXTURE, UV).a; }
+"""  # How far from the track a press still grabs the slider.
 
 var _picture_rect := Rect2(60, 12, 200, 56)
 var _picture: Texture2D
 var _finished: Texture2D
 var _finished_id := ""
 ## Each case: {name, label, silhouette_id, silhouette (Texture2D or null),
-## rect, shadows: Array[Rect2], answer, lamp, confirmed}.
+## rect, shadows: Array[Rect2], answer, lamp (an index into shadows),
+## order (shadow indices left to right), pos (the handle, in stops 0-2),
+## track (the slider's line: from, to)}.
 var _cases: Array[Dictionary] = []
-var _selected := -1
-## Where the selected case's preview shadow is drawn while it slides.
-var _preview := Rect2()
-var _slide: Tween
+var _selected := 0
+var _drag := -1
 var _canvas: Control
+var _light: Control
 var _status: Label
-var _controls: Array[Button] = []
+var _hint: Label
+var _back: Button
 var _done_drawing := false
+var _glow := 0.0
+var _reveal := 0.0
 var _busy := false
 var _closeup := false
-const CARD := Vector2(72, 28)
 
 
 func begin() -> void:
@@ -55,33 +68,44 @@ func begin() -> void:
 		var shadows: Array[Rect2] = []
 		for r in c.get("shadow_rects", []):
 			shadows.append(_rect(r))
+		var order := range(shadows.size())
+		order.sort_custom(func(a, b): return shadows[a].position.x < shadows[b].position.x)
+		var lamp := clampi(int(c.get("start", 1)), 0, shadows.size() - 1)
 		_cases.append({
 			"name": c.get("name", ""), "label": c.get("label", ""),
 			"silhouette_id": c.get("silhouette", ""), "silhouette": Assets.texture(c.get("silhouette", "")),
 			"rect": _rect(c.get("rect", [0, 0, 0, 0])), "shadows": shadows,
-			"answer": int(c.get("answer", 1)), "lamp": clampi(int(c.get("start", 1)), 0, 2), "confirmed": false,
-			"lamps": c.get("lamps", []).map(func(p): return Vector2(p[0], p[1])),
+			"answer": int(c.get("answer", 1)), "lamp": lamp, "order": order, "pos": float(order.find(lamp)),
 		})
-	if _closeup:
-		for i in _cases.size():
-			_cases[i].rect = Rect2(Vector2(4, 18 + i * (CARD.y + 4)), CARD)
-			_cases[i].lamps = []
+	for i in _cases.size():
+		var c: Dictionary = _cases[i]
+		if _closeup:
+			c.rect = Rect2(Vector2(4, 18 + i * (CARD.y + 4)), CARD)
+			c.track = [c.rect.position + Vector2(26, 21), c.rect.position + Vector2(66, 21)]
+		else:
+			var y: float = c.rect.end.y + 7
+			c.track = [Vector2(c.rect.position.x + 4, y), Vector2(c.rect.end.x - 4, y)]
 	_canvas = Control.new()
 	_canvas.set_anchors_preset(PRESET_FULL_RECT)
 	_canvas.mouse_filter = MOUSE_FILTER_IGNORE
 	_canvas.draw.connect(_draw_all)
 	add_child(_canvas)
-	# One centered line at the top: the prompt, or the selected case's name.
+	# The solve's light: each shadow's shape in flat light, added over the picture.
+	_light = Control.new()
+	_light.set_anchors_preset(PRESET_FULL_RECT)
+	_light.mouse_filter = MOUSE_FILTER_IGNORE
+	var glow := ShaderMaterial.new()
+	glow.shader = Shader.new()
+	glow.shader.code = LIGHT_SHADER
+	_light.material = glow
+	_light.draw.connect(_draw_light)
+	add_child(_light)
 	_status = MinigameUI.label(self, "", Vector2(_picture_rect.position.x, 107) if _closeup else Vector2(20, 2), Vector2(_picture_rect.size.x, 10) if _closeup else Vector2(260, 10))
-	var x := 108.0
-	for b in [["< Lamp", _move_lamp.bind(-1), 42], ["Lamp >", _move_lamp.bind(1), 42], ["Confirm", _confirm, 46], ["Plaque", _read_plaque, 40]]:
-		var pos := Vector2(_picture_rect.end.x + 8, 22 + _controls.size() * 18) if _closeup else Vector2(x, 106)
-		var size := Vector2(MinigameUI.SCREEN.x - pos.x - 4, 14) if _closeup else Vector2(b[2], 12)
-		var button := MinigameUI.button(self, b[0], pos, size, b[1])
-		button.focus_mode = FOCUS_NONE
-		_controls.append(button)
-		x += b[2] + 4
-	MinigameUI.back_button(self)
+	if _closeup:
+		_hint = MinigameUI.label(self, "Drag a slider. Click a case to read its plaque.", Vector2(_picture_rect.end.x + 6, 30), Vector2(MinigameUI.SCREEN.x - _picture_rect.end.x - 10, 60))
+		_hint.size = Vector2(MinigameUI.SCREEN.x - _picture_rect.end.x - 10, 60)
+		_hint.add_theme_color_override("font_color", Color(0.75, 0.7, 0.6))
+	_back = MinigameUI.back_button(self)
 	mouse_filter = MOUSE_FILTER_STOP
 	_refresh()
 
@@ -90,56 +114,57 @@ func _rect(r: Array) -> Rect2:
 	return Rect2(r[0], r[1], r[2], r[3])
 
 
+func _stops(c: Dictionary) -> int:
+	return c.order.size()
+
+
+## The point on the slider for handle position `pos` (in stops).
+func _handle(c: Dictionary) -> Vector2:
+	var n := maxi(1, _stops(c) - 1)
+	return c.track[0].lerp(c.track[1], c.pos / n)
+
+
+## The shadow drawn for the handle's position: between two stops while dragged.
+func _shadow(c: Dictionary) -> Rect2:
+	var n := _stops(c) - 1
+	var k := clampi(int(floor(c.pos)), 0, maxi(0, n - 1))
+	var a: Rect2 = c.shadows[c.order[k]]
+	var b: Rect2 = c.shadows[c.order[mini(k + 1, n)]]
+	var t := clampf(c.pos - k, 0.0, 1.0)
+	return Rect2(a.position.lerp(b.position, t), a.size.lerp(b.size, t))
+
+
 func select(i: int) -> void:
 	if _busy or is_done() or i < 0 or i >= _cases.size():
 		return
 	_selected = i
-	_cases[i].confirmed = false  # Selecting a placed case lets it move again.
-	_preview = _cases[i].shadows[_cases[i].lamp]
 	_refresh()
 
 
-func _move_lamp(step: int) -> void:
-	if _busy or _selected < 0:
-		return
-	var c: Dictionary = _cases[_selected]
-	var lamp := clampi(c.lamp + step, 0, c.shadows.size() - 1)
-	if lamp == c.lamp:
-		return
+## Moves case `i`'s handle to stop `k`, sliding the shadow there.
+func _set_stop(i: int, k: int) -> void:
+	var c: Dictionary = _cases[i]
+	k = clampi(k, 0, _stops(c) - 1)
+	var lamp: int = c.order[k]
+	if lamp != c.lamp:
+		Audio.play_sfx("selector_click")
 	c.lamp = lamp
-	if _slide:
-		_slide.kill()
-	_slide = create_tween()
-	_slide.tween_method(func(r: Rect2):
-		_preview = r
-		_canvas.queue_redraw(), _preview, c.shadows[lamp], 0.25)
+	create_tween().tween_method(func(p: float):
+		c.pos = p
+		_canvas.queue_redraw(), float(c.pos), float(k), 0.15)
 	_refresh()
+	if _cases.all(func(x): return x.lamp == x.answer):
+		_win()
 
 
-func _confirm() -> void:
-	if _busy or _selected < 0:
+func _read_plaque(i: int) -> void:
+	if _busy or not screen:
 		return
-	_cases[_selected].confirmed = true
-	Audio.play_sfx("page_rustle")
-	_selected = -1
-	_refresh()
-	if _cases.all(func(c): return c.confirmed):
-		if _cases.all(func(c): return c.lamp == c.answer):
-			_win()
-		else:
-			_status.text = "Something in the picture doesn't fit yet."
-
-
-func _read_plaque() -> void:
-	if _busy or _selected < 0 or not screen:
-		return
-	var text: String = _cases[_selected].label
+	var text: String = _cases[i].label
 	if text.is_empty():
 		return
 	_busy = true
 	mouse_filter = MOUSE_FILTER_IGNORE
-	for b in _controls:
-		b.hide()
 	await screen.show_text(text, "", "")
 	if not is_done():
 		screen.clear_text()
@@ -148,55 +173,109 @@ func _read_plaque() -> void:
 	_refresh()
 
 
+## The solve plays once: the shadows light up (_glow 0 to 1), then the finished
+## picture fades in over them and settles (_reveal 0 to 1). Set
+## hold_on_success in the room so it stays through the success text.
 func _win() -> void:
 	_busy = true
 	_done_drawing = true
-	for b in _controls:
-		b.hide()
 	_status.text = ""
-	_canvas.queue_redraw()
+	_back.hide()  # Solved: Back would step out as unsolved.
+	if _hint:
+		_hint.hide()
+	await get_tree().create_timer(0.2).timeout
 	Audio.play_sfx("lock_click")
-	await get_tree().create_timer(1.2).timeout
+	var t := create_tween()
+	t.tween_method(func(v: float):
+		_glow = v
+		_light.queue_redraw(), 0.0, 1.0, 0.7).set_ease(Tween.EASE_OUT)
+	t.tween_interval(0.25)
+	t.tween_method(func(v: float):
+		_reveal = v
+		_light.queue_redraw()
+		_canvas.queue_redraw(), 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE)
+	await t.finished
+	await get_tree().create_timer(0.3).timeout
+	# With hold_on_success the picture stays through the success text; clicks
+	# from here on go to the text box.
+	mouse_filter = MOUSE_FILTER_IGNORE
 	finish(true)
 
 
 func _refresh() -> void:
-	var has := _selected >= 0
-	for b in _controls:
-		b.visible = has and not _busy
-	if has:
-		var c: Dictionary = _cases[_selected]
-		_controls[0].disabled = c.lamp == 0
-		_controls[1].disabled = c.lamp == c.shadows.size() - 1
-		_controls[3].disabled = c.label.is_empty()
-		_status.text = c.name
-	elif not _cases.all(func(c): return c.confirmed):
-		_status.text = settings.get("prompt", "Match the shadows to the picture.")
+	if not _done_drawing:
+		_status.text = settings.get("prompt", "Slide each lamp until its shadow fills an arch.")
 	_canvas.queue_redraw()
 
 
+func _track_hit(c: Dictionary, p: Vector2) -> bool:
+	var r := Rect2(c.track[0], Vector2.ZERO).expand(c.track[1]).grow(GRAB)
+	return r.has_point(p)
+
+
 func _gui_input(event: InputEvent) -> void:
-	if _busy or is_done() or not event.is_action_pressed("click"):
+	if _busy or is_done():
 		return
-	for i in _cases.size():
-		if _cases[i].rect.grow(2).has_point(event.position):
-			accept_event()
-			select(i)
-			return
+	if event is InputEventMouseMotion and _drag >= 0:
+		accept_event()
+		var c: Dictionary = _cases[_drag]
+		var from: Vector2 = c.track[0]
+		var to: Vector2 = c.track[1]
+		var t := clampf((event.position.x - from.x) / maxf(1.0, to.x - from.x), 0.0, 1.0)
+		c.pos = t * (_stops(c) - 1)
+		var near: int = c.order[roundi(c.pos)]
+		if near != c.lamp:  # A notch passes under the handle.
+			c.lamp = near
+			Audio.play_sfx("selector_click")
+		_canvas.queue_redraw()
+	elif event.is_action_pressed("click"):
+		for i in _cases.size():
+			var c: Dictionary = _cases[i]
+			if _track_hit(c, event.position):
+				accept_event()
+				_selected = i
+				_drag = i
+				_gui_input(_motion(event.position))
+				return
+		for i in _cases.size():
+			if _cases[i].rect.grow(2).has_point(event.position):
+				accept_event()
+				select(i)
+				_read_plaque(i)
+				return
+	elif event.is_action_released("click") and _drag >= 0:
+		accept_event()
+		var i := _drag
+		_drag = -1
+		var c: Dictionary = _cases[i]
+		_set_stop(i, roundi(c.pos))
+
+
+func _motion(p: Vector2) -> InputEventMouseMotion:
+	var e := InputEventMouseMotion.new()
+	e.position = p
+	return e
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _busy or is_done():
+	if _busy or is_done() or _drag >= 0:
 		return
 	var handled := true
+	var c: Dictionary = _cases[_selected] if _selected < _cases.size() else {}
 	if event.is_action_pressed("ui_cancel"):
 		finish(false)
+	elif c.is_empty():
+		handled = false
 	elif event.is_action_pressed("ui_left"):
-		_move_lamp(-1)
+		_set_stop(_selected, roundi(c.pos) - 1)
 	elif event.is_action_pressed("ui_right"):
-		_move_lamp(1)
+		_set_stop(_selected, roundi(c.pos) + 1)
+	elif event.is_action_pressed("ui_up"):
+		select(posmod(_selected - 1, _cases.size()))
+	elif event.is_action_pressed("ui_down"):
+		select(posmod(_selected + 1, _cases.size()))
 	elif event.is_action_pressed("confirm"):
-		_confirm()
+		_read_plaque(_selected)
 	else:
 		var i := MinigameUI.chosen_index(event, _cases.size())
 		if i >= 0:
@@ -224,13 +303,10 @@ func _draw_all() -> void:
 			_draw_clue(c)
 	for i in _cases.size():
 		var c: Dictionary = _cases[i]
-		if c.confirmed:
-			_draw_shape(c, c.shadows[c.lamp], Color(INK, 0.8), true)
-		elif i == _selected:
-			_draw_shape(c, _preview, Color(INK, 0.4), false)
-	if _done_drawing:
+		_draw_shape(c, _shadow(c), Color(INK, 0.75 if i == _selected and not _done_drawing else 0.55), true)
+	if _reveal > 0.0:
 		if _finished:
-			cv.draw_texture_rect(_finished, _picture_rect, false)
+			cv.draw_texture_rect(_finished, _picture_rect, false, Color(1, 1, 1, _reveal))
 		else:
 			# Placeholder woodcut: hatch the shadows in warm ink.
 			for c in _cases:
@@ -238,12 +314,12 @@ func _draw_all() -> void:
 				for k in range(0, int(r.size.x + r.size.y), 3):
 					var a := r.position + Vector2(k, 0)
 					var b := r.position + Vector2(k - r.size.y, r.size.y)
-					cv.draw_line(Vector2(clampf(a.x, r.position.x, r.end.x), a.y + maxf(0, a.x - r.end.x)), Vector2(clampf(b.x, r.position.x, r.end.x), b.y - maxf(0, r.position.x - b.x)), Color(0.55, 0.3, 0.1, 0.6))
+					cv.draw_line(Vector2(clampf(a.x, r.position.x, r.end.x), a.y + maxf(0, a.x - r.end.x)), Vector2(clampf(b.x, r.position.x, r.end.x), b.y - maxf(0, r.position.x - b.x)), Color(0.55, 0.3, 0.1, 0.6 * _reveal))
 	if _closeup:
 		for i in _cases.size():
 			_draw_card(i)
 		return
-	# The cases, their objects and lamps.
+	# The cases, their objects and sliders.
 	for i in _cases.size():
 		var c: Dictionary = _cases[i]
 		var r: Rect2 = c.rect
@@ -256,13 +332,7 @@ func _draw_all() -> void:
 			_draw_shape(c, Rect2(r.get_center() - r.size * 0.25, r.size * 0.5), Color(0.55, 0.5, 0.42), true)
 		if placeholder or i == _selected:
 			cv.draw_rect(r, AMBER if i == _selected else Color(0.8, 0.88, 0.92, 0.5), false)
-		for k in 3:
-			var p: Vector2 = c.lamps[k] if c.lamps.size() == 3 else Vector2(r.position.x + r.size.x * (0.15 + 0.35 * k), r.end.y + 7)
-			if k == c.lamp:
-				cv.draw_circle(p, 5.0, Color(AMBER, 0.25))
-				cv.draw_circle(p, 2.0, AMBER)
-			elif placeholder:
-				cv.draw_circle(p, 1.0, Color(0.5, 0.45, 0.35))
+		_draw_slider(i)
 		cv.draw_string(get_theme_default_font(), r.position + Vector2(2, 8), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.7))
 
 
@@ -279,30 +349,56 @@ func _draw_arches() -> void:
 		_canvas.draw_polyline(pts, Color(0.55, 0.45, 0.3), 1.0)
 
 
-## A case card in the close-up: number, silhouette, name and the three lamps.
+## The solve's light: each shadow glows warm with a halo, then fades as the
+## finished picture comes in.
+func _draw_light() -> void:
+	var a := _glow * (1.0 - _reveal)
+	if a <= 0.0:
+		return
+	for c in _cases:
+		var r := _shadow(c)
+		for k in 3:
+			_draw_shape(c, r.grow(2.0 + k * 2.5 * _glow), Color(1.0, 0.6, 0.2, 0.12 * a), true, _light)
+		_draw_shape(c, r, Color(1.0, 0.8, 0.45, 0.7 * a), true, _light)
+
+
+## A case card in the close-up: number, silhouette, name and its slider.
 func _draw_card(i: int) -> void:
 	var cv := _canvas
 	var c: Dictionary = _cases[i]
 	var r: Rect2 = c.rect
 	cv.draw_rect(r, Color(0.2, 0.15, 0.1))
-	cv.draw_rect(r, AMBER if i == _selected else (Color(0.6, 0.8, 0.5) if c.confirmed else Color(0.45, 0.35, 0.2)), false)
+	cv.draw_rect(r, AMBER if i == _selected else Color(0.45, 0.35, 0.2), false)
 	var icon := Rect2(r.position + Vector2(3, 3), Vector2(16, 16))
 	var size: Vector2 = c.shadows[0].size if not c.shadows.is_empty() else icon.size
 	var fit := minf(icon.size.x / size.x, icon.size.y / size.y)
 	_draw_shape(c, Rect2(icon.get_center() - size * fit / 2.0, size * fit), Color(0.85, 0.8, 0.68), true)
 	var font := get_theme_default_font()
 	cv.draw_string(font, r.position + Vector2(22, 10), "%d %s" % [i + 1, c.name], HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 24, 8, Color(0.95, 0.9, 0.8))
-	for k in 3:
-		var p := r.position + Vector2(30 + k * 12, r.size.y - 6)
-		cv.draw_rect(Rect2(p - Vector2(4, 1), Vector2(8, 2)), Color(0.4, 0.32, 0.22))
-		if k == c.lamp:
-			cv.draw_circle(p + Vector2(0, -2), 4.0, Color(AMBER, 0.3))
-			cv.draw_circle(p + Vector2(0, -2), 1.5, AMBER)
+	_draw_slider(i)
+
+
+## A case's slider: a groove with a notch at each stop and a brass handle
+## topped by the lit lamp.
+func _draw_slider(i: int) -> void:
+	var cv := _canvas
+	var c: Dictionary = _cases[i]
+	var from: Vector2 = c.track[0]
+	var to: Vector2 = c.track[1]
+	cv.draw_line(from, to, Color(0.08, 0.06, 0.04), 3.0)
+	for k in _stops(c):
+		var p: Vector2 = from.lerp(to, float(k) / maxi(1, _stops(c) - 1))
+		cv.draw_line(p - Vector2(0, 3), p + Vector2(0, 3), Color(0.5, 0.4, 0.26), 1.0)
+	var h := _handle(c)
+	var live := i == _selected or i == _drag
+	cv.draw_rect(Rect2(h - Vector2(3, 4), Vector2(6, 8)), AMBER if live else Color(0.7, 0.55, 0.3))
+	cv.draw_rect(Rect2(h - Vector2(3, 4), Vector2(6, 8)), Color(0.25, 0.17, 0.08), false)
+	cv.draw_circle(h - Vector2(0, 6), 3.5 if live else 2.5, Color(AMBER, 0.35))
+	cv.draw_circle(h - Vector2(0, 6), 1.2, AMBER)
 
 
 ## A shadow: the silhouette art if it exists, else a placeholder shape.
-func _draw_shape(c: Dictionary, r: Rect2, color: Color, solid: bool) -> void:
-	var cv := _canvas
+func _draw_shape(c: Dictionary, r: Rect2, color: Color, solid: bool, cv: Control = _canvas) -> void:
 	if c.silhouette:
 		cv.draw_texture_rect(c.silhouette, r, false, color)
 		return
