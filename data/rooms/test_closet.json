@@ -7,7 +7,7 @@
   "candle_out_text": [
     "TEST: the candle is out. Light another."
   ],
-  "opening": "TEST ROOM. Light the candle, find the small box and the large box in either order, then guide the key.",
+  "opening": "TEST ROOM. Light the candle, find the small box and the large box in either order, then investigate the maze.",
   "exit_flag": "has_key",
   "overlays": [
     {
@@ -205,7 +205,7 @@
     },
     {
       "id": "guide_key",
-      "label": "Guide the key",
+      "label": "Investigate the maze",
       "requires": [
         "found_maze",
         "found_magnet"
