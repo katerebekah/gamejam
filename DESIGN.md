@@ -263,7 +263,7 @@ Opening: "You wake in the dark": no memory, no light.
 | Feel the walls | `standing` | `found_shelf`, `found_door` | a locked door, a shelf |
 | Search the shelf | `found_shelf` | `has_candle` | the candle bundle |
 | Light the candle (minigame `strike_match`, cost 0) | `has_candle`, `has_match` | on success `candle_lit`; its first success line turns the light to `candle` | strike the match, carry the flame to the wick; Back keeps everything |
-| Search by candlelight (minigame `light_search`, repeatable, cost 0, dead ends 1) | `candle_lit`; forbids `candle_out` | small box spot `found_maze`, large box spot `found_magnet`, each set as found | either order; follow-ups: clips (free; scatter, or lift with the magnet), Squeeze the trigger (`ov_closet_mist`), Try the switch (`ov_closet_flashlight`), Fan the papers, three catalog drawers and Close the cabinet. Stays in the menu after both finds |
+| Search by candlelight (minigame `light_search`, repeatable, cost 0, dead ends 1) | `candle_lit`; forbids `candle_out` | small box spot `found_maze`, paper-clip spot `found_magnet` (the magnet is buried in the heap), each set as found | either order; the large box is a dead end with a flashlight and rubber bands; follow-ups: Lift them with the magnet (clips), Squeeze the trigger (`ov_closet_mist`), Try the switch (`ov_closet_flashlight`, sets `large_box_open`), Fan the papers, three catalog drawers and Close the cabinet. Stays in the menu after both finds |
 | Guide the key (minigame `magnet_maze`, cost 0) | `found_maze`, `found_magnet`; forbids `candle_out`, `has_key` | on success `has_key` | draw the ring along the grooves to the slot; the false bottom gives the folded page (`page_unfold`) |
 | Tip the bucket over (cost 0) | `has_match`, `candle_lit`; forbids `candle_out`, `bucket_tipped` | `bucket_tipped` | "HOLLOWAY METALWORKS · NOT A STEP." (`ov_closet_bucket_tipped`) |
 | Set the bucket upright (cost 0) | `bucket_tipped` | retires `bucket_tipped` | back on its bottom |
@@ -272,7 +272,7 @@ Opening: "You wake in the dark": no memory, no light.
 | Try the door (repeatable) | `found_door`; forbids `has_key` | | locked; offered only once you've felt the door |
 | Try the door, with the key (exit) | `has_key` | `door_open` (exit flag); sound `lock_click`; the light moves to the door while `ov_closet_door_open` flashes | you unfold the page; room `page` is 1 |
 
-Overlays: `ov_closet_bucket_upright` on `has_match`, `ov_closet_box_open` (the maze inside) on `found_maze`, `ov_closet_large_box_open` on `found_magnet`, `ov_closet_bucket_tipped` on `bucket_tipped`.
+Overlays: `ov_closet_bucket_upright` on `has_match`, `ov_closet_box_open` (the maze inside) on `found_maze`, `ov_closet_large_box_open` on `large_box_open`, `ov_closet_bucket_tipped` on `bucket_tipped`.
 
 ### Room 2: Computer bank
 
