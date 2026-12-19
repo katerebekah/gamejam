@@ -30,7 +30,8 @@ func exists(id: String) -> bool:
 
 
 ## An entry with "frames": N is a horizontal strip of N frames, each "size" wide,
-## and comes back as a texture that loops them at "fps" (default 6).
+## and comes back as a texture that loops them at "fps" (default 6), or plays
+## them once and holds the last frame when "loop" is false.
 func texture(id: String) -> Texture2D:
 	if not exists(id):
 		return null
@@ -41,6 +42,8 @@ func texture(id: String) -> Texture2D:
 	var anim := AnimatedTexture.new()
 	anim.frames = frames
 	anim.speed_scale = float(entries[id].get("fps", 6))
+	# "loop": false plays the strip once and holds its last frame.
+	anim.one_shot = not bool(entries[id].get("loop", true))
 	# AnimatedTexture ignores an AtlasTexture's region, so each frame is its own image.
 	var strip := tex.get_image()
 	var w := strip.get_width() / frames

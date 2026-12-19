@@ -166,10 +166,13 @@
                   "flash": "ov_childrens_puppets",
                   "text": [
                     {
+                      "speaker": "wolf",
                       "text": "The Wolf jerks upright. \"What crumbs? I haven't eaten any crumbs.\"",
                       "sfx": "puppet_clack_wolf"
                     },
                     {
+                      "speaker": "wolf",
+                      "mood": "gingerbread",
                       "text": "A piece of gingerbread falls from his mouth.",
                       "sfx": "gingerbread_plink",
                       "flash": "ov_childrens_puppets_gingerbread"
@@ -181,6 +184,7 @@
                   "flash": "ov_childrens_puppets",
                   "text": [
                     {
+                      "speaker": "red_riding_hood",
                       "text": "Little Red Riding Hood bobs up. \"I saw a funny little man dancing across the rug. He was singing the most peculiar song.\"",
                       "sfx": "puppet_clack_red"
                     }
@@ -191,6 +195,7 @@
                   "flash": "ov_childrens_puppets",
                   "text": [
                     {
+                      "speaker": "grandmother",
                       "text": "Grandmother sways on her string. \"Would somebody please get me out of this costume? It's dreadfully warm in here.\"",
                       "sfx": "puppet_clack_grandma"
                     }
