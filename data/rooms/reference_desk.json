@@ -15,8 +15,7 @@
     {"art": "ov_reference_desk_chairs_tipped", "forbids": ["chairs_up"]},
     {"art": "ov_reference_desk_papers_scattered", "forbids": ["papers_stacked"]},
     {"art": "ov_reference_desk_catalog_fallen", "forbids": ["catalog_up"]},
-    {"art": "ov_reference_desk_page_on_desk", "forbids": ["read_page_4"]},
-    {"art": "ov_reference_desk_librarian", "requires": ["rang_bell"]}
+    {"art": "ov_reference_desk_page_on_desk", "forbids": ["read_page_4"]}
   ],
   "exit_flag": "story_whole",
   "actions": [
@@ -171,7 +170,7 @@
       "sfx": "desk_bell",
       "text": [
         "Ding. The note rings out and keeps ringing, up into the dark.",
-        "Your lamplight finds a woman shelving books. She turns, unsurprised, and smiles like you're late for something.",
+        "Soft footsteps somewhere among the shelves, beyond your lamplight. A woman's voice, unsurprised, as if you're late for something.",
         {
           "speaker": "librarian",
           "text": "There you are. Overdue, but not lost."

@@ -409,7 +409,7 @@ Opening: "A long desk, a bell": the ceiling is out of sight, and a storm through
 | Close the window | | `window_closed`; sound `window_close` | the wind stops |
 | Shelve the books, Pick up the chairs, Stack the papers, Lift the card catalog (each repeatable while the window is open) | forbids `window_closed` | retires all four cleanup flags; sound `wind_gust` | a gust undoes everything |
 | The same four, once the window is shut | `window_closed` | `books_shelved_rd`, `chairs_up`, `papers_stacked`, `catalog_up` | each mess is put right |
-| Ring the bell | `window_closed` and all four cleanup flags | `rang_bell`; sound `desk_bell` | the Librarian appears (speaker `librarian`); "You know that voice. It's the voice from the screens." |
+| Ring the bell | `window_closed` and all four cleanup flags | `rang_bell`; sound `desk_bell` | the Librarian answers from among the shelves (speaker `librarian`); she is never drawn in the room, only her portrait beside her lines; "You know that voice. It's the voice from the screens." |
 | Look at the desk | | `read_page_4`; action `page`: 10 | the last page is propped against the bell |
 | Read the sign (flavor) | | | RETURNS |
 | Talk to the Librarian | `rang_bell`, `read_page_4` | `asked_to_help` | she has lost the story |
