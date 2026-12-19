@@ -272,12 +272,23 @@ func _draw_all() -> void:
 	# The box: its striker along the bottom edge, match heads in the tray.
 	var box := _box_rect()
 	var tint := Color(1, 1, 1, _seen(box.get_center()))
+	var left := _box - _spent % _box - (0 if _state == EMPTY else 1)  # Matches still in the tray.
 	if _art.box_art:
 		cv.draw_texture_rect(_art.box_art, box, false, tint)
+		# The tray is empty in the art: one match per remaining, head left, in
+		# rows 5 px apart from (6, 9). A placeholder stick when match_art is missing.
+		for k in mini(maxi(left, 0), 3):
+			var at := box.position + Vector2(6, 9 + 5 * k)
+			if _art.match_art:
+				cv.draw_set_transform(at + Vector2(32, 0), 0.0, Vector2(-1, 1))
+				cv.draw_texture_rect(_art.match_art, Rect2(Vector2.ZERO, Vector2(32, 5)), false, tint)
+				cv.draw_set_transform(Vector2.ZERO)
+			else:
+				cv.draw_rect(Rect2(at + Vector2(3, 2), Vector2(29, 1)), Color(0.85, 0.75, 0.55) * tint)
+				cv.draw_circle(at + Vector2(2, 2.5), 2.0, HEAD * tint)
 	else:
 		cv.draw_rect(box, Color(0.42, 0.3, 0.18) * tint)
 		cv.draw_rect(Rect2(box.position + Vector2(4, 4), Vector2(56, 24)), Color(0.2, 0.13, 0.08) * tint)
-		var left := _box - _spent % _box - (0 if _state == EMPTY else 1)
 		for k in maxi(left, 0):
 			var p := box.position + Vector2(10 + k * 16, 16)
 			cv.draw_rect(Rect2(p + Vector2(0, -1), Vector2(26, 2)), Color(0.85, 0.75, 0.55) * tint)
@@ -307,7 +318,7 @@ func _draw_all() -> void:
 		_draw_flame(_wick, 1.3)
 	# Spent matches, on the table.
 	for k in _spent % _box:
-		var p := Vector2(150 + k * 14, 100 - k * 3)
+		var p := Vector2(150 + k * 14, 86 - k * 3)  # Between the box and the candle, clear of the cue line.
 		if _art.spent_art:
 			cv.draw_texture_rect(_art.spent_art, Rect2(p, Vector2(32, 5)), false)
 		else:
