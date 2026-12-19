@@ -6,7 +6,8 @@ extends Minigame
 ## succeeds with the lid latched; wrong springs the lid back with `wrong_line`
 ## and keeps every placement. The field notes show in the text box, one per box,
 ## at any time (click the card, the Notes button, or N); H or the Hint button shows `hint`. No timer, cost or wrong
-## moves. Escape cancels a selection, then backs out. Places
+## moves. Back and Escape go one level at a time: out of the notes or hint
+## (placements kept), then Escape cancels a selection, then backs out to the room. Places
 ## are kept in GameState.puzzles across Back.
 ## Settings: items [{id, name, art}] (rack order), answer (item id per tray,
 ## row-major), trays [[x, y, w, h]] (default a `grid` [cols, rows] layout),
@@ -30,6 +31,7 @@ var _lid_button: Button
 var _lid := 0.0  # 1 while the lid shows closed.
 var _dip := {}  # slot -> seconds left of the velvet's dip.
 var _busy := false
+var _reading := 0  # Counts each read of the notes or hint, so Back can stop one.
 var _placed := [-1, 0]  # The slot last filled and when (msec), so a double click there doesn't pick it back up.
 var _kbd := false
 var _bg: Texture2D
@@ -74,7 +76,9 @@ func begin() -> void:
 	if not str(settings.get("hint", "")).is_empty():
 		_add_button("Hint", _show_hint)
 	_lid_button = _add_button("Close the lid", _close_lid)
-	MinigameUI.back_button(self)
+	# Back goes one level at a time: out of the notes or hint, then out of the case.
+	var back := MinigameUI.button(self, "Back", Vector2(MinigameUI.SCREEN.x - 34, 2), Vector2(32, 12), _back)
+	back.focus_mode = FOCUS_NONE
 	mouse_filter = MOUSE_FILTER_STOP
 	_refresh()
 
@@ -190,15 +194,17 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_done() or _busy:
+	if is_done():
 		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		if not _sel.is_empty():
+		if not _busy and not _sel.is_empty():
 			_sel = ""
 			_refresh()
 		else:
-			finish(false)
+			_back()
+		return
+	if _busy:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_N:
 		get_viewport().set_input_as_handled()
@@ -259,16 +265,33 @@ func _read_notes() -> void:
 	await _say(range(lines.size()).map(func(k): return "%d. %s" % [k + 1, lines[k]]))
 
 
+## Back or Esc: from the notes or hint, back to the case as it was; from the
+## case, back to the room.
+func _back() -> void:
+	if is_done():
+		return
+	if not _busy:
+		finish(false)
+		return
+	_reading += 1  # The lines still showing stop at once.
+	_busy = false
+	mouse_filter = MOUSE_FILTER_STOP
+	screen.cancel_text()
+	_refresh()
+
+
 ## Shows lines in the text box. Clicks pass through to the screen meanwhile, so
 ## they advance the text.
 func _say(lines: Array) -> void:
 	if _busy or not screen:
 		return
 	_busy = true
+	_reading += 1
+	var reading := _reading
 	mouse_filter = MOUSE_FILTER_IGNORE
 	for line in lines:
 		await screen.show_text(line, "", "")
-		if is_done():
+		if is_done() or reading != _reading:
 			return
 	mouse_filter = MOUSE_FILTER_STOP
 	_busy = false

@@ -53,7 +53,10 @@
           "key_art": "closet_maze_key",
           "magnet_art": "closet_magnet",
           "glint_art": "closet_glint",
-          "open_art": "closet_maze_drawer"
+          "open_art": "closet_maze_drawer9",
+          "tray_art": "closet_maze_tray9",
+          "glass_art": "closet_maze_glass9",
+          "snag_art": "closet_maze_snag"
         },
         "sets": [
           "has_key"

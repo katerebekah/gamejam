@@ -32,6 +32,12 @@ func clear_text() -> void:
 	pass
 
 
+## Ends a pending show_text at once, as if the player advanced it, and hides
+## the text box. Does nothing to the text when no line is waiting.
+func cancel_text() -> void:
+	pass
+
+
 ## Called just before each choose_action with one Rect2 per label, in screen
 ## pixels (320x180). A label with a nonzero rect is a clickable spot on the
 ## picture instead of a menu row; Rect2() keeps it in the menu. choose_action

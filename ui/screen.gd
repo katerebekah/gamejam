@@ -332,6 +332,13 @@ func clear_text() -> void:
 	_more.hide()
 
 
+func cancel_text() -> void:
+	if _waiting:
+		_finish_typing()
+		_advanced.emit()
+	clear_text()
+
+
 func choose_action(labels: Array[String], escape: int = -1) -> int:
 	_clear_choices()
 	_escape = escape
