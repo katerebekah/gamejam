@@ -294,17 +294,14 @@ func _draw_all() -> void:
 	var cv := _canvas
 	cv.draw_rect(Rect2(Vector2.ZERO, MinigameUI.SCREEN), Color(0.03, 0.025, 0.02))
 	var tray := _tray()
-	# Tipping: the tray narrows a little along the tilt and its low side drops
-	# toward the viewer; the raised edge shows its top face and the shadow
-	# slides to the low side.
+	# Tipping: the tray shifts toward its low side, keeping its shape; the
+	# raised edge shows its top face and the shadow slides to the low side.
 	var t := _tilt
 	var a := t.length()
-	var c := tray.get_center()
-	var sc := Vector2(1.0 - 0.08 * absf(t.x), 1.0 - 0.08 * absf(t.y))
-	_m = Transform2D(0.0, sc, 0.0, c + t * 3.0 - c * sc)
+	_m = Transform2D(0.0, t * 3.0)
 	if a > 0.0:
 		cv.draw_rect(Rect2(tray.position + t * 7.0 + Vector2(1, 2), tray.size), Color(0, 0, 0, 0.6 * a))
-		var r := Rect2(_m * tray.position, tray.size * sc)
+		var r := Rect2(_m * tray.position, tray.size)
 		var lip := 5.0 * a
 		var face := Color(0.7, 0.5, 0.3)
 		if t.x > 0.0:
