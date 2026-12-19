@@ -22,7 +22,7 @@
   "actions": [
     {
       "id": "close_window",
-      "hotspot": [96, 38, 30, 44],
+      "hotspot": [96, 16, 30, 44],
       "label": "Close the window",
       "sets": [
         "window_closed"
@@ -35,7 +35,7 @@
     },
     {
       "id": "shelve_books_gust",
-      "hotspot": [200, 84, 34, 26],
+      "hotspot": [200, 62, 34, 26],
       "label": "Shelve the books",
       "forbids": [
         "window_closed"
@@ -53,7 +53,7 @@
     },
     {
       "id": "shelve_books",
-      "hotspot": [200, 84, 34, 26],
+      "hotspot": [200, 62, 34, 26],
       "label": "Shelve the books",
       "requires": [
         "window_closed"
@@ -67,7 +67,7 @@
     },
     {
       "id": "pick_up_chairs_gust",
-      "hotspot": [128, 104, 55, 16],
+      "hotspot": [128, 82, 55, 16],
       "label": "Pick up the chairs",
       "forbids": [
         "window_closed"
@@ -85,7 +85,7 @@
     },
     {
       "id": "pick_up_chairs",
-      "hotspot": [128, 104, 55, 16],
+      "hotspot": [128, 82, 55, 16],
       "label": "Pick up the chairs",
       "requires": [
         "window_closed"
@@ -99,7 +99,7 @@
     },
     {
       "id": "stack_papers_gust",
-      "hotspot": [126, 40, 80, 38],
+      "hotspot": [126, 18, 80, 38],
       "label": "Stack the papers",
       "forbids": [
         "window_closed"
@@ -117,7 +117,7 @@
     },
     {
       "id": "stack_papers",
-      "hotspot": [126, 40, 80, 38],
+      "hotspot": [126, 18, 80, 38],
       "label": "Stack the papers",
       "requires": [
         "window_closed"
@@ -131,7 +131,7 @@
     },
     {
       "id": "lift_catalog_gust",
-      "hotspot": [30, 88, 70, 32],
+      "hotspot": [30, 66, 70, 32],
       "label": "Lift the card catalog",
       "forbids": [
         "window_closed"
@@ -149,7 +149,7 @@
     },
     {
       "id": "lift_catalog",
-      "hotspot": [30, 88, 70, 32],
+      "hotspot": [30, 66, 70, 32],
       "label": "Lift the card catalog",
       "requires": [
         "window_closed"
@@ -163,7 +163,7 @@
     },
     {
       "id": "ring_bell",
-      "hotspot": [199, 112, 17, 8],
+      "hotspot": [199, 90, 17, 8],
       "label": "Ring the bell",
       "sets": [
         "rang_bell"
@@ -188,7 +188,7 @@
     },
     {
       "id": "look_desk",
-      "hotspot": [184, 108, 15, 12],
+      "hotspot": [184, 86, 15, 12],
       "label": "Look at the desk",
       "sets": [
         "read_page_4"
@@ -201,7 +201,7 @@
     },
     {
       "id": "read_sign",
-      "hotspot": [241, 113, 26, 7],
+      "hotspot": [241, 91, 26, 7],
       "label": "Read the sign",
       "text": [
         "A brass slot in the front of the desk. Above it, a sign: RETURNS.",
@@ -301,7 +301,7 @@
     },
     {
       "id": "try_door",
-      "hotspot": [144, 80, 33, 24],
+      "hotspot": [144, 58, 33, 24],
       "label": "Try the doors",
       "repeatable": true,
       "text": "You walk the long hall and push. The front doors don't move. Locked."
