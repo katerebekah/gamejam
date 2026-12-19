@@ -271,7 +271,17 @@
     "cart_roll": {"path": "res://audio/sfx/cart_roll.wav", "note": "Archives floor plan: a small cart rolling one cell (repeats per cell)"},
     "cart_squeak": {"path": "res://audio/sfx/cart_squeak.wav", "note": "Archives floor plan: the cart roll with a squeaky caster"},
     "piece_bump": {"path": "res://audio/sfx/piece_bump.wav", "note": "Archives floor plan: a piece blocked by a wall or another piece"},
-    "piece_rattle": {"path": "res://audio/sfx/piece_rattle.wav", "note": "Archives floor plan: a braked or seized piece rattling"}
+    "piece_rattle": {"path": "res://audio/sfx/piece_rattle.wav", "note": "Archives floor plan: a braked or seized piece rattling"},
+    "stamp_kachunk": {"path": "res://audio/sfx/stamp_kachunk.wav", "note": "Office: a rubber stamp pressed and springing back (KA-CHUNK)"},
+    "cloth_rustle": {"path": "res://audio/sfx/cloth_rustle.wav", "note": "Office: a soft cardigan rustle"},
+    "glasses_unfold": {"path": "res://audio/sfx/glasses_unfold.wav", "note": "Office: reading glasses unfolding, with a faint chain tinkle"},
+    "wood_knock": {"path": "res://audio/sfx/wood_knock.wav", "note": "Office: a tiny polite knock on a mouse's door"},
+    "wrapper_crinkle": {"path": "res://audio/sfx/wrapper_crinkle.wav", "note": "Office: a sweet wrapper crinkling"},
+    "mouse_scurry": {"path": "res://audio/sfx/mouse_scurry.wav", "note": "Office: tiny feet scurrying (no squeak)"},
+    "leaf_rustle": {"path": "res://audio/sfx/leaf_rustle.wav", "note": "Office: a houseplant's leaves rustling"},
+    "water_trickle": {"path": "res://audio/sfx/water_trickle.wav", "note": "Office: a small watering can trickling"},
+    "bloom_flourish": {"path": "res://audio/sfx/bloom_flourish.wav", "note": "Office: an ascending flourish as a flower opens"},
+    "music_box_wave": {"path": "res://audio/sfx/music_box_wave.wav", "note": "Office: a faint music-box take on the office theme"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
