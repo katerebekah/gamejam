@@ -875,16 +875,11 @@
           "prompt": "Look around. Back when you're done.",
           "spots": [
             {
-              "rect": [
-                218,
-                70,
-                30,
-                54
-              ],
+              "rect": [228, 96, 22, 26],
               "name": "the figure",
               "wrong": false,
               "lines_unless": {
-                "mini_waved": "There's someone standing beside the desk. They're leaning over the model."
+                "mini_waved": "There's someone beside the tiny desk, no bigger than a thimble, holding a tiny lamp."
               },
               "lines_if": {
                 "mini_waved": {
@@ -1003,16 +998,11 @@
           "prompt": "Look around. Back when you're done.",
           "spots": [
             {
-              "rect": [
-                218,
-                70,
-                30,
-                54
-              ],
+              "rect": [228, 96, 22, 26],
               "name": "the figure",
               "wrong": false,
               "lines_unless": {
-                "mini_waved": "There's someone standing beside the desk. They're leaning over the model."
+                "mini_waved": "There's someone beside the tiny desk, no bigger than a thimble, holding a tiny lamp."
               },
               "lines_if": {
                 "mini_waved": {
