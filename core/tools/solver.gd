@@ -74,6 +74,10 @@ static func _take(room: Dictionary, state: Dictionary, action: Dictionary) -> Di
 		var needs: String = str(action.minigame.settings.get("answer_requires", ""))
 		if needs.is_empty() or next.flags.has(needs):
 			RoomLogic.apply_flags(action.minigame.sets, [], next.flags)
+			# A search's target spots set their flags as they are found.
+			for spot in action.minigame.settings.get("spots", []):
+				if spot.get("target", false):
+					RoomLogic.apply_flags(spot.get("sets", []), [], next.flags)
 		else:
 			next.taken.erase(action.id)  # It stays in the menu, as after a failed try.
 	return next

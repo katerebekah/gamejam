@@ -66,6 +66,13 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 		if a.minigame != null:
 			for f in a.minigame.sets:
 				set_somewhere[f] = true
+			# A search's spots and their follow-up choices can set flags too.
+			for spot in a.minigame.settings.get("spots", []):
+				for f in spot.get("sets", []):
+					set_somewhere[f] = true
+				for choice in spot.get("choices", []):
+					for f in choice.get("sets", []):
+						set_somewhere[f] = true
 	for o in room.overlays:
 		for f in o.requires + o.forbids:
 			if not set_somewhere.has(f):
