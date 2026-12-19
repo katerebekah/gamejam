@@ -111,6 +111,118 @@
         ],
         "text": "Smoke curls from the little chimney. Across the gallery, a door swings open."
       }
+    },
+    {
+      "id": "exhibits_closeup",
+      "label": "The gallery close-up",
+      "cost": 0,
+      "minigame": {
+        "type": "shadow_cast",
+        "settings": {
+          "picture": "gallery_picture",
+          "picture_rect": [
+            80,
+            6,
+            160,
+            96
+          ],
+          "finished": "gallery_finished",
+          "prompt": "Slide each lamp until its shadow fills an arch.",
+          "cases": [
+            {
+              "name": "The saucer",
+              "label": "SAUCER, PORCELAIN. A chipped rim.",
+              "silhouette": "sil_moon",
+              "shadow_rects": [
+                [
+                  202,
+                  21,
+                  17,
+                  21
+                ],
+                [
+                  150,
+                  21,
+                  17,
+                  21
+                ],
+                [
+                  99,
+                  21,
+                  17,
+                  21
+                ]
+              ],
+              "answer": 2,
+              "start": 0
+            },
+            {
+              "name": "The comb",
+              "label": "COMB, HORN. Most of its teeth.",
+              "silhouette": "sil_forest",
+              "shadow_rects": [
+                [
+                  188,
+                  20,
+                  47,
+                  45
+                ],
+                [
+                  136,
+                  20,
+                  47,
+                  45
+                ],
+                [
+                  85,
+                  20,
+                  47,
+                  45
+                ]
+              ],
+              "answer": 1,
+              "start": 2
+            },
+            {
+              "name": "The key",
+              "label": "KEY, BRASS. An ordinary door key.",
+              "silhouette": "sil_cottage",
+              "shadow_rects": [
+                [
+                  190,
+                  14,
+                  43,
+                  51
+                ],
+                [
+                  138,
+                  14,
+                  43,
+                  51
+                ],
+                [
+                  86,
+                  14,
+                  43,
+                  51
+                ]
+              ],
+              "answer": 0,
+              "start": 1
+            }
+          ],
+          "closeup": true,
+          "hold_on_success": true
+        },
+        "sets": [
+          "closeup_done"
+        ],
+        "text": [
+          "A moon over the pond. Pines on the stumps. A cottage behind the gate.",
+          "The shadows fill with fine dark lines. Smoke curls from the chimney. The cottage door swings open, and across the room, so does yours.",
+          "The frame swings out from the wall on a hinge."
+        ]
+      }
     }
   ]
 }
