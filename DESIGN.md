@@ -117,18 +117,24 @@ Illustro is a retro 2D visual-novel escape game. You wake in total darkness with
 
 ### Story
 
-**The tale: "The Book of Lamps".** The library once kept a book whose pages held light. Long ago the book was lent and never returned, and the library has dimmed every year since. Tonight the last lamp went out, and the library locked its doors to keep its remaining stories from leaving. The doors open only when someone can tell the lost story whole.
+**The tale: "The Book of Lamps".** The library once kept a book whose pages held light. Long ago the book was lent and never returned, and the library has dimmed every year since. When the last lamp went out, the Librarian tried to write the book from memory, and the library locked its doors to keep the stories from wandering out into the dark. The doors open only when someone can tell the lost story whole.
 
 **Pages.** The Librarian wrote the story down from memory and hid the pages among the other stories so it could never be lost completely. This explains why you find pages room by room. Pages arrive in story order, and each one plays as narration on the screen between rooms.
 
-| Page | Found in | Draft text |
+| Page | Found in | Summary |
 | --- | --- | --- |
-| 1 | Supply closet | Once, this place kept a book unlike the others. Its pages held light, and each night the Librarian read one aloud, and every lamp woke. |
-| 2 | Computer bank | A library lends what it keeps. One evening the book was lent, and its due date came and went. |
-| 3 | Children's section | Without it the lamps dimmed a little every year. The Librarian wrote the story down from memory and hid the pages among the others, so it could never be lost. |
-| 4 | Reference desk (before the retelling) | Tonight the last lamp went out. The doors locked and the building waited for someone who could tell the story whole. |
+| 1 | Supply closet | Once, there was a place that kept a book unlike any other. Its pages held light. |
+| 2 | Computer bank | The Librarian reads aloud each evening, and every word lights a lamp. |
+| 3 | Children's section | The light reaches the worlds inside the books. |
+| 4 | Non-fiction | A library is not a vault; only one book was never borrowed. |
+| 5 | Exhibition gallery | A visitor borrows the book one rainy evening; "I'll leave a light on for you." |
+| 6 | Fiction | The due date passes and the lamps dim; stars vanish from the stories. |
+| 7 | Librarian's office (mid-room, from the developed ink) | The last lamp goes out; she writes the book from memory and finds how much she forgot. |
+| 8 | Conference room | A hundred unanswered overdue notices. |
+| 9 | Archives | She entrusts what she remembers to the other stories. |
+| 10 | Reference desk (before the retelling) | The doors lock to keep the stories in; she waits for someone to tell it whole. |
 
-The rooms after the children's section add pages between page 3 and the last page: the model library she lit by hand, and her warm-only ink (office, page 4), the pictures she remembered (gallery, page 5), everything she kept (archives, page 6), the overdue notices she sent year after year (conference, page 7), the characters who tried to light the lamps their own way (fiction, page 8), and what a library is for (non-fiction, page 9). The last page, 10, lies on the reference desk. Pages 4 to 6 have temporary text; pages 4, 5 and 6 use `page_office`, `page_gallery` and `page_archives`.
+This table summarizes each page; the exact copy is in `data/pages.json`, from Kate's approved story plan. Pages 2, 3 and 6 borrow other woodcuts until their room threads draw `page_computer_bank`, `page_childrens` and `page_fiction`. The retelling at the reference desk ends with the Librarian asking what she promised; the answer is "I'll leave a light on for you."
 
 **The frame.** You came after closing to drop your returns in the book slot. You sat on the front steps to wait out the rain and fell asleep. The game is the dream.
 
