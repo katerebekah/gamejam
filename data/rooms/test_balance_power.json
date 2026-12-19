@@ -1,0 +1,91 @@
+{
+  "name": "Test: balance power",
+  "background": "",
+  "light": "lamp",
+  "opening": "TEST ROOM. A power panel. Answer: A = monitors 3 + 4, B = monitor 5 + printer, C = monitors 1 + 2.",
+  "exit_flag": "cords_in",
+  "actions": [
+    {
+      "id": "panel",
+      "label": "Balance the power",
+      "cost": 0,
+      "minigame": {
+        "type": "balance_power",
+        "settings": {
+          "prompt": "Connect all six machines. Keep each needle at or below its limit.",
+          "circuits": [
+            {
+              "id": "A",
+              "limit": 6
+            },
+            {
+              "id": "B",
+              "limit": 7
+            },
+            {
+              "id": "C",
+              "limit": 5
+            }
+          ],
+          "rows": [
+            {
+              "id": "pair",
+              "parts": [
+                {
+                  "name": "Monitor 1",
+                  "load": 2
+                },
+                {
+                  "name": "Monitor 2",
+                  "load": 3
+                }
+              ]
+            },
+            {
+              "id": "m3",
+              "name": "Monitor 3",
+              "load": 2
+            },
+            {
+              "id": "m4",
+              "name": "Monitor 4",
+              "load": 4
+            },
+            {
+              "id": "m5",
+              "name": "Monitor 5",
+              "load": 3
+            },
+            {
+              "id": "printer",
+              "name": "Printer",
+              "load": 4,
+              "broken": [
+                "A"
+              ]
+            }
+          ],
+          "hints": [
+            "Those first two screens draw five together. If you put them on six, what could you do with the last unit?",
+            "Try putting them on seven. Which machine would fill the gap, and what would that leave for five?"
+          ],
+          "broken_line": "The printer's A contact has snapped clean off.",
+          "off_line": "A switch still points to OFF.",
+          "overload_line": "The breaker kicks back with a clunk. Circuit {circuit} is overloaded.",
+          "panel_art": "power_panel",
+          "gauge_art": "power_gauge",
+          "handle_art": "power_handle",
+          "bridge_art": "power_bridge",
+          "contact_art": "power_contact",
+          "broken_art": "power_contact_broken",
+          "lever_up_art": "power_lever_up",
+          "lever_down_art": "power_lever_down"
+        },
+        "sets": [
+          "cords_in"
+        ],
+        "text": "Three needles settle on their marks. The safety catch on the master switch lifts."
+      }
+    }
+  ]
+}
