@@ -52,7 +52,7 @@
       "requires": ["read_board"],
       "text": [
         "Cream paper, typed. Red stamp: THE BOOK OF LAMPS.",
-        "\"Sent 1987. Sixty-one years overdue. Due 1926. We have kept a light on for it every night since.\"",
+        "\"Sent 1987. Sixty-one years overdue. Due the last day of October. We have kept a light on for it every night since.\"",
         "Someone has crossed out \"every night\" in pencil."
       ]
     },
@@ -72,7 +72,7 @@
       "requires": ["read_board"],
       "text": [
         "Fresh white paper, handwritten. Red stamp: THE BOOK OF LAMPS.",
-        "\"Sent 2019. Ninety-three years. Due 1926. Still hoping. The Librarian.\"",
+        "\"Sent 2019. Ninety-three years overdue. Still hoping. The Librarian.\"",
         "The same careful handwriting as the pages."
       ]
     },
