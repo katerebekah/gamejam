@@ -29,6 +29,7 @@
       "flash": "ov_computer_bank_mouse_leap",
       "sfx": "mouse_squeak",
       "sets": ["drawer_open"],
+      "remember": ["run_cb_drawer_opened"],
       "text": [
         "The desk drawer sticks, then jerks open.",
         "Something small and white scrambles out over your hand and up onto the desk. A mouse.",
