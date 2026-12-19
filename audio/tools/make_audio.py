@@ -851,6 +851,59 @@ DEWEY_EFFECTS = ["ladder_rattle", "ladder_creak", "dewey_yowl", "dewey_meow", "d
 	"dewey_purr_soft", "tag_jingle"]
 
 
+# Ending at dawn: short and bright.
+
+def end_birdsong():
+	# Morning birds as the rain stops: a few chirps and a two-note call.
+	def chirp(f0, f1, dur, vol):
+		n = secs(dur)
+		return voice("sine", slide(f0, f1, n, 0.6), envelope(0.005, dur * 0.4, dur * 0.6 - 0.005), vol=vol)
+	parts = []
+	for off, f0, f1, dur, vol in [(0.0, 3200, 4200, 0.06, 0.6), (0.09, 3300, 4400, 0.06, 0.5), (0.18, 3400, 4600, 0.07, 0.6),
+			(0.55, 2600, 2500, 0.16, 0.5), (0.75, 2100, 2000, 0.2, 0.5),
+			(1.1, 4800, 3600, 0.05, 0.35), (1.17, 4800, 3600, 0.05, 0.3), (1.24, 4800, 3600, 0.05, 0.25)]:
+		parts.append((off, chirp(f0, f1, dur, vol)))
+	return normalize(mix(*parts), -12)
+
+
+def end_keys():
+	# A ring of keys jingling, then a lock turning over with a bright clack.
+	jingle = [(rng.uniform(0, 0.3), ding(rng.uniform(2600, 4200), 0.18, rng.uniform(0.3, 0.7), ((1, 1.0), (2.7, 0.35)), "sine"))
+		for _ in range(9)]
+	turn = lowpass(highpass(voice("noise", 1500, envelope(0.02, 0.1, 0.03), vol=0.25), 600), 3000)
+	clack = mix((0, lowpass(voice("square", slide(1300, 800, 100), envelope(0.0, 0.004, 0.03), duty=0.25, vol=0.5), 2500)),
+		(0, lowpass(voice("noise", 400, envelope(0.0, 0.015, 0.07), vol=0.5), 800)))
+	return normalize(mix(*jingle, (0.45, turn), (0.6, clack)), -8)
+
+
+def end_books_gather():
+	# A small stack of books lifted, then tapped square twice on the step.
+	lift = lowpass(highpass(voice("noise", 800, envelope(0.03, 0.08, 0.06), vol=0.3), 250), 1500)
+	tap = lambda v: lowpass(mix((0, voice("noise", 300, envelope(0.0, 0.012, 0.05), vol=v)),
+		(0, ding(260, 0.06, v * 0.6, ((1, 1.0), (2.2, 0.3)), "tri"))), 900)
+	return normalize(mix((0, lift), (0.22, tap(0.9)), (0.36, tap(0.6))), -8)
+
+
+def end_cover_open():
+	# An old, thin book's cover creaking open, lighter than a heavy folio.
+	n = secs(0.35)
+	freq = slide(260, 200, n) * (1 + 0.25 * (np.sin(2 * np.pi * 30 * np.arange(n) / SR) > 0.2))
+	creak = lowpass(voice("square", freq, envelope(0.03, 0.22, 0.1), duty=0.15, vol=0.4), 1500)
+	flap = highpass(lowpass(voice("noise", 1500, envelope(0.02, 0.04, 0.1), vol=0.3), 3000), 600)
+	return normalize(mix((0, creak), (0.3, flap)), -10)
+
+
+def end_stamp():
+	# One firm rubber stamp: a soft press and a solid thump on paper.
+	thump = lowpass(voice("noise", 250, envelope(0.0, 0.02, 0.1, punch=0.6)), 450)
+	body = voice("sine", slide(150, 80, 100), envelope(0.0, 0.02, 0.1), vol=0.6)
+	pad = lowpass(highpass(voice("noise", 1200, envelope(0.0, 0.01, 0.04), vol=0.25), 500), 2000)
+	return normalize(mix((0, thump), (0, body), (0.005, pad)), -6)
+
+
+ENDING_EFFECTS = ["end_birdsong", "end_keys", "end_books_gather", "end_cover_open", "end_stamp"]
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
@@ -876,7 +929,7 @@ EFFECTS = {
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
 	"wind_gust": wind_gust, "window_close": window_close,
-	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS + DEWEY_EFFECTS},
+	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS + CRUMBS_EFFECTS + POWER_EFFECTS + DEWEY_EFFECTS + ENDING_EFFECTS},
 }
 
 

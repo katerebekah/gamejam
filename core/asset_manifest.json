@@ -231,7 +231,12 @@
     "dewey_meow_quiet": {"path": "res://audio/sfx/dewey_meow_quiet.wav", "note": "Fiction: one small, soft meow from the dark"},
     "dewey_purr": {"path": "res://audio/sfx/dewey_purr.wav", "note": "Fiction: Dewey purring as you pet him, fades out on its own"},
     "dewey_purr_soft": {"path": "res://audio/sfx/dewey_purr_soft.wav", "note": "Fiction: a softer purr for scratching his ears"},
-    "tag_jingle": {"path": "res://audio/sfx/tag_jingle.wav", "note": "Fiction: Dewey's brass collar tag jingling"}
+    "tag_jingle": {"path": "res://audio/sfx/tag_jingle.wav", "note": "Fiction: Dewey's brass collar tag jingling"},
+    "end_birdsong": {"path": "res://audio/sfx/end_birdsong.wav", "note": "Ending: morning birds as the rain stops"},
+    "end_keys": {"path": "res://audio/sfx/end_keys.wav", "note": "Ending: a key ring jingling, then a lock turning"},
+    "end_books_gather": {"path": "res://audio/sfx/end_books_gather.wav", "note": "Ending: a small stack of books lifted and tapped square"},
+    "end_cover_open": {"path": "res://audio/sfx/end_cover_open.wav", "note": "Ending: an old thin book's cover creaking open"},
+    "end_stamp": {"path": "res://audio/sfx/end_stamp.wav", "note": "Ending: one firm rubber-stamp thump (DUE 1926)"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}
