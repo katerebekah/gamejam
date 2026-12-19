@@ -573,10 +573,39 @@ def page_unfold():
 	return normalize(mix(*parts), -13)
 
 
+# Whitmore Collection sorting puzzle (place_items).
+
+def specimen_tick():
+	# A specimen settling into a velvet-lined hole: a soft, muted tick.
+	tick = lowpass(ding(1400, 0.06, 1.0, ((1, 1.0), (2.3, 0.3)), "tri"), 2500)
+	pad = lowpass(voice("noise", 300, envelope(0.002, 0.01, 0.04), vol=0.4), 600)
+	return normalize(mix((0, tick), (0, pad)), -15)
+
+
+def lid_latch():
+	# The glass lid swings down, meets the case with a glassy knock, and latches.
+	swing = lowpass(highpass(voice("noise", 800, envelope(0.06, 0.08, 0.04), vol=0.25), 300), 1500)
+	glass = ding(1750, 0.35, 0.5, ((1, 1.0), (2.76, 0.3), (5.1, 0.1)), "sine")
+	knock = lowpass(ding(240, 0.1, 0.7, ((1, 1.0), (2.1, 0.3)), "tri"), 1200)
+	latch = mix((0, lowpass(voice("square", slide(1300, 900, 100), envelope(0.0, 0.003, 0.02), duty=0.25, vol=0.5), 2500)),
+		(0, highpass(voice("noise", 5000, envelope(0.0, 0.002, 0.01), vol=0.3), 2500)))
+	pins = [(0.42 + i * 0.06, ding(3000 + i * 250, 0.05, 0.3, ((1, 1.0), (2.6, 0.3)), "sine")) for i in range(2)]
+	return normalize(lowpass(mix((0, swing), (0.18, knock), (0.18, glass), (0.3, latch), *pins), 5000), -10)
+
+
+def lid_spring():
+	# The lid touches down, then springs back open with a soft boing and a rattle of glass.
+	knock = lowpass(ding(240, 0.08, 0.6, ((1, 1.0), (2.1, 0.3)), "tri"), 1200)
+	boing = lowpass(voice("tri", vibrato(slide(220, 330, secs(0.3), 0.5), 0.06, 14), envelope(0.005, 0.12, 0.18), vol=0.5), 1800)
+	rattle = [(0.08 + i * 0.05, ding(1750, 0.08, 0.25 - i * 0.06, ((1, 1.0), (2.76, 0.3)), "sine")) for i in range(3)]
+	return normalize(mix((0, knock), (0.03, boing), *rattle), -12)
+
+
 CLOSET_EFFECTS = [
 	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
 	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
 	"ring_slide", "ring_stop", "ring_detach", "key_slide", "false_bottom", "page_unfold",
+	"specimen_tick", "lid_latch", "lid_spring",
 ]
 
 
