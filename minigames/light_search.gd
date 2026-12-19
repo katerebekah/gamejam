@@ -75,8 +75,9 @@ func begin() -> void:
 		var rect := TextureRect.new()
 		rect.texture = bg
 		rect.mouse_filter = MOUSE_FILTER_IGNORE
-		_layer.add_child(rect)
-		_layer.move_child(rect, 0)
+		# Behind _layer, not in it: a node's children draw over its own draw calls.
+		add_child(rect)
+		move_child(rect, 0)
 	if settings.has("spots"):
 		for spot in settings.spots:
 			var r: Array = spot.get("rect", [0, 0, 0, 0])

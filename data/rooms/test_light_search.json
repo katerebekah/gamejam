@@ -171,6 +171,8 @@
       "label": "Try the door",
       "repeatable": true,
       "text": "Locked."
-    }
+    },
+    {"id": "set_bg_flag", "label": "Set the art_if flag", "cost": 0, "sets": ["bg_flag"], "text": "TEST: bg_flag is set; the fern now has art."},
+    {"id": "bg_spots", "label": "Look around (background)", "cost": 0, "repeatable": true, "minigame": {"type": "light_search", "settings": {"background": "bg_office", "prompt": "Look around. Back when you're done.", "spots": [{"name": "the shell", "rect": [70, 70, 32, 32], "art": "nonfiction_spec_shell", "text": "A shell, drawn over the background.", "wrong": false}, {"name": "the fern", "rect": [200, 70, 32, 32], "art_if": {"bg_flag": "nonfiction_spec_fern"}, "text": "The fern spot.", "wrong": false}]}, "sets": [], "text": "TEST: you leave the close-up."}}
   ]
 }
