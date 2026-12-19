@@ -276,7 +276,7 @@ Overlays: `ov_closet_bucket_upright` on `has_match`, `ov_closet_box_open` (the m
 
 ### Room 2: Computer bank
 
-The Librarian's voice tells you how the door wakes. Candle room with the `wash` light style: the whole room shows and dims as the candle burns. Every action, every wrong plug, and every wrong screen burns a unit. At zero, the room restarts. Shortest solution: 6 actions; the budget is 11, one over the rule, to leave room for the cord decoys.
+The Librarian's voice tells you how the door wakes. Candle room with the `wash` light style: the whole room shows and dims as the candle burns. Every action and every wrong screen burns a unit; the power panel's tests, switch moves and hints are free. At zero, the room restarts. Shortest solution: 6 actions; the budget is 11, one over the rule.
 
 ![Computer bank choice graph](docs/graphs/room2_computer_bank.png)
 
@@ -286,9 +286,9 @@ Opening: "Cold glass faces": a long table of dead screens.
 | --- | --- | --- | --- |
 | Check the drawer (flavor, spot) | | `drawer_open` (shows the mouse overlay) | a mouse leaps out: flash `ov_computer_bank_mouse_leap` for 2 lines, shake, sound `mouse_squeak` |
 | Read the sticky notes (spot) | | `read_notes` | four words, left to right: upon, Once, time, a |
-| Follow a cord (spot) | | `found_strip` | a power strip, every plug pulled |
-| Plug in the cords (spot; minigame `plug_cords`, wrong plug costs 1) | `found_strip` | on success `cords_in` | 6 sockets, 8 plugs: five monitors and the printer go in; the radio and desk fan are decoys |
-| Flip the power strip (spot) | `cords_in` | `voice_on`; sound `screen_on` | the last screen wakes: a voice (speaker `voice`) |
+| Follow a cord (spot) | | `found_strip` | every cord runs into a metal box under the desk: three needles at zero, a note taped across the switch, "DO NOT ATTEMPT TO REPAIR. Again." |
+| Balance the power (spot on the box; minigame `balance_power`, no wrong moves) | `found_strip` | on success `cords_in` (shows `ov_computer_bank_panel_ready`: needles on their marks, catch lifted) | put five selectors on circuits A 6, B 7, C 5. Loads: monitors 1 + 2 bridged 5, monitor 3 2, monitor 4 4, monitor 5 3, printer 4 with no A contact. The one answer: A = monitors 3 + 4, B = monitor 5 + printer, C = monitors 1 + 2 |
+| Flip the master switch (spot on the box) | `cords_in` | `voice_on`; sound `screen_on` | the power buttons light, the last screen wakes: a voice (speaker `voice`) |
 | Ask who she is (flavor) | `voice_on` | | the Librarian, she thinks |
 | Ask how to get out | `voice_on` | `knows_order` | wake them as a story wakes |
 | Wake the screens (spot; minigame `sequence`, wrong click costs 1) | `knows_order`, `read_notes` | on success `screens_awake` (exit flag); sound `lock_click` | Once, upon, a, time; hovering a screen shows its sticky note |

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fdssdh8erlaq"
-path="res://.godot/imported/ov_computer_bank_lit_radio.png-9bb7b874c5aadf5fe2e6ad431b9ee255.ctex"
+uid="uid://dg57vfowl7xtw"
+path="res://.godot/imported/power_panel.png-201c8d7cb666ec6c2c4465de56e1c289.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/overlays/ov_computer_bank_lit_radio.png"
-dest_files=["res://.godot/imported/ov_computer_bank_lit_radio.png-9bb7b874c5aadf5fe2e6ad431b9ee255.ctex"]
+source_file="res://assets/art/power/power_panel.png"
+dest_files=["res://.godot/imported/power_panel.png-201c8d7cb666ec6c2c4465de56e1c289.ctex"]
 
 [params]
 

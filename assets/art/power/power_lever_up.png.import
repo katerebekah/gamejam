@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djhijnv5n2ht6"
-path="res://.godot/imported/ov_computer_bank_lit_fan.png-c9388b5e63619a0cc79972085de56dd8.ctex"
+uid="uid://di1k0mv6do5lg"
+path="res://.godot/imported/power_lever_up.png-029959873ef8ed0e36c4aeeb2e1ad9ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/overlays/ov_computer_bank_lit_fan.png"
-dest_files=["res://.godot/imported/ov_computer_bank_lit_fan.png-c9388b5e63619a0cc79972085de56dd8.ctex"]
+source_file="res://assets/art/power/power_lever_up.png"
+dest_files=["res://.godot/imported/power_lever_up.png-029959873ef8ed0e36c4aeeb2e1ad9ad.ctex"]
 
 [params]
 

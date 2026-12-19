@@ -36,10 +36,10 @@
     "portrait_rumpelstiltskin_stomp": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_stomp.png", "size": [64, 64], "frames": 4, "fps": 6, "note": "Rumpelstiltskin, red-faced, stamping in place and clutching the key to his chest (animated strip, loops)"}
   },
   "overlays": {
-    "ov_computer_bank_power": {"path": "res://assets/art/overlays/ov_computer_bank_power.png", "size": [320, 180], "note": "Computer bank: the screens' power buttons lit green, on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_power": {"path": "res://assets/art/overlays/ov_computer_bank_power.png", "size": [320, 180], "note": "Computer bank: the screens' power buttons lit green and the power box's master switch thrown with its pilot lamp green, on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_paper": {"path": "res://assets/art/overlays/ov_computer_bank_paper.png", "size": [320, 180], "note": "Computer bank: a printed page coming out of the printer, on a transparent 320x180 layer that lines up with bg_computer_bank (whose printer is empty)"},
     "ov_computer_bank_mouse": {"path": "res://assets/art/overlays/ov_computer_bank_mouse.png", "size": [320, 180], "note": "Computer bank: the drawer pulled open and the mouse on the desk, on a transparent 320x180 layer that lines up with bg_computer_bank"},
-    "ov_computer_bank_cords_plugged": {"path": "res://assets/art/overlays/ov_computer_bank_cords_plugged.png", "size": [320, 180], "note": "Computer bank: the six device cords plugged into the strip, on a transparent 320x180 layer that lines up with bg_computer_bank"},
+    "ov_computer_bank_panel_ready": {"path": "res://assets/art/overlays/ov_computer_bank_panel_ready.png", "size": [320, 180], "note": "Computer bank: the metal power box under the desk with its three needles on their marks and the safety catch lifted, on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_screens_awake": {"path": "res://assets/art/overlays/ov_computer_bank_screens_awake.png", "size": [320, 180], "note": "Computer bank: screens 1-4 glowing and the door lock lit green, on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_voice_screen": {"path": "res://assets/art/overlays/ov_computer_bank_voice_screen.png", "size": [320, 180], "note": "Computer bank: the fifth screen glowing pale grey, on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_door_red": {"path": "res://assets/art/overlays/ov_computer_bank_door_red.png", "size": [320, 180], "note": "Computer bank: red light beside the door lock (flash), on a transparent 320x180 layer that lines up with bg_computer_bank"},
@@ -83,8 +83,6 @@
     "ov_computer_bank_lit_monitor4": {"path": "res://assets/art/overlays/ov_computer_bank_lit_monitor4.png", "size": [320, 180], "note": "Computer bank: monitor 4 (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_lit_monitor5": {"path": "res://assets/art/overlays/ov_computer_bank_lit_monitor5.png", "size": [320, 180], "note": "Computer bank: monitor 5 (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_computer_bank_lit_printer": {"path": "res://assets/art/overlays/ov_computer_bank_lit_printer.png", "size": [320, 180], "note": "Computer bank: the printer (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
-    "ov_computer_bank_lit_radio": {"path": "res://assets/art/overlays/ov_computer_bank_lit_radio.png", "size": [320, 180], "note": "Computer bank: the radio on the shelf (decoy) (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
-    "ov_computer_bank_lit_fan": {"path": "res://assets/art/overlays/ov_computer_bank_lit_fan.png", "size": [320, 180], "note": "Computer bank: the desk fan on the shelf (decoy) (amber standby light, plugged in), on a transparent 320x180 layer that lines up with bg_computer_bank"},
     "ov_childrens_nancy_open": {"path": "res://assets/art/overlays/ov_childrens_nancy_open.png", "size": [320, 180], "note": "Children's: Nancy Drew's book lying open on the floor right of the storytime shelf, on a transparent 320x180 layer that lines up with bg_childrens"},
     "ov_office_key": {"path": "res://assets/art/overlays/ov_office_key.png", "size": [320, 180], "note": "Office: the sheet lifted, a flat brass key in a cutout in the blotter, on a transparent 320x180 layer that lines up with bg_office"},
     "ov_office_door_open": {"path": "res://assets/art/overlays/ov_office_door_open.png", "size": [320, 180], "note": "Office: the door open onto a dim corridor, on a transparent 320x180 layer that lines up with bg_office"},
@@ -103,6 +101,7 @@
     "page_purpose": {"path": "res://assets/art/pages/page_purpose.png", "size": [128, 96], "note": "Woodcut: what a library is for"},
     "page_gallery": {"path": "res://assets/art/pages/page_gallery.png", "size": [128, 96], "note": "Woodcut: the Librarian hanging the remembered pictures: moon on still water, a dark wood, a lit cottage"},
     "page_archives": {"path": "res://assets/art/pages/page_archives.png", "size": [128, 96], "note": "Woodcut: everything she kept, boxed and filed, the stacks pressed shut"},
+    "page_computer_bank": {"path": "res://assets/art/pages/page_computer_bank.png", "size": [128, 96], "note": "Woodcut: the Librarian reading aloud from the open Book of Lamps as lamps light one by one along the shelves"},
     "page_office": {"path": "res://assets/art/pages/page_office.png", "size": [128, 96], "note": "Woodcut: the Librarian writing late at her sloping desk by lamplight"}
   },
   "ui": {
@@ -254,6 +253,14 @@
     "closet_folded_page": {"path": "res://assets/art/closet/closet_folded_page.png", "size": [20, 14], "note": "magnet_maze: the folded first page"}
   },
   "akari": {
+    "power_panel": {"path": "res://assets/art/power/power_panel.png", "size": [256, 152], "note": "Computer bank power panel close-up: worn grey steel backplate with rivets and rust, blank where the gauges and selector rows go"},
+    "power_gauge": {"path": "res://assets/art/power/power_gauge.png", "size": [44, 30], "note": "Cream gauge face with ticks and a red zone; the needle pivots at (22, 26) and is drawn in code"},
+    "power_handle": {"path": "res://assets/art/power/power_handle.png", "size": [12, 12], "note": "Chunky black bakelite selector knob, transparent"},
+    "power_bridge": {"path": "res://assets/art/power/power_bridge.png", "size": [12, 10], "note": "Riveted steel strap that joins the monitor 1 and 2 handles, transparent"},
+    "power_contact": {"path": "res://assets/art/power/power_contact.png", "size": [8, 8], "note": "Brass switch contact, transparent"},
+    "power_contact_broken": {"path": "res://assets/art/power/power_contact_broken.png", "size": [8, 8], "note": "Snapped-off contact stub crossed out in red (the printer's A), transparent"},
+    "power_lever_up": {"path": "res://assets/art/power/power_lever_up.png", "size": [16, 24], "note": "Test lever at rest, transparent"},
+    "power_lever_down": {"path": "res://assets/art/power/power_lever_down.png", "size": [16, 24], "note": "Test lever pulled down, transparent"},
     "akari_frame": {"path": "res://assets/art/akari/akari_frame.png", "size": [102, 102], "note": "Scale model close-up: dark walnut rim around the 90x90 board (6 px border), drawn at (110,14)"},
     "akari_tile": {"path": "res://assets/art/akari/akari_tile.png", "size": [18, 18], "note": "Parquet floor tile, unlit: dim and slightly cool, so a fresh board reads dark"},
     "akari_tile_lit": {"path": "res://assets/art/akari/akari_tile_lit.png", "size": [18, 18], "note": "Lit parquet floor tile, warm amber, opaque; drawn over akari_tile"},

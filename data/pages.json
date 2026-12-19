@@ -1,7 +1,7 @@
 {
   "pages": [
     {"number": 1, "title": "The Book of Lamps", "art": "page_1", "text": "Once, there was a place that kept a book unlike any other. Its pages held light."},
-    {"number": 2, "title": "The Book of Lamps", "art": "page_1", "text": "Each evening, the Librarian would open The Book of Lamps and read aloud. With every word she spoke, another lamp would light."},
+    {"number": 2, "title": "The Book of Lamps", "art": "page_computer_bank", "text": "Each evening, the Librarian would open The Book of Lamps and read aloud. With every word she spoke, another lamp would light."},
     {"number": 3, "title": "The Book of Lamps", "art": "page_archives", "text": "The light reached even the worlds inside the books. It lit the fires in their hearths, the stars in their skies, and the lanterns that led lost children home."},
     {"number": 4, "title": "The Book of Lamps", "art": "page_purpose", "text": "A library is not a vault. It keeps things so that it may lend them, trusting that they will find their way home again.\nThere was only one book that no one had ever asked to borrow."},
     {"number": 5, "title": "The Book of Lamps", "art": "page_2", "text": "One rainy evening, a visitor asked to borrow The Book of Lamps.\n“How will I find my way back in the dark?”\n“I'll leave a light on for you,” promised the Librarian."},
