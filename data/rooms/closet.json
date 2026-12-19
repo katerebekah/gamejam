@@ -189,16 +189,22 @@
       "id": "light_another",
       "label": "Light another candle",
       "requires": ["candle_out"],
-      "retires": ["candle_out"],
       "repeatable": true,
       "refill": true,
-      "light": "candle",
       "cost": 0,
-      "sfx": "match_strike",
-      "text": [
-        "You pull another candle from the bundle and strike a match.",
-        "The amber circle opens again."
-      ]
+      "text": "You pull another candle from the bundle and feel for the matchbox.",
+      "minigame": {
+        "type": "strike_match",
+        "settings": {
+          "glint": [134, 66],
+          "box_art": "closet_matchbox", "match_art": "closet_match", "spent_art": "closet_match_spent",
+          "flame_art": "closet_match_flame", "candle_art": "closet_wick_candle", "glint_art": "closet_glint"
+        },
+        "retires": ["candle_out"],
+        "text": [
+          {"text": "The wick takes the flame. The amber circle opens again.", "light": "candle"}
+        ]
+      }
     },
     {
       "id": "tip_bucket",

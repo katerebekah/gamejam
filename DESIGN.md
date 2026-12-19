@@ -248,7 +248,7 @@ Each table lists the menu actions in the graph. **Requires** and **Sets** use su
 
 ### Room 1: Supply closet
 
-Everything is found by touch until the candle is lit, and every action stays a menu row. Dark until the first match is struck; then a 4-unit candle where each menu action costs 1 unless it says 0, and the search charges 1 only for a dead end's first look. The closet holds a bundle of candles, so a burnt-out candle (`candle_out: "dark"`) keeps progress, including both finds, and offers Light another candle as one action.
+Everything is found by touch until the candle is lit, and every action stays a menu row. Dark until the first match is struck; then a 4-unit candle where each menu action costs 1 unless it says 0, and the search charges 1 only for a dead end's first look. The closet holds a bundle of candles, so a burnt-out candle (`candle_out: "dark"`) keeps progress, including both finds, the searched spots and the maze ring, and offers Light another candle, which opens the match strike again.
 
 ![Closet choice graph](docs/graphs/room1_closet.png)
 
@@ -268,7 +268,7 @@ Opening: "You wake in the dark": no memory, no light.
 | Tip the bucket over (cost 0) | `has_match`, `candle_lit`; forbids `candle_out`, `bucket_tipped` | `bucket_tipped` | "HOLLOWAY METALWORKS · NOT A STEP." (`ov_closet_bucket_tipped`) |
 | Set the bucket upright (cost 0) | `bucket_tipped` | retires `bucket_tipped` | back on its bottom |
 | Count the candles (cost 0) | `candle_lit`; forbids `candle_out` | | four more, another bundle behind them |
-| Light another candle (repeatable) | `candle_out` | retires `candle_out`; refills the candle | the amber circle opens again |
+| Light another candle (minigame `strike_match`, repeatable, cost 0) | `candle_out` | refills the candle; on success retires `candle_out` and its first success line turns the light to `candle` | strike a fresh match each time; the room stays dark until the wick catches, and Back leaves it dark with this row still offered |
 | Try the door (repeatable) | `found_door`; forbids `has_key` | | locked; offered only once you've felt the door |
 | Try the door, with the key (exit) | `has_key` | `door_open` (exit flag); sound `lock_click`; the light moves to the door while `ov_closet_door_open` flashes | you unfold the page; room `page` is 1 |
 
