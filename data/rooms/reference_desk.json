@@ -242,44 +242,57 @@
           "wrong_cost": 0,
           "pages": [
             {
-              "says": "Once, this place kept a book unlike the others. Its pages held music, and every lamp woke.",
+              "says": "One sunny morning, a visitor stole The Book of Lamps right off the shelf.",
               "options": [
-                "music",
-                "light",
-                "gold"
+                "stole it one sunny morning",
+                "borrowed it one rainy evening",
+                "burned it one winter night"
               ],
-              "answer": "light",
+              "answer": "borrowed it one rainy evening",
               "wrong_line": "Hm, no... that doesn't sound right either."
             },
             {
-              "says": "One morning the book was stolen, and it never came back.",
+              "says": "And when the book didn't come back, every lamp went out at once.",
               "options": [
-                "stolen one morning",
-                "burned one night",
-                "lent one evening"
+                "went out at once",
+                "grew a little dimmer each year",
+                "only flickered on Sundays"
               ],
-              "answer": "lent one evening",
-              "wrong_line": "Hm, no... I don't think that's it."
-            },
-            {
-              "says": "Without it, the lamps went out all at once.",
-              "options": [
-                "all at once",
-                "a little every year",
-                "only on Sundays"
-              ],
-              "answer": "a little every year",
+              "answer": "grew a little dimmer each year",
               "wrong_line": "Hm, no... let me think."
             },
             {
-              "says": "Tonight the last lamp went out, and the doors locked to keep thieves out.",
+              "says": "So I wrote down what I remembered, and locked the pages away in my desk.",
+              "options": [
+                "locked them away in my desk",
+                "entrusted them to the other stories",
+                "posted them to the visitor"
+              ],
+              "answer": "entrusted them to the other stories",
+              "wrong_line": "Hm, no... I don't think that's it."
+            },
+            {
+              "says": "Then the library locked its doors, to keep thieves out.",
               "options": [
                 "to keep thieves out",
                 "to keep the rain out",
-                "to keep the stories from leaving"
+                "to keep the stories from wandering into the dark"
               ],
-              "answer": "to keep the stories from leaving",
-              "wrong_line": "Hm, no... that's not why."
+              "answer": "to keep the stories from wandering into the dark",
+              "wrong_line": "Hm, no... that's not why.",
+              "right_line": "And the visitor asked me how they would find their way back in the dark."
+            },
+            {
+              "says": "What was it I said?",
+              "prompt": "You remember. She said...",
+              "options": [
+                "You mustn't lose it.",
+                "Bring it back before closing.",
+                "I'll leave a light on for you."
+              ],
+              "answer": "I'll leave a light on for you.",
+              "wrong_line": "Hm, no... it was something kinder than that.",
+              "right_line": "Yes."
             }
           ]
         },
@@ -291,7 +304,7 @@
           {
             "speaker": "librarian",
             "mood": "smiling",
-            "text": "That's it. That's the whole of it. Thank you."
+            "text": "I did promise you that, didn't I?"
           },
           {"text": "Above you, one by one, the lights come up.", "light": "lit"},
           "Far down the hall, the front doors swing open. Beyond them is not the dark at all."

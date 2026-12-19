@@ -424,7 +424,7 @@ Opening: "A long desk, a bell": the ceiling is out of sight, and a storm through
 | Look at the desk | | `read_page_4`; action `page`: 10 | the last page is propped against the bell |
 | Read the sign (flavor) | | | RETURNS |
 | Talk to the Librarian | `rang_bell`, `read_page_4` | `asked_to_help` | she has lost the story |
-| Correct the story (minigame `correct_story`, wrong picks cost 0) | `asked_to_help` | on success `story_whole` (exit flag) | one wrong detail per page |
+| Correct the story (minigame `correct_story`, wrong picks cost 0) | `asked_to_help` | on success `story_whole` (exit flag) | four wrong details, each twisting a fact from the new pages: stolen one sunny morning (borrowed one rainy evening), went out at once (grew a little dimmer each year), locked in her desk (entrusted to the other stories), to keep thieves out (to keep the stories from wandering into the dark). Then the final exchange: "And the visitor asked me how they would find their way back in the dark." / "What was it I said?"; only "I'll leave a light on for you." works; "Yes." / "I did promise you that, didn't I?" and the lights come on. No right answer sits in the first slot |
 | Try the door (repeatable) | | | locked |
 
 Exit: the lights come up, the doors open, and you wake at dawn: the ending plays (`ending` in `data/game.json`, light `lit`, background `bg_steps_dawn`).
