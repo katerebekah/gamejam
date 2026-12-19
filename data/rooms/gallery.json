@@ -10,6 +10,11 @@
   ],
   "overlays": [
     {
+      "art": "ov_gallery_picture_finished",
+      "requires": ["picture_finished"],
+      "forbids": ["gallery_open"]
+    },
+    {
       "art": "ov_gallery_door_open",
       "requires": ["gallery_open"]
     },
@@ -56,7 +61,7 @@
       "id": "look_picture",
       "hotspot": [104, 15, 112, 39],
       "label": "Look at the picture",
-      "forbids": ["gallery_open"],
+      "forbids": ["picture_finished"],
       "text": [
         "Three painted arches, side by side: a pond under an empty sky, three stumps, a gate with nothing behind it.",
         "A brass plate on the frame reads: THREE WINDOWS ON ONE NIGHT. THE MOON, THE WOOD, THE COTTAGE."
@@ -103,13 +108,28 @@
           ],
           "closeup": true
         },
-        "sets": ["gallery_open"],
+        "sets": ["picture_finished"],
         "text": [
           "A moon over the pond. Pines on the stumps. A cottage behind the gate.",
-          "The shadows fill with fine dark lines. Smoke curls from the chimney. The cottage door swings open, and across the room, so does yours.",
-          "The frame swings out from the wall on a hinge."
+          "The shadows fill with fine dark lines. Stars prick the sky, smoke curls from the chimney, and the cottage windows glow.",
+          "Behind the picture, something clicks. A thin seam opens down one side of the frame, as if the whole thing might swing out."
         ]
       }
+    },
+    {
+      "id": "open_picture",
+      "hotspot": [104, 15, 112, 39],
+      "label": "Open the picture",
+      "requires": ["picture_finished"],
+      "sets": ["gallery_open"],
+      "sfx": "cabinet_open",
+      "text": [
+        "You hook a finger into the seam and pull. The frame swings out from the wall on a hinge.",
+        {
+          "text": "Across the room, the door clicks and swings open.",
+          "sfx": "door_unlock"
+        }
+      ]
     },
     {
       "id": "take_page",

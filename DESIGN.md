@@ -374,8 +374,9 @@ Room id `gallery`. Lamp, no candle cost. Temporary story text. Page 5.
 | --- | --- | --- | --- |
 | Read the first, second, third label | | `saw_saucer`, `saw_comb`, `saw_key` | a saucer, a comb, a key |
 | Lift a glass cover | | `tried_glass` | sealed; the case lamps slide |
-| Look at the picture (flavor) | forbids `gallery_open` | | three empty arches: a pond, stumps, a gate; the brass plate names the moon, the wood, the cottage |
-| Slide the case lamps (minigame `shadow_cast`) | `saw_saucer`, `saw_comb`, `saw_key`, `tried_glass` | on success `gallery_open` | moon, forest, cottage; door and frame open |
+| Look at the picture (flavor) | forbids `picture_finished` | | three empty arches: a pond, stumps, a gate; the brass plate names the moon, the wood, the cottage |
+| Slide the case lamps (minigame `shadow_cast`) | `saw_saucer`, `saw_comb`, `saw_key`, `tried_glass` | on success `picture_finished` | the picture lights up and settles into its detailed version (`gallery_finished`); a seam opens along the frame. The room then shows the finished picture (`ov_gallery_picture_finished`) |
+| Open the picture | `picture_finished` | `gallery_open`; sounds `cabinet_open`, `door_unlock` | the frame swings out; the door across the room opens |
 | Look behind the frame (exit) | `gallery_open` | `took_page` (exit flag) | the page |
 | Try the door (repeatable) | forbids `gallery_open` | | locked |
 

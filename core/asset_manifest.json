@@ -74,6 +74,7 @@
     "ov_nonfiction_folio_slip": {"path": "res://assets/art/overlays/ov_nonfiction_folio_slip.png", "size": [320, 180], "note": "Non-fiction: Audubon's thank-you slip on the closed folio, on a transparent 320x180 layer that lines up with bg_nonfiction"},
     "ov_nonfiction_case_solved": {"path": "res://assets/art/overlays/ov_nonfiction_case_solved.png", "size": [320, 180], "note": "Non-fiction: full-screen close-up of the Whitmore cabinet sorted and latched under glass (flash), opaque"},
     "ov_gallery_door_open": {"path": "res://assets/art/overlays/ov_gallery_door_open.png", "size": [320, 180], "note": "Gallery: the door swung open onto dark, on a transparent 320x180 layer that lines up with bg_gallery"},
+    "ov_gallery_picture_finished": {"path": "res://assets/art/overlays/ov_gallery_picture_finished.png", "size": [320, 180], "note": "Gallery: the wall picture finished (moon, pines, cottage) in the three small arches, shown after the shadow puzzle until the frame opens; transparent 320x180 layer over bg_gallery"},
     "ov_gallery_frame_open": {"path": "res://assets/art/overlays/ov_gallery_frame_open.png", "size": [320, 180], "note": "Gallery: the picture frame hinged open, the page behind, on a transparent 320x180 layer that lines up with bg_gallery"},
     "ov_archives_aisle_open": {"path": "res://assets/art/overlays/ov_archives_aisle_open.png", "size": [320, 180], "note": "Archives: the aisle cleared, light along the floor, the manuscript box by the exit, on a transparent 320x180 layer that lines up with bg_archives"},
     "ov_computer_bank_mouse_leap": {"path": "res://assets/art/overlays/ov_computer_bank_mouse_leap.png", "size": [320, 180], "note": "Computer bank: the mouse mid-leap out of the drawer, motion lines and flying paper (flash), on a transparent 320x180 layer that lines up with bg_computer_bank"},
@@ -105,7 +106,6 @@
     "page_overdue": {"path": "res://assets/art/pages/page_overdue.png", "size": [128, 96], "note": "Woodcut: a century of overdue notices"},
     "page_fiction": {"path": "res://assets/art/pages/page_fiction.png", "size": [128, 96], "note": "Woodcut: open storybooks losing their stars under dimming lamps (page 6, fiction)"},
     "page_purpose": {"path": "res://assets/art/pages/page_purpose.png", "size": [128, 96], "note": "Woodcut: what a library is for"},
-    "page_gallery": {"path": "res://assets/art/pages/page_gallery.png", "size": [128, 96], "note": "Woodcut: the Librarian hanging the remembered pictures: moon on still water, a dark wood, a lit cottage"},
     "page_archives": {"path": "res://assets/art/pages/page_archives.png", "size": [128, 96], "note": "Woodcut: everything she kept, boxed and filed, the stacks pressed shut"},
     "page_computer_bank": {"path": "res://assets/art/pages/page_computer_bank.png", "size": [128, 96], "note": "Woodcut: the Librarian reading aloud from the open Book of Lamps as lamps light one by one along the shelves"},
     "page_office": {"path": "res://assets/art/pages/page_office.png", "size": [128, 96], "note": "Woodcut: the Librarian writing late at her sloping desk by lamplight"}
@@ -228,7 +228,7 @@
   },
   "gallery": {
     "gallery_picture": {"path": "res://assets/art/gallery/gallery_picture.png", "size": [160, 96], "note": "Gallery close-up, empty: three carved arches. Left, a pond holding a crescent moon reflection under an empty night sky; center, three stumps under empty sky; right, a path, gate and fence with no house"},
-    "gallery_finished": {"path": "res://assets/art/gallery/gallery_finished.png", "size": [160, 96], "note": "The same close-up finished: crescent moon, three pines on the stumps, cottage with chimney smoke behind the gate"},
+    "gallery_finished": {"path": "res://assets/art/gallery/gallery_finished.png", "size": [160, 96], "note": "The same close-up finished in full detail: crescent moon and stars over the rippled pond with reeds, three carved pines on the stumps with fireflies, a shingled cottage with lit windows, smoke, flowers and a stone path behind the gate. Frame pixels identical to gallery_picture"},
     "sil_moon": {"path": "res://assets/art/gallery/sil_moon.png", "size": [17, 21], "note": "Shadow of the saucer: a crescent moon. Correct at [19,15] in the picture (left arch)"},
     "sil_forest": {"path": "res://assets/art/gallery/sil_forest.png", "size": [47, 45], "note": "Shadow of the comb: three pines. Correct at [56,14] in the picture (center arch)"},
     "sil_cottage": {"path": "res://assets/art/gallery/sil_cottage.png", "size": [43, 51], "note": "Shadow of the key: a cottage with chimney smoke. Correct at [110,8] in the picture (right arch)"}
