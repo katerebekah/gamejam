@@ -55,7 +55,7 @@ const ACTION_DEFAULTS := {
 	"shake": false,
 	"minigame": null,
 }
-const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "text": [], "sfx": "", "flash": ""}
+const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "retires": [], "text": [], "sfx": "", "flash": ""}
 const OVERLAY_DEFAULTS := {"art": "", "requires": [], "forbids": []}
 const LINE_DEFAULTS := {"text": "", "speaker": "", "mood": "", "light": "", "sfx": "", "shake": false, "light_at": [], "light_free": false}
 const PAGE_DEFAULTS := {"number": 0, "title": "", "text": "", "art": ""}

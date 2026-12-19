@@ -137,7 +137,7 @@ func _run_minigame(action: Dictionary) -> void:
 	if not success:
 		return
 	GameState.taken[action.id] = true
-	GameState.apply_flags(mg.sets, [])
+	GameState.apply_flags(mg.sets, mg.retires)
 	_refresh_overlays(mg.flash)
 	if not mg.sfx.is_empty():
 		Audio.play_sfx(mg.sfx)

@@ -73,7 +73,7 @@ static func _take(room: Dictionary, state: Dictionary, action: Dictionary) -> Di
 		# A minigame can need a flag before its right answer counts (name_guess).
 		var needs: String = str(action.minigame.settings.get("answer_requires", ""))
 		if needs.is_empty() or next.flags.has(needs):
-			RoomLogic.apply_flags(action.minigame.sets, [], next.flags)
+			RoomLogic.apply_flags(action.minigame.sets, action.minigame.retires, next.flags)
 			# A search's target spots set their flags as they are found.
 			for spot in action.minigame.settings.get("spots", []):
 				if spot.get("target", false):
