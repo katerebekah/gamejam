@@ -65,6 +65,9 @@ var _background: TextureRect
 var _background_missing: Label
 ## Holds the room's overlay layers (set_overlays), between the background and the mask.
 var _overlays: Control
+## Overlays whose manifest entry has "above_light": true, drawn over the mask, so
+## they show in the dark (eyes in a blackout).
+var _overlays_lit: Control
 var _mask: ColorRect
 var _minigames: Control
 var _candle: Control
@@ -164,6 +167,7 @@ func _ready() -> void:
 	_mask.material = ShaderMaterial.new()
 	_mask.material.shader = load("res://shaders/light_mask.gdshader")
 	_mask.material.set_shader_parameter("rect_size", SIZE)
+	_overlays_lit = _add(Control.new(), Vector2.ZERO, SIZE)
 	_minigames = _add(Control.new(), Vector2.ZERO, SIZE)
 
 	# Candle meter and lamp icon, top left. The row closes up when the candle hides.
@@ -484,15 +488,18 @@ func show_end() -> void:
 
 ## Full-screen 320x180 layers over the background and under the light mask, in
 ## order, replacing the previous set. Ids whose art is missing draw nothing.
+## An id whose manifest entry has "above_light": true is drawn over the mask instead.
 func set_overlays(asset_ids: Array) -> void:
-	for child in _overlays.get_children():
-		_overlays.remove_child(child)
-		child.queue_free()
+	for layer in [_overlays, _overlays_lit]:
+		for child in layer.get_children():
+			layer.remove_child(child)
+			child.queue_free()
 	_watchers.clear()
 	for id in asset_ids:
 		var texture := Assets.texture(id)
 		if texture:
-			_add(TextureRect.new(), Vector2.ZERO, SIZE, _overlays).texture = texture
+			var lit: bool = Assets.entries[id].get("above_light", false)
+			_add(TextureRect.new(), Vector2.ZERO, SIZE, _overlays_lit if lit else _overlays).texture = texture
 			_add_watcher(id)
 
 

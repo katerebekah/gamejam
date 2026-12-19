@@ -632,7 +632,7 @@ The rain ambience starts by itself and loops all game, until a line plays `end_b
 
 `core/asset_manifest.json` lists every art and audio file by id, with its path and, for art, its size in pixels. Code and room files refer only to ids; `Assets.texture(id)` and `Assets.sound(id)` load them and return null while a file is missing, so the screen shows a placeholder and audio stays silent. Art and audio drop in at their paths without code changes. New ids go through the integration thread.
 
-An art entry can animate. Add `"frames": N` and draw the file as a horizontal strip of N frames, each `size` wide, side by side. `fps` sets the speed (default 6). Anything that draws the id, such as a portrait, background, overlay, or click-spot art, then loops the frames. Add `"loop": false` to play the frames once and hold the last one, such as the Wolf dropping his gingerbread. A character mood that points at an animated id gives an animated portrait.
+An art entry can animate. Add `"frames": N` and draw the file as a horizontal strip of N frames, each `size` wide, side by side. `fps` sets the speed (default 6). Anything that draws the id, such as a portrait, background, overlay, or click-spot art, then loops the frames. Add `"loop": false` to play the frames once and hold the last one, such as the Wolf dropping his gingerbread. A character mood that points at an animated id gives an animated portrait. An overlay entry with `"above_light": true` draws over the light mask, so it shows in the dark, such as eyes in a blackout.
 
 | Kind | Path | Size | Ids |
 | --- | --- | --- | --- |
