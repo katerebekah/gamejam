@@ -285,6 +285,192 @@
       }
     },
     {
+      "id": "follow_crumbs_again",
+      "cost": 0,
+      "label": "Follow the crumbs again",
+      "requires": ["heard_name"],
+      "forbids": ["has_key"],
+      "repeatable": true,
+      "text": "You lower the candle to the floor and look for the trail.",
+      "minigame": {
+        "sfx": "crumbs",
+        "type": "light_search",
+        "settings": {
+          "wrong_cost": 0,
+          "spots": [
+            {
+              "name": "the toy chest",
+              "rect": [28, 89, 42, 26],
+              "flash": "ov_childrens_chest_toys",
+              "text": [
+                {
+                  "text": "You lift the lid. A rubber duck and a teddy bear sit on top of the jumble.",
+                  "sfx": "chest_creak"
+                }
+              ],
+              "leave": "Close the lid",
+              "choices": [
+                {
+                  "label": "Squeeze the duck",
+                  "flash": "ov_childrens_chest_toys",
+                  "text": [
+                    {
+                      "text": "An absurdly loud squeak echoes through the room.",
+                      "sfx": "duck_squeak"
+                    }
+                  ]
+                },
+                {
+                  "label": "Pick up the teddy bear",
+                  "flash": "ov_childrens_chest_toys",
+                  "text": [
+                    {
+                      "text": "A little shower of brown crumbs falls from his fur.",
+                      "sfx": "sawdust_patter"
+                    },
+                    {
+                      "speaker": "nancy_drew",
+                      "text": "Sawdust. Poor fellow's coming apart at the seams."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "the puppet theater",
+              "rect": [81, 83, 36, 32],
+              "flash": "ov_childrens_puppets",
+              "text": [
+                {
+                  "text": "You pull the cord. The curtains swish apart. Three puppets hang on their strings.",
+                  "sfx": "curtain_swish"
+                }
+              ],
+              "choices": [
+                {
+                  "label": "Pull the Wolf's string",
+                  "flash": "ov_childrens_puppets",
+                  "text": [
+                    {
+                      "speaker": "wolf",
+                      "text": "The Wolf jerks upright. \"What crumbs? I haven't eaten any crumbs.\"",
+                      "sfx": "puppet_clack_wolf"
+                    },
+                    {
+                      "speaker": "wolf",
+                      "mood": "gingerbread",
+                      "text": "A piece of gingerbread falls from his mouth.",
+                      "sfx": "gingerbread_plink",
+                      "flash": "ov_childrens_puppets_gingerbread"
+                    }
+                  ]
+                },
+                {
+                  "label": "Pull Red's string",
+                  "flash": "ov_childrens_puppets",
+                  "text": [
+                    {
+                      "speaker": "red_riding_hood",
+                      "text": "Little Red Riding Hood bobs up. \"I saw a funny little man dancing across the rug. He was singing the most peculiar song.\"",
+                      "sfx": "puppet_clack_red"
+                    }
+                  ]
+                },
+                {
+                  "label": "Pull Grandmother's string",
+                  "flash": "ov_childrens_puppets",
+                  "text": [
+                    {
+                      "speaker": "grandmother",
+                      "text": "Grandmother sways on her string. \"Would somebody please get me out of this costume? It's dreadfully warm in here.\"",
+                      "sfx": "puppet_clack_grandma"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "the beanbag",
+              "rect": [126, 86, 44, 29],
+              "text": [
+                {
+                  "text": "You sink into the beanbag. It gives way beneath you, then settles around you, cradling you in exactly the right places.",
+                  "sfx": "beanbag_whump"
+                },
+                "For a moment, you forget you're trying to leave."
+              ],
+              "again": [
+                {
+                  "text": "Perhaps just another minute.",
+                  "sfx": "beanbag_settle"
+                }
+              ]
+            },
+            {
+              "name": "the low book shelf",
+              "rect": [179, 89, 47, 26],
+              "wrong": false,
+              "flash": "ov_childrens_guide",
+              "text": [
+                "One of the books has slipped out of place. A Practical Guide to Finding Things You've Misplaced."
+              ],
+              "choices": [
+                {
+                  "label": "Open the book",
+                  "flash": "ov_childrens_guide",
+                  "text": [
+                    {
+                      "text": "Someone has torn out the index.",
+                      "sfx": "page_rustle"
+                    }
+                  ]
+                },
+                {
+                  "label": "Look beneath the shelf",
+                  "target": true,
+                  "flash": "ov_childrens_crumb_trail",
+                  "text": [
+                    "Gingerbread crumbs. A whole trail of them, disappearing behind the last row of books."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "the rug",
+              "rect": [232, 94, 60, 21],
+              "flash": "ov_childrens_rug_sock",
+              "text": [
+                {
+                  "text": "You pull back the turned-up corner. A single, very small woolen sock.",
+                  "sfx": "rug_scrape"
+                },
+                {
+                  "speaker": "nancy_drew",
+                  "text": "Well, that accounts for one of them."
+                },
+                {
+                  "text": "Nancy's magnifying glass passes over the bare floor. Tiny footprints show in the dust.",
+                  "sfx": "lens_glint",
+                  "flash": "ov_childrens_rug_footprints"
+                },
+                {
+                  "speaker": "nancy_drew",
+                  "text": "Now those are interesting. They lead straight to the bookshelf."
+                }
+              ]
+            }
+          ]
+        },
+        "sets": ["heard_name"],
+        "text": [
+          "You follow them past the last low shelf. Someone small is dancing there, singing to himself.",
+          {"speaker": "rumpelstiltskin", "text": "Tonight I spin, tomorrow I bake... and none can guess, for goodness' sake, that RUMPELSTILTSKIN's the name I take!"},
+          "You back away quietly before he sees you.",
+          {"speaker": "nancy_drew", "text": "A song with a name in it? Must be a clue!"}
+        ]
+      }
+    },
+    {
       "id": "guess_name",
       "cost": 0,
       "label": "Guess his name",
