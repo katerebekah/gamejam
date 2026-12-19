@@ -116,6 +116,8 @@ var _menu_open := false
 var _selected := 0
 ## Picture spots for the next choose_action, one rect per label (set_hotspots).
 var _hotspots: Array[Rect2] = []
+## Shape masks for those spots (manifest ids, "" for a plain rectangle).
+var _hotspot_masks: Array = []
 ## Every choice on show, by label index: a menu row or a spot on the picture.
 var _items: Array[Control] = []
 ## Label indexes of the menu rows, in order, for the number keys.
@@ -305,8 +307,9 @@ func show_text(text: String, speaker: String, portrait: String) -> void:
 ## Labels with a nonzero rect become spots on the picture instead of menu rows.
 ## The room runner calls this before each choose_action; the spots clear once
 ## one choice is picked.
-func set_hotspots(rects: Array[Rect2]) -> void:
+func set_hotspots(rects: Array[Rect2], masks: Array = []) -> void:
 	_hotspots = rects
+	_hotspot_masks = masks
 
 
 ## Hides the text box, name tab, portrait and "more" arrow, so a minigame gets
@@ -333,13 +336,14 @@ func choose_action(labels: Array[String]) -> int:
 		var rect: Rect2 = _hotspots[i] if i < _hotspots.size() else Rect2()
 		var item: Control
 		if rect.has_area():
-			item = _spot(i, rect, labels[i])
+			item = _spot(i, rect, labels[i], _hotspot_masks[i] if i < _hotspot_masks.size() else "")
 		else:
 			_row_labels.append(i)
 			item = _menu_row(i, _row_labels.size(), labels[i])
 			_rows.add_child(item)
 		_items.append(item)
 	_hotspots = []
+	_hotspot_masks = []
 	_menu.size = Vector2(MENU_WIDTH, 0)
 	_menu.reset_size()
 	_menu.position.y = MENU_BOTTOM - _menu.size.y
@@ -725,9 +729,62 @@ func _select(index: int) -> void:
 
 ## A clickable spot on the picture: a soft amber halo, brighter while hovered
 ## or selected, with its label shown nearby.
-func _spot(index: int, rect: Rect2, text: String) -> Control:
-	var spot := Control.new()
+## A picture spot. With a mask, only the mask's opaque pixels inside the rect
+## are hot, and the halo traces their outline.
+class Spot extends Control:
+	## The mask cut to the spot's rect, or null for the whole rect.
+	var shape: Image
+
+	func _has_point(point: Vector2) -> bool:
+		if shape == null:
+			return Rect2(Vector2.ZERO, size).has_point(point)
+		var p := Vector2i(point.floor())
+		return Rect2i(Vector2i.ZERO, shape.get_size()).has_point(p) and shape.get_pixelv(p).a > 0.5
+
+
+## Halo rings around a mask's shape, baked once: the shape's own edge and two
+## rings outside it, fading out, padded by HALO_PAD on each side. Also the
+## shape filled, for the hovered glow.
+const HALO_PAD := 2
+
+
+func _bake_halo(shape: Image) -> Array[Texture2D]:
+	var w := shape.get_width()
+	var h := shape.get_height()
+	var inside := func(x: int, y: int) -> bool:
+		return x >= 0 and y >= 0 and x < w and y < h and shape.get_pixel(x, y).a > 0.5
+	var rings := Image.create_empty(w + 2 * HALO_PAD, h + 2 * HALO_PAD, false, Image.FORMAT_RGBA8)
+	var fill := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
+	for y in range(-HALO_PAD, h + HALO_PAD):
+		for x in range(-HALO_PAD, w + HALO_PAD):
+			# Distance in pixels to the shape's edge, by Chebyshev rings.
+			var ring := -1
+			if inside.call(x, y):
+				fill.set_pixel(x, y, Color(AMBER, 0.12))
+				for n in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+					if not inside.call(x + n.x, y + n.y):
+						ring = 0
+			else:
+				for r in range(1, HALO_PAD + 1):
+					if ring < 0:
+						for dy in range(-r, r + 1):
+							for dx in range(-r, r + 1):
+								if inside.call(x + dx, y + dy):
+									ring = r
+			if ring >= 0:
+				rings.set_pixel(x + HALO_PAD, y + HALO_PAD, Color(AMBER, 0.8 - 0.25 * ring))
+	return [ImageTexture.create_from_image(rings), ImageTexture.create_from_image(fill)]
+
+
+func _spot(index: int, rect: Rect2, text: String, mask_id := "") -> Control:
+	var spot := Spot.new()
 	spot.mouse_filter = MOUSE_FILTER_STOP
+	var halo: Array[Texture2D] = []
+	var mask := Assets.texture(mask_id) if not mask_id.is_empty() else null
+	if mask:
+		spot.shape = mask.get_image().get_region(Rect2i(rect))
+		spot.shape.convert(Image.FORMAT_RGBA8)
+		halo = _bake_halo(spot.shape)
 	spot.set_meta("spot_label", text)
 	spot.set_meta("hot", false)
 	_spots.add_child(spot)
@@ -737,6 +794,11 @@ func _spot(index: int, rect: Rect2, text: String) -> Control:
 		var hot: bool = spot.get_meta("hot")
 		var pulse := 0.5 + 0.5 * sin(_blink * 3.0)
 		var a := 1.0 if hot else 0.3 + 0.25 * pulse
+		if not halo.is_empty():
+			if hot:
+				spot.draw_texture(halo[1], Vector2.ZERO)
+			spot.draw_texture(halo[0], Vector2(-HALO_PAD, -HALO_PAD), Color(1, 1, 1, a))
+			return
 		if hot:
 			spot.draw_rect(Rect2(Vector2.ZERO, spot.size), Color(AMBER, 0.12))
 		for r in 3:

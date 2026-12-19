@@ -47,17 +47,17 @@
       "text": [
         "A card pinned under the floor plan, in a tidy hand:",
         "\"BANK 6: crank seized. Oil before use. Can is on the return cart. Do NOT force.\"",
-        "On the plan, the banks are numbered."
+        "Each bank has a brass number plate above its crank, the same numbers as on the floor plan."
       ]
     },
     {
       "id": "oil_crank",
-      "hotspot": [256, 66, 28, 30],
+      "hotspot": [249, 66, 28, 30],
       "label": "Oil the seized crank",
       "requires": ["read_note"],
       "sets": ["crank_oiled"],
       "text": [
-        "You take the oil can from the cart and find the wheel stenciled 6. Its hub is brown with rust.",
+        "You take the oil can from the cart and find the crank with the brass plate marked 6. Its hub is brown with rust.",
         "A few drops, a slow push. It grinds, then turns. Bank 6 will move now."
       ]
     },
@@ -106,7 +106,7 @@
     {
       "id": "open_door",
       "hotspot": [160, 42, 38, 54],
-      "label": "Open the door",
+      "label": "Try the door",
       "requires": ["opened_box"],
       "sets": ["door_open"],
       "text": "The door opens onto light."

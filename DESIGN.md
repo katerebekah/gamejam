@@ -390,10 +390,10 @@ Room id `archives`, room 9, just before the reference desk. Lamp, no candle cost
 | Look at the cart | | `saw_brake` | the brake is on |
 | Release the brake | `saw_brake` | `cart_unbraked` | the cart rolls |
 | Read the maintenance note (spot under the floor plan) | | `read_note` | bank 6's crank is seized; oil can on the cart |
-| Oil the seized crank (spot on the big right-hand crank) | `read_note` | `crank_oiled` | it grinds, then turns |
+| Oil the seized crank (spot on the crank under plate 6; the stacks carry plates 1–4 and 6–9 matching the floor plan, the cart is 5) | `read_note` | `crank_oiled` | it grinds, then turns |
 | Study the floor plan (minigame `slide_shelves`; cart `locked_until` `cart_unbraked`, bank 6 `locked_until` `crank_oiled`) | | on success `aisle_open` | clear a walkway to the door; both the cart and bank 6 must move, so the brake and the oil are needed |
 | Open the manuscript box | `aisle_open` | `opened_box` | the page |
-| Open the door (exit) | `opened_box` | `door_open` (exit flag) | light |
+| Try the door (exit, action `open_door`) | `opened_box` | `door_open` (exit flag) | light |
 | Try the door (repeatable) | forbids `aisle_open` | | a bank of shelving in the way |
 
 ### Room 4: Non-fiction
@@ -521,9 +521,10 @@ Each action:
 | `flash_lines` | `0` | How many of the action's text lines the `flash` stays up for; then the lasting overlays take over for the rest of the text. `0` keeps it for every line |
 | `shake` | `false` | Jolts the screen as the action's text starts, for sudden moments. Pair it with `flash` and `sfx` |
 | `hotspot` | `[]` | `[x, y, width, height]` in screen pixels (320×180). The action becomes a clickable spot on the picture instead of a menu row, shown and hidden by its flags like any action. Leave it empty for actions with nothing to point at, such as talking |
+| `hotspot_mask` | `""` | Manifest art id of a transparent 320×180 layer lined up with the background. Its opaque pixels inside `hotspot` are the spot's true shape: the halo traces them, and hover and clicks count only there. Use it for shapes a rectangle can't follow, such as an arched door. Needs `hotspot` |
 | `minigame` | `null` | `{type, settings, sets, retires, text, sfx, flash}`: starts `minigames/<type>.tscn` with `settings`; on success sets `sets` and clears `retires`, plays `sfx`, shows `text` with `flash` on top |
 
-A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood", "light", "sfx", "shake", "light_at", "light_free"}` for one line by someone else. Each item is one text box the player advances. A line's optional `light` (`dark`, `candle`, `lamp`, or `lit`) changes the light as that line appears, so a room can go dark or light up partway through an action's text. A line's `sfx` plays a sound id and `shake: true` jolts the screen as that line appears, for moments inside an action's or minigame's text. A line's `light_at: [x, y]` holds the light circle on that spot, so the mouse stops moving it, for light that comes from something in the room; a later line with `light_free: true` lets the mouse move it again, and every room starts free.
+A **text** field is one string or a list. Each list item is a string (shown with the action's `speaker` and `mood`) or an object `{"text", "speaker", "mood", "light", "sfx", "shake", "light_at", "light_free", "art"}` for one line by someone else. Each item is one text box the player advances. A line's optional `light` (`dark`, `candle`, `lamp`, or `lit`) changes the light as that line appears, so a room can go dark or light up partway through an action's text. A line's `sfx` plays a sound id and `shake: true` jolts the screen as that line appears, for moments inside an action's or minigame's text. A line's `light_at: [x, y]` holds the light circle on that spot, so the mouse stops moving it, for light that comes from something in the room; a later line with `light_free: true` lets the mouse move it again, and every room starts free. A line's `art` swaps the full-screen picture to that asset id as the line appears and clears overlays. The ending uses it to play the finale beat by beat; a strip with `"loop": false` plays once and holds its last frame.
 
 ```json
 "text": [
@@ -583,7 +584,7 @@ Each minigame has a test room, `data/rooms/test_<type>.json`, owned by the minig
 | `shake()` | Jolts the whole screen briefly; returns at once |
 | `cover_room()` coroutine | Covers the screen between rooms: after a room's page, and before the ending |
 | `reveal_room()` coroutine | Uncovers the room once its background, light and overlays are set. Called as every room starts, so it returns at once when nothing is covered |
-| `set_hotspots(rects)` | Called before each `choose_action` with one `Rect2` per label. A nonzero rect makes that label a clickable spot on the picture: a soft halo like the light search's, brighter on hover, with the label shown near it. `Rect2()` keeps it in the menu, and the menu hides when it has no rows. Keyboard players can still reach every spot |
+| `set_hotspots(rects, masks)` | Called before each `choose_action` with one `Rect2` per label; `masks` optionally gives one mask id per label. A nonzero rect makes that label a clickable spot on the picture: a soft halo like the light search's, brighter on hover, with the label shown near it. `Rect2()` keeps it in the menu, and the menu hides when it has no rows. Keyboard players can still reach every spot |
 | `choose_action(labels)` coroutine | Shows the menu and returns the chosen index. Click, up/down and Enter, or number keys (1 is the first label) |
 | `set_candle(units, max_units)` | Candle meter; `max_units` 0 hides it |
 | `set_lamp(has_lamp)` | Lamp icon |

@@ -92,6 +92,10 @@ func _check_room(content: Node, assets: Node, room: Dictionary) -> void:
 		var h: Array = a.hotspot
 		if not h.is_empty() and (h.size() != 4 or h[2] <= 0 or h[3] <= 0 or h[0] < 0 or h[1] < 0 or h[0] + h[2] > 320 or h[1] + h[3] > 180):
 			problems.append("%s: hotspot %s must be [x, y, width, height] inside the 320x180 screen" % [at, h])
+		if not a.hotspot_mask.is_empty():
+			_check_asset(assets, a.hotspot_mask, at + " hotspot_mask")
+			if h.is_empty():
+				problems.append("%s: hotspot_mask needs a hotspot" % at)
 		if not a.flash.is_empty():
 			_check_asset(assets, a.flash, at + " flash")
 		_check_sound(assets, a.sfx, at)
@@ -137,6 +141,7 @@ func _check_lines(content: Node, assets: Node, lines: Array, where: String) -> v
 			problems.append("%s: line light '%s' is not one of %s" % [where, line.light, PHASES])
 		if not line.sfx.is_empty():
 			_check_sound(assets, line.sfx, where)
+		_check_asset(assets, line.art, where + " art")
 		if not line.light_at.is_empty() and line.light_at.size() != 2:
 			problems.append("%s: light_at must be [x, y]" % where)
 
