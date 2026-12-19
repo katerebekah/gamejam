@@ -106,7 +106,8 @@
               "start": 1
             }
           ],
-          "closeup": true
+          "closeup": true,
+          "hold_on_success": true
         },
         "sets": ["picture_finished"],
         "text": [
