@@ -472,6 +472,9 @@
                   "requires": [
                     "found_sweet"
                   ],
+                  "forbids": [
+                    "fed_mouse"
+                  ],
                   "sets": [
                     "fed_mouse"
                   ],
@@ -483,8 +486,7 @@
                       "sfx": "mouse_scurry",
                       "flash": "office_mouse_home_sweet"
                     }
-                  ],
-                  "target": true
+                  ]
                 }
               ]
             },
@@ -512,13 +514,16 @@
             },
             {
               "rect": [
-                140,
-                74,
-                46,
-                46
+                130,
+                58,
+                64,
+                62
               ],
               "name": "the spool table",
               "wrong": false,
+              "art_if": {
+                "fed_mouse": "office_mouse_sweet"
+              },
               "text": "A cotton reel, stood on its end for a table.",
               "lines_if": {
                 "fed_mouse": "The butterscotch sits on it like a trophy."

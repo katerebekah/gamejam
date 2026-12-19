@@ -321,6 +321,7 @@
     "office_sheet_full": {"path": "res://assets/art/office/office_sheet_full.png", "size": [160, 100], "note": "The same sheet fully developed: heading, three lines and a fourth broken off mid-word (an unfinished first page), lamp woodcut"},
     "office_mouse_home": {"path": "res://assets/art/office/office_mouse_home.png", "size": [320, 180], "note": "The mouse's pigeonhole close-up: matchbox bed, spool table, framed stamp, a white mouse reading The Daily Squeak in a green armchair"},
     "office_mouse_home_sweet": {"path": "res://assets/art/office/office_mouse_home_sweet.png", "size": [320, 180], "note": "The same, with the butterscotch on the spool table"},
+    "office_mouse_sweet": {"path": "res://assets/art/office/office_mouse_sweet.png", "size": [64, 62], "note": "The butterscotch on the spool table, cut from office_mouse_home_sweet (spot [130, 58, 64, 62] in office_mouse_home); shown once the mouse is fed, for the rest of that visit"},
     "office_mini": {"path": "res://assets/art/office/office_mini.png", "size": [320, 180], "note": "Inside the scale model: the miniature office, with a tiny figure (us) holding a lamp on the floor beside the desk (spot [228, 96, 22, 26])"},
     "office_mini_wave": {"path": "res://assets/art/office/office_mini_wave.png", "size": [320, 180], "note": "The same, the tiny figure waving"},
     "office_mini_flower": {"path": "res://assets/art/office/office_mini_flower.png", "size": [26, 36], "note": "A tiny yellow flower, placed over the miniature Gerald (spot [42, 64, 26, 36] in office_mini)"},
