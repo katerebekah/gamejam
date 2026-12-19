@@ -33,6 +33,10 @@
     "portrait_rumpelstiltskin_arms": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_arms.png", "size": [64, 64], "frames": 4, "fps": 4, "note": "Rumpelstiltskin, arms crossed, pouting and tapping a foot (animated strip)"},
     "portrait_rumpelstiltskin_gloat": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_gloat.png", "size": [64, 64], "frames": 4, "fps": 6, "note": "Rumpelstiltskin, smug, rocking on his heels and snickering (animated strip)"},
     "portrait_rumpelstiltskin_furious": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_furious.png", "size": [64, 64], "frames": 6, "fps": 8, "note": "Rumpelstiltskin, face going red then purple, stamping with fists clenched (animated strip)"},
+    "portrait_wolf": {"path": "res://assets/art/portraits/portrait_wolf.png", "size": [64, 64], "frames": 4, "fps": 6, "note": "Children's puppet theater: the Wolf as a marionette, jerking on his strings (animated strip)"},
+    "portrait_wolf_gingerbread": {"path": "res://assets/art/portraits/portrait_wolf_gingerbread.png", "size": [64, 64], "frames": 6, "fps": 10, "loop": false, "note": "Children's puppet theater: gingerbread drops from the Wolf puppet's mouth and lands (animated strip, plays once)"},
+    "portrait_red_riding_hood": {"path": "res://assets/art/portraits/portrait_red_riding_hood.png", "size": [64, 64], "frames": 4, "fps": 6, "note": "Children's puppet theater: Little Red Riding Hood as a marionette, bobbing and pointing (animated strip)"},
+    "portrait_grandmother": {"path": "res://assets/art/portraits/portrait_grandmother.png", "size": [64, 64], "frames": 4, "fps": 5, "note": "Children's puppet theater: Grandmother as a marionette, swaying and fanning herself (animated strip)"},
     "portrait_rumpelstiltskin_stomp": {"path": "res://assets/art/portraits/portrait_rumpelstiltskin_stomp.png", "size": [64, 64], "frames": 4, "fps": 6, "note": "Rumpelstiltskin, red-faced, stamping in place and clutching the key to his chest (animated strip, loops)"}
   },
   "overlays": {
@@ -194,12 +198,10 @@
     "papers_fan": {"path": "res://audio/sfx/papers_fan.wav", "note": "Closet search: fanning through a stack of papers"},
     "drawer_slide": {"path": "res://audio/sfx/drawer_slide.wav", "note": "Closet search: a small catalog drawer sliding open"},
     "magnet_tick": {"path": "res://audio/sfx/magnet_tick.wav", "note": "Magnet maze: the magnet catching the ring"},
-    "ring_slide": {"path": "res://audio/sfx/ring_slide.wav", "note": "Magnet maze: the ring sliding one cell (quiet, repeats)"},
     "ring_stop": {"path": "res://audio/sfx/ring_stop.wav", "note": "Magnet maze: the ring stopping at a wooden divider"},
     "magnet_pull": {"path": "res://audio/sfx/magnet_pull.wav", "note": "Magnet maze: the magnet straining at the stuck ring, then pulling it free"},
     "tray_tilt": {"path": "res://audio/sfx/tray_tilt.wav", "note": "Magnet maze: the wooden tray tipping"},
     "ring_roll": {"path": "res://audio/sfx/ring_roll.wav", "note": "Magnet maze: the ring and key sliding along a groove after a tilt"},
-    "ring_detach": {"path": "res://audio/sfx/ring_detach.wav", "note": "Magnet maze: the ring dropping off the magnet"},
     "key_slide": {"path": "res://audio/sfx/key_slide.wav", "note": "Magnet maze: the key sliding out of the slot"},
     "false_bottom": {"path": "res://audio/sfx/false_bottom.wav", "note": "Magnet maze: the false bottom clicking open"},
     "page_unfold": {"path": "res://audio/sfx/page_unfold.wav", "note": "Magnet maze: the folded page lifted out"},

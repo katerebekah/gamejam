@@ -132,7 +132,9 @@ func _run_minigame(action: Dictionary) -> void:
 	if not node.is_done():
 		await node.finished
 	var success := node.succeeded
-	node.queue_free()
+	var hold: bool = success and mg.settings.get("hold_on_success", false)
+	if not hold:
+		node.queue_free()
 	Events.minigame_finished.emit(mg.type, success)
 	if not success:
 		return
@@ -142,6 +144,8 @@ func _run_minigame(action: Dictionary) -> void:
 	if not mg.sfx.is_empty():
 		Audio.play_sfx(mg.sfx)
 	await say(screen, mg.text)
+	if hold:
+		node.queue_free()
 	if not mg.flash.is_empty():
 		_refresh_overlays()
 
