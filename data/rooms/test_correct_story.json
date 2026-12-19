@@ -65,7 +65,8 @@
               ],
               "answer": "to keep the stories from leaving",
               "wrong_line": "Hm, no...",
-              "right_line": "Yes. That's the whole of it."
+              "right_line": "Yes. That's the whole of it.",
+              "prompt": "You remember. She said..."
             }
           ]
         },
