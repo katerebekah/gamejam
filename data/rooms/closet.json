@@ -16,7 +16,7 @@
   "overlays": [
     {"art": "ov_closet_bucket_upright", "requires": ["has_match"]},
     {"art": "ov_closet_box_open", "requires": ["found_maze"]},
-    {"art": "ov_closet_large_box_open", "requires": ["found_magnet"]},
+    {"art": "ov_closet_large_box_open", "requires": ["large_box_open"]},
     {"art": "ov_closet_bucket_tipped", "requires": ["bucket_tipped"]}
   ],
   "exit_flag": "door_open",
@@ -121,17 +121,8 @@
                 "You lift the cardboard lid. Under a scrap of felt sits a glass-covered wooden maze.",
                 "A brass key hangs from a steel ring inside. No latch. Just a narrow slot at the far end."
               ],
-              "lines_unless": {"found_magnet": "The ring gives a little twitch, as if something in the big box down the shelf were calling it."}},
-            {"name": "the large box", "rect": [58, 50, 34, 29], "target": true, "sets": ["found_magnet"], "flash": "ov_closet_magnet", "sfx": "clips_snap",
-              "text": [
-                "A dead flashlight. Rubber bands. And a slender tool with a metal tip.",
-                "As you lift it past the paper clips, several jump up and cling to it. A magnet."
-              ],
-              "lines_unless": {"found_maze": "Something on the lid of the small box glints back at you."},
-              "choices": [
-                {"label": "Try the switch", "sfx": "flashlight_click", "flash": "ov_closet_flashlight",
-                  "text": "You thumb the flashlight's switch. A weak beam flickers across the small box, then dies."}
-              ]},
+              "lines_unless": {"found_magnet": "The ring gives a little twitch, as if something in the heap of paper clips below were calling it."}},
+            {"name": "the large box", "rect": [58, 50, 34, 29], "sfx": "box_open", "text": "A big cardboard box. Rubber bands, and a dead flashlight.", "lines_unless": {"found_maze": "Something on the lid of the small box glints back at you."}, "choices": [{"label": "Try the switch", "sets": ["large_box_open"], "sfx": "flashlight_click", "flash": "ov_closet_flashlight", "text": "You thumb the flashlight's switch. A weak beam flickers across the small box, then dies."}]},
             {"name": "the medium box", "rect": [93, 55, 28, 24], "text": "A shoebox full of pencil stubs. Nothing else."},
             {"name": "the card catalog", "rect": [182, 14, 64, 29], "sfx": "cabinet_open", "leave": "Close the cabinet",
               "text": "A wooden cabinet of little drawers, each with a faded label in a brass frame.",
@@ -153,13 +144,7 @@
                 {"label": "Squeeze the trigger", "sfx": "spray_mist", "flash": "ov_closet_mist",
                   "text": "A puff of fine mist sparkles amber in the candle beam, then it's gone."}
               ]},
-            {"name": "the paper clips", "rect": [190, 97, 46, 13], "wrong": false, "sfx": "clips_scatter",
-              "lines_unless": {"found_magnet": "You scatter the clips with a fingertip. A few slide back on their own, toward the large box."},
-              "lines_if": {"found_magnet": "A heap of paper clips. They shiver as the magnet comes near."},
-              "choices": [
-                {"label": "Lift them with the magnet", "requires": ["found_magnet"], "sfx": "clips_snap",
-                  "text": "You lower the magnet. A dangling chain of clips lifts with it, swaying in the light."}
-              ]}
+            {"name": "the paper clips", "rect": [190, 97, 46, 13], "target": true, "sets": ["found_magnet"], "flash": "ov_closet_magnet", "sfx": "clips_rummage", "text": ["You dig into the heap. The clips won't come apart: they've clumped around something hard.", "A slender tool with a metal tip, bristling with clips. A magnet."], "lines_unless": {"found_maze": "Up on the shelf, something in the small box gives a faint tick."}, "choices": [{"label": "Lift them with the magnet", "sfx": "clips_snap", "text": "You lower the magnet. A dangling chain of clips lifts with it, swaying in the light."}]}
           ]
         },
         "text": "The magnet and the maze. Now to get the key out."
@@ -171,7 +156,7 @@
       "requires": ["found_maze", "found_magnet"],
       "forbids": ["candle_out", "has_key"],
       "cost": 0,
-      "text": "You set the glass maze on the shelf and hold the magnet over it.",
+      "text": "You lift the glass maze in both hands, the magnet ready. Somewhere inside, the key ring is stuck fast.",
       "minigame": {
         "type": "magnet_maze",
         "settings": {
