@@ -119,7 +119,15 @@
     "ov_office_door_open": {"path": "res://assets/art/overlays/ov_office_door_open.png", "size": [320, 180], "note": "Office: the door open onto a dim corridor, on a transparent 320x180 layer that lines up with bg_office"},
     "ov_office_model_open": {"path": "res://assets/art/overlays/ov_office_model_open.png", "size": [320, 180], "note": "Office: the scale model's drawer ajar, on a transparent 320x180 layer that lines up with bg_office"},
     "ov_office_sheet": {"path": "res://assets/art/overlays/ov_office_sheet.png", "size": [320, 180], "note": "Office: the blank sheet lying on the blotter, on a transparent 320x180 layer that lines up with bg_office"},
-    "ov_office_sheet_inked": {"path": "res://assets/art/overlays/ov_office_sheet_inked.png", "size": [320, 180], "note": "Office: the developed sheet on the blotter (brown heading, three lines and a short fourth that breaks off, a little lamp on a book), on a transparent 320x180 layer that lines up with bg_office"}
+    "ov_office_sheet_inked": {"path": "res://assets/art/overlays/ov_office_sheet_inked.png", "size": [320, 180], "note": "Office: the developed sheet on the blotter (brown heading, three lines and a short fourth that breaks off, a little lamp on a book), on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_ears": {"path": "res://assets/art/overlays/ov_office_ears.png", "size": [320, 180], "note": "Office: two pink mouse ears peeking over the sealed envelope in the third pigeonhole row, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_mouse_cross": {"path": "res://assets/art/overlays/ov_office_mouse_cross.png", "size": [320, 180], "note": "Office: the mouse's whole head over that envelope, brows down, glaring (a flash on the tenth stamp), on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_stamp": {"path": "res://assets/art/overlays/ov_office_stamp.png", "size": [320, 180], "note": "Office: a wooden-handled desk stamp in the lower-right pigeonhole, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_stamp_down": {"path": "res://assets/art/overlays/ov_office_stamp_down.png", "size": [320, 180], "note": "Office: the same stamp with its handle pressed down (a flash), on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_gerald": {"path": "res://assets/art/overlays/ov_office_gerald.png", "size": [320, 180], "note": "Office: Gerald's handwritten label stake in his pot and a small watering can on the sill, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_flower": {"path": "res://assets/art/overlays/ov_office_flower.png", "size": [320, 180], "note": "Office: a bright yellow flower open above Gerald's top leaves, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_glow": {"path": "res://assets/art/overlays/ov_office_glow.png", "size": [320, 180], "note": "Office: the scale model's tiny windows glowing warm, on a transparent 320x180 layer that lines up with bg_office"},
+    "ov_office_blur": {"path": "res://assets/art/overlays/ov_office_blur.png", "size": [320, 180], "note": "Office: bg_office blurred, nearly opaque, the room through someone else's reading glasses (a flash)"}
   },
   "pages": {
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
@@ -305,7 +313,13 @@
   },
   "office": {
     "office_sheet_blank": {"path": "res://assets/art/office/office_sheet_blank.png", "size": [160, 100], "note": "The blank-looking sheet, close-up"},
-    "office_sheet_full": {"path": "res://assets/art/office/office_sheet_full.png", "size": [160, 100], "note": "The same sheet fully developed: heading, three lines and a fourth broken off mid-word (an unfinished first page), lamp woodcut"}
+    "office_sheet_full": {"path": "res://assets/art/office/office_sheet_full.png", "size": [160, 100], "note": "The same sheet fully developed: heading, three lines and a fourth broken off mid-word (an unfinished first page), lamp woodcut"},
+    "office_mouse_home": {"path": "res://assets/art/office/office_mouse_home.png", "size": [320, 180], "note": "The mouse's pigeonhole close-up: matchbox bed, spool table, framed stamp, a white mouse reading The Daily Squeak in a green armchair"},
+    "office_mouse_home_sweet": {"path": "res://assets/art/office/office_mouse_home_sweet.png", "size": [320, 180], "note": "The same, with the butterscotch on the spool table"},
+    "office_mini": {"path": "res://assets/art/office/office_mini.png", "size": [320, 180], "note": "Inside the scale model: the miniature office, with a tiny figure holding a lamp, leaning over the tiny model"},
+    "office_mini_wave": {"path": "res://assets/art/office/office_mini_wave.png", "size": [320, 180], "note": "The same, the tiny figure waving"},
+    "office_mini_flower": {"path": "res://assets/art/office/office_mini_flower.png", "size": [26, 36], "note": "A tiny yellow flower, placed over the miniature Gerald (spot [42, 64, 26, 36] in office_mini)"},
+    "office_mini_speck": {"path": "res://assets/art/office/office_mini_speck.png", "size": [104, 37], "note": "A gold speck in a miniature pigeonhole (spot [126, 43, 104, 37] in office_mini)"}
   },
   "closet": {
     "closet_matchbox": {"path": "res://assets/art/closet/closet_matchbox.png", "size": [96, 40], "note": "strike_match: a matchbox, tray slid out with three match heads; striker strip at [39, 29, 54, 8] inside the image"},

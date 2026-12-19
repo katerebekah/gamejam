@@ -9,7 +9,12 @@
     "The door behind you closes. The one ahead has a narrow keyhole and no key."
   ],
   "overlays": [
+    {"art": "ov_office_ears"},
+    {"art": "ov_office_stamp"},
+    {"art": "ov_office_gerald"},
+    {"art": "ov_office_flower", "requires": ["gerald_watered"]},
     {"art": "ov_office_model_open", "requires": ["model_open"]},
+    {"art": "ov_office_glow", "requires": ["model_open"]},
     {"art": "ov_office_sheet", "requires": ["model_open"], "forbids": ["sheet_developed"]},
     {"art": "ov_office_sheet_inked", "requires": ["sheet_developed"], "forbids": ["lifted_sheet"]},
     {"art": "ov_office_key", "requires": ["lifted_sheet"], "forbids": ["has_key"]},
@@ -182,6 +187,922 @@
       "forbids": ["has_key"],
       "repeatable": true,
       "text": "Locked. The keyhole is narrow, as if the key were flat."
+    },
+    {
+      "id": "look_cardigan",
+      "hotspot": [
+        82,
+        44,
+        22,
+        18
+      ],
+      "label": "Look at the cardigan",
+      "sets": [
+        "saw_cardigan"
+      ],
+      "text": "A soft, well-worn cardigan. The elbows have been patched twice, in two slightly different shades of brown."
+    },
+    {
+      "id": "try_cardigan",
+      "hotspot": [
+        82,
+        44,
+        22,
+        18
+      ],
+      "label": "Try on the cardigan",
+      "requires": [
+        "saw_cardigan"
+      ],
+      "sfx": "cloth_rustle",
+      "text": [
+        "It's a little large for you. It smells of old paper and peppermint.",
+        "You hang it back on its hook."
+      ]
+    },
+    {
+      "id": "left_pocket",
+      "hotspot": [
+        80,
+        64,
+        12,
+        14
+      ],
+      "label": "Check the left pocket",
+      "sets": [
+        "found_sweet"
+      ],
+      "sfx": "clips_rummage",
+      "text": "Three paper clips, a butterscotch sweet and a pencil sharpened almost out of existence. You keep the sweet."
+    },
+    {
+      "id": "right_pocket",
+      "hotspot": [
+        93,
+        64,
+        13,
+        14
+      ],
+      "label": "Check the right pocket",
+      "sets": [
+        "found_glasses"
+      ],
+      "sfx": "cloth_rustle",
+      "text": "A pair of reading glasses on a delicate gold chain."
+    },
+    {
+      "id": "try_glasses",
+      "hotspot": [
+        93,
+        64,
+        13,
+        14
+      ],
+      "label": "Try on the glasses",
+      "requires": [
+        "found_glasses"
+      ],
+      "repeatable": true,
+      "sfx": "glasses_unfold",
+      "flash": "ov_office_blur",
+      "flash_lines": 1,
+      "text": [
+        "Good heavens.",
+        "You take them off and fold them back into the pocket."
+      ]
+    },
+    {
+      "id": "look_gerald",
+      "hotspot": [
+        11,
+        56,
+        31,
+        16
+      ],
+      "label": "Look at the plant",
+      "sets": [
+        "met_gerald"
+      ],
+      "sfx": "leaf_rustle",
+      "text": [
+        "A trailing plant on the sill, leaning toward the lamp.",
+        "A little handwritten label sticks out of the soil. GERALD."
+      ]
+    },
+    {
+      "id": "talk_gerald",
+      "hotspot": [
+        11,
+        56,
+        31,
+        16
+      ],
+      "label": "Talk to Gerald",
+      "requires": [
+        "met_gerald"
+      ],
+      "forbids": [
+        "gerald_watered"
+      ],
+      "repeatable": true,
+      "sfx": "leaf_rustle",
+      "text": [
+        "You tell Gerald about your evening. He's an excellent listener.",
+        "One leaf nods."
+      ]
+    },
+    {
+      "id": "talk_gerald_after",
+      "hotspot": [
+        11,
+        56,
+        31,
+        16
+      ],
+      "label": "Talk to Gerald",
+      "requires": [
+        "met_gerald",
+        "gerald_watered"
+      ],
+      "repeatable": true,
+      "sfx": "leaf_rustle",
+      "text": "You tell Gerald he's looking much better. He seems inclined to agree."
+    },
+    {
+      "id": "feel_soil",
+      "hotspot": [
+        21,
+        73,
+        13,
+        14
+      ],
+      "label": "Feel the soil",
+      "forbids": [
+        "gerald_watered"
+      ],
+      "text": "Dry as dust."
+    },
+    {
+      "id": "water_gerald",
+      "hotspot": [
+        33,
+        76,
+        17,
+        12
+      ],
+      "label": "Water the plant",
+      "forbids": [
+        "gerald_watered"
+      ],
+      "sets": [
+        "gerald_watered"
+      ],
+      "sfx": "water_trickle",
+      "flash": "ov_office_gerald",
+      "flash_lines": 1,
+      "text": [
+        "You tip the can. Droplets patter into the dry soil, and the leaves slowly uncurl.",
+        {
+          "text": "A bud at the top swells, and opens into a bright yellow flower.",
+          "sfx": "bloom_flourish"
+        },
+        "Well, hello there."
+      ]
+    },
+    {
+      "id": "water_again",
+      "hotspot": [
+        33,
+        76,
+        17,
+        12
+      ],
+      "label": "Water the plant",
+      "requires": [
+        "gerald_watered"
+      ],
+      "repeatable": true,
+      "text": "Let's not drown Gerald."
+    },
+    {
+      "id": "visit_mouse",
+      "hotspot": [
+        156,
+        54,
+        20,
+        17
+      ],
+      "label": "Move the envelopes",
+      "forbids": [
+        "fed_mouse"
+      ],
+      "repeatable": true,
+      "sfx": "page_rustle",
+      "text": "You ease the envelopes aside.",
+      "minigame": {
+        "type": "light_search",
+        "settings": {
+          "background": "office_mouse_home",
+          "area": [
+            0,
+            0,
+            320,
+            130
+          ],
+          "prompt": "Look around. Back when you're done.",
+          "spots": [
+            {
+              "rect": [
+                196,
+                30,
+                72,
+                90
+              ],
+              "name": "the mouse",
+              "wrong": false,
+              "text": [
+                "Well. Someone's made themselves comfortable.",
+                "He blinks, twitches his whiskers and turns a page."
+              ],
+              "again": "He turns a page.",
+              "choices": [
+                {
+                  "label": "Read The Daily Squeak",
+                  "sfx": "page_rustle",
+                  "text": "You lean in and read over his shoulder.",
+                  "lines_if": {
+                    "run_cb_drawer_opened": "LOCAL MOUSE STARTLED BY GIANT HAND."
+                  },
+                  "lines_unless": {
+                    "run_cb_drawer_opened": "CHEESE PRICES CONTINUE TO RISE."
+                  }
+                },
+                {
+                  "label": "Knock politely",
+                  "sfx": "wood_knock",
+                  "text": [
+                    "You knock on the side of the pigeonhole.",
+                    "He lowers the newspaper, looks at you, and slowly raises it again.",
+                    "Apparently, he's not receiving visitors."
+                  ]
+                },
+                {
+                  "label": "Offer the butterscotch",
+                  "requires": [
+                    "found_sweet"
+                  ],
+                  "sets": [
+                    "fed_mouse"
+                  ],
+                  "sfx": "wrapper_crinkle",
+                  "text": [
+                    "You unwrap the sweet and set it beside his little table.",
+                    {
+                      "text": "He sniffs it twice before dragging it onto the table with considerable effort. The sweet is nearly as big as he is.",
+                      "sfx": "mouse_scurry",
+                      "flash": "office_mouse_home_sweet"
+                    }
+                  ],
+                  "target": true
+                }
+              ]
+            },
+            {
+              "rect": [
+                24,
+                36,
+                106,
+                85
+              ],
+              "name": "the matchbox bed",
+              "wrong": false,
+              "text": "A matchbox bed, made up with a handkerchief for a blanket."
+            },
+            {
+              "rect": [
+                138,
+                28,
+                48,
+                36
+              ],
+              "name": "the framed stamp",
+              "wrong": false,
+              "text": "A postage stamp in a little frame: a castle on a hill. He has taste."
+            },
+            {
+              "rect": [
+                140,
+                74,
+                46,
+                46
+              ],
+              "name": "the spool table",
+              "wrong": false,
+              "text": "A cotton reel, stood on its end for a table.",
+              "lines_if": {
+                "fed_mouse": "The butterscotch sits on it like a trophy."
+              }
+            }
+          ]
+        },
+        "sets": [],
+        "text": []
+      }
+    },
+    {
+      "id": "visit_mouse_fed",
+      "hotspot": [
+        156,
+        54,
+        20,
+        17
+      ],
+      "label": "Move the envelopes",
+      "requires": [
+        "fed_mouse"
+      ],
+      "repeatable": true,
+      "sfx": "page_rustle",
+      "text": "You ease the envelopes aside.",
+      "minigame": {
+        "type": "light_search",
+        "settings": {
+          "background": "office_mouse_home_sweet",
+          "area": [
+            0,
+            0,
+            320,
+            130
+          ],
+          "prompt": "Look around. Back when you're done.",
+          "spots": [
+            {
+              "rect": [
+                196,
+                30,
+                72,
+                90
+              ],
+              "name": "the mouse",
+              "wrong": false,
+              "text": [
+                "Well. Someone's made themselves comfortable.",
+                "He blinks, twitches his whiskers and turns a page."
+              ],
+              "again": "He turns a page.",
+              "choices": [
+                {
+                  "label": "Read The Daily Squeak",
+                  "sfx": "page_rustle",
+                  "text": "You lean in and read over his shoulder.",
+                  "lines_if": {
+                    "run_cb_drawer_opened": "LOCAL MOUSE STARTLED BY GIANT HAND."
+                  },
+                  "lines_unless": {
+                    "run_cb_drawer_opened": "CHEESE PRICES CONTINUE TO RISE."
+                  }
+                },
+                {
+                  "label": "Knock politely",
+                  "sfx": "wood_knock",
+                  "text": [
+                    "You knock on the side of the pigeonhole.",
+                    "He lowers the newspaper, looks at you, and slowly raises it again.",
+                    "Apparently, he's not receiving visitors."
+                  ]
+                }
+              ]
+            },
+            {
+              "rect": [
+                24,
+                36,
+                106,
+                85
+              ],
+              "name": "the matchbox bed",
+              "wrong": false,
+              "text": "A matchbox bed, made up with a handkerchief for a blanket."
+            },
+            {
+              "rect": [
+                138,
+                28,
+                48,
+                36
+              ],
+              "name": "the framed stamp",
+              "wrong": false,
+              "text": "A postage stamp in a little frame: a castle on a hill. He has taste."
+            },
+            {
+              "rect": [
+                140,
+                74,
+                46,
+                46
+              ],
+              "name": "the spool table",
+              "wrong": false,
+              "text": "A cotton reel, stood on its end for a table.",
+              "lines_if": {
+                "fed_mouse": "The butterscotch sits on it like a trophy."
+              }
+            }
+          ]
+        },
+        "sets": [],
+        "text": []
+      }
+    },
+    {
+      "id": "stamp_1",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_1"
+      ],
+      "sfx": "stamp_kachunk",
+      "forbids": [
+        "stamp_1"
+      ],
+      "flash": "ov_office_stamp_down",
+      "text": "Satisfying."
+    },
+    {
+      "id": "stamp_2",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_2"
+      ],
+      "sfx": "stamp_kachunk",
+      "requires": [
+        "stamp_1"
+      ],
+      "forbids": [
+        "stamp_2"
+      ],
+      "flash": "ov_office_stamp_down",
+      "text": "Very satisfying."
+    },
+    {
+      "id": "stamp_3",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_3"
+      ],
+      "sfx": "stamp_kachunk",
+      "requires": [
+        "stamp_2"
+      ],
+      "forbids": [
+        "stamp_3"
+      ],
+      "flash": "ov_office_stamp_down",
+      "text": "You begin to understand the appeal of this profession."
+    },
+    {
+      "id": "stamp_4",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_4"
+      ],
+      "sfx": "stamp_kachunk",
+      "requires": [
+        "stamp_3"
+      ],
+      "forbids": [
+        "stamp_4"
+      ]
+    },
+    {
+      "id": "stamp_5",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_5"
+      ],
+      "sfx": "stamp_kachunk",
+      "requires": [
+        "stamp_4"
+      ],
+      "forbids": [
+        "stamp_5"
+      ]
+    },
+    {
+      "id": "stamp_6",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_6"
+      ],
+      "sfx": "stamp_kachunk",
+      "requires": [
+        "stamp_5"
+      ],
+      "forbids": [
+        "stamp_6"
+      ]
+    },
+    {
+      "id": "stamp_7",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_7"
+      ],
+      "sfx": "stamp_kachunk",
+      "requires": [
+        "stamp_6"
+      ],
+      "forbids": [
+        "stamp_7"
+      ]
+    },
+    {
+      "id": "stamp_8",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_8"
+      ],
+      "sfx": "stamp_kachunk",
+      "requires": [
+        "stamp_7"
+      ],
+      "forbids": [
+        "stamp_8"
+      ]
+    },
+    {
+      "id": "stamp_9",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_9"
+      ],
+      "sfx": "stamp_kachunk",
+      "requires": [
+        "stamp_8"
+      ],
+      "forbids": [
+        "stamp_9"
+      ]
+    },
+    {
+      "id": "stamp_10",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "sets": [
+        "stamp_10"
+      ],
+      "sfx": "stamp_kachunk",
+      "requires": [
+        "stamp_9"
+      ],
+      "forbids": [
+        "stamp_10"
+      ],
+      "flash": "ov_office_mouse_cross",
+      "text": [
+        {
+          "text": "A small, cross face rises over an envelope. It squeaks at you, very pointedly, and sinks out of sight.",
+          "sfx": "mouse_squeak"
+        }
+      ]
+    },
+    {
+      "id": "stamp_more",
+      "hotspot": [
+        232,
+        69,
+        15,
+        12
+      ],
+      "label": "Press the stamp",
+      "requires": [
+        "stamp_10"
+      ],
+      "repeatable": true,
+      "sfx": "stamp_kachunk"
+    },
+    {
+      "id": "look_inside_first",
+      "hotspot": [
+        204,
+        94,
+        46,
+        22
+      ],
+      "label": "Look inside the model",
+      "requires": [
+        "model_open"
+      ],
+      "forbids": [
+        "looked_inside"
+      ],
+      "sets": [
+        "looked_inside"
+      ],
+      "text": [
+        "You lean closer. Every room is here. Even the little supply closet where you woke up.",
+        "And this one."
+      ],
+      "minigame": {
+        "type": "light_search",
+        "settings": {
+          "background": "office_mini",
+          "area": [
+            0,
+            0,
+            320,
+            130
+          ],
+          "prompt": "Look around. Back when you're done.",
+          "spots": [
+            {
+              "rect": [
+                218,
+                70,
+                30,
+                54
+              ],
+              "name": "the figure",
+              "wrong": false,
+              "lines_unless": {
+                "mini_waved": "There's someone standing beside the desk. They're leaning over the model."
+              },
+              "lines_if": {
+                "mini_waved": {
+                  "text": "The little figure is still there. This time, it waves first.",
+                  "flash": "office_mini_wave",
+                  "sfx": "music_box_wave"
+                }
+              },
+              "choices": [
+                {
+                  "label": "Wave",
+                  "forbids": [
+                    "mini_waved"
+                  ],
+                  "sets": [
+                    "mini_waved"
+                  ],
+                  "flash": "office_mini_wave",
+                  "sfx": "music_box_wave",
+                  "text": [
+                    "The figure waves back.",
+                    "You straighten up rather quickly."
+                  ],
+                  "target": true
+                },
+                {
+                  "label": "Wave back",
+                  "requires": [
+                    "mini_waved"
+                  ],
+                  "flash": "office_mini_wave",
+                  "text": "You wave back.",
+                  "target": true
+                }
+              ]
+            },
+            {
+              "rect": [
+                94,
+                82,
+                120,
+                30
+              ],
+              "name": "the tiny desk",
+              "wrong": false,
+              "text": "A tiny desk. A tiny cardigan. A tiny window. On the desk is an even smaller model of the library."
+            },
+            {
+              "rect": [
+                42,
+                64,
+                26,
+                36
+              ],
+              "name": "the tiny plant",
+              "wrong": false,
+              "art_if": {
+                "gerald_watered": "office_mini_flower"
+              },
+              "lines_unless": {
+                "gerald_watered": "A tiny trailing plant on a tiny sill."
+              },
+              "lines_if": {
+                "gerald_watered": "A tiny trailing plant on a tiny sill, with one tiny yellow flower."
+              }
+            },
+            {
+              "rect": [
+                126,
+                43,
+                104,
+                37
+              ],
+              "name": "the tiny pigeonholes",
+              "wrong": false,
+              "art_if": {
+                "fed_mouse": "office_mini_speck"
+              },
+              "lines_unless": {
+                "fed_mouse": "Tiny pigeonholes, stuffed with tiny letters."
+              },
+              "lines_if": {
+                "fed_mouse": "Tiny pigeonholes, stuffed with tiny letters. In one of them, a speck of gold."
+              }
+            }
+          ]
+        },
+        "sets": [],
+        "text": []
+      }
+    },
+    {
+      "id": "look_inside",
+      "hotspot": [
+        204,
+        94,
+        46,
+        22
+      ],
+      "label": "Look inside the model",
+      "requires": [
+        "looked_inside"
+      ],
+      "repeatable": true,
+      "text": "You lean close to the model again.",
+      "minigame": {
+        "type": "light_search",
+        "settings": {
+          "background": "office_mini",
+          "area": [
+            0,
+            0,
+            320,
+            130
+          ],
+          "prompt": "Look around. Back when you're done.",
+          "spots": [
+            {
+              "rect": [
+                218,
+                70,
+                30,
+                54
+              ],
+              "name": "the figure",
+              "wrong": false,
+              "lines_unless": {
+                "mini_waved": "There's someone standing beside the desk. They're leaning over the model."
+              },
+              "lines_if": {
+                "mini_waved": {
+                  "text": "The little figure is still there. This time, it waves first.",
+                  "flash": "office_mini_wave",
+                  "sfx": "music_box_wave"
+                }
+              },
+              "choices": [
+                {
+                  "label": "Wave",
+                  "forbids": [
+                    "mini_waved"
+                  ],
+                  "sets": [
+                    "mini_waved"
+                  ],
+                  "flash": "office_mini_wave",
+                  "sfx": "music_box_wave",
+                  "text": [
+                    "The figure waves back.",
+                    "You straighten up rather quickly."
+                  ],
+                  "target": true
+                },
+                {
+                  "label": "Wave back",
+                  "requires": [
+                    "mini_waved"
+                  ],
+                  "flash": "office_mini_wave",
+                  "text": "You wave back.",
+                  "target": true
+                }
+              ]
+            },
+            {
+              "rect": [
+                94,
+                82,
+                120,
+                30
+              ],
+              "name": "the tiny desk",
+              "wrong": false,
+              "text": "A tiny desk. A tiny cardigan. A tiny window. On the desk is an even smaller model of the library."
+            },
+            {
+              "rect": [
+                42,
+                64,
+                26,
+                36
+              ],
+              "name": "the tiny plant",
+              "wrong": false,
+              "art_if": {
+                "gerald_watered": "office_mini_flower"
+              },
+              "lines_unless": {
+                "gerald_watered": "A tiny trailing plant on a tiny sill."
+              },
+              "lines_if": {
+                "gerald_watered": "A tiny trailing plant on a tiny sill, with one tiny yellow flower."
+              }
+            },
+            {
+              "rect": [
+                126,
+                43,
+                104,
+                37
+              ],
+              "name": "the tiny pigeonholes",
+              "wrong": false,
+              "art_if": {
+                "fed_mouse": "office_mini_speck"
+              },
+              "lines_unless": {
+                "fed_mouse": "Tiny pigeonholes, stuffed with tiny letters."
+              },
+              "lines_if": {
+                "fed_mouse": "Tiny pigeonholes, stuffed with tiny letters. In one of them, a speck of gold."
+              }
+            }
+          ]
+        },
+        "sets": [],
+        "text": []
+      }
     }
   ]
 }
