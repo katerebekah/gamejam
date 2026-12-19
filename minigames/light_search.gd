@@ -23,7 +23,12 @@ extends Minigame
 ## lines; sfx: a sound played as its lines appear; art_if {flag: art} replaces art while the flag is set; choices:
 ## [{label, text, lines_if, lines_unless, flash, sfx, sets, requires, forbids}]
 ## offered as buttons after its lines (free, repeatable), with a `leave` row
-## (default "Step back") that returns to the search.
+## (default "Step back") that returns to the search. A choice with target: true
+## ends the search with success after its lines; a spot holding one is never a
+## dead end. again: lines shown on every revisit instead of text, always free.
+## Lines anywhere (text, lines_if, lines_unless, again) are strings or
+## {text, speaker, mood, sfx, flash, shake}: a line's sfx plays as it appears,
+## and its flash replaces the current one until the block ends.
 
 const DEFAULT_AREA := [8, 16, 304, 100]
 const DEFAULT_RADIUS := 28.0
@@ -295,7 +300,8 @@ func _look_at_spot(pos: Vector2) -> void:
 		return
 	var spot: Dictionary = _spots[i]
 	var has_choices: bool = not spot.data.get("choices", []).is_empty()
-	if spot.searched and not _hunt and not has_choices:
+	var again: bool = spot.searched and spot.data.has("again")
+	if spot.searched and not _hunt and not has_choices and not again:
 		return
 	_move_light(spot.rect.get_center())
 	var first: bool = not spot.searched
@@ -307,14 +313,15 @@ func _look_at_spot(pos: Vector2) -> void:
 		GameState.puzzles[_key()] = seen
 	if spot.target and first:
 		set_flags(spot.data.get("sets", []))
-	var lines := _lines(spot.data)
+	var lines := _as_lines(spot.data.again) if again else _lines(spot.data)
 	if lines.is_empty() and not spot.target:
-		lines = [settings.get("empty_line", "You look at {name}. Nothing there.").format({"name": spot.name})]
+		lines = _as_lines(settings.get("empty_line", "You look at {name}. Nothing there.").format({"name": spot.name}))
 	await _say_lines(lines, spot.data.get("flash", ""), spot.data.get("sfx", ""))
 	if spot.target and not _hunt:
 		finish(true)
 		return
-	if not spot.target and first and spot.data.get("wrong", true):
+	var ends_search: bool = spot.data.get("choices", []).any(func(c): return c.get("target", false))
+	if not spot.target and first and spot.data.get("wrong", true) and not ends_search:
 		report_wrong()
 	if is_done():
 		return
@@ -325,20 +332,27 @@ func _look_at_spot(pos: Vector2) -> void:
 
 ## A spot's or choice's lines: its text, then lines_if and lines_unless by flag.
 func _lines(d: Dictionary) -> Array:
-	var out: Array = []
-	var text = d.get("text", "")
-	if text is Array:
-		out.append_array(text)
-	elif not str(text).is_empty():
-		out.append(text)
+	var out: Array = _as_lines(d.get("text", ""))
 	var lines_if: Dictionary = d.get("lines_if", {})
 	for flag in lines_if:
 		if GameState.has_flag(flag):
-			out.append(lines_if[flag])
+			out.append_array(_as_lines(lines_if[flag]))
 	var lines_unless: Dictionary = d.get("lines_unless", {})
 	for flag in lines_unless:
 		if not GameState.has_flag(flag):
-			out.append(lines_unless[flag])
+			out.append_array(_as_lines(lines_unless[flag]))
+	return out
+
+
+## A string, a {text, speaker, mood, sfx, flash, shake} line, or a list of
+## either, as a list of line dictionaries.
+func _as_lines(value) -> Array:
+	var out: Array = []
+	for item in (value if value is Array else [value]):
+		if item is Dictionary:
+			out.append(item)
+		elif not str(item).is_empty():
+			out.append({"text": str(item)})
 	return out
 
 
@@ -356,6 +370,8 @@ func _offer_choices(d: Dictionary) -> void:
 		var c: Dictionary = shown[pick]
 		set_flags(c.get("sets", []))
 		await _say_lines(_lines(c), c.get("flash", ""), c.get("sfx", ""))
+		if c.get("target", false) and not is_done():
+			finish(true)
 
 
 ## Shows labeled rows at the top of the screen; returns the picked index.
@@ -391,8 +407,20 @@ func _say_lines(lines: Array, flash: String = "", sfx: String = "") -> void:
 		_flash.texture = art
 		_flash.mouse_filter = MOUSE_FILTER_IGNORE
 		add_child(_flash)
-	for line in lines:
-		await screen.show_text(line, "", "")
+	for line: Dictionary in lines:
+		# A line's own flash replaces the current one until the block ends.
+		var line_art := Assets.texture(line.get("flash", ""))
+		if line_art:
+			if not _flash:
+				_flash = TextureRect.new()
+				_flash.mouse_filter = MOUSE_FILTER_IGNORE
+				add_child(_flash)
+			_flash.texture = line_art
+		Audio.play_sfx(line.get("sfx", ""))
+		if line.get("shake", false):
+			screen.shake()
+		var speaker: String = line.get("speaker", "")
+		await screen.show_text(line.get("text", ""), speaker, Content.portrait(speaker, line.get("mood", "")) if not speaker.is_empty() else "")
 		if is_done():
 			break
 	if _flash:
