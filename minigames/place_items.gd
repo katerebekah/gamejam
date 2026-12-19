@@ -30,6 +30,7 @@ var _lid_button: Button
 var _lid := 0.0  # 1 while the lid shows closed.
 var _dip := {}  # slot -> seconds left of the velvet's dip.
 var _busy := false
+var _placed := [-1, 0]  # The slot last filled and when (msec), so a double click there doesn't pick it back up.
 var _kbd := false
 var _bg: Texture2D
 var _lid_art: Texture2D
@@ -144,6 +145,7 @@ func _pick(slot: int) -> void:
 		_place[_sel] = slot
 		_dip[slot] = 0.2
 		_sel = ""
+		_placed = [slot, Time.get_ticks_msec()]
 		Audio.play_sfx("specimen_tick")
 		var save := {}
 		for id in _place:
@@ -179,6 +181,8 @@ func _gui_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("click"):
 		accept_event()
 		var s := _slot_at(event.position)
+		if s == _placed[0] and Time.get_ticks_msec() - _placed[1] < 400:
+			return  # The second press of a double click (or doubled touch) on the slot just filled.
 		if s >= 0:
 			_pick(s)
 		elif _notes_rect().has_point(event.position):
