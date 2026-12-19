@@ -370,6 +370,7 @@ func _offer_choices(d: Dictionary) -> void:
 			return
 		var c: Dictionary = shown[pick]
 		set_flags(c.get("sets", []))
+		_layer.queue_redraw()  # art_if follows the new flags without waiting for the light to move.
 		await _say_lines(_lines(c), c.get("flash", ""), c.get("sfx", ""))
 		if c.get("target", false) and not is_done():
 			finish(true)
