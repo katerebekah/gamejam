@@ -67,19 +67,29 @@
         "type": "balance_power",
         "settings": {
           "prompt": "Connect all six machines. Keep each needle at or below its limit.",
-          "capacities": {"A": 6, "B": 7, "C": 5},
+          "circuits": [{"id": "A", "limit": 6}, {"id": "B", "limit": 7}, {"id": "C", "limit": 5}],
           "rows": [
-            {"name": "monitors 1 + 2", "devices": ["monitor 1 (2)", "monitor 2 (3)"], "load": 5, "linked": true},
-            {"name": "monitor 3", "devices": ["monitor 3 (2)"], "load": 2},
-            {"name": "monitor 4", "devices": ["monitor 4 (4)"], "load": 4},
-            {"name": "monitor 5", "devices": ["monitor 5 (3)"], "load": 3},
-            {"name": "the printer", "devices": ["printer (4)"], "load": 4, "broken": ["A"]}
+            {"id": "pair", "parts": [{"name": "Monitor 1", "load": 2}, {"name": "Monitor 2", "load": 3}]},
+            {"id": "m3", "name": "Monitor 3", "load": 2},
+            {"id": "m4", "name": "Monitor 4", "load": 4},
+            {"id": "m5", "name": "Monitor 5", "load": 3},
+            {"id": "printer", "name": "Printer", "load": 4, "broken": ["A"]}
           ],
-          "broken_line": "The printer's A contact has snapped clean off.",
           "hints": [
             "Those first two screens draw five together. If you put them on six, what could you do with the last unit?",
             "Try putting them on seven. Which machine would fill the gap, and what would that leave for five?"
-          ]
+          ],
+          "broken_line": "The printer's A contact has snapped clean off.",
+          "off_line": "A switch still points to OFF.",
+          "overload_line": "The breaker kicks back with a clunk. Circuit {circuit} is overloaded.",
+          "panel_art": "power_panel",
+          "gauge_art": "power_gauge",
+          "handle_art": "power_handle",
+          "bridge_art": "power_bridge",
+          "contact_art": "power_contact",
+          "broken_art": "power_contact_broken",
+          "lever_up_art": "power_lever_up",
+          "lever_down_art": "power_lever_down"
         },
         "sets": ["cords_in"],
         "text": "Three needles settle on their marks. The safety catch on the master switch lifts."
