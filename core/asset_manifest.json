@@ -65,6 +65,9 @@
     "ov_fiction_lock_open": {"path": "res://assets/art/overlays/ov_fiction_lock_open.png", "size": [320, 180], "note": "Fiction: green frame around the letter lock's dial window (flash), on a transparent 320x180 layer that lines up with bg_fiction"},
     "ov_nonfiction_lock_open": {"path": "res://assets/art/overlays/ov_nonfiction_lock_open.png", "size": [320, 180], "note": "Non-fiction: number lock lit green, bolt drawn (flash), on a transparent 320x180 layer that lines up with bg_nonfiction"},
     "ov_nonfiction_folio_heron": {"path": "res://assets/art/overlays/ov_nonfiction_folio_heron.png", "size": [320, 180], "note": "Non-fiction: Birds of America open to the heron, on a transparent 320x180 layer that lines up with bg_nonfiction"},
+    "ov_nonfiction_case_glow": {"path": "res://assets/art/overlays/ov_nonfiction_case_glow.png", "size": [320, 180], "note": "Non-fiction: amber rim around the specimen case (flash), on a transparent 320x180 layer that lines up with bg_nonfiction"},
+    "ov_nonfiction_folio_slip": {"path": "res://assets/art/overlays/ov_nonfiction_folio_slip.png", "size": [320, 180], "note": "Non-fiction: Audubon's thank-you slip on the closed folio, on a transparent 320x180 layer that lines up with bg_nonfiction"},
+    "ov_nonfiction_case_solved": {"path": "res://assets/art/overlays/ov_nonfiction_case_solved.png", "size": [320, 180], "note": "Non-fiction: full-screen close-up of the Whitmore cabinet sorted and latched under glass (flash), opaque"},
     "ov_gallery_door_open": {"path": "res://assets/art/overlays/ov_gallery_door_open.png", "size": [320, 180], "note": "Gallery: the door swung open onto dark, on a transparent 320x180 layer that lines up with bg_gallery"},
     "ov_gallery_frame_open": {"path": "res://assets/art/overlays/ov_gallery_frame_open.png", "size": [320, 180], "note": "Gallery: the picture frame hinged open, the page behind, on a transparent 320x180 layer that lines up with bg_gallery"},
     "ov_archives_aisle_open": {"path": "res://assets/art/overlays/ov_archives_aisle_open.png", "size": [320, 180], "note": "Archives: the aisle cleared, light along the floor, the manuscript box by the exit, on a transparent 320x180 layer that lines up with bg_archives"},
@@ -195,6 +198,16 @@
     "sil_moon": {"path": "res://assets/art/gallery/sil_moon.png", "size": [17, 21], "note": "Shadow of the saucer: a crescent moon. Correct at [19,15] in the picture (left arch)"},
     "sil_forest": {"path": "res://assets/art/gallery/sil_forest.png", "size": [47, 45], "note": "Shadow of the comb: three pines. Correct at [56,14] in the picture (center arch)"},
     "sil_cottage": {"path": "res://assets/art/gallery/sil_cottage.png", "size": [43, 51], "note": "Shadow of the key: a cottage with chimney smoke. Correct at [110,8] in the picture (right arch)"}
+  },
+  "nonfiction": {
+    "nonfiction_cabinet": {"path": "res://assets/art/nonfiction/nonfiction_cabinet.png", "size": [320, 180], "note": "Whitmore cabinet close-up, opaque: six empty velvet trays with brass pins (x 88/137/186, y 33/76, each 46x42), notes card [8,55,55,66], six-hole rack (centers x 96,121,147,173,198,224, y 152), right side x 244-316 free"},
+    "nonfiction_cabinet_lid": {"path": "res://assets/art/nonfiction/nonfiction_cabinet_lid.png", "size": [320, 180], "note": "Whitmore cabinet glass lid closed and latched, transparent, lines up with nonfiction_cabinet"},
+    "nonfiction_spec_shell": {"path": "res://assets/art/nonfiction/nonfiction_spec_shell.png", "size": [32, 32], "note": "Whitmore specimen: whole scallop shell, transparent, centered"},
+    "nonfiction_spec_beetle": {"path": "res://assets/art/nonfiction/nonfiction_spec_beetle.png", "size": [32, 32], "note": "Whitmore specimen: stag beetle, transparent, centered"},
+    "nonfiction_spec_egg": {"path": "res://assets/art/nonfiction/nonfiction_spec_egg.png", "size": [32, 32], "note": "Whitmore specimen: speckled egg, transparent, centered"},
+    "nonfiction_spec_fern": {"path": "res://assets/art/nonfiction/nonfiction_spec_fern.png", "size": [32, 32], "note": "Whitmore specimen: fern frond, transparent, centered"},
+    "nonfiction_spec_fossil": {"path": "res://assets/art/nonfiction/nonfiction_spec_fossil.png", "size": [32, 32], "note": "Whitmore specimen: ammonite in stone, transparent, centered"},
+    "nonfiction_spec_feather": {"path": "res://assets/art/nonfiction/nonfiction_spec_feather.png", "size": [32, 32], "note": "Whitmore specimen: the blue feather, transparent, centered"}
   },
   "office": {
     "office_sheet_blank": {"path": "res://assets/art/office/office_sheet_blank.png", "size": [160, 100], "note": "The blank-looking sheet, close-up"},

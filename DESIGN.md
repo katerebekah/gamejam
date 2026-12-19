@@ -384,15 +384,20 @@ Room id `archives`. Lamp, no candle cost. Temporary story text. Page 6.
 
 ### Room 6: Non-fiction
 
-Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 9. The three books and the specimen case are repeatable, so a player can reread a clue; each book ends with a line that ties its number to the nameplates' "how long, and how many".
+Room id `nonfiction`. Lamp, no candle cost. Facts from three books form the combination, in nameplate order: Franklin's library year 1731, Darwin's five years on the Beagle, and Audubon's four volumes. The answer is 173154. Page 9. Audubon won't talk until the player restores the Whitmore Collection, his specimen cabinet (Kate's spec: https://ampcode.com/artifacts/the-whitmore-collection-3140aaa0-a780-450a-8e00-86de8dd05254). Either the folio or the case can come first. Only his answer about the volumes sets `met_audubon`; the note, the refusal and the cabinet never say four. Franklin's and Darwin's books, the volumes question and the solved case are repeatable, so a player can reread a clue.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Read the nameplates | | `read_plates` | one brass plate beside the dials, top to bottom FRANKLIN · DARWIN · AUDUBON; "how long, and how many" |
 | Open Franklin's Autobiography (repeatable) | | `met_franklin` | "In 1731 I set on foot ... a subscription library"; set on foot means started; four of the dials are his year |
 | Open The Voyage of the Beagle (repeatable) | | `met_darwin` | FIVE years at sea; "if anyone asks how long" |
-| Open Birds of America (repeatable) | | `met_audubon` | FOUR volumes, every bird life-size; "if anyone asks how many" |
-| Look in the specimen case (flavor, repeatable) | | | beetles and a blue feather |
+| Open Birds of America: the note (repeatable, folio hotspot) | forbids `collection_sorted` | | a hand pins J.J.A.'s note: no questions until the collection is set right; the case glows (flash `ov_nonfiction_case_glow`). No portrait, folio stays shut |
+| Look in the specimen case (case hotspot) | forbids `seen_case`, `collection_sorted` | `seen_case` | velvet trays, THE WHITMORE COLLECTION, the gears, the feather and the sigh; then the sorting puzzle |
+| Sort the specimens (case hotspot) | `seen_case`; forbids `collection_sorted` | | the sorting puzzle again, placements kept |
+| Sorting puzzle (minigame `place_items`, no cost) | | on success `collection_sorted`; sound `lock_click` | six specimens into two rows of three trays from five field notes; answer fern, feather, shell / beetle, egg, fossil. Success: six clicks, and the thank-you slip on the folio (overlay `ov_nonfiction_folio_slip` until Audubon appears) |
+| Look in the specimen case: solved (repeatable, case hotspot) | `collection_sorted` | | the sorted collection under glass (flash `ov_nonfiction_case_solved`) |
+| Open Birds of America: Audubon (folio hotspot) | `collection_sorted` | `audubon_here` | the folio opens on the heron (overlay `ov_nonfiction_folio_heron`), Audubon steps out: "Every barb in its place" |
+| How many volumes did it take? (repeatable) | `audubon_here` | `met_audubon` | FOUR volumes, every bird life-size; "if anyone asks how many" |
 | Turn the dials (minigame `code_lock`, digits, answer 173154, wrong moves cost 0) | `read_plates`, `met_franklin`, `met_darwin`, `met_audubon` | on success `door_open` (exit flag); sound `dial_lock` | six dials |
 | Try the door (repeatable) | forbids `door_open` | | locked |
 
