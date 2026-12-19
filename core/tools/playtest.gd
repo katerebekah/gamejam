@@ -26,6 +26,10 @@ class Bot extends ScreenContract:
 		layer.child_entered_tree.connect(func(node: Node):
 			print("    [minigame %s: one wrong move, then success]" % node.scene_file_path.get_file())
 			node.report_wrong.call_deferred()
+			# A search's target spots set their flags as they are found.
+			for spot in node.settings.get("spots", []):
+				if spot.get("target", false):
+					node.set_flags.call_deferred(spot.get("sets", []))
 			node.finish.call_deferred(true))
 
 	func show_title(title: String) -> void:
