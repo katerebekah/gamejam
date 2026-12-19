@@ -9,6 +9,9 @@ const CANDLE_OUT_FLAG := "candle_out"
 
 var screen: ScreenContract
 var room: Dictionary
+## The overlay ids on screen now, so a refresh that changes nothing doesn't
+## restart their animations.
+var _shown: Array = []
 
 
 func _init(target_screen: ScreenContract) -> void:
@@ -21,7 +24,7 @@ func play(room_data: Dictionary) -> void:
 	_enter()
 	await screen.reveal_room()
 	Events.room_entered.emit(room.id)
-	await say(screen, room.opening)
+	await _say(room.opening)
 	while not _exited():
 		var actions := RoomLogic.available(room, GameState.flags, GameState.taken)
 		if actions.is_empty():
@@ -30,13 +33,16 @@ func play(room_data: Dictionary) -> void:
 		var labels: Array[String] = []
 		var rects: Array[Rect2] = []
 		var masks: Array = []
+		var escape := -1
 		for a in actions:
+			if a.escape:
+				escape = labels.size()
 			labels.append(a.label)
 			var h: Array = a.hotspot
 			rects.append(Rect2(h[0], h[1], h[2], h[3]) if h.size() == 4 else Rect2())
 			masks.append(a.hotspot_mask)
 		screen.set_hotspots(rects, masks)
-		var chosen: int = await screen.choose_action(labels)
+		var chosen: int = await screen.choose_action(labels, escape)
 		await _take(actions[chosen])
 		if not _exited() and GameState.candle_is_out():
 			await _candle_out()
@@ -51,6 +57,7 @@ func _enter() -> void:
 	screen.free_light()
 	GameState.enter_room(room)
 	screen.show_background(room.background)
+	_shown = []
 	_refresh_overlays()
 
 
@@ -63,6 +70,9 @@ func _refresh_overlays(flash: String = "") -> void:
 			ids.append(o.art)
 	if not flash.is_empty():
 		ids.append(flash)
+	if ids == _shown:
+		return
+	_shown = ids
 	screen.set_overlays(ids)
 
 
@@ -93,12 +103,12 @@ func _take(action: Dictionary) -> void:
 	if action.shake:
 		screen.shake()
 	var flash_lines: int = action.flash_lines if action.flash_lines > 0 else action.text.size()
-	await say(screen, action.text.slice(0, flash_lines))
+	await _say(action.text.slice(0, flash_lines), action.flash)
 	# The action that exits the room keeps its flash up through the page and
 	# the transition, so the room never snaps back to how it looked before.
 	if not action.flash.is_empty() and not _exited():
 		_refresh_overlays()
-	await say(screen, action.text.slice(flash_lines))
+	await _say(action.text.slice(flash_lines))
 	if action.page > 0:
 		await show_page(screen, action.page)
 	_burn(action.cost)
@@ -148,7 +158,7 @@ func _run_minigame(action: Dictionary) -> void:
 	_refresh_overlays(mg.flash)
 	if not mg.sfx.is_empty():
 		Audio.play_sfx(mg.sfx)
-	await say(screen, mg.text)
+	await _say(mg.text, mg.flash)
 	if hold:
 		node.queue_free()
 	if not mg.flash.is_empty() and not _exited():
@@ -172,6 +182,20 @@ func _candle_out() -> void:
 	await say(screen, text)
 	_enter()
 	Events.room_restarted.emit(room.id)
+
+
+## Coroutine. Shows lines like say(), drawing a line's own `flash` over the
+## room while it shows; afterwards the room returns to `flash` (the action's
+## flash, or none). Consecutive lines with the same flash keep it running.
+func _say(lines: Array, flash: String = "") -> void:
+	for i in lines.size():
+		var line: Dictionary = lines[i]
+		if not line.flash.is_empty():
+			_refresh_overlays(line.flash)
+		await say(screen, [line])
+		var next: String = lines[i + 1].flash if i + 1 < lines.size() else ""
+		if not line.flash.is_empty() and next != line.flash:
+			_refresh_overlays(flash)
 
 
 ## Coroutine. Shows lines from Content.lines() in the text box, one at a time.

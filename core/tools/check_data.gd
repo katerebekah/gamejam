@@ -149,6 +149,8 @@ func _check_lines(content: Node, assets: Node, lines: Array, where: String) -> v
 		if not line.sfx.is_empty():
 			_check_sound(assets, line.sfx, where)
 		_check_asset(assets, line.art, where + " art")
+		if not line.flash.is_empty():
+			_check_asset(assets, line.flash, where + " line flash")
 		if not line.light_at.is_empty() and line.light_at.size() != 2:
 			problems.append("%s: light_at must be [x, y]" % where)
 

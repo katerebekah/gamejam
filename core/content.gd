@@ -55,11 +55,12 @@ const ACTION_DEFAULTS := {
 	"flash": "",
 	"flash_lines": 0,
 	"shake": false,
+	"escape": false,
 	"minigame": null,
 }
 const MINIGAME_DEFAULTS := {"type": "", "settings": {}, "sets": [], "retires": [], "text": [], "sfx": "", "flash": ""}
 const OVERLAY_DEFAULTS := {"art": "", "requires": [], "forbids": []}
-const LINE_DEFAULTS := {"text": "", "speaker": "", "mood": "", "light": "", "sfx": "", "shake": false, "light_at": [], "light_free": false, "art": ""}
+const LINE_DEFAULTS := {"text": "", "speaker": "", "mood": "", "light": "", "sfx": "", "shake": false, "light_at": [], "light_free": false, "art": "", "flash": ""}
 const PAGE_DEFAULTS := {"number": 0, "title": "", "text": "", "art": ""}
 const CHARACTER_DEFAULTS := {"name": "", "portraits": {}, "blip_pitch": 1.0}
 
@@ -165,7 +166,7 @@ func lines(value, speaker: String, mood: String, where: String) -> Array:
 	for item in items:
 		if item is String:
 			if not item.is_empty():
-				out.append({"text": item, "speaker": speaker, "mood": mood, "light": "", "sfx": "", "shake": false, "light_at": [], "light_free": false, "art": ""})
+				out.append({"text": item, "speaker": speaker, "mood": mood, "light": "", "sfx": "", "shake": false, "light_at": [], "light_free": false, "art": "", "flash": ""})
 		elif item is Dictionary:
 			out.append(_fill(item, LINE_DEFAULTS, where + " text"))
 		else:

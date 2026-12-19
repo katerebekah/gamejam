@@ -114,6 +114,11 @@ var _shown_frame := -1
 var _blink := 0.0
 var _menu_open := false
 var _selected := 0
+## The label Escape picks in the open menu (choose_action's `escape`), or -1.
+var _escape := -1
+## Overlays whose manifest entry has a "watch": one dict each, rebuilt by set_overlays.
+var _watchers: Array[Dictionary] = []
+var _watch_last := LIGHT_REST
 ## Picture spots for the next choose_action, one rect per label (set_hotspots).
 var _hotspots: Array[Rect2] = []
 ## Shape masks for those spots (manifest ids, "" for a plain rectangle).
@@ -323,8 +328,9 @@ func clear_text() -> void:
 	_more.hide()
 
 
-func choose_action(labels: Array[String]) -> int:
+func choose_action(labels: Array[String], escape: int = -1) -> int:
 	_clear_choices()
+	_escape = escape
 	# The last speaker steps aside so they never cover the room's spots or menu,
 	# and takes their line along, so it never reads as narration. A narrator's
 	# line stays up beside the choices.
@@ -482,10 +488,58 @@ func set_overlays(asset_ids: Array) -> void:
 	for child in _overlays.get_children():
 		_overlays.remove_child(child)
 		child.queue_free()
+	_watchers.clear()
 	for id in asset_ids:
 		var texture := Assets.texture(id)
 		if texture:
 			_add(TextureRect.new(), Vector2.ZERO, SIZE, _overlays).texture = texture
+			_add_watcher(id)
+
+
+## An overlay whose manifest entry has "watch": {"art", "area", "seconds"} gets a
+## layer on top that shows while the light moves inside `area` (screen pixels),
+## for up to `seconds`; then it looks away until the light rests or leaves the
+## area. `art` is a 320x180 strip of 1 frame, or 3 frames (looking left, ahead,
+## right) picked by where the light is across the area.
+func _add_watcher(id: String) -> void:
+	var watch: Dictionary = Assets.entries[id].get("watch", {})
+	if watch.is_empty() or not Assets.exists(watch.get("art", "")):
+		return
+	var strip: Texture2D = load(Assets.path(watch.art))
+	var count := int(Assets.entries[watch.art].get("frames", 1))
+	var frames: Array[Texture2D] = []
+	for i in count:
+		var frame := AtlasTexture.new()
+		frame.atlas = strip
+		frame.region = Rect2(i * SIZE.x, 0, SIZE.x, SIZE.y)
+		frames.append(frame)
+	var layer: TextureRect = _add(TextureRect.new(), Vector2.ZERO, SIZE, _overlays)
+	layer.hide()
+	var a: Array = watch.get("area", [0, 0, SIZE.x, SIZE.y])
+	_watchers.append({"layer": layer, "frames": frames, "area": Rect2(a[0], a[1], a[2], a[3]),
+		"seconds": float(watch.get("seconds", 2.0)), "time": 0.0, "bored": false, "rest": 0.0})
+
+
+func _update_watchers(delta: float) -> void:
+	var moved := _light_pos.distance_to(_watch_last) > 0.3
+	_watch_last = _light_pos
+	for w in _watchers:
+		var inside: bool = w.area.has_point(_light_pos)
+		w.rest = 0.0 if moved else w.rest + delta
+		if not inside or w.rest > 1.0:
+			w.bored = false
+		var watching: bool = inside and not w.bored and (moved or w.time > 0.0)
+		if watching:
+			w.time += delta
+			if w.time > w.seconds:
+				w.bored = true
+				watching = false
+		if not watching:
+			w.time = 0.0
+		w.layer.visible = watching
+		if watching:
+			var third: float = (_light_pos.x - w.area.position.x) / w.area.size.x * 3.0
+			w.layer.texture = w.frames[clampi(int(third), 0, w.frames.size() - 1) if w.frames.size() == 3 else 0]
 
 
 ## Jolts the whole screen for 0.3 s: whole-pixel jitter that dies away. Returns at once.
@@ -595,6 +649,7 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	for spot in _spots.get_children():
 		spot.queue_redraw()
+	_update_watchers(delta)
 	if _style == "circle" and not _minigame_light and _light_pos != _light_target:
 		_light_pos = _light_pos.lerp(_light_target, 1.0 - exp(-LIGHT_FOLLOW * delta))
 		if _light_pos.distance_to(_light_target) < 0.25:
@@ -651,6 +706,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			if _selected >= 0:
 				_pick(_selected)
+		elif event.is_action_pressed("ui_cancel") and _escape >= 0:
+			get_viewport().set_input_as_handled()
+			_pick(_escape)
 		else:
 			# Number keys pick menu rows by the number they show.
 			for i in mini(_row_labels.size(), 9):
