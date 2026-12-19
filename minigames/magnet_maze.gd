@@ -1,56 +1,71 @@
 extends Minigame
-## Magnet maze: a glass-topped wooden tray with a steel ring (a key hanging from
-## it) in a groove. Hold the magnet above the glass: touching the ring, clicking
-## it or Enter catches it, and then it follows the magnet only along connected
-## grooves, one orthogonal cell at a time through every cell the pointer crosses,
-## so a fast swipe can't jump a wall. Pulled more than one cell away from a
-## blocked ring, the magnet lets go and a glint marks the waiting ring. Clicking
-## a groove next to the ring moves it there; arrows move it one cell. No timer,
-## cost or wrong moves. Back keeps the ring's cell in GameState.puzzles. Reaching
-## E slides the key out through the slot and succeeds.
-## Settings: grid (row strings: S start, E exit, # wood, . groove), prompt,
-## tray_at [x, y], cell px, frame px, and art ids tray_art, glass_art, ring_art,
-## key_art, magnet_art, glint_art, open_art, each a placeholder when missing.
+## Magnet maze, a tilting tray: a glass-topped wooden tray with a steel ring (a
+## key hanging from it) wedged in a groove. Tilting does nothing while the ring
+## is wedged; the magnet under the tray pulls it free (click the ring, or
+## Enter). Once free, each tilt (arrow keys, a click on the tray toward a side
+## of the ring, or a drag in a direction) slides the ring until a wall stops
+## it. A sticky spot stops it on the way and wedges it again, so the magnet is
+## needed again. Reaching E slides the key out through the slot and succeeds.
+## No timer; a tilt that moves nothing (wedged, or against a wall) is a wrong
+## move only with wrong_tilt: true (its cost is the room's wrong_cost). The
+## ring's cell and whether it is free are kept in GameState.puzzles across Back.
+## Settings: grid (row strings: S start, E exit, # wood, . groove), sticky
+## ([[x, y]] cells that stop and wedge the ring; the closet grid needs [2, 3]
+## to be solvable by sliding), wrong_tilt, prompt, tray_at [x, y], cell px,
+## frame px, and art ids tray_art, glass_art, ring_art, key_art, magnet_art,
+## glint_art, open_art, each a placeholder when missing.
 
 const GRID := ["S..#...", "##.#.#.", "...#.#.", ".#...##", ".#.#...", "##.###.", "...#..E"]
+const STICKY := [[2, 3]]
 const STEEL := Color(0.75, 0.78, 0.82)
 const BRASS := Color(0.85, 0.66, 0.25)
+const DRAG := 10.0  # A pointer drag at least this long tilts in its direction.
 
 var _rows: Array = GRID
 var _size := Vector2i(7, 7)
+var _start := Vector2i.ZERO
 var _exit := Vector2i.ZERO
+var _sticky := {}  # Vector2i -> true
 var _origin := Vector2(104, 4)  # The tray's top left.
 var _cell := 14.0
 var _frame := 7.0
 var _ring := Vector2i.ZERO
-var _ring_px := Vector2.ZERO  # Where the ring is drawn; eases to its cell.
+var _free := false
+var _ring_px := Vector2.ZERO  # Where the ring is drawn.
 var _key_px := Vector2.ZERO
 var _mag := Vector2(-100, -100)
-var _held := false
+var _press := Vector2(-1, -1)
+var _tilt := Vector2.ZERO  # The tray's tip, drawn as a small offset.
 var _nudge := Vector2.ZERO
-var _bumped := Vector2i(-1, -1)  # The divider the ring last hit, so the stop sounds once.
-var _caught := 0.0  # Flash when the ring catches.
+var _caught := 0.0  # Flash when the magnet frees the ring.
+var _busy := false
 var _out := false  # The key is sliding out.
 var _open := false
 var _art := {}
 var _canvas: Control
+var _cue: Label
 
 
 func begin() -> void:
 	_rows = settings.get("grid", GRID)
 	_size = Vector2i(_rows[0].length(), _rows.size())
-	_origin = Vector2(settings.get("tray_at", [104, 4])[0], settings.get("tray_at", [104, 4])[1])
+	var at: Array = settings.get("tray_at", [104, 4])
+	_origin = Vector2(at[0], at[1])
 	_cell = float(settings.get("cell", 14))
 	_frame = float(settings.get("frame", 7))
+	for c in settings.get("sticky", STICKY):
+		_sticky[Vector2i(c[0], c[1])] = true
 	for y in _size.y:
 		for x in _size.x:
 			if _rows[y][x] == "S":
-				_ring = Vector2i(x, y)
+				_start = Vector2i(x, y)
 			elif _rows[y][x] == "E":
 				_exit = Vector2i(x, y)
-	var saved: Array = GameState.puzzles.get(_key(), [])
-	if saved.size() == 2 and _open_at(Vector2i(saved[0], saved[1])):
-		_ring = Vector2i(saved[0], saved[1])
+	_ring = _start
+	var saved = GameState.puzzles.get(_key(), {})
+	if saved is Dictionary and saved.has("cell") and _open_at(Vector2i(saved.cell[0], saved.cell[1])):
+		_ring = Vector2i(saved.cell[0], saved.cell[1])
+		_free = bool(saved.get("free", false))
 	_ring_px = _center(_ring)
 	_key_px = _ring_px - Vector2(8, 0)
 	for key in ["tray_art", "glass_art", "ring_art", "key_art", "magnet_art", "glint_art", "open_art"]:
@@ -61,10 +76,13 @@ func begin() -> void:
 	_canvas.draw.connect(_draw_all)
 	add_child(_canvas)
 	# Sized again once on screen, as the screen's font is smaller than the default.
-	MinigameUI.label(self, settings.get("prompt", "Catch the ring. Follow the grooves to the slot."), Vector2(36, 30), Vector2(64, 50)).size = Vector2(64, 50)
-	MinigameUI.label(self, "Enter: catch\nArrows: move", Vector2(36, 84), Vector2(64, 24)).size = Vector2(64, 24)
+	MinigameUI.label(self, settings.get("prompt", "Free the ring with the magnet, then tilt the tray to the slot."), Vector2(36, 24), Vector2(64, 50)).size = Vector2(64, 50)
+	_cue = MinigameUI.label(self, "", Vector2(36, 80), Vector2(64, 50))
+	_cue.size = Vector2(64, 50)
+	_cue.add_theme_color_override("font_color", Color(1.0, 0.8, 0.45))
 	MinigameUI.back_button(self)
 	mouse_filter = MOUSE_FILTER_STOP
+	_refresh()
 
 
 func _key() -> String:
@@ -79,81 +97,108 @@ func _center(c: Vector2i) -> Vector2:
 	return _origin + Vector2(_frame, _frame) + (Vector2(c) + Vector2(0.5, 0.5)) * _cell
 
 
-func _cell_at(p: Vector2) -> Vector2i:
-	var q := (p - _origin - Vector2(_frame, _frame)) / _cell
-	return Vector2i(floori(q.x), floori(q.y))
+func _tray() -> Rect2:
+	return Rect2(_origin, Vector2(_size) * _cell + Vector2(_frame, _frame) * 2)
 
 
-func _catch() -> void:
-	if _held:
-		return
-	_held = true
-	_caught = 0.4
-	Audio.play_sfx("magnet_tick")
+func _refresh() -> void:
+	GameState.puzzles[_key()] = {"cell": [_ring.x, _ring.y], "free": _free}
+	if _out:
+		_cue.text = ""
+	elif _free:
+		_cue.text = "Tilt the tray: arrows, or click or drag toward a side."
+	else:
+		_cue.text = "Wedged. Pull it free with the magnet: click it, or Enter."
 
 
-## Moves the ring one cell, if that cell is an open groove.
-func _step(d: Vector2i) -> bool:
-	var to := _ring + d
-	if not _open_at(to):
-		if _bumped != to:
-			_bumped = to
-			_nudge = Vector2(d) * 2.0  # The ring knocks against the divider.
-			Audio.play_sfx("ring_stop")
-		return false
-	_bumped = Vector2i(-1, -1)
-	_ring = to
-	Audio.play_sfx("ring_slide")
-	GameState.puzzles[_key()] = [_ring.x, _ring.y]
-	if _ring == _exit:
-		_slide_out()
-	return true
-
-
-## The ring follows the magnet toward cell `c` through open grooves. Returns
-## false when the magnet is pulled more than a cell from a blocked ring.
-func _follow(c: Vector2i) -> bool:
-	for i in 4:
-		if _out or c == _ring:
-			return true
-		var d := c - _ring
-		var sx := Vector2i(signi(d.x), 0)
-		var sy := Vector2i(0, signi(d.y))
-		var first := sx if absi(d.x) >= absi(d.y) else sy
-		var second := sy if first == sx else sx
-		if not ((first != Vector2i.ZERO and _step(first)) or (second != Vector2i.ZERO and _step(second))):
+## The cells the ring slides through when the tray tips toward `d`: until wood,
+## the exit, or a sticky spot.
+func _path(d: Vector2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var c := _ring
+	while _open_at(c + d):
+		c += d
+		out.append(c)
+		if c == _exit or _sticky.has(c):
 			break
-	return maxi(absi(c.x - _ring.x), absi(c.y - _ring.y)) <= 1
+	return out
+
+
+func _pull() -> void:
+	if _free or _busy or _out:
+		return
+	_busy = true
+	_mag = _center(_ring) + Vector2(0, 2)
+	Audio.play_sfx("magnet_tick")
+	Audio.play_sfx("magnet_pull")
+	for k in 6:  # The ring strains against the groove, then gives.
+		_nudge = Vector2(randf_range(-1.5, 1.5), randf_range(-1.5, 1.5))
+		await get_tree().create_timer(0.06).timeout
+	_nudge = Vector2.ZERO
+	_caught = 0.4
+	_free = true
+	_busy = false
+	_refresh()
+
+
+func _tip(d: Vector2i) -> void:
+	if _busy or _out:
+		return
+	_tilt = Vector2(d) * 2.0
+	create_tween().tween_property(self, "_tilt", Vector2.ZERO, 0.35)
+	Audio.play_sfx("tray_tilt")
+	var path := _path(d) if _free else ([] as Array[Vector2i])
+	if path.is_empty():
+		_nudge = Vector2(d) * 2.0  # The ring rattles in place.
+		Audio.play_sfx("ring_stop")
+		if settings.get("wrong_tilt", false):
+			report_wrong()
+		return
+	_busy = true
+	Audio.play_sfx("ring_roll")
+	var t := create_tween()
+	for c in path:
+		t.tween_property(self, "_ring_px", _center(c), 0.07)
+	await t.finished
+	_ring = path[-1]
+	_busy = false
+	if _ring == _exit:
+		_refresh()
+		_slide_out()
+		return
+	Audio.play_sfx("ring_stop")
+	_nudge = Vector2(d) * 1.5
+	if _sticky.has(_ring):
+		_free = false
+	_refresh()
 
 
 func _gui_input(event: InputEvent) -> void:
 	if is_done() or _out:
 		return
 	if event is InputEventMouseMotion:
-		var from := _mag
 		_mag = event.position
-		if not _held:
-			if _mag.distance_to(_center(_ring)) < _cell * 0.6:
-				_catch()
-			return
-		# Check every cell the pointer crossed, in small steps.
-		if from.x < 0:
-			from = _mag
-		var n := maxi(1, ceili(from.distance_to(_mag) / (_cell / 4.0)))
-		for k in range(1, n + 1):
-			if not _follow(_cell_at(from.lerp(_mag, float(k) / n))):
-				_held = false
-				Audio.play_sfx("ring_detach")
-				break
 	elif event.is_action_pressed("click"):
 		accept_event()
-		_mag = event.position
-		var c := _cell_at(event.position)
-		if c == _ring:
-			_catch()
-		elif absi(c.x - _ring.x) + absi(c.y - _ring.y) == 1 and _open_at(c):
-			_catch()
-			_step(c - _ring)
+		_press = event.position
+	elif event.is_action_released("click") and _press.x >= 0:
+		accept_event()
+		var from := _press
+		_press = Vector2(-1, -1)
+		var pos: Vector2 = event.position
+		if pos.distance_to(from) >= DRAG:
+			_tip(_axis(pos - from))
+		elif not _free and pos.distance_to(_center(_ring)) < _cell * 0.8:
+			_pull()
+		elif _tray().has_point(pos) and pos.distance_to(_center(_ring)) >= _cell * 0.5:
+			_tip(_axis(pos - _center(_ring)))
+
+
+## The main direction of `v`, as one orthogonal step.
+func _axis(v: Vector2) -> Vector2i:
+	if absf(v.x) >= absf(v.y):
+		return Vector2i(signi(int(signf(v.x))), 0)
+	return Vector2i(0, int(signf(v.y)))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -163,24 +208,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		finish(false)
 		return
-	var dirs := {"ui_left": Vector2i.LEFT, "ui_right": Vector2i.RIGHT, "ui_up": Vector2i.UP, "ui_down": Vector2i.DOWN}
 	if event.is_action_pressed("confirm"):
 		get_viewport().set_input_as_handled()
-		_catch()
-		_mag = _ring_px + Vector2(0, -2)
+		_pull()
 		return
+	var dirs := {"ui_left": Vector2i.LEFT, "ui_right": Vector2i.RIGHT, "ui_up": Vector2i.UP, "ui_down": Vector2i.DOWN}
 	for action in dirs:
 		if event.is_action_pressed(action):
 			get_viewport().set_input_as_handled()
-			_catch()
-			_step(dirs[action])
-			_mag = _center(_ring) + Vector2(0, -2)
+			_tip(dirs[action])
 			return
 
 
 func _slide_out() -> void:
 	_out = true
-	_held = false
 	await get_tree().create_timer(0.3).timeout
 	Audio.play_sfx("key_slide")
 	var t := create_tween()
@@ -197,9 +238,8 @@ func _process(delta: float) -> void:
 	if is_done():
 		return
 	_caught = maxf(0.0, _caught - delta)
-	_nudge = _nudge.move_toward(Vector2.ZERO, delta * 16.0)
-	if not _out:
-		_ring_px = _ring_px.lerp(_center(_ring), minf(1.0, delta * 18.0))
+	if not _busy:
+		_nudge = _nudge.move_toward(Vector2.ZERO, delta * 16.0)
 	# The key hangs from the ring and trails it, turning at bends.
 	var trail := _key_px - _ring_px
 	if trail.length() > 7.0:
@@ -210,7 +250,10 @@ func _process(delta: float) -> void:
 func _draw_all() -> void:
 	var cv := _canvas
 	cv.draw_rect(Rect2(Vector2.ZERO, MinigameUI.SCREEN), Color(0.03, 0.025, 0.02))
-	var tray := Rect2(_origin, Vector2(_size) * _cell + Vector2(_frame, _frame) * 2)
+	var off := _tilt  # The whole tray shifts a little toward the tip.
+	var tray := Rect2(_tray().position + off, _tray().size)
+	if _tilt != Vector2.ZERO:  # The raised edge shows as a dark lip.
+		cv.draw_rect(Rect2(tray.position - _tilt * 1.5, tray.size), Color(0.12, 0.08, 0.05))
 	if _art.tray_art:
 		cv.draw_texture_rect(_art.tray_art, tray, false)
 	else:
@@ -221,25 +264,30 @@ func _draw_all() -> void:
 				if not _open_at(c):
 					continue
 				# Grooves: each open cell, joined to its open neighbours.
-				var p := _center(c)
+				var p := _center(c) + off
 				var w := _cell * 0.6
 				cv.draw_rect(Rect2(p - Vector2(w, w) / 2, Vector2(w, w)), Color(0.2, 0.12, 0.07))
 				for d in [Vector2i.RIGHT, Vector2i.DOWN]:
 					if _open_at(c + d):
-						cv.draw_line(p, _center(c + d), Color(0.2, 0.12, 0.07), w)
+						cv.draw_line(p, _center(c + d) + off, Color(0.2, 0.12, 0.07), w)
 		# The slot through the frame at the exit.
-		var e := _center(_exit)
+		var e := _center(_exit) + off
 		cv.draw_rect(Rect2(e + Vector2(_cell * 0.3, -2), Vector2(_cell * 0.2 + _frame, 4)), Color(0.05, 0.03, 0.02))
+	# Sticky spots: a rough, darker patch in the groove.
+	for c in _sticky:
+		var p: Vector2 = _center(c) + off
+		for k in 5:
+			cv.draw_rect(Rect2(p + Vector2(-4 + k * 2, -2 + (k % 2) * 3), Vector2(1, 1)), Color(0.5, 0.36, 0.22, 0.8))
 	if _open:
 		var under := Rect2(tray.position + Vector2(0, tray.size.y + 4), Vector2(tray.size.x, 40))
 		if _art.open_art:
-			cv.draw_texture_rect(_art.open_art, Rect2(tray.position, tray.size), false)
+			cv.draw_texture_rect(_art.open_art, tray, false)
 		else:
 			cv.draw_rect(under, Color(0.3, 0.2, 0.12))
 			cv.draw_rect(Rect2(under.position + Vector2(36, 8), Vector2(40, 24)), Color(0.92, 0.88, 0.76))
 	# The key below the glass, then the ring.
 	var angle := (_ring_px - _key_px).angle()
-	cv.draw_set_transform(_key_px, angle)
+	cv.draw_set_transform(_key_px + off, angle)
 	if _art.key_art:
 		cv.draw_texture_rect(_art.key_art, Rect2(Vector2(-7, -4), Vector2(14, 8)), false)
 	else:
@@ -247,31 +295,31 @@ func _draw_all() -> void:
 		cv.draw_rect(Rect2(-7, 0, 2, 3), BRASS)
 		cv.draw_circle(Vector2(5, 0), 3.0, BRASS)
 	cv.draw_set_transform(Vector2.ZERO)
-	var ring := _ring_px + _nudge
+	var ring := _ring_px + _nudge + off
 	if _art.ring_art:
 		cv.draw_texture_rect(_art.ring_art, Rect2(ring - Vector2(6, 6), Vector2(12, 12)), false)
 	else:
 		cv.draw_arc(ring, 4.5, 0, TAU, 16, STEEL, 2.0)
 	if _caught > 0.0:
-		cv.draw_circle(_ring_px, 8.0, Color(1, 1, 0.9, _caught))
+		cv.draw_circle(ring, 8.0, Color(1, 1, 0.9, _caught))
 	# The glass over it all, its reflection along the frame clear of the grooves.
 	if _art.glass_art:
 		cv.draw_texture_rect(_art.glass_art, tray, false)
 	else:
 		cv.draw_line(tray.position + Vector2(3, 3), tray.position + Vector2(30, 3), Color(1, 1, 1, 0.25), 1.0)
-	# A glint on the waiting ring.
-	if not _held and not _out:
+	# A glint on a wedged ring: the magnet's job.
+	if not _free and not _out:
 		var a := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 200.0)
-		var g := _ring_px + Vector2(3, -3)
+		var g := ring + Vector2(3, -3)
 		if _art.glint_art:
 			cv.draw_texture_rect(_art.glint_art, Rect2(g - Vector2(4.5, 4.5), Vector2(9, 9)), false, Color(1, 1, 1, a))
 		else:
 			cv.draw_line(g - Vector2(3, 0), g + Vector2(3, 0), Color(1, 1, 0.9, a))
 			cv.draw_line(g - Vector2(0, 3), g + Vector2(0, 3), Color(1, 1, 0.9, a))
-	# The magnet, its tip at the pointer.
+	# The magnet under the tray, its tip at the pointer.
 	if _mag.x >= 0 and not _out:
 		if _art.magnet_art:
-			cv.draw_texture_rect(_art.magnet_art, Rect2(_mag - Vector2(8, 31), Vector2(16, 32)), false)
+			cv.draw_texture_rect(_art.magnet_art, Rect2(_mag - Vector2(8, 31), Vector2(16, 32)), false, Color(1, 1, 1, 0.85))
 		else:
 			cv.draw_rect(Rect2(_mag - Vector2(2, 30), Vector2(4, 26)), Color(0.25, 0.25, 0.3))
 			cv.draw_rect(Rect2(_mag - Vector2(2, 5), Vector2(4, 5)), STEEL)
