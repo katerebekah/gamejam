@@ -1050,6 +1050,16 @@ VERSIONS = {
 	# Up a major third and plain-spoken: a clear triangle lead for the real authors.
 	"nonfiction": {"bpm": 82, "key": 4, "lead": "tri", "duty": 0.5, "vol": 0.32, "legato": 0.95,
 		"muffle": 0, "skip": ["lit"]},
+	# Gallery, office, and archives are lamp-lit too and also skip the lit layer.
+	# Down a fourth and slow, a soft round pulse for the paintings in their frames.
+	"gallery": {"bpm": 72, "key": -5, "lead": "square", "duty": 0.5, "vol": 0.15, "legato": 0.98,
+		"muffle": 2400, "skip": ["lit"]},
+	# Up a half step and brisk, a thin clerical pulse with short notes.
+	"office": {"bpm": 96, "key": 1, "lead": "square", "duty": 0.125, "vol": 0.15, "legato": 0.7,
+		"muffle": 3200, "skip": ["lit"]},
+	# Down a major third and dusty: a muffled, low saw for the stacks.
+	"archives": {"bpm": 74, "key": -4, "lead": "saw", "duty": 0.5, "vol": 0.13, "legato": 0.9,
+		"muffle": 1600, "skip": ["lit"]},
 }
 
 STYLE = VERSIONS[""]
