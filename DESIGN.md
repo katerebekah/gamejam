@@ -352,14 +352,14 @@ Room id `fiction`. Lamp, no candle cost. Nobody says whom to trust; the player w
 
 ### Librarian's office
 
-Room id `office`. Lamp, no candle cost. Temporary story text. One logic puzzle: a scale model of the library on the office table, solved as a 5×5 Akari (see the Akari puzzle brief). Solving it opens the model's drawer, which holds the blank sheet; a short `develop_ink` reveal turns it into the room's story page (page 4).
+Room id `office`. Lamp, no candle cost. Temporary story text. One logic puzzle: a scale model of the library on the office table, solved as a 5×5 Akari (see the Akari puzzle brief). Solving it opens the model's drawer, which holds the blank sheet; a short `develop_ink` reveal turns it into the room's story page (page 7): an unfinished first page, its writing breaking off partway down.
 
 | Action | Requires | Sets | Gist |
 | --- | --- | --- | --- |
 | Look at the model (minigame `akari`, the brief's board, no lid text, the rules as a rereadable `card`, `lamps` 6, the first hint in `hints`) | forbids `model_open`, `saw_model` | `saw_model`; on success `model_open`; sound `lock_click` | the drawer catches; a card tucked in the lid gives the rules; light every aisle; the drawer opens on a blank sheet |
 | Look at the model, again (the same minigame, no intro lines) | `saw_model`; forbids `model_open` | on success `model_open`; sound `lock_click` | straight back to the board |
 | Hold your lamp over the sheet (minigame `develop_ink`, three regions) | `model_open`; forbids `sheet_developed` | on success `sheet_developed` | ink develops where the glow rests |
-| Read the page | `sheet_developed` | `read_page`; action `page`: 4 | read it once |
+| Read the page | `sheet_developed` | `read_page`; action `page`: 7 | it stops mid-sentence |
 | Lift the sheet | `read_page` | `lifted_sheet` | a flat brass key in a cutout in the blotter |
 | Take the key | `lifted_sheet` | `has_key` | |
 | Unlock the door (exit) | `has_key` | `door_open` (exit flag); sound `door_unlock` | |

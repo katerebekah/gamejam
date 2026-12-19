@@ -132,7 +132,7 @@
         },
         "sets": ["sheet_developed"],
         "text": [
-          "Wherever the glow rests, brown letters rise out of nothing. A heading, a few lines, a little picture of a lamp.",
+          "Wherever the glow rests, brown letters rise out of nothing. A heading, a little picture of a lamp, and a few lines that stop partway down the page.",
           "Ink that only shows when it's warmed. It's her handwriting."
         ]
       }
@@ -145,7 +145,7 @@
       "forbids": ["read_page"],
       "sets": ["read_page"],
       "page": 7,
-      "text": "You read it once, all the way through."
+      "text": "You read it once. It stops in the middle of a sentence."
     },
     {
       "id": "lift_sheet",

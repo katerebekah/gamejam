@@ -90,7 +90,7 @@
     "ov_office_door_open": {"path": "res://assets/art/overlays/ov_office_door_open.png", "size": [320, 180], "note": "Office: the door open onto a dim corridor, on a transparent 320x180 layer that lines up with bg_office"},
     "ov_office_model_open": {"path": "res://assets/art/overlays/ov_office_model_open.png", "size": [320, 180], "note": "Office: the scale model's drawer ajar, on a transparent 320x180 layer that lines up with bg_office"},
     "ov_office_sheet": {"path": "res://assets/art/overlays/ov_office_sheet.png", "size": [320, 180], "note": "Office: the blank sheet lying on the blotter, on a transparent 320x180 layer that lines up with bg_office"},
-    "ov_office_sheet_inked": {"path": "res://assets/art/overlays/ov_office_sheet_inked.png", "size": [320, 180], "note": "Office: the developed sheet on the blotter (brown heading, lines of writing, a little lamp on a book), on a transparent 320x180 layer that lines up with bg_office"}
+    "ov_office_sheet_inked": {"path": "res://assets/art/overlays/ov_office_sheet_inked.png", "size": [320, 180], "note": "Office: the developed sheet on the blotter (brown heading, three lines and a short fourth that breaks off, a little lamp on a book), on a transparent 320x180 layer that lines up with bg_office"}
   },
   "pages": {
     "page_1": {"path": "res://assets/art/pages/page_1.png", "size": [128, 96], "note": "Woodcut: the book whose pages held light"},
@@ -235,7 +235,7 @@
   },
   "office": {
     "office_sheet_blank": {"path": "res://assets/art/office/office_sheet_blank.png", "size": [160, 100], "note": "The blank-looking sheet, close-up"},
-    "office_sheet_full": {"path": "res://assets/art/office/office_sheet_full.png", "size": [160, 100], "note": "The same sheet fully developed: heading, five lines, lamp woodcut"}
+    "office_sheet_full": {"path": "res://assets/art/office/office_sheet_full.png", "size": [160, 100], "note": "The same sheet fully developed: heading, three lines and a fourth broken off mid-word (an unfinished first page), lamp woodcut"}
   },
   "closet": {
     "closet_matchbox": {"path": "res://assets/art/closet/closet_matchbox.png", "size": [96, 40], "note": "strike_match: a matchbox, tray slid out with three match heads; striker strip at [39, 29, 54, 8] inside the image"},
