@@ -91,7 +91,11 @@
       "text": "You slip one candle from the bundle and feel for the matchbox.",
       "minigame": {
         "type": "strike_match",
-        "settings": {"glint": [134, 66]},
+        "settings": {
+          "glint": [134, 66],
+          "box_art": "closet_matchbox", "match_art": "closet_match", "spent_art": "closet_match_spent",
+          "flame_art": "closet_match_flame", "candle_art": "closet_wick_candle", "glint_art": "closet_glint"
+        },
         "sets": ["candle_lit"],
         "text": [
           {"text": "The wick takes the flame.", "light": "candle"},
@@ -170,7 +174,10 @@
       "text": "You set the glass maze on the shelf and hold the magnet over it.",
       "minigame": {
         "type": "magnet_maze",
-        "settings": {},
+        "settings": {
+          "tray_art": "closet_maze_tray", "glass_art": "closet_maze_glass", "ring_art": "closet_maze_ring", "key_art": "closet_maze_key",
+          "magnet_art": "closet_magnet", "glint_art": "closet_glint", "open_art": "closet_maze_drawer"
+        },
         "sets": ["has_key"],
         "text": [
           "The key slides out through the slot and drops into your palm.",
