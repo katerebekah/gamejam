@@ -1,0 +1,146 @@
+{
+  "name": "Test: place items",
+  "background": "",
+  "light": "lamp",
+  "opening": "TEST ROOM. The specimen cabinet. Answer: top fern, feather, shell; bottom beetle, egg, fossil.",
+  "exit_flag": "collection_sorted",
+  "actions": [
+    {
+      "id": "case",
+      "label": "Sort the collection",
+      "cost": 0,
+      "minigame": {
+        "type": "place_items",
+        "settings": {
+          "background": "nonfiction_cabinet",
+          "lid": "nonfiction_cabinet_lid",
+          "title": "THE WHITMORE COLLECTION",
+          "prompt": "A place for everything, and everything in its place.",
+          "trays": [
+            [
+              88,
+              33,
+              46,
+              42
+            ],
+            [
+              137,
+              33,
+              46,
+              42
+            ],
+            [
+              186,
+              33,
+              46,
+              42
+            ],
+            [
+              88,
+              76,
+              46,
+              42
+            ],
+            [
+              137,
+              76,
+              46,
+              42
+            ],
+            [
+              186,
+              76,
+              46,
+              42
+            ]
+          ],
+          "rack": [
+            [
+              96,
+              152
+            ],
+            [
+              121,
+              152
+            ],
+            [
+              147,
+              152
+            ],
+            [
+              173,
+              152
+            ],
+            [
+              198,
+              152
+            ],
+            [
+              224,
+              152
+            ]
+          ],
+          "notes_rect": [
+            8,
+            55,
+            55,
+            66
+          ],
+          "items": [
+            {
+              "id": "shell",
+              "name": "the scallop shell",
+              "art": "nonfiction_spec_shell"
+            },
+            {
+              "id": "beetle",
+              "name": "the beetle",
+              "art": "nonfiction_spec_beetle"
+            },
+            {
+              "id": "egg",
+              "name": "the egg",
+              "art": "nonfiction_spec_egg"
+            },
+            {
+              "id": "fern",
+              "name": "the fern",
+              "art": "nonfiction_spec_fern"
+            },
+            {
+              "id": "fossil",
+              "name": "the ammonite fossil",
+              "art": "nonfiction_spec_fossil"
+            },
+            {
+              "id": "feather",
+              "name": "the blue feather",
+              "art": "nonfiction_spec_feather"
+            }
+          ],
+          "answer": [
+            "fern",
+            "feather",
+            "shell",
+            "beetle",
+            "egg",
+            "fossil"
+          ],
+          "notes": [
+            "The fern sits directly above the beetle.",
+            "The egg sits immediately to the left of the fossil, in the same row.",
+            "My blue feather belongs in the middle column.",
+            "The shell belongs in the top row.",
+            "The beetle's column is farther left than the egg's."
+          ],
+          "hint": "Which column leaves room for both the beetle to the left of the egg and the fossil to its right?",
+          "wrong_line": "The lid springs back. One of the brass pins won't seat."
+        },
+        "sets": [
+          "collection_sorted"
+        ],
+        "text": "Six little clicks run across the cabinet. The feather settles."
+      }
+    }
+  ]
+}
