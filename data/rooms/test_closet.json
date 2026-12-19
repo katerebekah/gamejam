@@ -102,7 +102,7 @@
               },
               "choices": [
                 {
-                  "label": "Try the switch",
+                  "label": "Try the flashlight",
                   "text": "A weak beam flickers across the small box, then dies.",
                   "flash": "ov_closet_flashlight"
                 }
