@@ -257,6 +257,7 @@ func _ready() -> void:
 			_curtain_tween.custom_step(IRIS_TIME))
 	_curtain.hide()
 
+	_set_cursors()
 	_sound = _sound_icon()
 	add_child(_sound)
 	_sound.position = Vector2(4, 4)
@@ -661,6 +662,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_update_cursor()
 	for spot in _spots.get_children():
 		spot.queue_redraw()
 	_update_watchers(delta)
@@ -766,6 +768,7 @@ func _menu_row(index: int, number: int, text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 1)
 	row.mouse_filter = MOUSE_FILTER_STOP
+	row.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	var cursor := _arrow(false)
 	cursor.custom_minimum_size = Vector2(6, 9)
 	row.add_child(cursor)
@@ -851,6 +854,7 @@ func _bake_halo(shape: Image) -> Array[Texture2D]:
 func _spot(index: int, rect: Rect2, text: String, mask_id := "") -> Control:
 	var spot := Spot.new()
 	spot.mouse_filter = MOUSE_FILTER_STOP
+	spot.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	var halo: Array[Texture2D] = []
 	var mask := Assets.texture(mask_id) if not mask_id.is_empty() else null
 	if mask:
@@ -924,6 +928,7 @@ func _close_menu() -> void:
 func _sound_icon() -> Control:
 	var icon := Control.new()
 	icon.mouse_filter = MOUSE_FILTER_STOP
+	icon.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	icon.draw.connect(func():
 		var c := AMBER if _sound_on else DIM
 		icon.draw_rect(Rect2(Vector2.ZERO, icon.size), Color(PANEL, 0.8))
@@ -1050,3 +1055,47 @@ func _add(node: Control, pos: Vector2, node_size: Vector2, parent: Node = self) 
 	node.position = pos
 	node.size = node_size
 	return node
+
+
+## The mouse cursor: while a lit candle or lamp follows the mouse, a flame on
+## a candle stub until the player has taken the lamp and a bare flame after;
+## a plain arrow everywhere else (the dark closet, a burnt-out candle, a pinned
+## light, wash rooms, the title and pages); and in every mode a pointing hand
+## over anything clickable (any Control whose mouse_default_cursor_shape is the
+## pointing hand). The cursor isn't scaled with the game, so each 32x32 image
+## shows at its own size in screen pixels.
+## Each cursor's manifest id and hot spot (in image pixels). A missing file
+## leaves the system cursor in its place.
+const CURSORS := {
+	"candle": ["ui_cursor_candle", Vector2(12, 0)],
+	"flame": ["ui_cursor_flame", Vector2(14, 0)],
+	"arrow": ["ui_cursor_arrow", Vector2(0, 0)],
+	"hand": ["ui_cursor_hand", Vector2(6, 4)],
+}
+
+
+## Each cursor's [texture, hot spot], by the names in CURSORS.
+var _cursors := {}
+## "arrow", "candle" or "flame": the default cursor now showing.
+var _cursor_mode := "arrow"
+
+
+func _set_cursors() -> void:
+	for mode in CURSORS:
+		_cursors[mode] = [Assets.texture(CURSORS[mode][0]), CURSORS[mode][1]]
+	Input.set_custom_mouse_cursor(_cursors.hand[0], Input.CURSOR_POINTING_HAND, _cursors.hand[1])
+	Input.set_custom_mouse_cursor(_cursors.arrow[0], Input.CURSOR_ARROW, _cursors.arrow[1])
+
+
+## Called every frame: swaps the default cursor when the light starts or stops
+## following the mouse, or the lamp is taken.
+func _update_cursor() -> void:
+	var follows := _style == "circle" and _phase in ["candle", "lamp"] and _radius > 0.0 \
+			and not _pinned and not _minigame_light and not _title.visible and not _page.visible
+	var mode := "arrow"
+	if follows:
+		mode = "flame" if GameState.has_lamp else "candle"
+	if mode == _cursor_mode:
+		return
+	_cursor_mode = mode
+	Input.set_custom_mouse_cursor(_cursors[mode][0], Input.CURSOR_ARROW, _cursors[mode][1])
