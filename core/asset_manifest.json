@@ -165,7 +165,26 @@
     "plug_in": {"path": "res://audio/sfx/plug_in.wav", "note": "Story overlay: A plug pushed into a socket"},
     "books_shelve": {"path": "res://audio/sfx/books_shelve.wav", "note": "Story overlay: Books sliding onto a shelf"},
     "mouse_squeak": {"path": "res://audio/sfx/mouse_squeak.wav", "note": "Computer bank drawer: a startled squeak and claws skittering on wood"},
-    "shelf_rattle": {"path": "res://audio/sfx/shelf_rattle.wav", "note": "Children's section: Rumpelstiltskin stamps and the shelves and books rattle"}
+    "shelf_rattle": {"path": "res://audio/sfx/shelf_rattle.wav", "note": "Children's section: Rumpelstiltskin stamps and the shelves and books rattle"},
+    "match_scratch": {"path": "res://audio/sfx/match_scratch.wav", "note": "Strike the match: a short stroke that scratches without lighting"},
+    "match_fizzle": {"path": "res://audio/sfx/match_fizzle.wav", "note": "Strike the match: a lit match dying out"},
+    "matchbox_slide": {"path": "res://audio/sfx/matchbox_slide.wav", "note": "Strike the match: a fresh matchbox sliding in"},
+    "wick_catch": {"path": "res://audio/sfx/wick_catch.wav", "note": "Strike the match: the wick taking the flame"},
+    "clips_scatter": {"path": "res://audio/sfx/clips_scatter.wav", "note": "Closet search: paper clips scattered by a fingertip"},
+    "clips_snap": {"path": "res://audio/sfx/clips_snap.wav", "note": "Closet search: clips jumping onto the magnet"},
+    "spray_mist": {"path": "res://audio/sfx/spray_mist.wav", "note": "Closet search: one squeeze of the spray bottle"},
+    "bucket_tip": {"path": "res://audio/sfx/bucket_tip.wav", "note": "Closet search: the bucket tipped over to read its label, then set back upright"},
+    "candles_knock": {"path": "res://audio/sfx/candles_knock.wav", "note": "Closet search: wax candles knocking together"},
+    "flashlight_click": {"path": "res://audio/sfx/flashlight_click.wav", "note": "Closet search: a dead flashlight's switch and weak buzz"},
+    "papers_fan": {"path": "res://audio/sfx/papers_fan.wav", "note": "Closet search: fanning through a stack of papers"},
+    "drawer_slide": {"path": "res://audio/sfx/drawer_slide.wav", "note": "Closet search: a small catalog drawer sliding open"},
+    "magnet_tick": {"path": "res://audio/sfx/magnet_tick.wav", "note": "Magnet maze: the magnet catching the ring"},
+    "ring_slide": {"path": "res://audio/sfx/ring_slide.wav", "note": "Magnet maze: the ring sliding one cell (quiet, repeats)"},
+    "ring_stop": {"path": "res://audio/sfx/ring_stop.wav", "note": "Magnet maze: the ring stopping at a wooden divider"},
+    "ring_detach": {"path": "res://audio/sfx/ring_detach.wav", "note": "Magnet maze: the ring dropping off the magnet"},
+    "key_slide": {"path": "res://audio/sfx/key_slide.wav", "note": "Magnet maze: the key sliding out of the slot"},
+    "false_bottom": {"path": "res://audio/sfx/false_bottom.wav", "note": "Magnet maze: the false bottom clicking open"},
+    "page_unfold": {"path": "res://audio/sfx/page_unfold.wav", "note": "Magnet maze: the folded page lifted out"}
   },
   "blips": {
     "blip": {"path": "res://audio/blips/blip.wav", "note": "Text blip, pitched per character by blip_pitch in data/characters.json"}

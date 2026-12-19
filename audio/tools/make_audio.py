@@ -424,6 +424,162 @@ def shelf_rattle():
 	return normalize(mix(*parts), -3)
 
 
+# Supply closet close-ups and search reactions: short and quiet, to sit under
+# the closet's lo-fi dark layer.
+
+def match_scratch():
+	# A dry scratch of the head along the striker that doesn't catch.
+	grit = [(i * 0.012 + rng.uniform(0, 0.004), highpass(voice("noise", 4000, envelope(0.0, 0.002, 0.008),
+		vol=rng.uniform(0.3, 0.8)), 1800)) for i in range(12)]
+	rasp = highpass(lowpass(voice("noise", slide(2400, 1600, 100), envelope(0.01, 0.1, 0.04), vol=0.4), 4500), 900)
+	return normalize(mix((0, rasp), *grit), -12)
+
+
+def match_fizzle():
+	# A lit match dying: a soft hiss that sputters out, with a last wisp.
+	n = secs(0.6)
+	hiss = lowpass(highpass(osc("noise", 3000, n), 1200), 4000) * np.linspace(1, 0, n) ** 2 * 0.4
+	pops = [(rng.uniform(0.05, 0.4), lowpass(voice("noise", 1500, envelope(0.0, 0.003, 0.015), vol=0.5), 2500))
+		for _ in range(4)]
+	return normalize(mix((0, hiss), *pops), -14)
+
+
+def matchbox_slide():
+	# A fresh matchbox slides into view and its tray rattles once.
+	glide = lowpass(highpass(voice("noise", 900, envelope(0.04, 0.16, 0.06), vol=0.4), 300), 1800)
+	rattle = [(0.24 + i * 0.03, lowpass(voice("noise", 1200, envelope(0.0, 0.003, 0.02), vol=0.5 - i * 0.1), 2500))
+		for i in range(4)]
+	stop = lowpass(voice("noise", 300, envelope(0.0, 0.01, 0.05), vol=0.5), 600)
+	return normalize(mix((0, glide), (0.25, stop), *rattle), -8)
+
+
+def wick_catch():
+	# A soft whoomp as the wick takes the flame, then a warm flutter.
+	whoomp = lowpass(voice("noise", slide(300, 700, 100, 0.5), envelope(0.04, 0.08, 0.3), vol=0.8), 900)
+	body = voice("sine", slide(80, 120, 100), envelope(0.03, 0.06, 0.2), vol=0.35)
+	return normalize(mix((0, whoomp), (0, body)), -9)
+
+
+def clips_scatter():
+	# Paper clips skittering under a fingertip: tiny metal ticks spreading out.
+	parts = [(rng.uniform(0, 0.3) ** 1.3, ding(rng.uniform(3200, 4800), 0.06, rng.uniform(0.3, 0.8),
+		((1, 1.0), (2.7, 0.3)), "sine")) for _ in range(12)]
+	return normalize(mix(*parts), -14)
+
+
+def clips_snap():
+	# Clips jumping onto the magnet: a quick run of tinkling snaps.
+	parts = []
+	for i in range(5):
+		off = i * 0.035 + rng.uniform(0, 0.01)
+		parts.append((off, ding(rng.uniform(2800, 3600), 0.12, 0.7, ((1, 1.0), (2.4, 0.4)), "sine")))
+		parts.append((off, highpass(voice("noise", 6000, envelope(0.0, 0.002, 0.008), vol=0.4), 3000)))
+	return normalize(mix(*parts), -12)
+
+
+def spray_mist():
+	# One squeeze of a spray bottle: a trigger click and a short soft hiss.
+	click = lowpass(voice("square", 900, envelope(0.0, 0.003, 0.015), duty=0.3, vol=0.4), 2500)
+	hiss = lowpass(highpass(voice("noise", 6000, envelope(0.02, 0.1, 0.18), vol=0.6), 2500), 4500)
+	return normalize(mix((0, click), (0.02, hiss)), -17)
+
+
+def candles_knock():
+	# Wax sticks knocking together: dull, soft taps.
+	parts = [(off, lowpass(ding(rng.uniform(700, 1000), 0.05, vol, ((1, 1.0), (2.2, 0.3)), "tri"), 1800))
+		for off, vol in [(0.0, 1.0), (0.07, 0.7), (0.11, 0.5), (0.2, 0.6)]]
+	return normalize(mix(*parts), -12)
+
+
+def bucket_tip():
+	# The tin bucket tipped onto its side with a hollow clunk and a short roll,
+	# then set back upright with a lighter clank.
+	tip = ding(380, 0.4, 0.6, ((1, 1.0), (2.32, 0.5), (3.9, 0.25)), "sine")
+	roll = lowpass(voice("noise", 600, envelope(0.02, 0.12, 0.06), vol=0.25), 1200)
+	upright = ding(430, 0.3, 0.4, ((1, 1.0), (2.32, 0.5), (3.9, 0.2)), "sine")
+	thud = lowpass(voice("noise", 250, envelope(0.0, 0.01, 0.05), vol=0.5), 500)
+	return normalize(lowpass(mix((0, tip), (0, thud), (0.05, roll), (0.55, upright), (0.55, thud * 0.6)), 4000), -11)
+
+
+def flashlight_click():
+	# A dead flashlight: a switch click, a weak buzz that flickers, then nothing.
+	click = mix((0, lowpass(voice("square", slide(1600, 1100, 100), envelope(0.0, 0.003, 0.02), duty=0.25, vol=0.6), 2000)),
+		(0, highpass(voice("noise", 5000, envelope(0.0, 0.002, 0.01), vol=0.3), 2500)))
+	n = secs(0.45)
+	flicker = (np.sin(2 * np.pi * 9 * np.arange(n) / SR) > -0.3) * np.linspace(1, 0, n) ** 1.5
+	buzz = lowpass(osc("square", 120, n, 0.3) * flicker * 0.12, 900)
+	return normalize(mix((0, click), (0.04, buzz)), -15)
+
+
+def papers_fan():
+	# A thumb riffling through a stack of damp papers.
+	parts = [(i * 0.028, highpass(lowpass(voice("noise", 1800, envelope(0.002, 0.008, 0.03),
+		vol=0.4 + 0.5 * np.sin(np.pi * i / 13)), 3000), 500)) for i in range(14)]
+	return normalize(mix(*parts), -12)
+
+
+def drawer_slide():
+	# A small wooden catalog drawer sliding out on its runners, with a soft stop.
+	glide = lowpass(highpass(voice("noise", 500, envelope(0.02, 0.12, 0.04), vol=0.4), 200), 1200)
+	stop = lowpass(ding(320, 0.08, 0.6, ((1, 1.0), (2.3, 0.3)), "tri"), 1500)
+	return normalize(mix((0, glide), (0.17, stop)), -11)
+
+
+def magnet_tick():
+	# The magnet catching the steel ring through the glass: one bright metal tick.
+	tick = ding(2600, 0.15, 1.0, ((1, 1.0), (2.76, 0.35), (5.4, 0.1)), "sine")
+	tap = highpass(voice("noise", 6000, envelope(0.0, 0.002, 0.006), vol=0.4), 3000)
+	return normalize(lowpass(mix((0, tick), (0, tap)), 4500), -16)
+
+
+def ring_slide():
+	# The ring sliding one cell along a wooden groove; repeats, so it's very soft.
+	glide = lowpass(highpass(voice("noise", 1000, envelope(0.01, 0.04, 0.03), vol=0.5), 400), 1800)
+	return normalize(glide, -18)
+
+
+def ring_stop():
+	# The ring stopping against a wooden divider: a dull knock.
+	knock = lowpass(ding(260, 0.07, 1.0, ((1, 1.0), (2.1, 0.3)), "tri"), 1200)
+	return normalize(knock, -12)
+
+
+def ring_detach():
+	# The ring dropping off the magnet onto the tray: a small clink and a settle.
+	clink = ding(1900, 0.12, 0.8, ((1, 1.0), (2.6, 0.3)), "sine")
+	settle = lowpass(voice("noise", 400, envelope(0.0, 0.01, 0.04), vol=0.4), 800)
+	return normalize(mix((0, clink), (0.02, settle), (0.07, clink * 0.3)), -17)
+
+
+def key_slide():
+	# The brass key sliding out through the slot: a metal scrape ending in a ring.
+	scrape = highpass(lowpass(voice("noise", 2500, envelope(0.03, 0.2, 0.04), vol=0.35), 4000), 1200)
+	ring = ding(2200, 0.25, 0.4, ((1, 1.0), (2.7, 0.3)), "sine")
+	return normalize(mix((0, scrape), (0.26, ring)), -12)
+
+
+def false_bottom():
+	# The false bottom of the tray clicking open: a small latch and a hollow knock.
+	latch = mix((0, lowpass(voice("square", slide(1300, 900, 100), envelope(0.0, 0.003, 0.02), duty=0.25, vol=0.5), 2500)),
+		(0, highpass(voice("noise", 5000, envelope(0.0, 0.002, 0.01), vol=0.3), 2500)))
+	knock = lowpass(ding(220, 0.12, 0.7, ((1, 1.0), (1.9, 0.4)), "tri"), 1000)
+	return normalize(mix((0, latch), (0.06, knock)), -11)
+
+
+def page_unfold():
+	# A folded page lifted out and opened: two soft creases of paper.
+	parts = [(off, highpass(lowpass(voice("noise", slide(2200, 1400, 100), envelope(0.02, 0.04, 0.08), vol=vol), 3500), 600))
+		for off, vol in [(0.0, 0.7), (0.16, 1.0)]]
+	return normalize(mix(*parts), -13)
+
+
+CLOSET_EFFECTS = [
+	"match_scratch", "match_fizzle", "matchbox_slide", "wick_catch", "clips_scatter", "clips_snap",
+	"spray_mist", "bucket_tip", "candles_knock", "flashlight_click", "papers_fan", "drawer_slide", "magnet_tick",
+	"ring_slide", "ring_stop", "ring_detach", "key_slide", "false_bottom", "page_unfold",
+]
+
+
 OVERLAY_EFFECTS = [
 	"librarian_steps", "lights_up", "book_fall", "crumbs", "door_unlock", "box_open", "bucket",
 	"straw_rustle", "key_toss", "cabinet_open", "keypad_beep", "dial_lock", "folio_open",
@@ -441,7 +597,7 @@ EFFECTS = {
 	"page_rustle": page_rustle, "screen_on": screen_on, "wrong": wrong,
 	"lock_click": lock_click, "desk_bell": desk_bell,
 	"wind_gust": wind_gust, "window_close": window_close,
-	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS},
+	**{sid: globals()[sid] for sid in OVERLAY_EFFECTS + CLOSET_EFFECTS},
 }
 
 
