@@ -50,7 +50,12 @@
     "ov_childrens_door_unlocked": {"path": "res://assets/art/overlays/ov_childrens_door_unlocked.png", "size": [320, 180], "note": "Children's: the door swung open on its right hinge, a dark doorway behind the straw book, on a transparent 320x180 layer that lines up with bg_childrens"},
     "ov_childrens_straw": {"path": "res://assets/art/overlays/ov_childrens_straw.png", "size": [320, 180], "note": "Children's: straw spilled below the straw book, on a transparent 320x180 layer that lines up with bg_childrens"},
     "ov_childrens_key_thrown": {"path": "res://assets/art/overlays/ov_childrens_key_thrown.png", "size": [320, 180], "note": "Children's: a small key on the floor (flash), on a transparent 320x180 layer that lines up with bg_childrens"},
-    "ov_closet_box_open": {"path": "res://assets/art/overlays/ov_closet_box_open.png", "size": [320, 180], "note": "Closet: the small box open, lid off, on a transparent 320x180 layer that lines up with bg_closet"},
+    "ov_closet_box_open": {"path": "res://assets/art/overlays/ov_closet_box_open.png", "size": [320, 180], "note": "Closet: the small box open, lid off, glass and brass glinting inside, on a transparent 320x180 layer that lines up with bg_closet"},
+    "ov_closet_large_box_open": {"path": "res://assets/art/overlays/ov_closet_large_box_open.png", "size": [320, 180], "note": "Closet: the large box open, flaps up, a dead flashlight in its mouth, on a transparent 320x180 layer that lines up with bg_closet"},
+    "ov_closet_magnet": {"path": "res://assets/art/overlays/ov_closet_magnet.png", "size": [320, 180], "note": "Closet: the magnetic tool held up over the large box, paper clips clinging (flash), on a transparent 320x180 layer that lines up with bg_closet"},
+    "ov_closet_mist": {"path": "res://assets/art/overlays/ov_closet_mist.png", "size": [320, 180], "note": "Closet: a puff of spray mist sparkling amber by the blue bottle (flash), on a transparent 320x180 layer that lines up with bg_closet"},
+    "ov_closet_flashlight": {"path": "res://assets/art/overlays/ov_closet_flashlight.png", "size": [320, 180], "frames": 3, "fps": 5, "note": "Closet: a weak flashlight beam from the large box across the small box, flickering out (flash, animated strip), on a transparent 320x180 layer that lines up with bg_closet"},
+    "ov_closet_bucket_tipped": {"path": "res://assets/art/overlays/ov_closet_bucket_tipped.png", "size": [320, 180], "note": "Closet: the pail on its side, maker's plate on its bottom; hides the upright and upside-down pail, on a transparent 320x180 layer that lines up with bg_closet"},
     "ov_closet_bucket_upright": {"path": "res://assets/art/overlays/ov_closet_bucket_upright.png", "size": [320, 180], "note": "Closet: a pail upright under the top shelf, on a transparent 320x180 layer that lines up with bg_closet"},
     "ov_closet_door_open": {"path": "res://assets/art/overlays/ov_closet_door_open.png", "size": [320, 180], "note": "Closet: the door swung open onto dark (flash), on a transparent 320x180 layer that lines up with bg_closet"},
     "ov_reference_desk_window_open": {"path": "res://assets/art/overlays/ov_reference_desk_window_open.png", "size": [320, 180], "note": "Reference desk: the left window blown open, rain, on a transparent 320x180 layer that lines up with bg_reference_desk"},
@@ -218,6 +223,21 @@
   "office": {
     "office_sheet_blank": {"path": "res://assets/art/office/office_sheet_blank.png", "size": [160, 100], "note": "The blank-looking sheet, close-up"},
     "office_sheet_full": {"path": "res://assets/art/office/office_sheet_full.png", "size": [160, 100], "note": "The same sheet fully developed: heading, five lines, lamp woodcut"}
+  },
+  "closet": {
+    "closet_matchbox": {"path": "res://assets/art/closet/closet_matchbox.png", "size": [96, 40], "note": "strike_match: a matchbox, tray slid out with three match heads; striker strip at [39, 29, 54, 8] inside the image"},
+    "closet_match": {"path": "res://assets/art/closet/closet_match.png", "size": [32, 5], "note": "strike_match: one loose match, head at the right"},
+    "closet_match_spent": {"path": "res://assets/art/closet/closet_match_spent.png", "size": [32, 5], "note": "strike_match: a burnt match"},
+    "closet_match_flame": {"path": "res://assets/art/closet/closet_match_flame.png", "size": [10, 14], "frames": 3, "fps": 8, "note": "strike_match: the match flame, its base at the bottom center (animated strip)"},
+    "closet_wick_candle": {"path": "res://assets/art/closet/closet_wick_candle.png", "size": [16, 48], "note": "strike_match: a short unlit candle; the wick tip is at (8, 2)"},
+    "closet_glint": {"path": "res://assets/art/closet/closet_glint.png", "size": [9, 9], "frames": 3, "fps": 8, "note": "A quick glass glint (animated strip); also marks the waiting ring"},
+    "closet_maze_tray": {"path": "res://assets/art/closet/closet_maze_tray.png", "size": [112, 112], "note": "magnet_maze: wooden tray, 7x7 cells of 14 px inside a 7 px frame, grooves cut to the closet layout, exit slot through the right frame on the bottom row"},
+    "closet_maze_glass": {"path": "res://assets/art/closet/closet_maze_glass.png", "size": [112, 112], "note": "magnet_maze: glass sheen over the tray, kept off the grooves"},
+    "closet_maze_ring": {"path": "res://assets/art/closet/closet_maze_ring.png", "size": [12, 12], "note": "magnet_maze: the steel ring, centered"},
+    "closet_maze_key": {"path": "res://assets/art/closet/closet_maze_key.png", "size": [14, 8], "note": "magnet_maze: the brass key pointing left, bow at the right (hangs from the ring)"},
+    "closet_magnet": {"path": "res://assets/art/closet/closet_magnet.png", "size": [16, 32], "note": "magnet_maze: the magnetic tool, steel tip at the bottom center (8, 31)"},
+    "closet_maze_drawer": {"path": "res://assets/art/closet/closet_maze_drawer.png", "size": [112, 112], "note": "magnet_maze: the false bottom open below the tray, folded page inside; lines up with closet_maze_tray"},
+    "closet_folded_page": {"path": "res://assets/art/closet/closet_folded_page.png", "size": [20, 14], "note": "magnet_maze: the folded first page"}
   },
   "akari": {
     "akari_frame": {"path": "res://assets/art/akari/akari_frame.png", "size": [102, 102], "note": "Scale model close-up: dark walnut rim around the 90x90 board (6 px border), drawn at (110,14)"},

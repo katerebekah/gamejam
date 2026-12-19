@@ -241,7 +241,7 @@ Each table lists the menu actions in the graph. **Requires** and **Sets** use su
 
 ### Room 1: Supply closet
 
-Everything is found by touch until the candle is lit, and every action stays a menu row. Dark until Light the candle; then a 4-unit candle where each action and wrong pick burns one. The closet holds a bundle of candles, so a burnt-out candle (`candle_out: "dark"`) keeps progress and offers Light another candle.
+Everything is found by touch until the candle is lit, and every action stays a menu row. Dark until the first match is struck; then a 4-unit candle where each menu action costs 1 unless it says 0, and the search charges 1 only for a dead end's first look. The closet holds a bundle of candles, so a burnt-out candle (`candle_out: "dark"`) keeps progress, including both finds, and offers Light another candle as one action.
 
 ![Closet choice graph](docs/graphs/room1_closet.png)
 
@@ -251,15 +251,21 @@ Opening: "You wake in the dark": no memory, no light.
 | --- | --- | --- | --- |
 | Feel the floor | | `found_bucket` | a bucket |
 | Stand up | | `standing` | your head brushes a shelf |
-| Call out (flavor) | | | the echo says: small room |
+| Call out (flavor) | forbids `has_key` | | the echo says: small room |
 | Stand on the bucket | `found_bucket`, `standing` | `has_match` | top shelf: a matchbox |
 | Feel the walls | `standing` | `found_shelf`, `found_door` | a locked door, a shelf |
-| Search the shelf | `found_shelf` | `has_candle` | an unlit candle |
-| Light the candle | `has_candle`, `has_match` | `candle_lit`; light becomes `candle`; sound `match_strike` | needs candle and match |
-| Search by candlelight (minigame `light_search`, wrong moves cost 1) | `candle_lit`; forbids `candle_out` | on success `has_key` | find the key in the small box among seven spots |
+| Search the shelf | `found_shelf` | `has_candle` | the candle bundle |
+| Light the candle (minigame `strike_match`, cost 0) | `has_candle`, `has_match` | on success `candle_lit`; its first success line turns the light to `candle` | strike the match, carry the flame to the wick; Back keeps everything |
+| Search by candlelight (minigame `light_search`, repeatable, cost 0, dead ends 1) | `candle_lit`; forbids `candle_out` | small box spot `found_maze`, large box spot `found_magnet`, each set as found | either order; follow-ups: clips (free; scatter, or lift with the magnet), Squeeze the trigger (`ov_closet_mist`), Try the switch (`ov_closet_flashlight`), Fan the papers, three catalog drawers and Close the cabinet. Stays in the menu after both finds |
+| Guide the key (minigame `magnet_maze`, cost 0) | `found_maze`, `found_magnet`; forbids `candle_out`, `has_key` | on success `has_key` | draw the ring along the grooves to the slot; the false bottom gives the folded page (`page_unfold`) |
+| Tip the bucket over (cost 0) | `has_match`, `candle_lit`; forbids `candle_out`, `bucket_tipped` | `bucket_tipped` | "HOLLOWAY METALWORKS · NOT A STEP." (`ov_closet_bucket_tipped`) |
+| Set the bucket upright (cost 0) | `bucket_tipped` | retires `bucket_tipped` | back on its bottom |
+| Count the candles (cost 0) | `candle_lit`; forbids `candle_out` | | four more, another bundle behind them |
 | Light another candle (repeatable) | `candle_out` | retires `candle_out`; refills the candle | the amber circle opens again |
 | Try the door (repeatable) | `found_door`; forbids `has_key` | | locked; offered only once you've felt the door |
-| Try the door, with the key (exit) | `has_key` | `door_open` (exit flag); sound `lock_click`; the light moves to the door while `ov_closet_door_open` flashes | page 1 is wrapped round it; room `page` is 1 |
+| Try the door, with the key (exit) | `has_key` | `door_open` (exit flag); sound `lock_click`; the light moves to the door while `ov_closet_door_open` flashes | you unfold the page; room `page` is 1 |
+
+Overlays: `ov_closet_bucket_upright` on `has_match`, `ov_closet_box_open` (the maze inside) on `found_maze`, `ov_closet_large_box_open` on `found_magnet`, `ov_closet_bucket_tipped` on `bucket_tipped`.
 
 ### Room 2: Computer bank
 
