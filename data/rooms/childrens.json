@@ -473,10 +473,11 @@
     {
       "id": "guess_name",
       "cost": 0,
+      "hotspot": [228, 57, 22, 25],
       "label": "Guess his name",
       "requires": ["met_rumpel"],
       "text": [
-        "You find the little man again.",
+        "You open the straw book again. The little man hops back out.",
         {"speaker": "rumpelstiltskin", "mood": "arms", "text": "He crosses his arms and taps one foot. \"Well? What's my name?\""}
       ],
       "minigame": {
