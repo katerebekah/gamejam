@@ -139,10 +139,11 @@ var _curtain: ColorRect
 var _curtain_tween: Tween
 var _covered := false
 var _shake_tween: Tween
-var _sound_on := true
+## Static, so a jump from the gear menu (which reloads the scene) keeps them.
+static var _sound_on := true
 ## On the web, sound starts off and the first click or key turns it on, unless
 ## the player used the sound icon first.
-var _sound_auto := false
+static var _sound_auto := false
 
 
 func _ready() -> void:
@@ -262,9 +263,10 @@ func _ready() -> void:
 	add_child(_sound)
 	_sound.position = Vector2(4, 4)
 	_sound.size = Vector2(12, 11)
-	if OS.has_feature("web"):
+	if OS.has_feature("web") and not _jumped:
 		_sound_auto = true
 		_set_sound(false)
+	_make_jump_menu()
 
 	Events.minigame_started.connect(func(_type): _in_minigame = true)
 	Events.minigame_finished.connect(func(_type, _success):
@@ -279,6 +281,8 @@ func _ready() -> void:
 func show_title(title: String) -> void:
 	_title_label.text = title
 	_title.show()
+	if _covered:
+		reveal_room()  # After a jump to the title from the gear menu.
 	await _wait_for_advance()
 	_title.hide()
 
@@ -648,6 +652,11 @@ func light_radius() -> float:
 
 
 func _input(event: InputEvent) -> void:
+	if _jump_menu and _jump_menu.visible and event is InputEventKey:
+		get_viewport().set_input_as_handled()
+		if event.is_action_pressed("ui_cancel"):
+			_jump_menu.hide()
+		return
 	# The first click or key turns web sound on, unless it was on the sound icon.
 	if _sound_auto and event.is_pressed() and not event.is_echo() and (event is InputEventKey or event is InputEventMouseButton):
 		if not (event is InputEventMouseButton and _sound.get_global_rect().has_point(event.position)):
@@ -1099,3 +1108,107 @@ func _update_cursor() -> void:
 		return
 	_cursor_mode = mode
 	Input.set_custom_mouse_cursor(_cursors[mode][0], Input.CURSOR_ARROW, _cursors[mode][1])
+
+
+## The gear menu, under the sound icon: jumps to any room in data/game.json, or
+## to the title, the same way the web build's ?room=<id> does. It writes the
+## room into the page's address and reloads the scene, so core/main.gd starts
+## it as on a fresh load, while autoloads such as the music keep playing.
+## Web only, since a desktop build can't change its command line.
+static var _jumped := false
+var _gear: Control
+var _jump_menu: Control
+var _jumping := false
+const GEAR_ART := [
+	"...##...",
+	".######.",
+	".######.",
+	"###..###",
+	"###..###",
+	".######.",
+	".######.",
+	"...##...",
+]
+
+
+func _make_jump_menu() -> void:
+	if _jumped:
+		# Start covered, so the new room (or the title) opens with the iris.
+		_covered = true
+		_curtain.show()
+		_curtain.mouse_filter = MOUSE_FILTER_STOP
+		_curtain.material.set_shader_parameter("radius", 0.0)
+	if not OS.has_feature("web"):
+		return
+	_gear = Control.new()
+	_gear.mouse_filter = MOUSE_FILTER_STOP
+	_gear.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	_gear.draw.connect(func():
+		var c := AMBER if _jump_menu.visible else DIM
+		_gear.draw_rect(Rect2(Vector2.ZERO, _gear.size), Color(PANEL, 0.8))
+		_gear.draw_rect(Rect2(Vector2.ZERO, _gear.size), BORDER, false, 1.0)
+		for y in GEAR_ART.size():
+			for x in GEAR_ART[y].length():
+				if GEAR_ART[y][x] == "#":
+					_gear.draw_rect(Rect2(2 + x, 1 + y, 1, 1), c))
+	_gear.gui_input.connect(func(event: InputEvent):
+		if event.is_action_pressed("click"):
+			_gear.accept_event()
+			_jump_menu.visible = not _jump_menu.visible
+			_gear.queue_redraw())
+	add_child(_gear)
+	_gear.position = Vector2(4, 17)
+	_gear.size = Vector2(12, 11)
+
+	# The list, over a screen-wide catcher that closes it on a click outside.
+	_jump_menu = Control.new()
+	_jump_menu.mouse_filter = MOUSE_FILTER_STOP
+	_jump_menu.gui_input.connect(func(event: InputEvent):
+		if event.is_action_pressed("click"):
+			_jump_menu.accept_event()
+			_jump_menu.hide())
+	_jump_menu.visibility_changed.connect(_gear.queue_redraw)
+	add_child(_jump_menu)
+	_jump_menu.size = SIZE
+	_jump_menu.hide()
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _flat_box(PANEL, 4, 2))
+	_jump_menu.add_child(panel)
+	panel.position = Vector2(4, 30)
+	var rows := GridContainer.new()
+	rows.columns = 2
+	rows.add_theme_constant_override("h_separation", 8)
+	rows.add_theme_constant_override("v_separation", 0)
+	panel.add_child(rows)
+	var entries := [["", "Title"]]
+	for id in Content.game.rooms:
+		entries.append([id, Content.room(id).name])
+	for e in entries:
+		var row := _label()
+		row.text = e[1]
+		row.mouse_filter = MOUSE_FILTER_STOP
+		row.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+		row.add_theme_color_override("font_color", DIM)
+		row.mouse_entered.connect(func(): row.add_theme_color_override("font_color", AMBER))
+		row.mouse_exited.connect(func(): row.add_theme_color_override("font_color", DIM))
+		row.gui_input.connect(func(event: InputEvent):
+			if event.is_action_pressed("click"):
+				row.accept_event()
+				_jump(e[0]))
+		rows.add_child(row)
+
+
+## Goes to `room` ("" is the title): covers the screen, points the page's
+## ?room= at it, and reloads the scene, which drops the room or minigame running now.
+func _jump(room: String) -> void:
+	if _jumping:
+		return
+	_jumping = true
+	_jump_menu.hide()
+	_jumped = true
+	var query := "?room=" + room if not room.is_empty() else ""
+	JavaScriptBridge.eval("history.replaceState(null, '', location.pathname + '%s')" % query)
+	await cover_room()
+	if room.is_empty():
+		Events.game_ended.emit()  # Brings the title song back.
+	get_tree().reload_current_scene()
